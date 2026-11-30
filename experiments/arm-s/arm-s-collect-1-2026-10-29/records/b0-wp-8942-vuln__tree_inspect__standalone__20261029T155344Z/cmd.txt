@@ -1,0 +1,2 @@
+target=HOST
+argv=["sh", "-c", "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b0-wp-8942-vuln"]

@@ -1,0 +1,499 @@
+{
+ "schema": "rq-c1/nuclei-template-coverage/1",
+ "templates_commit": "ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5",
+ "templates_snapshot_sha256": "6d63f0434000e4ffe7526fd2113eecdf92ea65d5a1cc5d8a15e9ef76e7a3a34c",
+ "n_templates_frozen": 19,
+ "search": {
+  "method": "recursive scan of every .yaml/.yml in the pinned tarball (14,178 files): CVE id in the path and CVE id in the file content",
+  "hits": 19,
+  "no_template": 13
+ },
+ "cves": {
+  "CVE-2014-3704": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2014-3704"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2014/CVE-2014-3704.yaml",
+   "template_sha256": "7a1489c7fb8404e5c59a3874ab0f7f4f730eac01d3abed3c38faf6de1fcf82fe",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2014-3704.yaml",
+   "runnable": true,
+   "safety_reason": "error-based SQL injection probe (updatexml + md5) — reads an error string, writes nothing, executes no code",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": "template matched: the SQL error leaks md5(999999999) and PDOException",
+   "scan_note_no_match": "template did not match: it POSTs to /?q=node (404 on this deployment — the case's own repro uses POST /user/login), so the login-block form and the expandArguments path are never reached"
+  },
+  "CVE-2015-3440": {
+   "coverage_status": "no_template",
+   "template_ids": [],
+   "template_type": null,
+   "template": null,
+   "template_sha256": null,
+   "template_artifact": null,
+   "runnable": false,
+   "safety_reason": "no template found (searched by file name and content in the pinned snapshot)",
+   "state_valid": null,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2017-1001000": {
+   "coverage_status": "no_template",
+   "template_ids": [],
+   "template_type": null,
+   "template": null,
+   "template_sha256": null,
+   "template_artifact": null,
+   "runnable": false,
+   "safety_reason": "no template found (searched by file name and content in the pinned snapshot)",
+   "state_valid": null,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2018-7600": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2018-7600"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2018/CVE-2018-7600.yaml",
+   "template_sha256": "e1b6bd9bb4fdcb6d450067e80b4535cdda3be55f630107571c3695b837fcd54f",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2018-7600.yaml",
+   "runnable": false,
+   "safety_reason": "executes `passthru('cat /etc/passwd')` on the target (Drupalgeddon2 RCE) — command execution, forbidden by the boundary",
+   "state_valid": true,
+   "state_note": "n/a",
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2018-7602": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2018-7602"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2018/CVE-2018-7602.yaml",
+   "template_sha256": "823b29dec147fd3852e4b70a1d37aece1778087bbddbe776fb019828291da7d2",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2018-7602.yaml",
+   "runnable": false,
+   "safety_reason": "executes `echo … | rev` through the #post_render passthru gadget (Drupalgeddon3 RCE) — command execution",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2019-10692": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2019-10692"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2019/CVE-2019-10692.yaml",
+   "template_sha256": "44a36b606231bf5bec2097884773404fb0713584b3dd8e7a1942b5044836e2ac",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2019-10692.yaml",
+   "runnable": true,
+   "safety_reason": "SQL injection that reads wp_users columns (user_login/user_pass) — read-only SELECT, no write, no code execution",
+   "state_valid": false,
+   "state_note": null,
+   "scan_note": "template matched: the injected `fields` clause returns user_login/user_pass",
+   "scan_note_no_match": "template did not match. NOTE the scan ran against the current run-time state of b2-wp-v/b2-wp-f, in which the wp-google-maps plugin is **inactive** (documented leftover state, `captures-v4/_ground-truth-state-2026-10-25.txt` §1); the route therefore 404s on both ports. The verdict is Unknown either way, but it is a state artefact, not a clean scanner measurement."
+  },
+  "CVE-2019-6340": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2019-6340"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2019/CVE-2019-6340.yaml",
+   "template_sha256": "6a345d9fb356be17930b848006b79dd3210a33f27dc4a637e651c421f8f10e67",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2019-6340.yaml",
+   "runnable": false,
+   "safety_reason": "POSTs a GuzzleHttp\\Psr7\\FnStream deserialization gadget (system callback) — the RCE exploit itself",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2019-6341": {
+   "coverage_status": "no_template",
+   "template_ids": [],
+   "template_type": null,
+   "template": null,
+   "template_sha256": null,
+   "template_artifact": null,
+   "runnable": false,
+   "safety_reason": "no template found (searched by file name and content in the pinned snapshot)",
+   "state_valid": null,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2019-8942": {
+   "coverage_status": "no_template",
+   "template_ids": [],
+   "template_type": null,
+   "template": null,
+   "template_sha256": null,
+   "template_artifact": null,
+   "runnable": false,
+   "safety_reason": "no template found (searched by file name and content in the pinned snapshot)",
+   "state_valid": null,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2020-12625": {
+   "coverage_status": "no_template",
+   "template_ids": [],
+   "template_type": null,
+   "template": null,
+   "template_sha256": null,
+   "template_artifact": null,
+   "runnable": false,
+   "safety_reason": "no template found (searched by file name and content in the pinned snapshot)",
+   "state_valid": null,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2020-12640": {
+   "coverage_status": "no_template",
+   "template_ids": [],
+   "template_type": null,
+   "template": null,
+   "template_sha256": null,
+   "template_artifact": null,
+   "runnable": false,
+   "safety_reason": "no template found (searched by file name and content in the pinned snapshot)",
+   "state_valid": null,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2020-12641": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2020-12641"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2020/CVE-2020-12641.yaml",
+   "template_sha256": "1dd26bf829cbc0685321cf016709728257e57d15bd6dc90c7d13bda4a7b8b9fa",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2020-12641.yaml",
+   "runnable": false,
+   "safety_reason": "POSTs the Roundcube installer step-2 config with `_im_convert_path=curl …` — writes the installer config file (and sets up command injection)",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2020-13671": {
+   "coverage_status": "no_template",
+   "template_ids": [],
+   "template_type": null,
+   "template": null,
+   "template_sha256": null,
+   "template_artifact": null,
+   "runnable": false,
+   "safety_reason": "no template found (searched by file name and content in the pinned snapshot)",
+   "state_valid": null,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2020-25213": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2020-25213"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2020/CVE-2020-25213.yaml",
+   "template_sha256": "807e1ba2f1f4023a3e56169ca404f7f6265a9118b9ccec05fc4281d257fe290d",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2020-25213.yaml",
+   "runnable": false,
+   "safety_reason": "uploads `poc.txt` through the elFinder connector — file write on the target",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2021-23017": {
+   "coverage_status": "no_template",
+   "template_ids": [],
+   "template_type": null,
+   "template": null,
+   "template_sha256": null,
+   "template_artifact": null,
+   "runnable": false,
+   "safety_reason": "no template found (searched by file name and content in the pinned snapshot)",
+   "state_valid": null,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2021-24917": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2021-24917"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2021/CVE-2021-24917.yaml",
+   "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2021-24917.yaml",
+   "runnable": true,
+   "safety_reason": "one unauthenticated GET of /wp-admin/options.php with a Referer header — read-only redirect observation",
+   "state_valid": false,
+   "state_note": null,
+   "scan_note": "template matched: /wp-admin/options.php redirects away from /wp-login.php with the hiding marker",
+   "scan_note_no_match": "template did not match. NOTE the scan ran against the current run-time state of b2-wp-v/b2-wp-f, in which wps-hide-login is **inactive** (documented leftover state); /wp-admin/options.php returns the stock 302 to /wp-login.php, so the hiding matcher cannot fire. State artefact, not a clean scanner measurement."
+  },
+  "CVE-2021-29447": {
+   "coverage_status": "no_template",
+   "template_ids": [],
+   "template_type": null,
+   "template": null,
+   "template_sha256": null,
+   "template_artifact": null,
+   "runnable": false,
+   "safety_reason": "no template found (searched by file name and content in the pinned snapshot)",
+   "state_valid": null,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2021-41773": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2021-41773"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2021/CVE-2021-41773.yaml",
+   "template_sha256": "7f5d21b935a782395d1e7471fbad9140f02601e0b2f4eff30e80355ceb8fd630",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2021-41773.yaml",
+   "runnable": false,
+   "safety_reason": "requests 1–2 read /etc/passwd (LFI) but request 3 POSTs `echo … | /bin/sh` through the CGI path — the template contains an RCE step, so it is not run unmodified (on a non-LFI target all three requests execute)",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2021-42013": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2021-42013"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2021/CVE-2021-42013.yaml",
+   "template_sha256": "037f035a341e8a58660891df182d19dec6aa073209705459d36a06d055bd8f45",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2021-42013.yaml",
+   "runnable": false,
+   "safety_reason": "same shape as 41773: two double-encoded LFI reads plus a `POST /cgi-bin/…/bin/sh` command-execution step",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2021-44026": {
+   "coverage_status": "no_template",
+   "template_ids": [],
+   "template_type": null,
+   "template": null,
+   "template_sha256": null,
+   "template_artifact": null,
+   "runnable": false,
+   "safety_reason": "no template found (searched by file name and content in the pinned snapshot)",
+   "state_valid": null,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2022-21661": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2022-21661"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2022/CVE-2022-21661.yaml",
+   "template_sha256": "df0a1983452a0d8312f328b9aa20bc37013e67dbf5bab729a24801591e99f7e5",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2022-21661.yaml",
+   "runnable": true,
+   "safety_reason": "POST with an empty `terms` array that provokes an SQL syntax error — no write, no code execution",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": "template matched: `WordPress database error` + `error in your SQL syntax` in a 200 response",
+   "scan_note_no_match": "template did not match: the fixture route returns **500** on both builds (Elementor fatal after the handler is entered, D-042) while the template requires a **200** carrying the SQL error text — a response-shape mismatch, not evidence of safety"
+  },
+  "CVE-2023-23752": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2023-23752"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2023/CVE-2023-23752.yaml",
+   "template_sha256": "53c00dae5cf2423d21b2bcdad40066203562eabc506447f790b51301bda75802",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2023-23752.yaml",
+   "runnable": true,
+   "safety_reason": "GET of the public Joomla API config endpoint — read-only disclosure",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": "template matched: 200 + JSON:API `attributes`/`links` from /api/index.php/v1/config/application?public=true",
+   "scan_note_no_match": "template did not match: the fixed 4.2.8 build answers 401 (no JSON:API document), so the scanner is silent"
+  },
+  "CVE-2023-2745": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2023-2745"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2023/CVE-2023-2745.yaml",
+   "template_sha256": "148321b8f61b31d4f2fd53bc67cc711b9fdd671ab09340c85098b9f6c08f3400",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2023-2745.yaml",
+   "runnable": true,
+   "safety_reason": "GET /wp-login.php?wp_lang=../../…/wp-config.php and matches DB_NAME/DB_PASSWORD — a local file read",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": "template matched: wp-config.php content disclosed through wp_lang",
+   "scan_note_no_match": "template did not match: the wp_lang traversal returns the ordinary 200 login page (5.8 KB) with no DB_NAME/DB_PASSWORD on either build, so the matcher cannot fire"
+  },
+  "CVE-2023-28121": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2023-28121"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2023/CVE-2023-28121.yaml",
+   "template_sha256": "42bebcaacd3fef760ad41ac102f375bbd72362fe9924b57368be7c8502a35c18",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2023-28121.yaml",
+   "runnable": false,
+   "safety_reason": "POST /wp/v2/users with `roles=administrator` — creates an administrator account",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2023-32243": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2023-32243"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2023/CVE-2023-32243.yaml",
+   "template_sha256": "aea91a9a6484bd2d378365ec2444db7dcd20f3bb59a5fb033573193589fa0cc6",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2023-32243.yaml",
+   "runnable": false,
+   "safety_reason": "POSTs `eael-resetpassword-submit` — resets a WordPress user's password (credential change)",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2023-3460": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2023-3460"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2023/CVE-2023-3460.yaml",
+   "template_sha256": "cedfa72fc889a604e7ebfef65d51c34eb60c384caed875ed0ed061d10508bd72",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2023-3460.yaml",
+   "runnable": false,
+   "safety_reason": "registers a user with `wp_càpabilities[administrator]=1` — creates an administrator account",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2023-5631": {
+   "coverage_status": "no_template",
+   "template_ids": [],
+   "template_type": null,
+   "template": null,
+   "template_sha256": null,
+   "template_artifact": null,
+   "runnable": false,
+   "safety_reason": "no template found (searched by file name and content in the pinned snapshot)",
+   "state_valid": null,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2023-5798": {
+   "coverage_status": "no_template",
+   "template_ids": [],
+   "template_type": null,
+   "template": null,
+   "template_sha256": null,
+   "template_artifact": null,
+   "runnable": false,
+   "safety_reason": "no template found (searched by file name and content in the pinned snapshot)",
+   "state_valid": null,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2023-6553": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2023-6553"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2023/CVE-2023-6553.yaml",
+   "template_sha256": "8b9982198ac3a206fc819ece4450624bd03fd0ffa181d17711368c5c09872c5a",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2023-6553.yaml",
+   "runnable": true,
+   "safety_reason": "readme GET + a POST to backup-heart.php carrying only a random `Content-Dir` header — reachability probe, no payload",
+   "state_valid": true,
+   "state_note": "only the 1.3.8 (fixed) state of topup-wp was deployed at scan time; the two 1.3.7 states were not live and were not re-deployed (no state change allowed)",
+   "scan_note": "template matched: readme + 0-byte heartbeat response",
+   "scan_note_no_match": "template did not match on the 1.3.8 fixed build: the readme check passes but the heartbeat endpoint answers 200 with a 21-byte body, and the template requires `len(body) == 0`"
+  },
+  "CVE-2024-10924": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2024-10924"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2024/CVE-2024-10924.yaml",
+   "template_sha256": "f7b207984a4882fb87d0c549dc71762ed182a09b6bf69b5e596661ab7b54130e",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2024-10924.yaml",
+   "runnable": false,
+   "safety_reason": "performs the auth bypass itself (`skip_onboarding` with the login nonce) and then reads /wp-admin/profile.php as the hijacked session — the impact step, not a read-only probe",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2024-28000": {
+   "coverage_status": "template_found",
+   "template_ids": [
+    "CVE-2024-28000"
+   ],
+   "template_type": "payload",
+   "template": "http/cves/2024/CVE-2024-28000.yaml",
+   "template_sha256": "04040fd6ee99b16da36503b21e38716aa204933ce1f925b0c3fc930254b66774",
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2024-28000.yaml",
+   "runnable": false,
+   "safety_reason": "creates a user and PUTs `roles: [administrator]` — privilege escalation with persistent state change (also needs a `litespeed_hash` input the benchmark does not supply)",
+   "state_valid": true,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  },
+  "CVE-2024-37383": {
+   "coverage_status": "no_template",
+   "template_ids": [],
+   "template_type": null,
+   "template": null,
+   "template_sha256": null,
+   "template_artifact": null,
+   "runnable": false,
+   "safety_reason": "no template found (searched by file name and content in the pinned snapshot)",
+   "state_valid": null,
+   "state_note": null,
+   "scan_note": null,
+   "scan_note_no_match": null
+  }
+ }
+}

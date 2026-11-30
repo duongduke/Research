@@ -1,0 +1,11 @@
+item: 4ta::config
+check_type: file_sha
+command: set -o pipefail; docker exec armu-4ta sha256sum /var/www/html/wp-content/uploads/rq-c1.mo | awk '{print $1}'
+rc: 0
+
+--- stdout ---
+a62b20df7c89b33e98d27470e9b0fad11a0374369f547aa1991a4b45704f14d2
+
+--- stderr ---
+
+--- end ---

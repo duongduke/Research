@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-10-17T15:41:17Z",
+ "generated_at_utc": "2026-10-29T14:54:51Z",
  "generated_by": "experiments/methods/build_inputs.py (engineer, step 3 phase A)",
  "policy": {
   "source": "only probes with validation.status == 'verified' contribute an observed value (G7)",
@@ -16,10 +16,10 @@
   "not_ground_truth": "this file is an INPUT to the methods (observed evidence), not ground truth"
  },
  "counts": {
-  "verified_probe_requests": 56,
-  "accepted_observations": 59,
+  "verified_probe_requests": 62,
+  "accepted_observations": 65,
   "extra_condition_extractions": 3,
-  "unobserved_entries": 77
+  "unobserved_entries": 72
  },
  "cases": {
   "CVE-2021-41773__weakened_249": {
@@ -1215,48 +1215,84 @@
   "CVE-2021-24917__vuln": {
    "cve_id": "CVE-2021-24917",
    "artifact_state_key": "whl_19",
-   "observations": [],
-   "unobserved": [
+   "observations": [
     {
      "probe_id": "observe_plugin_readme_version",
      "condition_id": "p_version_observed",
      "kind": "build",
-     "validation_status": "pending",
-     "observed": null,
-     "reason": "G7 gate: probe validation.status='pending' -> Unknown (no accepted capture)"
+     "validation_status": "verified",
+     "observed": true,
+     "artifact_ref": "experiments/methods/captures-v4/CVE-2021-24917-vuln-19-GET-readme.txt",
+     "artifact_section": null,
+     "artifact_line": "Stable tag: 1.9",
+     "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+     "value_kind": "version",
+     "identity_text": "wps-hide-login 1.9",
+     "version": "1.9",
+     "version_status": "observed",
+     "predicate_value": true,
+     "predicate_reason": "observed version token '1.9' at experiments/methods/captures-v4/CVE-2021-24917-vuln-19-GET-readme.txt"
     },
     {
      "probe_id": "probe_secret_login_redirect",
      "condition_id": "p_secret_login_configured",
      "kind": "precondition",
-     "validation_status": "pending",
-     "observed": null,
-     "reason": "G7 gate: probe validation.status='pending' -> Unknown (no accepted capture)"
+     "validation_status": "verified",
+     "observed": true,
+     "artifact_ref": "experiments/methods/captures-v4/CVE-2021-24917-vuln-19-GET-wp-login-no-referer.txt",
+     "artifact_section": null,
+     "artifact_line": "HTTP/1.1 301 Moved Permanently",
+     "extraction_rule": "HTTP/1\\.[01]\\s+(\\d{3})",
+     "value_kind": "redirect_off_login",
+     "location": "http://127.0.0.1:8830/-/-/-/-/-/-/-/-/-/-/",
+     "version": null,
+     "version_status": "not_observed",
+     "predicate_value": true,
+     "predicate_reason": "HTTP 301 redirect to 'http://127.0.0.1:8830/-/-/-/-/-/-/-/-/-/-/', which is not /wp-login.php -> the default login is hidden (experiments/methods/captures-v4/CVE-2021-24917-vuln-19-GET-wp-login-no-referer.txt)"
     }
-   ]
+   ],
+   "unobserved": []
   },
   "CVE-2021-24917__fixed": {
    "cve_id": "CVE-2021-24917",
    "artifact_state_key": "whl_191",
-   "observations": [],
-   "unobserved": [
+   "observations": [
     {
      "probe_id": "observe_plugin_readme_version",
      "condition_id": "p_version_observed",
      "kind": "build",
-     "validation_status": "pending",
-     "observed": null,
-     "reason": "G7 gate: probe validation.status='pending' -> Unknown (no accepted capture)"
+     "validation_status": "verified",
+     "observed": true,
+     "artifact_ref": "experiments/methods/captures-v4/CVE-2021-24917-fixed-191-GET-readme.txt",
+     "artifact_section": null,
+     "artifact_line": "Stable tag: 1.9.1",
+     "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+     "value_kind": "version",
+     "identity_text": "wps-hide-login 1.9.1",
+     "version": "1.9.1",
+     "version_status": "observed",
+     "predicate_value": true,
+     "predicate_reason": "observed version token '1.9.1' at experiments/methods/captures-v4/CVE-2021-24917-fixed-191-GET-readme.txt"
     },
     {
      "probe_id": "probe_secret_login_redirect",
      "condition_id": "p_secret_login_configured",
      "kind": "precondition",
-     "validation_status": "pending",
-     "observed": null,
-     "reason": "G7 gate: probe validation.status='pending' -> Unknown (no accepted capture)"
+     "validation_status": "verified",
+     "observed": true,
+     "artifact_ref": "experiments/methods/captures-v4/CVE-2021-24917-fixed-191-GET-wp-login-no-referer.txt",
+     "artifact_section": null,
+     "artifact_line": "HTTP/1.1 301 Moved Permanently",
+     "extraction_rule": "HTTP/1\\.[01]\\s+(\\d{3})",
+     "value_kind": "redirect_off_login",
+     "location": "http://127.0.0.1:8831/-/-/-/-/-/-/-/-/-/-/",
+     "version": null,
+     "version_status": "not_observed",
+     "predicate_value": true,
+     "predicate_reason": "HTTP 301 redirect to 'http://127.0.0.1:8831/-/-/-/-/-/-/-/-/-/-/', which is not /wp-login.php -> the default login is hidden (experiments/methods/captures-v4/CVE-2021-24917-fixed-191-GET-wp-login-no-referer.txt)"
     }
-   ]
+   ],
+   "unobserved": []
   },
   "CVE-2021-29447__vuln": {
    "cve_id": "CVE-2021-29447",
@@ -1473,18 +1509,25 @@
      "version_status": "not_observed",
      "predicate_value": true,
      "predicate_reason": "fixture asset observed: 'ele-custom-skin/assets/css/ecs-style.css?ver=3.1.3'"
-    }
-   ],
-   "unobserved": [
+    },
     {
      "probe_id": "probe_fixture_route",
      "condition_id": "p_fixture_route_unauth",
      "kind": "precondition",
-     "validation_status": "pending",
-     "observed": null,
-     "reason": "G7 gate: probe validation.status='pending' -> Unknown (no accepted capture)"
+     "validation_status": "verified",
+     "observed": true,
+     "artifact_ref": "experiments/methods/captures-v4/CVE-2022-21661-vuln-582-POST-admin-ajax-ecsload.txt",
+     "artifact_section": null,
+     "artifact_line": "HTTP/1.1 500 Internal Server Error",
+     "extraction_rule": "HTTP/1\\.[01]\\s+(\\d{3})",
+     "value_kind": "fixture_route_exists",
+     "version": null,
+     "version_status": "not_observed",
+     "predicate_value": true,
+     "predicate_reason": "HTTP 500 from admin-ajax (not the 400 'action not found' / bare-403 ambiguity) -> the ecsload fixture route is registered (experiments/methods/captures-v4/CVE-2022-21661-vuln-582-POST-admin-ajax-ecsload.txt)"
     }
-   ]
+   ],
+   "unobserved": []
   },
   "CVE-2022-21661__fixed": {
    "cve_id": "CVE-2022-21661",
@@ -1523,18 +1566,25 @@
      "version_status": "not_observed",
      "predicate_value": true,
      "predicate_reason": "fixture asset observed: 'ele-custom-skin/assets/css/ecs-style.css?ver=3.1.3'"
-    }
-   ],
-   "unobserved": [
+    },
     {
      "probe_id": "probe_fixture_route",
      "condition_id": "p_fixture_route_unauth",
      "kind": "precondition",
-     "validation_status": "pending",
-     "observed": null,
-     "reason": "G7 gate: probe validation.status='pending' -> Unknown (no accepted capture)"
+     "validation_status": "verified",
+     "observed": true,
+     "artifact_ref": "experiments/methods/captures-v4/CVE-2022-21661-fixed-583-POST-admin-ajax-ecsload.txt",
+     "artifact_section": null,
+     "artifact_line": "HTTP/1.1 500 Internal Server Error",
+     "extraction_rule": "HTTP/1\\.[01]\\s+(\\d{3})",
+     "value_kind": "fixture_route_exists",
+     "version": null,
+     "version_status": "not_observed",
+     "predicate_value": true,
+     "predicate_reason": "HTTP 500 from admin-ajax (not the 400 'action not found' / bare-403 ambiguity) -> the ecsload fixture route is registered (experiments/methods/captures-v4/CVE-2022-21661-fixed-583-POST-admin-ajax-ecsload.txt)"
     }
-   ]
+   ],
+   "unobserved": []
   },
   "CVE-2023-2745__vuln": {
    "cve_id": "CVE-2023-2745",
@@ -1782,9 +1832,24 @@
    ],
    "unobserved": []
   },
-  "CVE-2023-5631__unresolved": {
+  "CVE-2023-5631__vuln": {
    "cve_id": "CVE-2023-5631",
    "artifact_state_key": "rc1411",
+   "observations": [],
+   "unobserved": [
+    {
+     "probe_id": "probe_login_page",
+     "condition_id": "p_product_roundcube",
+     "kind": "build",
+     "validation_status": "pending",
+     "observed": null,
+     "reason": "G7 gate: probe validation.status='pending' -> Unknown (no accepted capture)"
+    }
+   ]
+  },
+  "CVE-2023-5631__fixed": {
+   "cve_id": "CVE-2023-5631",
+   "artifact_state_key": "rc155",
    "observations": [],
    "unobserved": [
     {

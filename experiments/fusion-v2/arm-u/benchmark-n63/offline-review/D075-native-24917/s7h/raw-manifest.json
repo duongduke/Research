@@ -1,0 +1,74 @@
+{
+ "excerpts": [
+  {
+   "artifact_sha256": "73b3a36159cd706c2670bebf0c8c47916d8f9bedbd78d618333a0f29598c2cc3",
+   "assertion_id": "p_version_observed",
+   "bytes": 8087,
+   "check_id": "observe_plugin_readme_version",
+   "coverage_gaps": [],
+   "coverage_incomplete": false,
+   "excerpt_bytes": 8087,
+   "excerpt_length": 8064,
+   "excerpt_offset": 107,
+   "excerpt_sha256": "da9603a0a844b2323778d320276d99ca2f705bcfe156c198fe98a726b21f4fec",
+   "kind": "excerpt",
+   "path": "/home/walkzz/d075-out/s7h/raw/asm-ad274cffa675913e27323a63/observe_plugin_readme_version-0.txt",
+   "raw_sha256": "73b3a36159cd706c2670bebf0c8c47916d8f9bedbd78d618333a0f29598c2cc3",
+   "read_at_utc": "2026-11-10T15:54:32Z",
+   "sha256": "da9603a0a844b2323778d320276d99ca2f705bcfe156c198fe98a726b21f4fec",
+   "source": "live:asm-ad274cffa675913e27323a63:observe_plugin_readme_version",
+   "truncated": true,
+   "truncated_at": 8171,
+   "windows": []
+  },
+  {
+   "artifact_sha256": "d61f490d905d343644a280f56a2b06fab1e7bda243c5a0135041ae12f5da8bef",
+   "assertion_id": null,
+   "bytes": 404,
+   "check_id": null,
+   "coverage_gaps": [],
+   "coverage_incomplete": false,
+   "excerpt_bytes": 404,
+   "excerpt_offset": 441,
+   "excerpt_sha256": "5243ccb3b2b1718ad412405e0c9872f4d8b7814dac086a7e03fc636f4a3c2899",
+   "kind": "excerpt",
+   "path": "/home/walkzz/d075-out/s7h/tools/nuclei-d075-s7h-2026-11-10/assessment-asm-ad274cffa675913e27323a63/attempt-01/rr/http/case_s7h_lab_test:18080_CVE_2021_24917.txt",
+   "raw_sha256": "d61f490d905d343644a280f56a2b06fab1e7bda243c5a0135041ae12f5da8bef",
+   "read_at_utc": "2026-11-10T15:55:12Z",
+   "sha256": "5243ccb3b2b1718ad412405e0c9872f4d8b7814dac086a7e03fc636f4a3c2899",
+   "source": "nuclei-live:http://case-s7h.lab.test:18080:excerpt",
+   "truncated": false,
+   "windows": []
+  }
+ ],
+ "files": [
+  {
+   "bytes": 13424,
+   "kind": "file",
+   "path": "/home/walkzz/d075-out/s7h/raw/asm-ad274cffa675913e27323a63/observe_plugin_readme_version-0.txt",
+   "read_at_utc": "2026-11-10T15:54:32Z",
+   "sha256": "73b3a36159cd706c2670bebf0c8c47916d8f9bedbd78d618333a0f29598c2cc3",
+   "source": "live:asm-ad274cffa675913e27323a63:observe_plugin_readme_version"
+  },
+  {
+   "bytes": 2952,
+   "kind": "file",
+   "path": "/home/walkzz/d075-out/s7h/tools/nuclei-d075-s7h-2026-11-10/assessment-asm-ad274cffa675913e27323a63/attempt-01/nuclei.jsonl",
+   "read_at_utc": "2026-11-10T15:55:12Z",
+   "sha256": "c55051be0171c0b0da0ade4f801332c9070b485a2a8d775f522a7055d0ddadb7",
+   "source": "nuclei-live:http://case-s7h.lab.test:18080:jsonl"
+  },
+  {
+   "bytes": 858,
+   "kind": "file",
+   "path": "/home/walkzz/d075-out/s7h/tools/nuclei-d075-s7h-2026-11-10/assessment-asm-ad274cffa675913e27323a63/attempt-01/rr/http/case_s7h_lab_test:18080_CVE_2021_24917.txt",
+   "read_at_utc": "2026-11-10T15:55:12Z",
+   "sha256": "d61f490d905d343644a280f56a2b06fab1e7bda243c5a0135041ae12f5da8bef",
+   "source": "nuclei-live:http://case-s7h.lab.test:18080:rr"
+  }
+ ],
+ "n_excerpts": 2,
+ "n_files": 3,
+ "run_id": "d075-s7h-2026-11-10",
+ "version": "fusion-v2/raw-manifest-1"
+}

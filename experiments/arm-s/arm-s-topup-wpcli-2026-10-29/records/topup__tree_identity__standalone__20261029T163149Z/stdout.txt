@@ -1,0 +1,68 @@
+## /home/labtest/batch0-lab/wordpress/8942-vuln
+realpath: /home/labtest/batch0-lab/wordpress/8942-vuln
+core: $wp_version = '5.0';
+plugin_dirs: akismet hello.php index.php 
+mu_plugins: 
+plugin: akismet main=wp-content/plugins/akismet/akismet.php name=Akismet Anti-Spam version=4.1 header_files=1
+## /home/labtest/batch0-lab/wordpress/8942-fixed
+realpath: /home/labtest/batch0-lab/wordpress/8942-fixed
+core: $wp_version = '5.0.1';
+plugin_dirs: akismet hello.php index.php 
+mu_plugins: 
+plugin: akismet main=wp-content/plugins/akismet/akismet.php name=Akismet Anti-Spam version=4.1 header_files=1
+## /home/labtest/batch0-lab/wordpress/29447-vuln
+realpath: /home/labtest/batch0-lab/wordpress/29447-vuln
+core: $wp_version = '5.7';
+plugin_dirs: akismet hello.php index.php 
+mu_plugins: 
+plugin: akismet main=wp-content/plugins/akismet/akismet.php name=Akismet Anti-Spam version=4.1.9 header_files=1
+## /home/labtest/batch0-lab/wordpress/29447-fixed
+realpath: /home/labtest/batch0-lab/wordpress/29447-fixed
+core: $wp_version = '5.7.1';
+plugin_dirs: akismet hello.php index.php 
+mu_plugins: 
+plugin: akismet main=wp-content/plugins/akismet/akismet.php name=Akismet Anti-Spam version=4.1.9 header_files=1
+## /home/labtest/brepl-lab/wordpress/vuln
+realpath: /home/labtest/brepl-lab/wordpress/vuln
+core: $wp_version = '6.7.1';
+plugin_dirs: akismet assistant hello.php index.php 
+mu_plugins: 
+plugin: akismet main=wp-content/plugins/akismet/akismet.php name=Akismet Anti-spam: Spam Protection version=5.3.5 header_files=1
+plugin: assistant main=wp-content/plugins/assistant/fl-assistant.php name=Assistant version=1.4.3 header_files=1
+## /home/labtest/brepl-lab/wordpress/fixed
+realpath: /home/labtest/brepl-lab/wordpress/fixed
+core: $wp_version = '6.7.1';
+plugin_dirs: akismet assistant hello.php index.php 
+mu_plugins: 
+plugin: akismet main=wp-content/plugins/akismet/akismet.php name=Akismet Anti-spam: Spam Protection version=5.3.5 header_files=1
+plugin: assistant main=wp-content/plugins/assistant/fl-assistant.php name=Assistant version=1.4.4 header_files=1
+## /home/labtest/batch2-lab/wordpress/v
+realpath: /home/labtest/batch2-lab/wordpress/v
+core: $wp_version = '6.1.1';
+plugin_dirs: akismet elementor essential-addons-for-elementor-lite hello.php index.php litespeed-cache ultimate-member woocommerce woocommerce-payments wp-file-manager wp-google-maps wps-hide-login 
+mu_plugins: umdump.php 
+plugin: akismet main=wp-content/plugins/akismet/akismet.php name=Akismet Anti-Spam version=5.0.1 header_files=1
+plugin: elementor main=wp-content/plugins/elementor/elementor.php name=Elementor version=3.5.6 header_files=1
+plugin: essential-addons-for-elementor-lite main=wp-content/plugins/essential-addons-for-elementor-lite/essential_adons_elementor.php name=Essential Addons for Elementor version=5.7.1 header_files=1
+plugin: litespeed-cache main=wp-content/plugins/litespeed-cache/litespeed-cache.php name=LiteSpeed Cache version=6.3.0.1 header_files=1
+plugin: ultimate-member main=wp-content/plugins/ultimate-member/ultimate-member.php name=Ultimate Member version=2.6.6 header_files=1
+plugin: woocommerce-payments main=wp-content/plugins/woocommerce-payments/woocommerce-payments.php name=WooCommerce Payments version=5.6.1 header_files=1
+plugin: woocommerce main=wp-content/plugins/woocommerce/woocommerce.php name=WooCommerce version=7.5.1 header_files=1
+plugin: wp-file-manager main=wp-content/plugins/wp-file-manager/file_folder_manager.php name=WP File Manager version=6.0 header_files=1
+plugin: wp-google-maps main=wp-content/plugins/wp-google-maps/wpGoogleMaps.php name=WP Google Maps version=7.11.17 header_files=1
+plugin: wps-hide-login main=wp-content/plugins/wps-hide-login/wps-hide-login.php name=WPS Hide Login version=1.9 header_files=1
+## /home/labtest/batch2-lab/wordpress/f
+realpath: /home/labtest/batch2-lab/wordpress/f
+core: $wp_version = '6.1.1';
+plugin_dirs: akismet elementor essential-addons-for-elementor-lite hello.php index.php litespeed-cache ultimate-member woocommerce woocommerce-payments wp-file-manager wp-google-maps wps-hide-login 
+mu_plugins: 
+plugin: akismet main=wp-content/plugins/akismet/akismet.php name=Akismet Anti-Spam version=5.0.1 header_files=1
+plugin: elementor main=wp-content/plugins/elementor/elementor.php name=Elementor version=3.5.6 header_files=1
+plugin: essential-addons-for-elementor-lite main=wp-content/plugins/essential-addons-for-elementor-lite/essential_adons_elementor.php name=Essential Addons for Elementor version=5.7.2 header_files=1
+plugin: litespeed-cache main=wp-content/plugins/litespeed-cache/litespeed-cache.php name=LiteSpeed Cache version=6.4 header_files=1
+plugin: ultimate-member main=wp-content/plugins/ultimate-member/ultimate-member.php name=Ultimate Member version=2.6.7 header_files=1
+plugin: woocommerce-payments main=wp-content/plugins/woocommerce-payments/woocommerce-payments.php name=WooCommerce Payments version=5.6.2 header_files=1
+plugin: woocommerce main=wp-content/plugins/woocommerce/woocommerce.php name=WooCommerce version=7.5.1 header_files=1
+plugin: wp-file-manager main=wp-content/plugins/wp-file-manager/file_folder_manager.php name=WP File Manager version=8.0.6 header_files=1
+plugin: wp-google-maps main=wp-content/plugins/wp-google-maps/wpGoogleMaps.php name=WP Google Maps version=7.11.18 header_files=1
+plugin: wps-hide-login main=wp-content/plugins/wps-hide-login/wps-hide-login.php name=WPS Hide Login version=1.9.1 header_files=1

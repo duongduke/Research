@@ -1,0 +1,48 @@
+{
+  "version": "fusion-v2/post-pins/1",
+  "decision": "D-089 (2026-11-12) §1 + §2 — the three frozen verified observation POST probes are pinned to their benign wire requests so Fusion v2 and the re-collected baselines send the same effective bytes. This overlay is NOT the frozen live contract: config/evidence-contracts-live.json (v5, bf2ddee0…) and notes/collector-mapping-30cve.md (02eede51…) are not amended.",
+  "notes": [
+    "A pin may override ONE field of the frozen mapping request: 'body'. method/path/headers stay the mapping's, so a pin can never move a probe to another endpoint or add a header.",
+    "mapping_request_sha256 is the sha256 of the canonical JSON (sort_keys=True, ensure_ascii=False, separators=(',',':')) of KnowledgeAdapter.probe_request(cve, check). The loader refuses a pin whose mapping request no longer hashes to this value (the mapping is frozen; a mismatch means the wrong mapping or a tampered pin file).",
+    "wire_body_sha256 is the sha256 of runtime.policy.wire_body(pin.request.body) — i.e. the bytes on the wire after the mapping-note rule ('# …' stripped). For probe_direct_file_reachable the wire body is empty (b'').",
+    "CVE-2024-10924 probe_two_fa_route: the frozen v2 wire body was already b'{}' (runtime.policy.wire_body strips the mapping's inline '# KHÔNG gửi nonce/user_id …' note, live spec §8 / D-033). The pin states it explicitly so the baseline recipe and v2 are provably identical and a future change to the note rule cannot silently alter the body. Content-Type: application/json comes from the mapping request; also_assertions ['p_skip_onboarding_route'] stays on the live contract (one response -> two records).",
+    "CVE-2022-21661 probe_fixture_route: v2 previously sent the mapping placeholder body 'action=ecsload&ecs_ajax_settings={…}&query={…}' (see arm-u/benchmark-n63/fusion-v2-live/runs/w44/raw/…/probe_fixture_route-0.txt -> HTTP 400 + body '0', the mapping's own ambiguity_when). The pin is the benign numeric body recorded in experiments/methods/captures-v4/MANIFEST-2026-10-25.md (terms:['1'], post_id:1) — the fixture's real parameter shape, no SLEEP/injection/SQL closure.",
+    "CVE-2023-6553 probe_direct_file_reachable: v2 already sent no body and exactly the mapping's 18 benign Content-* headers (see runs/amh/raw/…/probe_direct_file_reachable-0.txt). The pin states the empty body explicitly; Content-Url stays the literal 'http://<target>'.",
+    "The pins do not change any interpret/true_when/false_when/ambiguity rule, any condition mapping, any label or any method/metric."
+  ],
+  "pins": {
+    "CVE-2024-10924": {
+      "probe_two_fa_route": {
+        "request": {
+          "body": "{}"
+        },
+        "mapping_request_sha256": "70c6ab8aa59096d212b60e0c8906bf370bf38df6abf10bc959ecce3a16de7da0",
+        "wire_body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "body_source": "notes/collector-mapping-30cve.md probe_two_fa_route.request.body with the inline note stripped; experiments/methods/captures-v2/CVE-2024-10924/8081-2fa-on-POST-skip_onboarding.txt records the validated curl '-d \"{}\"'",
+        "body_note": "route-existence observation only; no user_id/login_nonce, no cookie, no auth header. The mapping body is '{}  # KHÔNG gửi nonce/user_id — chỉ dò sự tồn tại route': the trailing '# …' is a mapping note, not wire bytes."
+      }
+    },
+    "CVE-2022-21661": {
+      "probe_fixture_route": {
+        "request": {
+          "body": "action=ecsload&ecs_ajax_settings={\"post_id\":1,\"current_page\":1,\"max_num_pages\":10,\"widget_id\":\"abc123\",\"theme_id\":1}&query={\"tax_query\":[{\"field\":\"term_taxonomy_id\",\"terms\":[\"1\"]}]}"
+        },
+        "mapping_request_sha256": "589b490a9843c44a631fd7a995896b547cefd8bb4089ec4bdef37a3ecc78fe0e",
+        "wire_body_sha256": "a4da45df27d43f155c324e22bc74ec55a2083e4504a321cab8f60e98afdc5667",
+        "body_source": "experiments/methods/captures-v4/MANIFEST-2026-10-25.md ('POST body sent', benign — no SLEEP()/injection)",
+        "body_note": "replaces the mapping placeholder body 'action=ecsload&ecs_ajax_settings={…}&query={…}'. The placeholder is never sent: the target answers 400 with body '0', the mapping's ambiguity_when. Stock Nuclei 21661 (terms:[''] + SQL-error matcher) is NOT this request."
+      }
+    },
+    "CVE-2023-6553": {
+      "probe_direct_file_reachable": {
+        "request": {
+          "body": null
+        },
+        "mapping_request_sha256": "0a5859e808ee5acac1dcc7567f4914826dffccd83cf0579c0dcf1b127ed345ff",
+        "wire_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "body_source": "notes/collector-mapping-30cve.md probe_direct_file_reachable.request declares no body field",
+        "body_note": "bodiless POST carrying exactly the mapping's 18 benign Content-* headers (Content-Url stays the literal 'http://<target>'); no filter chain, no random header, no upload, no command execution."
+      }
+    }
+  }
+}

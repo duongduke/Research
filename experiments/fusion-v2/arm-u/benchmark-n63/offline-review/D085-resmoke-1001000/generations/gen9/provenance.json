@@ -1,0 +1,79 @@
+{
+ "adapter": {
+  "acquisition_mode": "live",
+  "contracts": {
+   "n_body_required_false": 1,
+   "n_checks": 1,
+   "n_probe_additions": 1,
+   "notes": [
+    "Offline nuclei contract overlay for the FIRST adapter scope (D-073 PROPOSED, spec methodology/fusion-v2-nuclei-24917-adapter-spec-2026-11-06.md).",
+    "It is a SEPARATE document on purpose: the live contract config/evidence-contracts-live.json (v5, sha256 bf2ddee0…) and the replay contract config/evidence-contracts.json (d4f691c4…) are NOT amended. The runtime merges this overlay only when FUSION_V2_ENABLE_NUCLEI is on; flag off -> nothing from this file is loaded.",
+    "One check only: nuclei_24917 (CVE-2021-24917, WPS Hide Login < 1.9.1 referer bypass). The check never re-implements the template: request/true_when/ambiguity_when are transcribed from the pinned nuclei template http/cves/2021/CVE-2021-24917.yaml (sha256 284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21, templates commit ecfecad2…).",
+    "true_when = the template's matchers-condition: and — a 3xx whose Location does not contain wp-login.php AND whose header block contains redirect_to=%2Fwp-admin%2Fsomething&reauth=1 (the disclosed secret login slug).",
+    "false_when is null on purpose: a scanner that ran and did not match is NOT evidence that the precondition is absent (one-sided contract, spec §4.3/§6).",
+    "redirect = 'evidence' (D-070 v4): the 3xx + Location is the observation; the redirect target is never followed or contacted.",
+    "body_required = false: the decisive signal is the status line plus the Location header; the response body is not needed.",
+    "No predicate_value, label, B or prediction appears here."
+   ],
+   "path": "experiments/fusion-v2/config/evidence-contracts-nuclei.json",
+   "pins": {
+    "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+    "nuclei_version": "v3.11.1",
+    "template_id": "CVE-2021-24917",
+    "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+    "templates_commit": "ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5"
+   },
+   "sha256": "27029d9edd8e1753eede016ae70f5d7994de48e9104e047f995cf36cde36dd7f",
+   "version": "fusion-v2/evidence-contracts-nuclei-1"
+  },
+  "demo_contracts": {
+   "n_body_required_false": 1,
+   "n_checks": 1,
+   "n_probe_additions": 1,
+   "notes": [
+    "DEMO-ONLY contract overlay for CVE-2021-24917 (methodology/fusion-v2-demo-24917-spec-2026-11-06.md §4).",
+    "It is a SEPARATE document on purpose: config/evidence-contracts.json (replay, d4f691c4…), config/evidence-contracts-live.json (v5, bf2ddee0…) and config/evidence-contracts-nuclei.json (D-073) are NOT amended. The runtime merges this overlay only when FUSION_V2_ENABLE_DEMO (or an explicit enabled=True from cli.py demo) is on; flag off -> nothing from this file is loaded.",
+    "One check: wpscan_24917_version. It maps the WPScan-detected plugin version (plugins['wps-hide-login'].version.number) to p_version_observed, i.e. the same assertion as the frozen mapping probe observe_plugin_readme_version. WPScan reads the plugin readme Stable tag, so the two claims are the SAME source (config/source-dependencies.json -> same-readme:plugin_readme) and are never counted as independent.",
+    "G7 label: validation_status='verified' is a DEMO-scope validation of the INTERPRETATION, not of a captured WPScan run. The extract/true_when/ambiguity_when rules are checked against the D-042 captures-v4 readme pair (Stable tag: 1.9 / 1.9.1) and the WPScan JSON under experiments/fusion-v2/fixtures/wpscan-24917/ is SIMULATED and labelled as such (it is not a measurement). A live WPScan capture is still required before 'demo live' may be called ready (DEMO-24917.md preflight).",
+    "false_when is null: a WPScan run that reports no plugin version is NOT evidence that the plugin is unaffected (passive detection may simply not have found it). Missing version -> Unknown.",
+    "body_required=false: the decisive signal is the tool's JSON field, not an HTTP response body; the JSON document is read in full and hashed.",
+    "No predicate_value, label, B or prediction appears here."
+   ],
+   "path": "experiments/fusion-v2/config/evidence-contracts-demo.json",
+   "pins": {
+    "plugin_slug": "wps-hide-login",
+    "wpscan_version": "3.8.28"
+   },
+   "sha256": "3f678384724d4a62f69b81fe31790b89106731e1b1446086796e9f122a0f05d4",
+   "version": "fusion-v2/evidence-contracts-demo-1"
+  },
+  "inner": "",
+  "instrument": "wpscan + nuclei tools",
+  "note": "live nuclei run on the configured loopback origin; redirect never followed",
+  "nuclei": {
+   "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+   "note": "live run, loopback only, pinned template",
+   "runner": "nuclei-subprocess",
+   "runner_is_live": true,
+   "template_id": "CVE-2021-24917",
+   "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+   "version": "v3.11.1"
+  },
+  "replay": false,
+  "runner": "nuclei-subprocess",
+  "runner_is_live": true,
+  "wpscan": {
+   "fixture": false,
+   "note": "live WPScan run, loopback only, passive detection",
+   "runner": "wpscan-subprocess",
+   "runner_is_live": true,
+   "version": "3.8.28"
+  }
+ },
+ "failures": [],
+ "mode": "assess",
+ "note": "Version evidence is reported with the check/tool/raw artifact that actually produced it (version_claims). A WPScan no-match/no-version keeps its own Unknown claim and raw ref; it is never relabelled from an internal readme probe.",
+ "nuclei_records": [],
+ "run_id": "d085-q7r-gen9-2026-11-12",
+ "wpscan_records": []
+}

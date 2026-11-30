@@ -1,0 +1,11 @@
+{
+  "kind": "offline synthetic reproduction, not an assessment result",
+  "network_or_binary_or_model_used": false,
+  "product_identified_before": false,
+  "B_before": null,
+  "candidate_assertion": "impact_confirmed",
+  "decisive_candidate_count": 0,
+  "prediction_if_impact_were_accepted": "Applicable",
+  "evidence_basis_if_accepted": "confirmed",
+  "mismatch": true
+}

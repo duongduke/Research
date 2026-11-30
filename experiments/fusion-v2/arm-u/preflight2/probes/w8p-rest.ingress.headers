@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Date: Mon, 09 Nov 2026 11:18:49 GMT
+Content-Type: application/json; charset=UTF-8
+Content-Length: 250
+Connection: keep-alive
+Server: Apache/2.4.54 (Debian)
+X-Powered-By: PHP/7.4.33
+X-Robots-Tag: noindex
+Link: <http://case-w8p.lab.test:18080/index.php?rest_route=/>; rel="https://api.w.org/"
+X-Content-Type-Options: nosniff
+Access-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages, Link
+Access-Control-Allow-Headers: Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type
+Allow: GET
+Vary: Origin
+

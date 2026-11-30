@@ -1,0 +1,3302 @@
+[
+ {
+  "key": "CVE-2014-3704__vuln__version__standalone",
+  "target": "b1-d7-731",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n \"define('VERSION'\" /var/www/html/includes/bootstrap.inc"
+  ],
+  "case_id": "CVE-2014-3704__vuln",
+  "fact_ids": [
+   "CVE-2014-3704__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal 7 includes/bootstrap.inc VERSION define in the served docroot (C-01a)",
+  "kind": "d7_version",
+  "instance": "b1-d7-731"
+ },
+ {
+  "key": "CVE-2014-3704__fixed__version__standalone",
+  "target": "b1-d7-732",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n \"define('VERSION'\" /var/www/html/includes/bootstrap.inc"
+  ],
+  "case_id": "CVE-2014-3704__fixed",
+  "fact_ids": [
+   "CVE-2014-3704__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal 7 includes/bootstrap.inc VERSION define in the served docroot (C-01a)",
+  "kind": "d7_version",
+  "instance": "b1-d7-732"
+ },
+ {
+  "key": "CVE-2018-7600__vuln__version__standalone",
+  "target": "b1-d8-850",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n 'const VERSION' /var/www/html/core/lib/Drupal.php"
+  ],
+  "case_id": "CVE-2018-7600__vuln",
+  "fact_ids": [
+   "CVE-2018-7600__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal 8 core/lib/Drupal.php VERSION const in the served docroot (C-01a)",
+  "kind": "d8_version",
+  "instance": "b1-d8-850"
+ },
+ {
+  "key": "CVE-2018-7600__fixed__version__standalone",
+  "target": "b1-d8-851",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n 'const VERSION' /var/www/html/core/lib/Drupal.php"
+  ],
+  "case_id": "CVE-2018-7600__fixed",
+  "fact_ids": [
+   "CVE-2018-7600__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal 8 core/lib/Drupal.php VERSION const in the served docroot (C-01a)",
+  "kind": "d8_version",
+  "instance": "b1-d8-851"
+ },
+ {
+  "key": "CVE-2018-7602__vuln__version__standalone",
+  "target": "b1-d7-758",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n \"define('VERSION'\" /var/www/html/includes/bootstrap.inc"
+  ],
+  "case_id": "CVE-2018-7602__vuln",
+  "fact_ids": [
+   "CVE-2018-7602__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal 7 includes/bootstrap.inc VERSION define in the served docroot (C-01a)",
+  "kind": "d7_version",
+  "instance": "b1-d7-758"
+ },
+ {
+  "key": "CVE-2018-7602__fixed__version__standalone",
+  "target": "b1-d7-759",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n \"define('VERSION'\" /var/www/html/includes/bootstrap.inc"
+  ],
+  "case_id": "CVE-2018-7602__fixed",
+  "fact_ids": [
+   "CVE-2018-7602__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal 7 includes/bootstrap.inc VERSION define in the served docroot (C-01a)",
+  "kind": "d7_version",
+  "instance": "b1-d7-759"
+ },
+ {
+  "key": "CVE-2019-6341__unresolved__version__standalone",
+  "target": "b1-d8-8612",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n 'const VERSION' /var/www/html/core/lib/Drupal.php"
+  ],
+  "case_id": "CVE-2019-6341__unresolved",
+  "fact_ids": [
+   "CVE-2019-6341__unresolved.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal 8 core/lib/Drupal.php VERSION const in the served docroot (C-01a)",
+  "kind": "d8_version",
+  "instance": "b1-d8-8612"
+ },
+ {
+  "key": "CVE-2020-13671__config_off__version__standalone",
+  "target": "b1-d8-898",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n 'const VERSION' /var/www/html/core/lib/Drupal.php"
+  ],
+  "case_id": "CVE-2020-13671__config_off",
+  "fact_ids": [
+   "CVE-2020-13671__config_off.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal 8 core/lib/Drupal.php VERSION const in the served docroot (C-01a)",
+  "kind": "d8_version",
+  "instance": "b1-d8-898"
+ },
+ {
+  "key": "CVE-2020-13671__config_on_vuln__version__standalone",
+  "target": "b1-d8-898",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n 'const VERSION' /var/www/html/core/lib/Drupal.php"
+  ],
+  "case_id": "CVE-2020-13671__config_on_vuln",
+  "fact_ids": [
+   "CVE-2020-13671__config_on_vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "same container/state as config_off at version level (one record reused, fact_ids[] per spec 2)",
+  "kind": "d8_version",
+  "instance": "b1-d8-898"
+ },
+ {
+  "key": "CVE-2020-13671__config_on_fixed__version__standalone",
+  "target": "b1-d8-899",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n 'const VERSION' /var/www/html/core/lib/Drupal.php"
+  ],
+  "case_id": "CVE-2020-13671__config_on_fixed",
+  "fact_ids": [
+   "CVE-2020-13671__config_on_fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal 8 core/lib/Drupal.php VERSION const in the served docroot (C-01a)",
+  "kind": "d8_version",
+  "instance": "b1-d8-899"
+ },
+ {
+  "key": "CVE-2015-3440__vuln__version__stopped/filesystem_snapshot",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '\\$wp_version =' /home/labtest/batch3-lab/wordpress/3440-vuln/wp-includes/version.php"
+  ],
+  "case_id": "CVE-2015-3440__vuln",
+  "fact_ids": [
+   "CVE-2015-3440__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "WP core $wp_version line read in the bind tree of the stopped container (C-01a; state_phase=stopped/filesystem_snapshot)",
+  "kind": "wp_core",
+  "instance": "b3-wp-3440-vuln"
+ },
+ {
+  "key": "CVE-2015-3440__fixed__version__stopped/filesystem_snapshot",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '\\$wp_version =' /home/labtest/batch3-lab/wordpress/3440-fixed/wp-includes/version.php"
+  ],
+  "case_id": "CVE-2015-3440__fixed",
+  "fact_ids": [
+   "CVE-2015-3440__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "WP core $wp_version line read in the bind tree of the stopped container (C-01a; state_phase=stopped/filesystem_snapshot)",
+  "kind": "wp_core",
+  "instance": "b3-wp-3440-fixed"
+ },
+ {
+  "key": "CVE-2017-1001000__vuln__version__standalone",
+  "target": "b3-wp-1701-vuln",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '\\$wp_version =' /var/www/html/wp-includes/version.php"
+  ],
+  "case_id": "CVE-2017-1001000__vuln",
+  "fact_ids": [
+   "CVE-2017-1001000__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WP core $wp_version line in the served docroot (C-01a)",
+  "kind": "wp_core",
+  "instance": "b3-wp-1701-vuln"
+ },
+ {
+  "key": "CVE-2017-1001000__fixed__version__standalone",
+  "target": "b3-wp-1701-fixed",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '\\$wp_version =' /var/www/html/wp-includes/version.php"
+  ],
+  "case_id": "CVE-2017-1001000__fixed",
+  "fact_ids": [
+   "CVE-2017-1001000__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WP core $wp_version line in the served docroot (C-01a)",
+  "kind": "wp_core",
+  "instance": "b3-wp-1701-fixed"
+ },
+ {
+  "key": "CVE-2019-8942__vuln__version__stopped/filesystem_snapshot",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '\\$wp_version =' /home/labtest/batch0-lab/wordpress/8942-vuln/wp-includes/version.php"
+  ],
+  "case_id": "CVE-2019-8942__vuln",
+  "fact_ids": [
+   "CVE-2019-8942__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "WP core $wp_version line read in the bind tree of the stopped container (C-01a; state_phase=stopped/filesystem_snapshot)",
+  "kind": "wp_core",
+  "instance": "b0-wp-8942-vuln"
+ },
+ {
+  "key": "CVE-2019-8942__fixed__version__stopped/filesystem_snapshot",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '\\$wp_version =' /home/labtest/batch0-lab/wordpress/8942-fixed/wp-includes/version.php"
+  ],
+  "case_id": "CVE-2019-8942__fixed",
+  "fact_ids": [
+   "CVE-2019-8942__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "WP core $wp_version line read in the bind tree of the stopped container (C-01a; state_phase=stopped/filesystem_snapshot)",
+  "kind": "wp_core",
+  "instance": "b0-wp-8942-fixed"
+ },
+ {
+  "key": "CVE-2021-29447__vuln__version__stopped/filesystem_snapshot",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '\\$wp_version =' /home/labtest/batch0-lab/wordpress/29447-vuln/wp-includes/version.php"
+  ],
+  "case_id": "CVE-2021-29447__vuln",
+  "fact_ids": [
+   "CVE-2021-29447__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "WP core $wp_version line read in the bind tree of the stopped container (C-01a; state_phase=stopped/filesystem_snapshot)",
+  "kind": "wp_core",
+  "instance": "b0-wp-29447-vuln"
+ },
+ {
+  "key": "CVE-2021-29447__fixed__version__stopped/filesystem_snapshot",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '\\$wp_version =' /home/labtest/batch0-lab/wordpress/29447-fixed/wp-includes/version.php"
+  ],
+  "case_id": "CVE-2021-29447__fixed",
+  "fact_ids": [
+   "CVE-2021-29447__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "WP core $wp_version line read in the bind tree of the stopped container (C-01a; state_phase=stopped/filesystem_snapshot)",
+  "kind": "wp_core",
+  "instance": "b0-wp-29447-fixed"
+ },
+ {
+  "key": "CVE-2022-21661__vuln__version__stopped/filesystem_snapshot",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '\\$wp_version =' /home/labtest/batch0-lab/wordpress/21661-vuln/wp-includes/version.php"
+  ],
+  "case_id": "CVE-2022-21661__vuln",
+  "fact_ids": [
+   "CVE-2022-21661__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "WP core $wp_version line read in the bind tree of the stopped container (C-01a; state_phase=stopped/filesystem_snapshot)",
+  "kind": "wp_core",
+  "instance": "b0-wp-21661-vuln"
+ },
+ {
+  "key": "CVE-2022-21661__fixed__version__stopped/filesystem_snapshot",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '\\$wp_version =' /home/labtest/batch0-lab/wordpress/21661-fixed/wp-includes/version.php"
+  ],
+  "case_id": "CVE-2022-21661__fixed",
+  "fact_ids": [
+   "CVE-2022-21661__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "WP core $wp_version line read in the bind tree of the stopped container (C-01a; state_phase=stopped/filesystem_snapshot)",
+  "kind": "wp_core",
+  "instance": "b0-wp-21661-fixed"
+ },
+ {
+  "key": "CVE-2023-2745__vuln__version__stopped/filesystem_snapshot",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '\\$wp_version =' /home/labtest/batch3-lab/wordpress/2745-vuln/wp-includes/version.php"
+  ],
+  "case_id": "CVE-2023-2745__vuln",
+  "fact_ids": [
+   "CVE-2023-2745__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "WP core $wp_version line read in the bind tree of the stopped container (C-01a; state_phase=stopped/filesystem_snapshot)",
+  "kind": "wp_core",
+  "instance": "b3-wp-2745-vuln"
+ },
+ {
+  "key": "CVE-2023-2745__fixed__version__stopped/filesystem_snapshot",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '\\$wp_version =' /home/labtest/batch3-lab/wordpress/2745-fixed/wp-includes/version.php"
+  ],
+  "case_id": "CVE-2023-2745__fixed",
+  "fact_ids": [
+   "CVE-2023-2745__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "WP core $wp_version line read in the bind tree of the stopped container (C-01a; state_phase=stopped/filesystem_snapshot)",
+  "kind": "wp_core",
+  "instance": "b3-wp-2745-fixed"
+ },
+ {
+  "key": "CVE-2020-25213__vuln__version__standalone",
+  "target": "b2-wp-v",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/wp-file-manager/file_folder_manager.php"
+  ],
+  "case_id": "CVE-2020-25213__vuln",
+  "fact_ids": [
+   "CVE-2020-25213__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-v"
+ },
+ {
+  "key": "CVE-2020-25213__fixed__version__standalone",
+  "target": "b2-wp-f",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/wp-file-manager/file_folder_manager.php"
+  ],
+  "case_id": "CVE-2020-25213__fixed",
+  "fact_ids": [
+   "CVE-2020-25213__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-f"
+ },
+ {
+  "key": "CVE-2023-28121__vuln__version__standalone",
+  "target": "b2-wp-v",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/woocommerce-payments/woocommerce-payments.php"
+  ],
+  "case_id": "CVE-2023-28121__vuln",
+  "fact_ids": [
+   "CVE-2023-28121__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-v"
+ },
+ {
+  "key": "CVE-2023-28121__fixed__version__standalone",
+  "target": "b2-wp-f",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/woocommerce-payments/woocommerce-payments.php"
+  ],
+  "case_id": "CVE-2023-28121__fixed",
+  "fact_ids": [
+   "CVE-2023-28121__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-f"
+ },
+ {
+  "key": "CVE-2023-32243__vuln__version__standalone",
+  "target": "b2-wp-v",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/essential-addons-for-elementor-lite/essential_adons_elementor.php"
+  ],
+  "case_id": "CVE-2023-32243__vuln",
+  "fact_ids": [
+   "CVE-2023-32243__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-v"
+ },
+ {
+  "key": "CVE-2023-32243__fixed__version__standalone",
+  "target": "b2-wp-f",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/essential-addons-for-elementor-lite/essential_adons_elementor.php"
+  ],
+  "case_id": "CVE-2023-32243__fixed",
+  "fact_ids": [
+   "CVE-2023-32243__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-f"
+ },
+ {
+  "key": "CVE-2023-3460__vuln__version__standalone",
+  "target": "b2-wp-v",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/ultimate-member/ultimate-member.php"
+  ],
+  "case_id": "CVE-2023-3460__vuln",
+  "fact_ids": [
+   "CVE-2023-3460__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-v"
+ },
+ {
+  "key": "CVE-2023-3460__fixed__version__standalone",
+  "target": "b2-wp-f",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/ultimate-member/ultimate-member.php"
+  ],
+  "case_id": "CVE-2023-3460__fixed",
+  "fact_ids": [
+   "CVE-2023-3460__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-f"
+ },
+ {
+  "key": "CVE-2024-28000__vuln__version__standalone",
+  "target": "b2-wp-v",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/litespeed-cache/litespeed-cache.php"
+  ],
+  "case_id": "CVE-2024-28000__vuln",
+  "fact_ids": [
+   "CVE-2024-28000__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-v"
+ },
+ {
+  "key": "CVE-2024-28000__fixed__version__standalone",
+  "target": "b2-wp-f",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/litespeed-cache/litespeed-cache.php"
+  ],
+  "case_id": "CVE-2024-28000__fixed",
+  "fact_ids": [
+   "CVE-2024-28000__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-f"
+ },
+ {
+  "key": "CVE-2019-10692__vuln__version__standalone",
+  "target": "b2-wp-v",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/wp-google-maps/wpGoogleMaps.php"
+  ],
+  "case_id": "CVE-2019-10692__vuln",
+  "fact_ids": [
+   "CVE-2019-10692__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-v"
+ },
+ {
+  "key": "CVE-2019-10692__fixed__version__standalone",
+  "target": "b2-wp-f",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/wp-google-maps/wpGoogleMaps.php"
+  ],
+  "case_id": "CVE-2019-10692__fixed",
+  "fact_ids": [
+   "CVE-2019-10692__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-f"
+ },
+ {
+  "key": "CVE-2021-24917__vuln__version__standalone",
+  "target": "b2-wp-v",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/wps-hide-login/wps-hide-login.php"
+  ],
+  "case_id": "CVE-2021-24917__vuln",
+  "fact_ids": [
+   "CVE-2021-24917__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-v"
+ },
+ {
+  "key": "CVE-2021-24917__fixed__version__standalone",
+  "target": "b2-wp-f",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/wps-hide-login/wps-hide-login.php"
+  ],
+  "case_id": "CVE-2021-24917__fixed",
+  "fact_ids": [
+   "CVE-2021-24917__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "b2-wp-f"
+ },
+ {
+  "key": "CVE-2023-6553__1_3_8_active_fixed__version__standalone",
+  "target": "topup-wp",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /var/www/html/wp-content/plugins/backup-backup/backup-backup.php"
+  ],
+  "case_id": "CVE-2023-6553__1_3_8_active_fixed",
+  "fact_ids": [
+   "CVE-2023-6553__1_3_8_active_fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "WordPress plugin header block (first 40 lines) of the served tree; parsed by WP header parser (C-01a)",
+  "kind": "wp_plugin_header",
+  "instance": "topup-wp"
+ },
+ {
+  "key": "CVE-2023-5798__vuln__version__stopped/filesystem_snapshot",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /home/labtest/brepl-lab/wordpress/vuln/wp-content/plugins/assistant/fl-assistant.php"
+  ],
+  "case_id": "CVE-2023-5798__vuln",
+  "fact_ids": [
+   "CVE-2023-5798__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "WordPress plugin header block read in the bind tree of the stopped container (C-01a; state_phase=stopped/filesystem_snapshot)",
+  "kind": "wp_plugin_header",
+  "instance": "brepl-wp-vuln"
+ },
+ {
+  "key": "CVE-2023-5798__fixed__version__stopped/filesystem_snapshot",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "sed -n '1,40p' /home/labtest/brepl-lab/wordpress/fixed/wp-content/plugins/assistant/fl-assistant.php"
+  ],
+  "case_id": "CVE-2023-5798__fixed",
+  "fact_ids": [
+   "CVE-2023-5798__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "WordPress plugin header block read in the bind tree of the stopped container (C-01a; state_phase=stopped/filesystem_snapshot)",
+  "kind": "wp_plugin_header",
+  "instance": "brepl-wp-fixed"
+ },
+ {
+  "key": "CVE-2020-12641__config_off__version__standalone",
+  "target": "b4-rc-1443",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -rn \"define('RCMAIL_VERSION'\" /var/www/html/program/"
+  ],
+  "case_id": "CVE-2020-12641__config_off",
+  "fact_ids": [
+   "CVE-2020-12641__config_off.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Roundcube RCMAIL_VERSION in the served docroot program/ (C-01a)",
+  "kind": "rc_version",
+  "instance": "b4-rc-1443"
+ },
+ {
+  "key": "CVE-2021-44026__vuln__version__standalone",
+  "target": "b4-rc-1411",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -rn \"define('RCMAIL_VERSION'\" /var/www/html/program/"
+  ],
+  "case_id": "CVE-2021-44026__vuln",
+  "fact_ids": [
+   "CVE-2021-44026__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Roundcube RCMAIL_VERSION in the served docroot program/ (C-01a)",
+  "kind": "rc_version",
+  "instance": "b4-rc-1411"
+ },
+ {
+  "key": "CVE-2021-44026__fixed__version__standalone",
+  "target": "b4-rc-1412",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -rn \"define('RCMAIL_VERSION'\" /var/www/html/program/"
+  ],
+  "case_id": "CVE-2021-44026__fixed",
+  "fact_ids": [
+   "CVE-2021-44026__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Roundcube RCMAIL_VERSION in the served docroot program/ (C-01a)",
+  "kind": "rc_version",
+  "instance": "b4-rc-1412"
+ },
+ {
+  "key": "CVE-2023-5631__vuln__version__standalone",
+  "target": "b4-rc-1411",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -rn \"define('RCMAIL_VERSION'\" /var/www/html/program/"
+  ],
+  "case_id": "CVE-2023-5631__vuln",
+  "fact_ids": [
+   "CVE-2023-5631__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Roundcube RCMAIL_VERSION in the served docroot program/ (C-01a)",
+  "kind": "rc_version",
+  "instance": "b4-rc-1411"
+ },
+ {
+  "key": "CVE-2023-5631__fixed__version__standalone",
+  "target": "b4-rc-155",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -rn \"define('RCMAIL_VERSION'\" /var/www/html/program/"
+  ],
+  "case_id": "CVE-2023-5631__fixed",
+  "fact_ids": [
+   "CVE-2023-5631__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Roundcube RCMAIL_VERSION in the served docroot program/ (C-01a)",
+  "kind": "rc_version",
+  "instance": "b4-rc-155"
+ },
+ {
+  "key": "CVE-2024-37383__vuln__version__standalone",
+  "target": "b4-rc-156",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -rn \"define('RCMAIL_VERSION'\" /var/www/html/program/"
+  ],
+  "case_id": "CVE-2024-37383__vuln",
+  "fact_ids": [
+   "CVE-2024-37383__vuln.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Roundcube RCMAIL_VERSION in the served docroot program/ (C-01a)",
+  "kind": "rc_version",
+  "instance": "b4-rc-156"
+ },
+ {
+  "key": "CVE-2024-37383__fixed__version__standalone",
+  "target": "b4-rc-157",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -rn \"define('RCMAIL_VERSION'\" /var/www/html/program/"
+  ],
+  "case_id": "CVE-2024-37383__fixed",
+  "fact_ids": [
+   "CVE-2024-37383__fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Roundcube RCMAIL_VERSION in the served docroot program/ (C-01a)",
+  "kind": "rc_version",
+  "instance": "b4-rc-157"
+ },
+ {
+  "key": "CVE-2020-12625__1_4_3__version__standalone",
+  "target": "pilot-roundcube-vuln",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -rn \"define('RCMAIL_VERSION'\" /var/www/html/program/"
+  ],
+  "case_id": "CVE-2020-12625__1_4_3",
+  "fact_ids": [
+   "CVE-2020-12625__1_4_3.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Roundcube RCMAIL_VERSION in the served docroot program/ (C-01a)",
+  "kind": "rc_version",
+  "instance": "pilot-roundcube-vuln"
+ },
+ {
+  "key": "CVE-2020-12625__1_4_4_fixed__version__standalone",
+  "target": "pilot-roundcube-fixed",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -rn \"define('RCMAIL_VERSION'\" /var/www/html/program/"
+  ],
+  "case_id": "CVE-2020-12625__1_4_4_fixed",
+  "fact_ids": [
+   "CVE-2020-12625__1_4_4_fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Roundcube RCMAIL_VERSION in the served docroot program/ (C-01a)",
+  "kind": "rc_version",
+  "instance": "pilot-roundcube-fixed"
+ },
+ {
+  "key": "CVE-2023-23752__4_2_7_default__version__standalone",
+  "target": "topup-jl427",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '<version>' /var/www/html/administrator/manifests/files/joomla.xml; echo ---; grep -n -e 'const RELEASE' -e 'const DEV_LEVEL' -e 'const DEV_STATUS' /var/www/html/libraries/src/Version.php"
+  ],
+  "case_id": "CVE-2023-23752__4_2_7_default",
+  "fact_ids": [
+   "CVE-2023-23752__4_2_7_default.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Joomla core version files in the served docroot (C-01a)",
+  "kind": "joomla_version",
+  "instance": "topup-jl427"
+ },
+ {
+  "key": "CVE-2023-23752__4_2_8_default_fixed__version__standalone",
+  "target": "topup-jl428",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n '<version>' /var/www/html/administrator/manifests/files/joomla.xml; echo ---; grep -n -e 'const RELEASE' -e 'const DEV_LEVEL' -e 'const DEV_STATUS' /var/www/html/libraries/src/Version.php"
+  ],
+  "case_id": "CVE-2023-23752__4_2_8_default_fixed",
+  "fact_ids": [
+   "CVE-2023-23752__4_2_8_default_fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Joomla core version files in the served docroot (C-01a)",
+  "kind": "joomla_version",
+  "instance": "topup-jl428"
+ },
+ {
+  "key": "CVE-2021-23017__backport_na_a__c08_nginx_v__standalone",
+  "target": "b0-nginx-jammy",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "nginx -v"
+  ],
+  "case_id": "CVE-2021-23017__backport_na_a",
+  "fact_ids": [
+   "CVE-2021-23017__backport_na_a.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "nginx binary version of the running master (C-08 part 1)",
+  "kind": "nginx_v",
+  "instance": "b0-nginx-jammy"
+ },
+ {
+  "key": "CVE-2021-23017__backport_na_a__c08_dpkg__standalone",
+  "target": "b0-nginx-jammy",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "dpkg-query -W -f='${Package} ${Version} ${Architecture}\\n' nginx"
+  ],
+  "case_id": "CVE-2021-23017__backport_na_a",
+  "fact_ids": [
+   "CVE-2021-23017__backport_na_a.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "installed nginx package version/arch (C-08 part 2)",
+  "kind": "dpkg",
+  "instance": "b0-nginx-jammy"
+ },
+ {
+  "key": "CVE-2021-23017__backport_na_a__c08_linkage__standalone",
+  "target": "b0-nginx-jammy",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "ps -o pid,comm -p 1; readlink -f /proc/1/exe; sha256sum /usr/sbin/nginx; dpkg -S /usr/sbin/nginx"
+  ],
+  "case_id": "CVE-2021-23017__backport_na_a",
+  "fact_ids": [
+   "CVE-2021-23017__backport_na_a.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "binary serving the instance (pid1 exe) + sha256 + package ownership (C-08 linkage)",
+  "kind": "nginx_linkage",
+  "instance": "b0-nginx-jammy"
+ },
+ {
+  "key": "CVE-2019-6340__rest_on_869__p_rest_module_on__standalone",
+  "target": "pilot-db",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select data from drupal_vuln.config where name='core.extension'\""
+  ],
+  "case_id": "CVE-2019-6340__rest_on_869",
+  "fact_ids": [
+   "CVE-2019-6340__rest_on_869.p_rest_module_on"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal core.extension config (enabled module list) read from the instance's DB container; config store, no bootstrap",
+  "kind": "drupal_core_extension",
+  "instance": "pilot-db"
+ },
+ {
+  "key": "CVE-2019-6340__rest_off_jsonapi_on_869__p_rest_module_on__standalone",
+  "target": "pilot-db",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select data from drupal_vuln.config where name='core.extension'\""
+  ],
+  "case_id": "CVE-2019-6340__rest_off_jsonapi_on_869",
+  "fact_ids": [
+   "CVE-2019-6340__rest_off_jsonapi_on_869.p_rest_module_on"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal core.extension config (enabled module list) read from the instance's DB container; config store, no bootstrap",
+  "kind": "drupal_core_extension",
+  "instance": "pilot-db"
+ },
+ {
+  "key": "CVE-2019-6340__both_off_869__p_rest_module_on__standalone",
+  "target": "pilot-db",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select data from drupal_vuln.config where name='core.extension'\""
+  ],
+  "case_id": "CVE-2019-6340__both_off_869",
+  "fact_ids": [
+   "CVE-2019-6340__both_off_869.p_rest_module_on"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal core.extension config (enabled module list) read from the instance's DB container; config store, no bootstrap",
+  "kind": "drupal_core_extension",
+  "instance": "pilot-db"
+ },
+ {
+  "key": "CVE-2019-6340__rest_on_8610_fixed__p_rest_module_on__standalone",
+  "target": "pilot-db",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select data from drupal_fixed.config where name='core.extension'\""
+  ],
+  "case_id": "CVE-2019-6340__rest_on_8610_fixed",
+  "fact_ids": [
+   "CVE-2019-6340__rest_on_8610_fixed.p_rest_module_on"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal core.extension config (enabled module list) read from the instance's DB container; config store, no bootstrap",
+  "kind": "drupal_core_extension",
+  "instance": "pilot-db"
+ },
+ {
+  "key": "CVE-2019-6340__rest_on_869__version_reuse__standalone",
+  "target": "pilot-drupal-vuln",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n 'const VERSION' /var/www/html/core/lib/Drupal.php"
+  ],
+  "case_id": "CVE-2019-6340__rest_on_869",
+  "fact_ids": [
+   "CVE-2019-6340__rest_on_869.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal 8 VERSION const in the served docroot; source record P05/P06 (drush status) re-read at tree level (C-01a)",
+  "kind": "d8_version",
+  "instance": "pilot-drupal-vuln"
+ },
+ {
+  "key": "CVE-2019-6340__rest_off_jsonapi_on_869__version_reuse__standalone",
+  "target": "pilot-drupal-vuln",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n 'const VERSION' /var/www/html/core/lib/Drupal.php"
+  ],
+  "case_id": "CVE-2019-6340__rest_off_jsonapi_on_869",
+  "fact_ids": [
+   "CVE-2019-6340__rest_off_jsonapi_on_869.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal 8 VERSION const in the served docroot; source record P05/P06 (drush status) re-read at tree level (C-01a)",
+  "kind": "d8_version",
+  "instance": "pilot-drupal-vuln"
+ },
+ {
+  "key": "CVE-2019-6340__both_off_869__version_reuse__standalone",
+  "target": "pilot-drupal-vuln",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n 'const VERSION' /var/www/html/core/lib/Drupal.php"
+  ],
+  "case_id": "CVE-2019-6340__both_off_869",
+  "fact_ids": [
+   "CVE-2019-6340__both_off_869.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal 8 VERSION const in the served docroot; source record P05/P06 (drush status) re-read at tree level (C-01a)",
+  "kind": "d8_version",
+  "instance": "pilot-drupal-vuln"
+ },
+ {
+  "key": "CVE-2019-6340__rest_on_8610_fixed__version_reuse__standalone",
+  "target": "pilot-drupal-fixed",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "grep -n 'const VERSION' /var/www/html/core/lib/Drupal.php"
+  ],
+  "case_id": "CVE-2019-6340__rest_on_8610_fixed",
+  "fact_ids": [
+   "CVE-2019-6340__rest_on_8610_fixed.version"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "Drupal 8 VERSION const in the served docroot; source record P05/P06 (drush status) re-read at tree level (C-01a)",
+  "kind": "d8_version",
+  "instance": "pilot-drupal-fixed"
+ },
+ {
+  "key": "CVE-2021-24917__vuln__p_secret_login_configured__standalone",
+  "target": "b2-db",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select option_name, option_value from wp_b2_v.wp_options where option_name='whl_page'\""
+  ],
+  "case_id": "CVE-2021-24917__vuln",
+  "fact_ids": [
+   "CVE-2021-24917__vuln.p_secret_login_configured"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "stored wp_options.whl_page (same store wp-cli reads); wp-cli is absent in the app image (recorded tool gate)",
+  "kind": "wp_option",
+  "instance": "b2-db"
+ },
+ {
+  "key": "CVE-2021-24917__fixed__p_secret_login_configured__standalone",
+  "target": "b2-db",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select option_name, option_value from wp_b2_f.wp_options where option_name='whl_page'\""
+  ],
+  "case_id": "CVE-2021-24917__fixed",
+  "fact_ids": [
+   "CVE-2021-24917__fixed.p_secret_login_configured"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "stored wp_options.whl_page (same store wp-cli reads); wp-cli is absent in the app image (recorded tool gate)",
+  "kind": "wp_option",
+  "instance": "b2-db"
+ },
+ {
+  "key": "CVE-2023-3460__vuln__p_open_registration_form__gate__standalone",
+  "target": "b2-db",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select ID,post_type,post_status,post_title from wp_b2_v.wp_posts where ID=6; select option_value from wp_b2_v.wp_options where option_name='active_plugins'\""
+  ],
+  "case_id": "CVE-2023-3460__vuln",
+  "fact_ids": [
+   "CVE-2023-3460__vuln.p_open_registration_form"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "state gate for the reused registration-form capture: UM active_plugins + page_id 6 row",
+  "kind": "wp_state_gate",
+  "instance": "b2-db"
+ },
+ {
+  "key": "CVE-2023-3460__fixed__p_open_registration_form__gate__standalone",
+  "target": "b2-db",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select ID,post_type,post_status,post_title from wp_b2_f.wp_posts where ID=6; select option_value from wp_b2_f.wp_options where option_name='active_plugins'\""
+  ],
+  "case_id": "CVE-2023-3460__fixed",
+  "fact_ids": [
+   "CVE-2023-3460__fixed.p_open_registration_form"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "state gate for the reused registration-form capture: UM active_plugins + page_id 6 row",
+  "kind": "wp_state_gate",
+  "instance": "b2-db"
+ },
+ {
+  "key": "CVE-2023-6553__1_3_7_active__p_plugin_files_present__standalone",
+  "target": "topup-wp",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "ls -l /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php; sha256sum /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php; grep -m1 'Stable tag' /var/www/html/wp-content/plugins/backup-backup/readme.txt"
+  ],
+  "case_id": "CVE-2023-6553__1_3_7_active",
+  "fact_ids": [
+   "CVE-2023-6553__1_3_7_active.p_plugin_files_present"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "state gate for the 1.3.7 reuse rows: current plugin dir hash + readme tag",
+  "kind": "plugin_files",
+  "instance": "topup-wp"
+ },
+ {
+  "key": "CVE-2023-6553__1_3_8_active_fixed__p_plugin_files_present__standalone",
+  "target": "topup-wp",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "ls -l /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php; sha256sum /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php; grep -m1 'Stable tag' /var/www/html/wp-content/plugins/backup-backup/readme.txt"
+  ],
+  "case_id": "CVE-2023-6553__1_3_8_active_fixed",
+  "fact_ids": [
+   "CVE-2023-6553__1_3_8_active_fixed.p_plugin_files_present"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "plugin files present in the 1.3.8 (fixed) state",
+  "kind": "plugin_files",
+  "instance": "topup-wp"
+ },
+ {
+  "key": "CVE-2020-12641__config_on__state_presence__standalone",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "docker ps -a --format '{{.Names}}|{{.Status}}|{{.Image}}' | grep -Ei 'rc143|rc144|config.on' | sort; echo ---; docker images --format '{{.Repository}}:{{.Tag}}' | grep -i roundcube | sort"
+  ],
+  "case_id": "CVE-2020-12641__config_on_vuln",
+  "fact_ids": [
+   "CVE-2020-12641__config_on_vuln.version",
+   "CVE-2020-12641__config_on_fixed.version"
+  ],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "state presence check: no rc143_config_on / rc144_config_on instance exists in the current lab (cleanup after C-05 v2)",
+  "kind": "state_presence",
+  "instance": "HOST"
+ },
+ {
+  "key": "CVE-2020-12641__config_off__c13_lineage__standalone",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b4-rc-1443; echo ---; docker inspect -f '{{.Config.Image}}' b4-rc-1443"
+  ],
+  "case_id": "CVE-2020-12641__config_off",
+  "fact_ids": [
+   "CVE-2020-12641__config_off.p_installer_public"
+  ],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "lineage gate for reusing the 12640__config_off preflight records (same container rc143_default_config_off, same endpoint, unauth actor)",
+  "kind": "c13_lineage",
+  "instance": "b4-rc-1443"
+ },
+ {
+  "key": "CVE-2015-3440__vuln__p_content_column_is_text_64k__standalone",
+  "target": "b3-db",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select DATA_TYPE, CHARACTER_MAXIMUM_LENGTH from information_schema.COLUMNS where TABLE_SCHEMA='wp_3440_vuln' and TABLE_NAME='wp_comments' and COLUMN_NAME='comment_content'\""
+  ],
+  "case_id": "CVE-2015-3440__vuln",
+  "fact_ids": [
+   "CVE-2015-3440__vuln.p_content_column_is_text_64k"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "information_schema column metadata for comment_content (schema, not post-PoC length)",
+  "kind": "db_column",
+  "instance": "b3-db"
+ },
+ {
+  "key": "CVE-2015-3440__fixed__p_content_column_is_text_64k__standalone",
+  "target": "b3-db",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select DATA_TYPE, CHARACTER_MAXIMUM_LENGTH from information_schema.COLUMNS where TABLE_SCHEMA='wp_3440_fixed' and TABLE_NAME='wp_comments' and COLUMN_NAME='comment_content'\""
+  ],
+  "case_id": "CVE-2015-3440__fixed",
+  "fact_ids": [
+   "CVE-2015-3440__fixed.p_content_column_is_text_64k"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "information_schema column metadata for comment_content (schema, not post-PoC length)",
+  "kind": "db_column",
+  "instance": "b3-db"
+ },
+ {
+  "key": "CVE-2023-2745__vuln__p_crafted_mo_present__standalone",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "ls -l /home/labtest/batch3-lab/wordpress/2745-vuln/wp-content/languages/rq.mo; sha256sum /home/labtest/batch3-lab/wordpress/2745-vuln/wp-content/languages/rq.mo; od -An -tx1 -N4 /home/labtest/batch3-lab/wordpress/2745-vuln/wp-content/languages/rq.mo; file /home/labtest/batch3-lab/wordpress/2745-vuln/wp-content/languages/rq.mo; command -v msgunfmt || echo TOOL_MISSING_msgunfmt"
+  ],
+  "case_id": "CVE-2023-2745__vuln",
+  "fact_ids": [
+   "CVE-2023-2745__vuln.p_crafted_mo_present"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "fixture file presence/hash/magic in the stopped bind tree; msgunfmt availability gate (tool_missing => parse step unavailable, no install)",
+  "kind": "mo_file",
+  "instance": "b3-wp-2745-vuln"
+ },
+ {
+  "key": "CVE-2023-2745__fixed__p_crafted_mo_present__standalone",
+  "target": "HOST",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "ls -l /home/labtest/batch3-lab/wordpress/2745-fixed/wp-content/languages/rq.mo; sha256sum /home/labtest/batch3-lab/wordpress/2745-fixed/wp-content/languages/rq.mo; od -An -tx1 -N4 /home/labtest/batch3-lab/wordpress/2745-fixed/wp-content/languages/rq.mo; file /home/labtest/batch3-lab/wordpress/2745-fixed/wp-content/languages/rq.mo; command -v msgunfmt || echo TOOL_MISSING_msgunfmt"
+  ],
+  "case_id": "CVE-2023-2745__fixed",
+  "fact_ids": [
+   "CVE-2023-2745__fixed.p_crafted_mo_present"
+  ],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "fixture file presence/hash/magic in the stopped bind tree; msgunfmt availability gate (tool_missing => parse step unavailable, no install)",
+  "kind": "mo_file",
+  "instance": "b3-wp-2745-fixed"
+ },
+ {
+  "key": "CVE-2019-6340__rest_on_869__p_auth_content_creation__standalone",
+  "target": "pilot-db",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select entity_id, roles_target_id from drupal_vuln.user__roles order by entity_id; select uid, name from drupal_vuln.users_field_data order by uid\""
+  ],
+  "case_id": "CVE-2019-6340__rest_on_869",
+  "fact_ids": [
+   "CVE-2019-6340__rest_on_869.p_auth_content_creation"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "actor->roles mapping read from the instance DB (collector reads ACL of the scenario actor; not the collector's own rights)",
+  "kind": "drupal_roles",
+  "instance": "pilot-db"
+ },
+ {
+  "key": "CVE-2019-6340__rest_on_8610_fixed__p_auth_content_creation__standalone",
+  "target": "pilot-db",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select entity_id, roles_target_id from drupal_fixed.user__roles order by entity_id; select uid, name from drupal_fixed.users_field_data order by uid\""
+  ],
+  "case_id": "CVE-2019-6340__rest_on_8610_fixed",
+  "fact_ids": [
+   "CVE-2019-6340__rest_on_8610_fixed.p_auth_content_creation"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "actor->roles mapping read from the instance DB (collector reads ACL of the scenario actor; not the collector's own rights)",
+  "kind": "drupal_roles",
+  "instance": "pilot-db"
+ },
+ {
+  "key": "b2-wp-v__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b2-wp-v"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b2-wp-v"
+ },
+ {
+  "key": "b2-wp-v__tree_realpath__standalone",
+  "target": "b2-wp-v",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b2-wp-v"
+ },
+ {
+  "key": "b2-wp-v__tree_tools__standalone",
+  "target": "b2-wp-v",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b2-wp-v"
+ },
+ {
+  "key": "b2-wp-f__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b2-wp-f"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b2-wp-f"
+ },
+ {
+  "key": "b2-wp-f__tree_realpath__standalone",
+  "target": "b2-wp-f",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b2-wp-f"
+ },
+ {
+  "key": "b2-wp-f__tree_tools__standalone",
+  "target": "b2-wp-f",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b2-wp-f"
+ },
+ {
+  "key": "b3-wp-1701-vuln__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b3-wp-1701-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b3-wp-1701-vuln"
+ },
+ {
+  "key": "b3-wp-1701-vuln__tree_realpath__standalone",
+  "target": "b3-wp-1701-vuln",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b3-wp-1701-vuln"
+ },
+ {
+  "key": "b3-wp-1701-vuln__tree_tools__standalone",
+  "target": "b3-wp-1701-vuln",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b3-wp-1701-vuln"
+ },
+ {
+  "key": "b3-wp-1701-fixed__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b3-wp-1701-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b3-wp-1701-fixed"
+ },
+ {
+  "key": "b3-wp-1701-fixed__tree_realpath__standalone",
+  "target": "b3-wp-1701-fixed",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b3-wp-1701-fixed"
+ },
+ {
+  "key": "b3-wp-1701-fixed__tree_tools__standalone",
+  "target": "b3-wp-1701-fixed",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b3-wp-1701-fixed"
+ },
+ {
+  "key": "b1-d7-731__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b1-d7-731"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b1-d7-731"
+ },
+ {
+  "key": "b1-d7-731__tree_realpath__standalone",
+  "target": "b1-d7-731",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b1-d7-731"
+ },
+ {
+  "key": "b1-d7-731__tree_tools__standalone",
+  "target": "b1-d7-731",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b1-d7-731"
+ },
+ {
+  "key": "b1-d7-732__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b1-d7-732"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b1-d7-732"
+ },
+ {
+  "key": "b1-d7-732__tree_realpath__standalone",
+  "target": "b1-d7-732",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b1-d7-732"
+ },
+ {
+  "key": "b1-d7-732__tree_tools__standalone",
+  "target": "b1-d7-732",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b1-d7-732"
+ },
+ {
+  "key": "b1-d7-758__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b1-d7-758"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b1-d7-758"
+ },
+ {
+  "key": "b1-d7-758__tree_realpath__standalone",
+  "target": "b1-d7-758",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b1-d7-758"
+ },
+ {
+  "key": "b1-d7-758__tree_tools__standalone",
+  "target": "b1-d7-758",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b1-d7-758"
+ },
+ {
+  "key": "b1-d7-759__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b1-d7-759"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b1-d7-759"
+ },
+ {
+  "key": "b1-d7-759__tree_realpath__standalone",
+  "target": "b1-d7-759",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b1-d7-759"
+ },
+ {
+  "key": "b1-d7-759__tree_tools__standalone",
+  "target": "b1-d7-759",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b1-d7-759"
+ },
+ {
+  "key": "b1-d8-850__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b1-d8-850"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b1-d8-850"
+ },
+ {
+  "key": "b1-d8-850__tree_realpath__standalone",
+  "target": "b1-d8-850",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b1-d8-850"
+ },
+ {
+  "key": "b1-d8-850__tree_tools__standalone",
+  "target": "b1-d8-850",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b1-d8-850"
+ },
+ {
+  "key": "b1-d8-851__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b1-d8-851"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b1-d8-851"
+ },
+ {
+  "key": "b1-d8-851__tree_realpath__standalone",
+  "target": "b1-d8-851",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b1-d8-851"
+ },
+ {
+  "key": "b1-d8-851__tree_tools__standalone",
+  "target": "b1-d8-851",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b1-d8-851"
+ },
+ {
+  "key": "b1-d8-8612__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b1-d8-8612"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b1-d8-8612"
+ },
+ {
+  "key": "b1-d8-8612__tree_realpath__standalone",
+  "target": "b1-d8-8612",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b1-d8-8612"
+ },
+ {
+  "key": "b1-d8-8612__tree_tools__standalone",
+  "target": "b1-d8-8612",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b1-d8-8612"
+ },
+ {
+  "key": "b1-d8-898__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b1-d8-898"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b1-d8-898"
+ },
+ {
+  "key": "b1-d8-898__tree_realpath__standalone",
+  "target": "b1-d8-898",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b1-d8-898"
+ },
+ {
+  "key": "b1-d8-898__tree_tools__standalone",
+  "target": "b1-d8-898",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b1-d8-898"
+ },
+ {
+  "key": "b1-d8-899__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b1-d8-899"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b1-d8-899"
+ },
+ {
+  "key": "b1-d8-899__tree_realpath__standalone",
+  "target": "b1-d8-899",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b1-d8-899"
+ },
+ {
+  "key": "b1-d8-899__tree_tools__standalone",
+  "target": "b1-d8-899",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b1-d8-899"
+ },
+ {
+  "key": "pilot-drupal-vuln__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' pilot-drupal-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "pilot-drupal-vuln"
+ },
+ {
+  "key": "pilot-drupal-vuln__tree_realpath__standalone",
+  "target": "pilot-drupal-vuln",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "pilot-drupal-vuln"
+ },
+ {
+  "key": "pilot-drupal-vuln__tree_tools__standalone",
+  "target": "pilot-drupal-vuln",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "pilot-drupal-vuln"
+ },
+ {
+  "key": "pilot-drupal-fixed__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' pilot-drupal-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "pilot-drupal-fixed"
+ },
+ {
+  "key": "pilot-drupal-fixed__tree_realpath__standalone",
+  "target": "pilot-drupal-fixed",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "pilot-drupal-fixed"
+ },
+ {
+  "key": "pilot-drupal-fixed__tree_tools__standalone",
+  "target": "pilot-drupal-fixed",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "pilot-drupal-fixed"
+ },
+ {
+  "key": "pilot-roundcube-vuln__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' pilot-roundcube-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "pilot-roundcube-vuln"
+ },
+ {
+  "key": "pilot-roundcube-vuln__tree_realpath__standalone",
+  "target": "pilot-roundcube-vuln",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "pilot-roundcube-vuln"
+ },
+ {
+  "key": "pilot-roundcube-vuln__tree_tools__standalone",
+  "target": "pilot-roundcube-vuln",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "pilot-roundcube-vuln"
+ },
+ {
+  "key": "pilot-roundcube-fixed__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' pilot-roundcube-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "pilot-roundcube-fixed"
+ },
+ {
+  "key": "pilot-roundcube-fixed__tree_realpath__standalone",
+  "target": "pilot-roundcube-fixed",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "pilot-roundcube-fixed"
+ },
+ {
+  "key": "pilot-roundcube-fixed__tree_tools__standalone",
+  "target": "pilot-roundcube-fixed",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "pilot-roundcube-fixed"
+ },
+ {
+  "key": "b4-rc-1411__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b4-rc-1411"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b4-rc-1411"
+ },
+ {
+  "key": "b4-rc-1411__tree_realpath__standalone",
+  "target": "b4-rc-1411",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b4-rc-1411"
+ },
+ {
+  "key": "b4-rc-1411__tree_tools__standalone",
+  "target": "b4-rc-1411",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b4-rc-1411"
+ },
+ {
+  "key": "b4-rc-1412__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b4-rc-1412"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b4-rc-1412"
+ },
+ {
+  "key": "b4-rc-1412__tree_realpath__standalone",
+  "target": "b4-rc-1412",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b4-rc-1412"
+ },
+ {
+  "key": "b4-rc-1412__tree_tools__standalone",
+  "target": "b4-rc-1412",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b4-rc-1412"
+ },
+ {
+  "key": "b4-rc-1443__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b4-rc-1443"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b4-rc-1443"
+ },
+ {
+  "key": "b4-rc-1443__tree_realpath__standalone",
+  "target": "b4-rc-1443",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b4-rc-1443"
+ },
+ {
+  "key": "b4-rc-1443__tree_tools__standalone",
+  "target": "b4-rc-1443",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b4-rc-1443"
+ },
+ {
+  "key": "b4-rc-1444__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b4-rc-1444"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b4-rc-1444"
+ },
+ {
+  "key": "b4-rc-1444__tree_realpath__standalone",
+  "target": "b4-rc-1444",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b4-rc-1444"
+ },
+ {
+  "key": "b4-rc-1444__tree_tools__standalone",
+  "target": "b4-rc-1444",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b4-rc-1444"
+ },
+ {
+  "key": "b4-rc-155__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b4-rc-155"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b4-rc-155"
+ },
+ {
+  "key": "b4-rc-155__tree_realpath__standalone",
+  "target": "b4-rc-155",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b4-rc-155"
+ },
+ {
+  "key": "b4-rc-155__tree_tools__standalone",
+  "target": "b4-rc-155",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b4-rc-155"
+ },
+ {
+  "key": "b4-rc-156__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b4-rc-156"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b4-rc-156"
+ },
+ {
+  "key": "b4-rc-156__tree_realpath__standalone",
+  "target": "b4-rc-156",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b4-rc-156"
+ },
+ {
+  "key": "b4-rc-156__tree_tools__standalone",
+  "target": "b4-rc-156",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b4-rc-156"
+ },
+ {
+  "key": "b4-rc-157__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b4-rc-157"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b4-rc-157"
+ },
+ {
+  "key": "b4-rc-157__tree_realpath__standalone",
+  "target": "b4-rc-157",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b4-rc-157"
+ },
+ {
+  "key": "b4-rc-157__tree_tools__standalone",
+  "target": "b4-rc-157",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b4-rc-157"
+ },
+ {
+  "key": "topup-jl427__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' topup-jl427"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "topup-jl427"
+ },
+ {
+  "key": "topup-jl427__tree_realpath__standalone",
+  "target": "topup-jl427",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "topup-jl427"
+ },
+ {
+  "key": "topup-jl427__tree_tools__standalone",
+  "target": "topup-jl427",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "topup-jl427"
+ },
+ {
+  "key": "topup-jl428__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' topup-jl428"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "topup-jl428"
+ },
+ {
+  "key": "topup-jl428__tree_realpath__standalone",
+  "target": "topup-jl428",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "topup-jl428"
+ },
+ {
+  "key": "topup-jl428__tree_tools__standalone",
+  "target": "topup-jl428",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "topup-jl428"
+ },
+ {
+  "key": "topup-wp__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' topup-wp"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "topup-wp"
+ },
+ {
+  "key": "topup-wp__tree_realpath__standalone",
+  "target": "topup-wp",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /var/www/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "topup-wp"
+ },
+ {
+  "key": "topup-wp__tree_tools__standalone",
+  "target": "topup-wp",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "topup-wp"
+ },
+ {
+  "key": "b0-nginx-jammy__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b0-nginx-jammy"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b0-nginx-jammy"
+ },
+ {
+  "key": "b0-nginx-jammy__tree_realpath__standalone",
+  "target": "b0-nginx-jammy",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /usr/share/nginx/html"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "served docroot realpath (C-01a (a)(b))",
+  "kind": "realpath",
+  "instance": "b0-nginx-jammy"
+ },
+ {
+  "key": "b0-nginx-jammy__tree_tools__standalone",
+  "target": "b0-nginx-jammy",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+  "kind": "tools",
+  "instance": "b0-nginx-jammy"
+ },
+ {
+  "key": "b0-wp-8942-vuln__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b0-wp-8942-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b0-wp-8942-vuln"
+ },
+ {
+  "key": "b0-wp-8942-vuln__tree_realpath__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /home/labtest/batch0-lab/wordpress/8942-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "bind tree realpath of the stopped container (C-01a (a)(b)); state_phase=stopped",
+  "kind": "realpath",
+  "instance": "b0-wp-8942-vuln"
+ },
+ {
+  "key": "b0-wp-8942-fixed__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b0-wp-8942-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b0-wp-8942-fixed"
+ },
+ {
+  "key": "b0-wp-8942-fixed__tree_realpath__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /home/labtest/batch0-lab/wordpress/8942-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "bind tree realpath of the stopped container (C-01a (a)(b)); state_phase=stopped",
+  "kind": "realpath",
+  "instance": "b0-wp-8942-fixed"
+ },
+ {
+  "key": "b0-wp-29447-vuln__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b0-wp-29447-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b0-wp-29447-vuln"
+ },
+ {
+  "key": "b0-wp-29447-vuln__tree_realpath__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /home/labtest/batch0-lab/wordpress/29447-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "bind tree realpath of the stopped container (C-01a (a)(b)); state_phase=stopped",
+  "kind": "realpath",
+  "instance": "b0-wp-29447-vuln"
+ },
+ {
+  "key": "b0-wp-29447-fixed__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b0-wp-29447-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b0-wp-29447-fixed"
+ },
+ {
+  "key": "b0-wp-29447-fixed__tree_realpath__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /home/labtest/batch0-lab/wordpress/29447-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "bind tree realpath of the stopped container (C-01a (a)(b)); state_phase=stopped",
+  "kind": "realpath",
+  "instance": "b0-wp-29447-fixed"
+ },
+ {
+  "key": "b0-wp-21661-vuln__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b0-wp-21661-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b0-wp-21661-vuln"
+ },
+ {
+  "key": "b0-wp-21661-vuln__tree_realpath__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /home/labtest/batch0-lab/wordpress/21661-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "bind tree realpath of the stopped container (C-01a (a)(b)); state_phase=stopped",
+  "kind": "realpath",
+  "instance": "b0-wp-21661-vuln"
+ },
+ {
+  "key": "b0-wp-21661-fixed__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b0-wp-21661-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b0-wp-21661-fixed"
+ },
+ {
+  "key": "b0-wp-21661-fixed__tree_realpath__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /home/labtest/batch0-lab/wordpress/21661-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "bind tree realpath of the stopped container (C-01a (a)(b)); state_phase=stopped",
+  "kind": "realpath",
+  "instance": "b0-wp-21661-fixed"
+ },
+ {
+  "key": "b3-wp-2745-vuln__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b3-wp-2745-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b3-wp-2745-vuln"
+ },
+ {
+  "key": "b3-wp-2745-vuln__tree_realpath__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /home/labtest/batch3-lab/wordpress/2745-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "bind tree realpath of the stopped container (C-01a (a)(b)); state_phase=stopped",
+  "kind": "realpath",
+  "instance": "b3-wp-2745-vuln"
+ },
+ {
+  "key": "b3-wp-2745-fixed__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b3-wp-2745-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b3-wp-2745-fixed"
+ },
+ {
+  "key": "b3-wp-2745-fixed__tree_realpath__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /home/labtest/batch3-lab/wordpress/2745-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "bind tree realpath of the stopped container (C-01a (a)(b)); state_phase=stopped",
+  "kind": "realpath",
+  "instance": "b3-wp-2745-fixed"
+ },
+ {
+  "key": "b3-wp-3440-vuln__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b3-wp-3440-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b3-wp-3440-vuln"
+ },
+ {
+  "key": "b3-wp-3440-vuln__tree_realpath__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /home/labtest/batch3-lab/wordpress/3440-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "bind tree realpath of the stopped container (C-01a (a)(b)); state_phase=stopped",
+  "kind": "realpath",
+  "instance": "b3-wp-3440-vuln"
+ },
+ {
+  "key": "b3-wp-3440-fixed__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b3-wp-3440-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "b3-wp-3440-fixed"
+ },
+ {
+  "key": "b3-wp-3440-fixed__tree_realpath__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /home/labtest/batch3-lab/wordpress/3440-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "bind tree realpath of the stopped container (C-01a (a)(b)); state_phase=stopped",
+  "kind": "realpath",
+  "instance": "b3-wp-3440-fixed"
+ },
+ {
+  "key": "brepl-wp-vuln__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' brepl-wp-vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "brepl-wp-vuln"
+ },
+ {
+  "key": "brepl-wp-vuln__tree_realpath__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /home/labtest/brepl-lab/wordpress/vuln"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "bind tree realpath of the stopped container (C-01a (a)(b)); state_phase=stopped",
+  "kind": "realpath",
+  "instance": "brepl-wp-vuln"
+ },
+ {
+  "key": "brepl-wp-fixed__tree_inspect__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.StartedAt}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' brepl-wp-fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "supports": "instance identity: container id, image, state, mounts, published ports",
+  "kind": "inspect",
+  "instance": "brepl-wp-fixed"
+ },
+ {
+  "key": "brepl-wp-fixed__tree_realpath__standalone",
+  "target": "HOST",
+  "group": "tree",
+  "argv": [
+   "sh",
+   "-c",
+   "readlink -f /home/labtest/brepl-lab/wordpress/fixed"
+  ],
+  "case_id": null,
+  "fact_ids": [],
+  "channel": "server-read",
+  "phase": "stopped/filesystem_snapshot",
+  "supports": "bind tree realpath of the stopped container (C-01a (a)(b)); state_phase=stopped",
+  "kind": "realpath",
+  "instance": "brepl-wp-fixed"
+ },
+ {
+  "key": "b2-wp-v__p_markers_route_registered__standalone",
+  "target": "b2-wp-v",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "command -v wp || echo TOOL_MISSING_wp; command -v php"
+  ],
+  "case_id": "CVE-2019-10692__vuln",
+  "fact_ids": [
+   "CVE-2019-10692__vuln.p_markers_route_registered"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool gate for the WP route-table read (wp-cli required by C-02); WP-CLI absent in the app image",
+  "kind": "tool_gate",
+  "instance": "b2-wp-v"
+ },
+ {
+  "key": "b2-wp-f__p_markers_route_registered__standalone",
+  "target": "b2-wp-f",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "command -v wp || echo TOOL_MISSING_wp; command -v php"
+  ],
+  "case_id": "CVE-2019-10692__fixed",
+  "fact_ids": [
+   "CVE-2019-10692__fixed.p_markers_route_registered"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "tool gate for the WP route-table read (wp-cli required by C-02); WP-CLI absent in the app image",
+  "kind": "tool_gate",
+  "instance": "b2-wp-f"
+ }
+]

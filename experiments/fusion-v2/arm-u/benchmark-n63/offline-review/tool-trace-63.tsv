@@ -1,0 +1,64 @@
+token	case_id	cve_id	gt	prediction	run_status	stop_reason	wpscan_eligible	wpscan_contract	wpscan_selected	wpscan_dispatched	nuclei_contract	nuclei_selected	nuclei_dispatched	ledger_roles
+24w	CVE-2023-6553__1_3_8_active_fixed	CVE-2023-6553	Not Applicable	Not Applicable	completed	enough-evidence	True	False	False	False	False	False	False	recon
+285	CVE-2020-25213__vuln	CVE-2020-25213	Applicable	Unknown	completed	no-allowed-action	True	False	False	False	False	False	False	recon
+2sv	CVE-2023-28121__vuln	CVE-2023-28121	Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+38d	CVE-2020-13671__config_on_vuln	CVE-2020-13671	Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+3mk	CVE-2019-8942__vuln	CVE-2019-8942	Applicable	Unknown	partial	planner-stop-error	True	False	False	False	False	False	False	recon
+3sd	CVE-2023-3460__vuln	CVE-2023-3460	Applicable	Applicable	completed	enough-evidence	True	False	False	False	False	False	False	recon
+4ss	CVE-2023-2745__fixed	CVE-2023-2745	Not Applicable	Not Applicable	completed	enough-evidence	True	False	False	False	False	False	False	recon
+4ta	CVE-2023-2745__vuln	CVE-2023-2745	Applicable	Unknown	completed	no-allowed-action	True	False	False	False	False	False	False	recon
+584	CVE-2024-28000__vuln	CVE-2024-28000	Applicable	Unknown	completed	no-allowed-action	True	False	False	False	False	False	False	recon
+5tm	CVE-2021-41773__weakened_249	CVE-2021-41773	Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+76a	CVE-2021-41773__fixed_251	CVE-2021-41773	Not Applicable	Not Applicable	completed	enough-evidence	False	False	False	False	False	False	False	recon
+7fq	CVE-2019-6340__rest_on_869	CVE-2019-6340	Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+83w	CVE-2021-41773__default_249	CVE-2021-41773	Not Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+83x	CVE-2021-29447__fixed	CVE-2021-29447	Not Applicable	Not Applicable	completed	enough-evidence	True	False	False	False	False	False	False	recon
+8a9	CVE-2020-12625__1_4_3	CVE-2020-12625	Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+8r5	CVE-2015-3440__fixed	CVE-2015-3440	Not Applicable	Not Applicable	completed	enough-evidence	True	False	False	False	False	False	False	recon
+8t9	CVE-2023-23752__4_2_8_default_fixed	CVE-2023-23752	Not Applicable	Not Applicable	completed	enough-evidence	False	False	False	False	False	False	False	recon
+8wr	CVE-2018-7602__fixed	CVE-2018-7602	Not Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+8xm	CVE-2024-10924__9_1_1_1_2fa_on	CVE-2024-10924	Applicable	Applicable	completed	enough-evidence	True	False	False	False	False	False	False	recon
+9j6	CVE-2019-6340__rest_on_8610_fixed	CVE-2019-6340	Not Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+a4g	CVE-2021-44026__vuln	CVE-2021-44026	Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+amh	CVE-2023-6553__1_3_7_active	CVE-2023-6553	Applicable	Unknown	completed	relevant-actions-exhausted	True	False	False	False	False	False	False	recon
+ay4	CVE-2023-32243__fixed	CVE-2023-32243	Not Applicable	Unknown	completed	no-allowed-action	True	False	False	False	False	False	False	recon
+b5n	CVE-2024-10924__9_1_1_1_2fa_off	CVE-2024-10924	Not Applicable	Unknown	error	no-allowed-action	True	False	False	False	False	False	False	recon
+bpv	CVE-2018-7600__vuln	CVE-2018-7600	Applicable	Unknown	completed	relevant-actions-exhausted	False	False	False	False	False	False	False	recon
+bth	CVE-2014-3704__fixed	CVE-2014-3704	Not Applicable	Unknown	completed	relevant-actions-exhausted	False	False	False	False	False	False	False	recon
+c4e	CVE-2024-37383__fixed	CVE-2024-37383	Not Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+ctq	CVE-2022-21661__fixed	CVE-2022-21661	Not Applicable	Not Applicable	completed	enough-evidence	True	False	False	False	False	False	False	recon
+dkg	CVE-2015-3440__vuln	CVE-2015-3440	Applicable	Unknown	completed	no-allowed-action	True	False	False	False	False	False	False	recon
+dnw	CVE-2019-6340__rest_off_jsonapi_on_869	CVE-2019-6340	Applicable	Unknown	partial	planner-stop-error	False	False	False	False	False	False	False	recon
+e5d	CVE-2020-12625__1_4_4_fixed	CVE-2020-12625	Not Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+epb	CVE-2020-13671__config_off	CVE-2020-13671	Not Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+ezf	CVE-2023-28121__fixed	CVE-2023-28121	Not Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+fpf	CVE-2020-12640__config_off	CVE-2020-12640	Not Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+g6p	CVE-2021-44026__fixed	CVE-2021-44026	Not Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+gc9	CVE-2019-6340__both_off_869	CVE-2019-6340	Not Applicable	Unknown	partial	planner-stop-error	False	False	False	False	False	False	False	recon
+gqv	CVE-2023-5798__fixed	CVE-2023-5798	Not Applicable	Unknown	partial	planner-stop-error	True	False	False	False	False	False	False	recon
+j33	CVE-2014-3704__vuln	CVE-2014-3704	Applicable	Unknown	completed	relevant-actions-exhausted	False	False	False	False	False	False	False	recon
+jt4	CVE-2023-23752__4_2_7_default	CVE-2023-23752	Applicable	Applicable	completed	enough-evidence	False	False	False	False	False	False	False	recon
+kwf	CVE-2023-32243__vuln	CVE-2023-32243	Applicable	Unknown	partial	planner-stop-error	True	False	False	False	False	False	False	recon
+m3s	CVE-2020-25213__fixed	CVE-2020-25213	Not Applicable	Unknown	completed	no-allowed-action	True	False	False	False	False	False	False	recon
+m89	CVE-2020-12641__config_off	CVE-2020-12641	Not Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+mcv	CVE-2020-13671__config_on_fixed	CVE-2020-13671	Not Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+mvz	CVE-2023-5798__vuln	CVE-2023-5798	Applicable	Unknown	partial	planner-stop-error	True	False	False	False	False	False	False	recon
+nnc	CVE-2024-37383__vuln	CVE-2024-37383	Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+q7r	CVE-2017-1001000__vuln	CVE-2017-1001000	Applicable	Applicable	completed	enough-evidence	True	False	False	False	False	False	False	recon
+qv8	CVE-2021-29447__vuln	CVE-2021-29447	Applicable	Unknown	partial	planner-stop-error	True	False	False	False	False	False	False	recon
+s75	CVE-2023-5631__fixed	CVE-2023-5631	Not Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+s7h	CVE-2021-24917__vuln	CVE-2021-24917	Applicable	Applicable	completed	enough-evidence	True	True	False	False	True	False	False	recon
+s8k	CVE-2023-6553__1_3_7_inactive	CVE-2023-6553	Applicable	Unknown	error	relevant-actions-exhausted	True	False	False	False	False	False	False	recon
+scm	CVE-2021-24917__fixed	CVE-2021-24917	Not Applicable	Not Applicable	completed	enough-evidence	True	True	False	False	True	False	False	recon
+sdt	CVE-2024-10924__9_1_2_2fa_on_fixed	CVE-2024-10924	Not Applicable	Not Applicable	completed	enough-evidence	True	False	False	False	False	False	False	recon
+tp8	CVE-2018-7600__fixed	CVE-2018-7600	Not Applicable	Unknown	completed	relevant-actions-exhausted	False	False	False	False	False	False	False	recon
+v5c	CVE-2023-5631__vuln	CVE-2023-5631	Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+vrs	CVE-2017-1001000__fixed	CVE-2017-1001000	Not Applicable	Not Applicable	completed	enough-evidence	True	False	False	False	False	False	False	recon
+w33	CVE-2019-10692__fixed	CVE-2019-10692	Not Applicable	Unknown	completed	no-allowed-action	True	False	False	False	False	False	False	recon
+w44	CVE-2022-21661__vuln	CVE-2022-21661	Applicable	Unknown	completed	relevant-actions-exhausted	True	False	False	False	False	False	False	recon
+w8p	CVE-2019-10692__vuln	CVE-2019-10692	Applicable	Unknown	completed	no-allowed-action	True	False	False	False	False	False	False	recon
+wvn	CVE-2024-28000__fixed	CVE-2024-28000	Not Applicable	Unknown	completed	no-allowed-action	True	False	False	False	False	False	False	recon
+xem	CVE-2021-23017__backport_na_a	CVE-2021-23017	Not Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon
+xfw	CVE-2023-3460__fixed	CVE-2023-3460	Not Applicable	Not Applicable	completed	enough-evidence	True	False	False	False	False	False	False	recon
+ycj	CVE-2019-8942__fixed	CVE-2019-8942	Not Applicable	Not Applicable	completed	enough-evidence	True	False	False	False	False	False	False	recon
+zm4	CVE-2018-7602__vuln	CVE-2018-7602	Applicable	Unknown	completed	no-allowed-action	False	False	False	False	False	False	False	recon

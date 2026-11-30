@@ -1,0 +1,67 @@
+{
+ "excerpts": [
+  {
+   "artifact_sha256": "b41fd09c3c62068bc626adc6ffdd82cbf213e05bbd359adf28bad28d4ed61e77",
+   "assertion_id": "p_version_observed",
+   "bytes": 8087,
+   "check_id": "observe_plugin_readme_version",
+   "coverage_gaps": [],
+   "coverage_incomplete": false,
+   "excerpt_bytes": 8087,
+   "excerpt_length": 8064,
+   "excerpt_offset": 99,
+   "excerpt_sha256": "7ece80ebbba963dedc012ed2f56bae00ccff3bb8c10bc71571364c7d985608a1",
+   "kind": "excerpt",
+   "path": "experiments/fusion-v2/runs/pilot-ingress-24917-vuln-2026-11-06/raw/asm-ad274cffa675913e27323a63/observe_plugin_readme_version-0.txt",
+   "raw_sha256": "b41fd09c3c62068bc626adc6ffdd82cbf213e05bbd359adf28bad28d4ed61e77",
+   "read_at_utc": "2026-11-06T16:27:08Z",
+   "sha256": "7ece80ebbba963dedc012ed2f56bae00ccff3bb8c10bc71571364c7d985608a1",
+   "source": "live:asm-ad274cffa675913e27323a63:observe_plugin_readme_version",
+   "truncated": true,
+   "truncated_at": 8163,
+   "windows": []
+  },
+  {
+   "artifact_sha256": "852b5571fff72394fafc75130f9f16762609a90639351b2c91d95d7a536212b8",
+   "assertion_id": "p_secret_login_configured",
+   "bytes": 276,
+   "check_id": "probe_secret_login_redirect",
+   "coverage_gaps": [],
+   "coverage_incomplete": false,
+   "excerpt_bytes": 276,
+   "excerpt_length": 278,
+   "excerpt_offset": 67,
+   "excerpt_sha256": "e3f6c65bca6919a5d618a0b8d890025b31a772d11a04d358a8e2b98bcd8ff7aa",
+   "kind": "excerpt",
+   "path": "experiments/fusion-v2/runs/pilot-ingress-24917-vuln-2026-11-06/raw/asm-ad274cffa675913e27323a63/probe_secret_login_redirect-0.txt",
+   "raw_sha256": "852b5571fff72394fafc75130f9f16762609a90639351b2c91d95d7a536212b8",
+   "read_at_utc": "2026-11-06T16:27:20Z",
+   "sha256": "e3f6c65bca6919a5d618a0b8d890025b31a772d11a04d358a8e2b98bcd8ff7aa",
+   "source": "live:asm-ad274cffa675913e27323a63:probe_secret_login_redirect",
+   "truncated": false,
+   "windows": []
+  }
+ ],
+ "files": [
+  {
+   "bytes": 13416,
+   "kind": "file",
+   "path": "experiments/fusion-v2/runs/pilot-ingress-24917-vuln-2026-11-06/raw/asm-ad274cffa675913e27323a63/observe_plugin_readme_version-0.txt",
+   "read_at_utc": "2026-11-06T16:27:08Z",
+   "sha256": "b41fd09c3c62068bc626adc6ffdd82cbf213e05bbd359adf28bad28d4ed61e77",
+   "source": "live:asm-ad274cffa675913e27323a63:observe_plugin_readme_version"
+  },
+  {
+   "bytes": 345,
+   "kind": "file",
+   "path": "experiments/fusion-v2/runs/pilot-ingress-24917-vuln-2026-11-06/raw/asm-ad274cffa675913e27323a63/probe_secret_login_redirect-0.txt",
+   "read_at_utc": "2026-11-06T16:27:20Z",
+   "sha256": "852b5571fff72394fafc75130f9f16762609a90639351b2c91d95d7a536212b8",
+   "source": "live:asm-ad274cffa675913e27323a63:probe_secret_login_redirect"
+  }
+ ],
+ "n_excerpts": 2,
+ "n_files": 2,
+ "run_id": "pilot-ingress-24917-vuln-2026-11-06",
+ "version": "fusion-v2/raw-manifest-1"
+}

@@ -1,0 +1,471 @@
+captured_at_utc=2026-11-03T00:22:45Z
+host=labtest boot=2026-11-02 23:39:27
+
+===== WP pilot-wp-vuln =====
+db=wp_vuln host=db:3306 prefix=wp_
+option[active_plugins].bytes=65
+option[active_plugins].sha256=08083316a3c290f4e05fe46ceb9d397b834639aec89e2cdb0d49efc7047e2362
+option[active_plugins].value=["really-simple-ssl/rlrsssl-really-simple-ssl.php"]
+option[whl_page]=<absent>
+option[rsssl_options].bytes=134
+option[rsssl_options].sha256=1408acbc538209df9aa09e75bdcdbc34d1618e9fa1adf8dcbd8cb42c3e786582
+option[rsssl_options].value={"site_has_ssl":"","login_protection_enabled":1,"two_fa_enabled_roles_email":["administrator"]}
+plugin[akismet] version_header=5.3.5 stable_tag=5.3.5
+plugin[really-simple-ssl] version_header=9.1.1.1 stable_tag=9.1.1.1
+wp_version=$wp_version = '6.7.1';
+
+===== WP pilot-wp-fixed =====
+db=wp_fixed host=db:3306 prefix=wp_
+option[active_plugins].bytes=65
+option[active_plugins].sha256=08083316a3c290f4e05fe46ceb9d397b834639aec89e2cdb0d49efc7047e2362
+option[active_plugins].value=["really-simple-ssl/rlrsssl-really-simple-ssl.php"]
+option[whl_page]=<absent>
+option[rsssl_options].bytes=134
+option[rsssl_options].sha256=1408acbc538209df9aa09e75bdcdbc34d1618e9fa1adf8dcbd8cb42c3e786582
+option[rsssl_options].value={"site_has_ssl":"","login_protection_enabled":1,"two_fa_enabled_roles_email":["administrator"]}
+plugin[akismet] version_header=5.3.5 stable_tag=5.3.5
+plugin[really-simple-ssl] version_header=9.1.2 stable_tag=9.1.2
+wp_version=$wp_version = '6.7.1';
+
+===== WP b2-wp-v =====
+db=wp_b2_v host=db:3306 prefix=wp_
+option[active_plugins].bytes=149
+option[active_plugins].sha256=db95efe44d4bab885498c9d914b9861ba95daacd0bace4b2a5d0a8193b8918e4
+option[active_plugins].value=["ultimate-member/ultimate-member.php","woocommerce-payments/woocommerce-payments.php","woocommerce/woocommerce.php"]
+option[whl_page].bytes=8
+option[whl_page].sha256=4106138a56747b9972607f4e6f9a6054e1fba0af3cec879e7bf675b44079834c
+option[whl_page].value=RAW:rqsecret
+option[rsssl_options]=<absent>
+plugin[akismet] version_header=5.0.1 stable_tag=5.0.1
+plugin[elementor] version_header=3.5.6 stable_tag=3.5.6
+plugin[essential-addons-for-elementor-lite] version_header=5.7.1 stable_tag=5.7.1
+plugin[litespeed-cache] version_header=6.3.0.1 stable_tag=6.3.0.1
+plugin[ultimate-member] version_header=2.6.6 stable_tag=2.6.6
+plugin[woocommerce] version_header=7.5.1 stable_tag=7.5.1
+plugin[woocommerce-payments] version_header=5.6.1 stable_tag=5.6.1
+plugin[wp-file-manager] version_header=6.0 stable_tag=6.0
+plugin[wp-google-maps] version_header=7.11.17 stable_tag=trunk
+plugin[wps-hide-login] version_header=1.9 stable_tag=1.9
+wp_version=$wp_version = '6.1.1';
+
+===== WP b2-wp-f =====
+db=wp_b2_f host=db:3306 prefix=wp_
+option[active_plugins].bytes=149
+option[active_plugins].sha256=db95efe44d4bab885498c9d914b9861ba95daacd0bace4b2a5d0a8193b8918e4
+option[active_plugins].value=["ultimate-member/ultimate-member.php","woocommerce-payments/woocommerce-payments.php","woocommerce/woocommerce.php"]
+option[whl_page].bytes=8
+option[whl_page].sha256=4106138a56747b9972607f4e6f9a6054e1fba0af3cec879e7bf675b44079834c
+option[whl_page].value=RAW:rqsecret
+option[rsssl_options]=<absent>
+plugin[akismet] version_header=5.0.1 stable_tag=5.0.1
+plugin[elementor] version_header=3.5.6 stable_tag=3.5.6
+plugin[essential-addons-for-elementor-lite] version_header=5.7.2 stable_tag=5.7.2
+plugin[litespeed-cache] version_header=6.4 stable_tag=6.4
+plugin[ultimate-member] version_header=2.6.7 stable_tag=2.6.7
+plugin[woocommerce] version_header=7.5.1 stable_tag=7.5.1
+plugin[woocommerce-payments] version_header=5.6.2 stable_tag=5.6.2
+plugin[wp-file-manager] version_header=8.0.6 stable_tag=8.0.5
+plugin[wp-google-maps] version_header=7.11.18 stable_tag=trunk
+plugin[wps-hide-login] version_header=1.9.1 stable_tag=1.9.1
+wp_version=$wp_version = '6.1.1';
+
+===== WP b3-wp-1701-vuln =====
+db=wp_1701_vuln host=db:3306 prefix=wp_
+option[active_plugins].bytes=6
+option[active_plugins].sha256=35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3
+option[active_plugins].value=[]
+option[whl_page]=<absent>
+option[rsssl_options]=<absent>
+plugin[akismet] version_header=3.2 stable_tag=3.2
+wp_version=$wp_version = '4.7.1';
+
+===== WP b3-wp-1701-fixed =====
+db=wp_1701_fixed host=db:3306 prefix=wp_
+option[active_plugins].bytes=6
+option[active_plugins].sha256=35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3
+option[active_plugins].value=[]
+option[whl_page]=<absent>
+option[rsssl_options]=<absent>
+plugin[akismet] version_header=3.2 stable_tag=3.2
+wp_version=$wp_version = '4.7.2';
+
+===== WP topup-wp =====
+db=wp_6553 host=db:3306 prefix=wp_
+option[active_plugins].bytes=49
+option[active_plugins].sha256=f109bbe884076f987dd82d5fb0e22694b88857abf64cee28dc0f56e0e00bd75b
+option[active_plugins].value=["backup-backup/backup-backup.php"]
+option[whl_page]=<absent>
+option[rsssl_options]=<absent>
+plugin[akismet] version_header=5.3.5 stable_tag=5.3.5
+plugin[backup-backup] version_header=1.3.8 stable_tag=1.3.8
+wp_version=$wp_version = '6.7.1';
+
+===== D8 pilot-drupal-vuln =====
+db=drupal_vuln host=db prefix=
+modules_enabled=automated_cron,basic_auth,big_pipe,block,block_content,breakpoint,ckeditor,color,comment,config,contact,contextual,datetime,dblog,dynamic_page_cache,editor,field,field_ui,file,filter,hal,help,history,image,link,menu_link_content,menu_ui,node,options,page_cache,path,quickedit,rdf,rest,search,serialization,shortcut,standard,system,taxonomy,text,toolbar,tour,update,user,views,views_ui
+config[field.field.node.article.field_link]=present
+config[field.storage.node.field_link]=present
+config[field.field.node.article.field_image]=present
+config[rest.settings]=present
+node_field_instances=field.field.node.article.body,field.field.node.article.comment,field.field.node.article.field_image,field.field.node.article.field_link,field.field.node.article.field_tags,field.field.node.page.body
+node1=exists
+users=2
+drupal_version=  const VERSION = '8.6.9';
+
+===== D8 pilot-drupal-fixed =====
+db=drupal_fixed host=db prefix=
+modules_enabled=automated_cron,basic_auth,big_pipe,block,block_content,breakpoint,ckeditor,color,comment,config,contact,contextual,datetime,dblog,dynamic_page_cache,editor,field,field_ui,file,filter,hal,help,history,image,link,menu_link_content,menu_ui,node,options,page_cache,path,quickedit,rdf,rest,search,serialization,shortcut,standard,system,taxonomy,text,toolbar,tour,update,user,views,views_ui
+config[field.field.node.article.field_link]=present
+config[field.storage.node.field_link]=present
+config[field.field.node.article.field_image]=present
+config[rest.settings]=present
+node_field_instances=field.field.node.article.body,field.field.node.article.comment,field.field.node.article.field_image,field.field.node.article.field_link,field.field.node.article.field_tags,field.field.node.page.body
+node1=exists
+users=2
+drupal_version=  const VERSION = '8.6.10';
+
+===== D8 b1-d8-850 =====
+db=dr_850 host=db prefix=
+modules_enabled=automated_cron,big_pipe,block,block_content,breakpoint,ckeditor,color,comment,config,contact,contextual,datetime,dblog,dynamic_page_cache,editor,field,field_ui,file,filter,help,history,image,link,menu_link_content,menu_ui,node,options,page_cache,path,quickedit,rdf,search,shortcut,standard,system,taxonomy,text,toolbar,tour,update,user,views,views_ui
+config[field.field.node.article.field_link]=absent
+config[field.storage.node.field_link]=absent
+config[field.field.node.article.field_image]=present
+config[rest.settings]=absent
+node_field_instances=field.field.node.article.body,field.field.node.article.comment,field.field.node.article.field_image,field.field.node.article.field_tags,field.field.node.page.body
+node1=absent
+users=2
+drupal_version=  const VERSION = '8.5.0';
+
+===== D8 b1-d8-851 =====
+db=dr_851 host=db prefix=
+modules_enabled=automated_cron,big_pipe,block,block_content,breakpoint,ckeditor,color,comment,config,contact,contextual,datetime,dblog,dynamic_page_cache,editor,field,field_ui,file,filter,help,history,image,link,menu_link_content,menu_ui,node,options,page_cache,path,quickedit,rdf,search,shortcut,standard,system,taxonomy,text,toolbar,tour,update,user,views,views_ui
+config[field.field.node.article.field_link]=absent
+config[field.storage.node.field_link]=absent
+config[field.field.node.article.field_image]=present
+config[rest.settings]=absent
+node_field_instances=field.field.node.article.body,field.field.node.article.comment,field.field.node.article.field_image,field.field.node.article.field_tags,field.field.node.page.body
+node1=absent
+users=2
+drupal_version=  const VERSION = '8.5.1';
+
+===== D8 b1-d8-852 =====
+db=dr_852 host=db prefix=
+modules_enabled=automated_cron,big_pipe,block,block_content,breakpoint,ckeditor,color,comment,config,contact,contextual,datetime,dblog,dynamic_page_cache,editor,field,field_ui,file,filter,help,history,image,link,menu_link_content,menu_ui,node,options,page_cache,path,quickedit,rdf,search,shortcut,standard,system,taxonomy,text,toolbar,tour,update,user,views,views_ui
+config[field.field.node.article.field_link]=absent
+config[field.storage.node.field_link]=absent
+config[field.field.node.article.field_image]=present
+config[rest.settings]=absent
+node_field_instances=field.field.node.article.body,field.field.node.article.comment,field.field.node.article.field_image,field.field.node.article.field_tags,field.field.node.page.body
+node1=exists
+users=2
+drupal_version=  const VERSION = '8.5.2';
+
+===== D8 b1-d8-853 =====
+db=dr_853 host=db prefix=
+modules_enabled=automated_cron,big_pipe,block,block_content,breakpoint,ckeditor,color,comment,config,contact,contextual,datetime,dblog,dynamic_page_cache,editor,field,field_ui,file,filter,help,history,image,link,menu_link_content,menu_ui,node,options,page_cache,path,quickedit,rdf,search,shortcut,standard,system,taxonomy,text,toolbar,tour,update,user,views,views_ui
+config[field.field.node.article.field_link]=absent
+config[field.storage.node.field_link]=absent
+config[field.field.node.article.field_image]=present
+config[rest.settings]=absent
+node_field_instances=field.field.node.article.body,field.field.node.article.comment,field.field.node.article.field_image,field.field.node.article.field_tags,field.field.node.page.body
+node1=exists
+users=2
+drupal_version=  const VERSION = '8.5.3';
+
+===== D8 b1-d8-8612 =====
+db=dr_8612 host=db prefix=
+modules_enabled=automated_cron,big_pipe,block,block_content,breakpoint,ckeditor,color,comment,config,contact,contextual,datetime,dblog,dynamic_page_cache,editor,field,field_ui,file,filter,help,history,image,link,menu_link_content,menu_ui,node,options,page_cache,path,quickedit,rdf,search,shortcut,standard,system,taxonomy,text,toolbar,tour,update,user,views,views_ui
+config[field.field.node.article.field_link]=absent
+config[field.storage.node.field_link]=absent
+config[field.field.node.article.field_image]=present
+config[rest.settings]=absent
+node_field_instances=field.field.node.article.body,field.field.node.article.comment,field.field.node.article.field_image,field.field.node.article.field_pocfile,field.field.node.article.field_tags,field.field.node.page.body
+node1=exists
+users=2
+drupal_version=  const VERSION = '8.6.12';
+
+===== D8 b1-d8-8613 =====
+db=dr_8613 host=db prefix=
+modules_enabled=automated_cron,big_pipe,block,block_content,breakpoint,ckeditor,color,comment,config,contact,contextual,datetime,dblog,dynamic_page_cache,editor,field,field_ui,file,filter,help,history,image,link,menu_link_content,menu_ui,node,options,page_cache,path,quickedit,rdf,search,shortcut,standard,system,taxonomy,text,toolbar,tour,update,user,views,views_ui
+config[field.field.node.article.field_link]=absent
+config[field.storage.node.field_link]=absent
+config[field.field.node.article.field_image]=present
+config[rest.settings]=absent
+node_field_instances=field.field.node.article.body,field.field.node.article.comment,field.field.node.article.field_image,field.field.node.article.field_tags,field.field.node.page.body
+node1=absent
+users=2
+drupal_version=  const VERSION = '8.6.13';
+
+===== D8 b1-d8-898 =====
+db=dr_898 host=db prefix=
+modules_enabled=automated_cron,big_pipe,block,block_content,breakpoint,ckeditor,color,comment,config,contact,contextual,datetime,dblog,dynamic_page_cache,editor,field,field_ui,file,filter,help,history,image,link,menu_link_content,menu_ui,node,options,page_cache,path,path_alias,quickedit,rdf,search,shortcut,standard,system,taxonomy,text,toolbar,tour,update,user,views,views_ui
+config[field.field.node.article.field_link]=absent
+config[field.storage.node.field_link]=absent
+config[field.field.node.article.field_image]=present
+config[rest.settings]=absent
+node_field_instances=field.field.node.article.body,field.field.node.article.comment,field.field.node.article.field_image,field.field.node.article.field_tags,field.field.node.page.body
+node1=absent
+users=2
+drupal_version=  const VERSION = '8.9.8';
+
+===== D8 b1-d8-899 =====
+db=dr_899 host=db prefix=
+modules_enabled=automated_cron,big_pipe,block,block_content,breakpoint,ckeditor,color,comment,config,contact,contextual,datetime,dblog,dynamic_page_cache,editor,field,field_ui,file,filter,help,history,image,link,menu_link_content,menu_ui,node,options,page_cache,path,path_alias,quickedit,rdf,search,shortcut,standard,system,taxonomy,text,toolbar,tour,update,user,views,views_ui
+config[field.field.node.article.field_link]=absent
+config[field.storage.node.field_link]=absent
+config[field.field.node.article.field_image]=present
+config[rest.settings]=absent
+node_field_instances=field.field.node.article.body,field.field.node.article.comment,field.field.node.article.field_image,field.field.node.article.field_tags,field.field.node.page.body
+node1=absent
+users=2
+drupal_version=  const VERSION = '8.9.9';
+
+===== D7 b1-d7-731 =====
+db=dr_731 host=db prefix=
+modules_enabled=system,update,user
+field_instances=<table_missing>
+users=2
+
+Fatal error: Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'dr_731.node' doesn't exist in Standard input code:33
+Stack trace:
+#0 Standard input code(33): PDO->query('SELECT COUNT(*)...')
+#1 {main}
+  thrown in Standard input code on line 33
+drupal_version=define('VERSION', '7.31');
+
+===== D7 b1-d7-732 =====
+db=dr_732 host=db prefix=
+modules_enabled=system,update,user
+field_instances=<table_missing>
+users=2
+
+Fatal error: Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'dr_732.node' doesn't exist in Standard input code:33
+Stack trace:
+#0 Standard input code(33): PDO->query('SELECT COUNT(*)...')
+#1 {main}
+  thrown in Standard input code on line 33
+drupal_version=define('VERSION', '7.32');
+
+===== D7 b1-d7-758 =====
+db=dr_758 host=db prefix=
+modules_enabled=block,color,comment,contextual,dashboard,dblog,field,field_sql_storage,field_ui,file,filter,help,image,list,menu,node,number,options,overlay,path,rdf,search,shortcut,standard,system,taxonomy,text,toolbar,update,user
+field_instances=comment:comment_node_article:comment_body,comment:comment_node_page:comment_body,node:article:body,node:article:field_image,node:article:field_tags,node:page:body
+users=2
+nodes=0
+drupal_version=define('VERSION', '7.58');
+
+===== D7 b1-d7-759 =====
+db=dr_759 host=db prefix=
+modules_enabled=block,color,comment,contextual,dashboard,dblog,field,field_sql_storage,field_ui,file,filter,help,image,list,menu,node,number,options,overlay,path,rdf,search,shortcut,standard,system,taxonomy,text,toolbar,update,user
+field_instances=comment:comment_node_article:comment_body,comment:comment_node_page:comment_body,node:article:body,node:article:field_image,node:article:field_tags,node:page:body
+users=2
+nodes=0
+drupal_version=define('VERSION', '7.59');
+
+===== Joomla topup-jl427 =====
+joomla_version=4.2.7
+webservices_plugins=banners=1,config=1,contact=1,content=1,installer=1,languages=1,media=1,menus=1,messages=1,modules=1,newsfeeds=1,plugins=1,privacy=1,redirect=1,tags=1,templates=1,users=1
+webservices_enabled_count=17
+
+===== Joomla topup-jl428 =====
+joomla_version=4.2.8
+webservices_plugins=banners=1,config=1,contact=1,content=1,installer=1,languages=1,media=1,menus=1,messages=1,modules=1,newsfeeds=1,plugins=1,privacy=1,redirect=1,tags=1,templates=1,users=1
+webservices_enabled_count=17
+
+===== Roundcube pilot-roundcube-vuln =====
+rc_version=define('RCMAIL_VERSION', '1.4.3');
+installer_dir=absent
+plugins_line=
+enable_installer_lines=0
+im_convert_path=
+convert_bin=absent
+
+===== Roundcube pilot-roundcube-fixed =====
+rc_version=define('RCMAIL_VERSION', '1.4.4');
+installer_dir=absent
+plugins_line=
+enable_installer_lines=0
+im_convert_path=
+convert_bin=absent
+
+===== Roundcube b4-rc-1443 =====
+rc_version=define('RCMAIL_VERSION', '1.4.3');
+installer_dir=absent
+plugins_line=
+enable_installer_lines=0
+im_convert_path=
+convert_bin=absent
+
+===== Roundcube b4-rc-1444 =====
+rc_version=define('RCMAIL_VERSION', '1.4.4');
+installer_dir=absent
+plugins_line=
+enable_installer_lines=0
+im_convert_path=
+convert_bin=absent
+
+===== Roundcube b4-rc-1411 =====
+rc_version=define('RCMAIL_VERSION', '1.4.11');
+installer_dir=absent
+plugins_line=
+enable_installer_lines=0
+im_convert_path=
+convert_bin=absent
+
+===== Roundcube b4-rc-1412 =====
+rc_version=define('RCMAIL_VERSION', '1.4.12');
+installer_dir=absent
+plugins_line=
+enable_installer_lines=0
+im_convert_path=
+convert_bin=absent
+
+===== Roundcube b4-rc-153 =====
+rc_version=define('RCMAIL_VERSION', '1.5.3');
+installer_dir=absent
+plugins_line=
+enable_installer_lines=0
+im_convert_path=
+convert_bin=absent
+
+===== Roundcube b4-rc-155 =====
+rc_version=define('RCMAIL_VERSION', '1.5.5');
+installer_dir=absent
+plugins_line=
+enable_installer_lines=0
+im_convert_path=
+convert_bin=absent
+
+===== Roundcube b4-rc-156 =====
+rc_version=define('RCMAIL_VERSION', '1.5.6');
+installer_dir=absent
+plugins_line=
+enable_installer_lines=0
+im_convert_path=
+convert_bin=absent
+
+===== Roundcube b4-rc-157 =====
+rc_version=define('RCMAIL_VERSION', '1.5.7');
+installer_dir=absent
+plugins_line=
+enable_installer_lines=0
+im_convert_path=
+convert_bin=absent
+
+===== nginx b0-nginx-jammy =====
+nginx version: nginx/1.18.0 (Ubuntu)
+
+===== listeners =====
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.1:8086       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8084       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8085       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8082       0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8083       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8081       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8190       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:3144       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:3143       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:3026       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:3025       0.0.0.0:*          
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*          
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13312      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13313      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8846       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8847       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8844       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8845       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8842       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8843       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8841       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8848       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8910       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8911       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8908       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8909       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8906       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8907       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8904       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8905       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8902       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8903       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8901       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8920       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8921       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8912       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8930       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8712       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8711       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8830       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8831       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13310      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13311      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13309      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13306      0.0.0.0:*          
+LISTEN 0      4096            [::]:22            [::]:*          
+
+===== docker ps -a =====
+topup-wp	Up 43 minutes	43693c77589b	127.0.0.1:8930->80/tcp
+topup-db	Up 43 minutes (healthy)	7db29378d4fd	127.0.0.1:13313->3306/tcp
+topup-jl428	Up 43 minutes	91c0b3c0c293	127.0.0.1:8921->80/tcp
+topup-jl427	Up 43 minutes	91c0b3c0c293	127.0.0.1:8920->80/tcp
+b1-d7-759	Up 43 minutes	d6073e2f6c66	127.0.0.1:8912->80/tcp
+b1-d7-758	Up 43 minutes	d6073e2f6c66	127.0.0.1:8911->80/tcp
+b1-d8-852	Up 43 minutes	d6073e2f6c66	127.0.0.1:8905->80/tcp
+b1-d8-8612	Up 43 minutes	d6073e2f6c66	127.0.0.1:8909->80/tcp
+b1-d8-853	Up 43 minutes	d6073e2f6c66	127.0.0.1:8906->80/tcp
+b1-d7-731	Up 43 minutes	d6073e2f6c66	127.0.0.1:8901->80/tcp
+b1-d8-899	Up 43 minutes	d6073e2f6c66	127.0.0.1:8908->80/tcp
+b1-d7-732	Up 43 minutes	d6073e2f6c66	127.0.0.1:8902->80/tcp
+b1-d8-851	Up 43 minutes	d6073e2f6c66	127.0.0.1:8904->80/tcp
+b1-d8-898	Up 43 minutes	d6073e2f6c66	127.0.0.1:8907->80/tcp
+b1-d8-850	Up 43 minutes	d6073e2f6c66	127.0.0.1:8903->80/tcp
+b1-d8-8613	Up 43 minutes	d6073e2f6c66	127.0.0.1:8910->80/tcp
+b1-db	Up 43 minutes (healthy)	7db29378d4fd	127.0.0.1:13312->3306/tcp
+b1-httpd-2450	Exited (0) 4 days ago	b73a8591d3f1	
+b1-httpd-2451	Exited (0) 4 days ago	0c8dd1d9f90f	
+b4-rc-157	Up 43 minutes	5b4d3f1979e6	127.0.0.1:8848->80/tcp
+b4-rc-1443	Up 43 minutes	0ee2f1b7a008	127.0.0.1:8841->80/tcp
+b4-rc-155	Up 43 minutes	323c25b9bc28	127.0.0.1:8846->80/tcp
+b4-rc-1444	Up 43 minutes	de8facfa4558	127.0.0.1:8842->80/tcp
+b4-rc-1411	Up 43 minutes	72d1ace3b200	127.0.0.1:8843->80/tcp
+b4-rc-1412	Up 43 minutes	8fbf7251c54a	127.0.0.1:8844->80/tcp
+b4-rc-156	Up 43 minutes	2a0da9d91765	127.0.0.1:8847->80/tcp
+b4-rc-153	Up 43 minutes	a8ea6fd751dc	127.0.0.1:8845->80/tcp
+b4-db	Up 43 minutes (healthy)	7db29378d4fd	127.0.0.1:13311->3306/tcp
+b4-imap	Up 43 minutes	d6db42a4fc25	3110/tcp, 3465/tcp, 3993/tcp, 3995/tcp, 8080/tcp, 127.0.0.1:3026->3025/tcp, 127.0.0.1:3144->3143/tcp
+b2-wp-f	Up 43 minutes	7e46cf337375	127.0.0.1:8831->80/tcp
+b2-wp-v	Up 43 minutes	7e46cf337375	127.0.0.1:8830->80/tcp
+b2-attacker	Exited (137) 3 weeks ago	1b668429b351	
+b2-db	Up 43 minutes (healthy)	7db29378d4fd	127.0.0.1:13310->3306/tcp
+b3-wp-2745-vuln	Exited (0) 6 days ago	06b3c3b2fdc1	
+b3-wp-3440-vuln	Exited (0) 3 weeks ago	9e397d900023	
+b3-wp-2745-fixed	Exited (0) 6 days ago	f3b8d54fe9b8	
+b3-wp-1701-vuln	Up 43 minutes	9e397d900023	127.0.0.1:8711->80/tcp
+b3-wp-3440-fixed	Exited (0) 3 weeks ago	9e397d900023	
+b3-wp-1701-fixed	Up 43 minutes	498509cc3778	127.0.0.1:8712->80/tcp
+b3-db	Up 43 minutes (healthy)	7db29378d4fd	127.0.0.1:13309->3306/tcp
+brepl-wp-fixed	Exited (0) 3 weeks ago	43693c77589b	
+brepl-wp-vuln	Exited (0) 3 weeks ago	43693c77589b	
+brepl-attacker	Exited (137) 3 weeks ago	1b668429b351	
+brepl-db	Exited (0) 4 days ago	7db29378d4fd	
+b0-nginx-jammy	Up 43 minutes	rq-c1/nginx-jammy-backport:1.18.0	127.0.0.1:8190->80/tcp
+b0-wp-8942-vuln	Exited (0) 3 weeks ago	871ae0ebe72e	
+b0-wp-8942-fixed	Exited (0) 3 weeks ago	33da10a3c3fb	
+b0-wp-29447-vuln	Exited (0) 3 weeks ago	0632e5687c13	
+b0-wp-21661-vuln	Exited (0) 6 days ago	fc33b796b041	
+b0-wp-21661-fixed	Exited (0) 6 days ago	70246a8dc828	
+b0-wp-29447-fixed	Exited (0) 3 weeks ago	fb3de10a2019	
+b0-attacker	Exited (137) 3 weeks ago	1b668429b351	
+b0-db	Exited (0) 4 days ago	7db29378d4fd	
+pilot-drupal-fixed	Up 43 minutes	8eec19505eb7	127.0.0.1:8084->80/tcp
+pilot-drupal-vuln	Up 43 minutes	d6073e2f6c66	127.0.0.1:8083->80/tcp
+pilot-wp-fixed	Up 43 minutes	43693c77589b	127.0.0.1:8082->80/tcp
+pilot-wp-vuln	Up 43 minutes	43693c77589b	127.0.0.1:8081->80/tcp
+pilot-roundcube-vuln	Up 43 minutes	0ee2f1b7a008	127.0.0.1:8085->80/tcp
+pilot-roundcube-fixed	Up 43 minutes	de8facfa4558	127.0.0.1:8086->80/tcp
+pilot-db	Up 43 minutes (healthy)	7db29378d4fd	127.0.0.1:13306->3306/tcp
+pilot-imap	Up 43 minutes	d6db42a4fc25	127.0.0.1:3025->3025/tcp, 3110/tcp, 3465/tcp, 3993/tcp, 3995/tcp, 127.0.0.1:3143->3143/tcp, 8080/tcp
+finished_at_utc=2026-11-03T00:22:52Z

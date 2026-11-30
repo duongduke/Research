@@ -1,0 +1,20 @@
+# record_id: _shared__b0_jar_independence__standalone__20261029T152815Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/jars
+for f in *.jar; do
+  printf '"'"'%s '"'"' "$f"; sha256sum "$f" | cut -d'"'"' '"'"' -f1 | tr -d '"'"'\n'"'"'; printf '"'"' session='"'"'; grep -h PHPSESSID "$f" | awk '"'"'{print $7}'"'"'
+done
+echo '"'"'--- distinct session ids'"'"'
+grep -h PHPSESSID *.jar | awk '"'"'{print $7}'"'"' | sort | uniq -c'
+
+# executed command string:
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/jars
+for f in *.jar; do
+  printf '%s ' "$f"; sha256sum "$f" | cut -d' ' -f1 | tr -d '\n'; printf ' session='; grep -h PHPSESSID "$f" | awk '{print $7}'
+done
+echo '--- distinct session ids'
+grep -h PHPSESSID *.jar | awk '{print $7}' | sort | uniq -c

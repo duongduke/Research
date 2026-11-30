@@ -1,0 +1,16 @@
+--- rq-topup containers:
+0
+--- db/app states
+b2-wp-f|Up 3 hours
+b2-wp-v|Up 3 hours
+b2-db|Up 3 hours (healthy)
+brepl-wp-fixed|Exited (0) 2 weeks ago
+brepl-wp-vuln|Exited (0) 2 weeks ago
+brepl-db|Exited (0) 13 minutes ago
+b0-wp-8942-vuln|Exited (0) 2 weeks ago
+b0-wp-8942-fixed|Exited (0) 2 weeks ago
+b0-wp-29447-vuln|Exited (0) 2 weeks ago
+b0-wp-29447-fixed|Exited (0) 2 weeks ago
+b0-db|Exited (0) 13 minutes ago
+--- loopback listener count
+44

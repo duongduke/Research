@@ -1,0 +1,9 @@
+curl: (6) Could not resolve host: keyserver.ubuntu.com
+ls: cannot access 'roundcube-devs-key.asc': No such file or directory
+sha256sum: roundcube-devs-key.asc: No such file or directory
+gpg: keybox '/tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/gnupg/pubring.kbx' created
+gpg: can't open 'roundcube-devs-key.asc': No such file or directory
+gpg: Total number processed: 0
+gpg: /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/gnupg/trustdb.gpg: trustdb created
+gpg: error reading key: No public key
+gpg: error reading key: No public key

@@ -1,0 +1,3 @@
+target=HOST
+argv=["sh", "-c", "cd /tmp/opencode/topup-wpcli && ls -l wp-cli-2.7.1.phar wp-cli-2.10.0.phar && sha256sum wp-cli-2.7.1.phar wp-cli-2.10.0.phar && sha512sum wp-cli-2.7.1.phar wp-cli-2.10.0.phar"]
+note=PHAR bytes on the VM (identical files copied from the workspace store after official sha512 check)

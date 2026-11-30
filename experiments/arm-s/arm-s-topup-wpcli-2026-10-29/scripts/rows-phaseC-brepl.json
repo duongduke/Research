@@ -1,0 +1,38 @@
+[
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "echo \"-- wp_assist_vuln\" ; docker exec brepl-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_assist_vuln.wp_options; checksum table wp_assist_vuln.wp_options; select count(*) from wp_assist_vuln.wp_users; checksum table wp_assist_vuln.wp_users\"' ; echo \"-- wp_assist_fixed\" ; docker exec brepl-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_assist_fixed.wp_options; checksum table wp_assist_fixed.wp_options; select count(*) from wp_assist_fixed.wp_users; checksum table wp_assist_fixed.wp_users\"'"
+  ],
+  "timeout": 600,
+  "note": "same counts/checksums after all reads of this cluster",
+  "state_effect": null,
+  "record_id": "CVE-2023-5798__vuln__db_option_checksum_post__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "mkdir -p /home/labtest/rq-topup-wpcli/prep/db ; docker exec brepl-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --no-create-info --skip-extended-insert --skip-comments wp_assist_vuln wp_options' > /home/labtest/rq-topup-wpcli/prep/db/wp_assist_vuln.options.post.sql ; echo -n \"wp_assist_vuln \"; wc -l < /home/labtest/rq-topup-wpcli/prep/db/wp_assist_vuln.options.post.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_assist_vuln.options.post.sql ; docker exec brepl-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --no-create-info --skip-extended-insert --skip-comments wp_assist_fixed wp_options' > /home/labtest/rq-topup-wpcli/prep/db/wp_assist_fixed.options.post.sql ; echo -n \"wp_assist_fixed \"; wc -l < /home/labtest/rq-topup-wpcli/prep/db/wp_assist_fixed.options.post.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_assist_fixed.options.post.sql"
+  ],
+  "timeout": 600,
+  "note": "wp_options row-level dump after the reads, for a line diff against the pre dump",
+  "state_effect": null,
+  "record_id": "CVE-2023-5798__vuln__db_options_dump_post__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "docker",
+   "stop",
+   "brepl-db"
+  ],
+  "timeout": 600,
+  "note": "restore: stop the DB container this run started (it was exited before)",
+  "state_effect": "stopped brepl-db (back to the pre-run exited state)",
+  "record_id": "CVE-2023-5798__vuln__db_stop__standalone__20261029T1645Z"
+ }
+]

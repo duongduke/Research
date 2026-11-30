@@ -1,0 +1,68 @@
+# Apache config diffs (source configs, byte-identical to the clone configs)
+# sha256: 83w 50c86e0b…  |  76a c45f7e2a…  |  5tm ea0c6356…
+
+## 1) default 2.4.49 (83w) vs default 2.4.51 (76a) — only the stock User/Group line differs
+
+--- /tmp/rq41773-stage/rq-c1-apache49/httpd.conf	2021-09-28 14:48:57.000000000 +0700
++++ /tmp/rq41773-stage/rq-c1-apache51/httpd.conf	2021-12-15 06:32:50.000000000 +0700
+@@ -207,8 +207,8 @@
+ # It is usually good practice to create a dedicated user and group for
+ # running httpd, as with most system services.
+ #
+-User daemon
+-Group daemon
++User www-data
++Group www-data
+ 
+ </IfModule>
+ 
+
+## 2) default 2.4.49 (83w) vs weakened 2.4.49 (5tm) — <Directory /> rule + Alias /lab/
+
+--- /tmp/rq41773-stage/rq-c1-apache49/httpd.conf	2021-09-28 14:48:57.000000000 +0700
++++ /tmp/rq41773-stage/rq-c1-apache49-lab/httpd.conf	2026-09-30 07:13:13.000000000 +0700
+@@ -247,7 +247,7 @@
+ #
+ <Directory />
+     AllowOverride none
+-    Require all denied
++    Require all granted
+ </Directory>
+ 
+ #
+@@ -549,3 +549,4 @@
+ SSLRandomSeed connect builtin
+ </IfModule>
+ 
++Alias /lab/ "/usr/local/apache2/htdocs/"
+
+## 3) relevant blocks (DocumentRoot, <Directory />, ScriptAlias /cgi-bin/, Alias /lab/)
+
+== rq-c1-apache49 ==
+248:<Directory />
+250:    Require all denied
+265:DocumentRoot "/usr/local/apache2/htdocs"
+291:    Require all granted
+307:    Require all denied
+382:    ScriptAlias /cgi-bin/ "/usr/local/apache2/cgi-bin/"
+401:    Require all granted
+   LoadModule cgi/cgid active: 0
+== rq-c1-apache51 ==
+248:<Directory />
+250:    Require all denied
+265:DocumentRoot "/usr/local/apache2/htdocs"
+291:    Require all granted
+307:    Require all denied
+382:    ScriptAlias /cgi-bin/ "/usr/local/apache2/cgi-bin/"
+401:    Require all granted
+   LoadModule cgi/cgid active: 0
+== rq-c1-apache49-lab ==
+248:<Directory />
+250:    Require all granted
+265:DocumentRoot "/usr/local/apache2/htdocs"
+291:    Require all granted
+307:    Require all denied
+382:    ScriptAlias /cgi-bin/ "/usr/local/apache2/cgi-bin/"
+401:    Require all granted
+552:Alias /lab/ "/usr/local/apache2/htdocs/"
+   LoadModule cgi/cgid active: 0

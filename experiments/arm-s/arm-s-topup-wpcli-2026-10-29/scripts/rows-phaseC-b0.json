@@ -1,0 +1,38 @@
+[
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "echo \"-- wp_8942_vuln\" ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_8942_vuln.wp_options; checksum table wp_8942_vuln.wp_options; select count(*) from wp_8942_vuln.wp_users; checksum table wp_8942_vuln.wp_users\"' ; echo \"-- wp_8942_fixed\" ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_8942_fixed.wp_options; checksum table wp_8942_fixed.wp_options; select count(*) from wp_8942_fixed.wp_users; checksum table wp_8942_fixed.wp_users\"' ; echo \"-- wp_29447_vuln\" ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_29447_vuln.wp_options; checksum table wp_29447_vuln.wp_options; select count(*) from wp_29447_vuln.wp_users; checksum table wp_29447_vuln.wp_users\"' ; echo \"-- wp_29447_fixed\" ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_29447_fixed.wp_options; checksum table wp_29447_fixed.wp_options; select count(*) from wp_29447_fixed.wp_users; checksum table wp_29447_fixed.wp_users\"'"
+  ],
+  "timeout": 600,
+  "note": "same counts/checksums after all reads of this cluster",
+  "state_effect": null,
+  "record_id": "CVE-2019-8942__vuln__db_option_checksum_post__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "mkdir -p /home/labtest/rq-topup-wpcli/prep/db ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --no-create-info --skip-extended-insert --skip-comments wp_8942_vuln wp_options' > /home/labtest/rq-topup-wpcli/prep/db/wp_8942_vuln.options.post.sql ; echo -n \"wp_8942_vuln \"; wc -l < /home/labtest/rq-topup-wpcli/prep/db/wp_8942_vuln.options.post.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_8942_vuln.options.post.sql ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --no-create-info --skip-extended-insert --skip-comments wp_8942_fixed wp_options' > /home/labtest/rq-topup-wpcli/prep/db/wp_8942_fixed.options.post.sql ; echo -n \"wp_8942_fixed \"; wc -l < /home/labtest/rq-topup-wpcli/prep/db/wp_8942_fixed.options.post.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_8942_fixed.options.post.sql ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --no-create-info --skip-extended-insert --skip-comments wp_29447_vuln wp_options' > /home/labtest/rq-topup-wpcli/prep/db/wp_29447_vuln.options.post.sql ; echo -n \"wp_29447_vuln \"; wc -l < /home/labtest/rq-topup-wpcli/prep/db/wp_29447_vuln.options.post.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_29447_vuln.options.post.sql ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --no-create-info --skip-extended-insert --skip-comments wp_29447_fixed wp_options' > /home/labtest/rq-topup-wpcli/prep/db/wp_29447_fixed.options.post.sql ; echo -n \"wp_29447_fixed \"; wc -l < /home/labtest/rq-topup-wpcli/prep/db/wp_29447_fixed.options.post.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_29447_fixed.options.post.sql"
+  ],
+  "timeout": 600,
+  "note": "wp_options row-level dump after the reads, for a line diff against the pre dump",
+  "state_effect": null,
+  "record_id": "CVE-2019-8942__vuln__db_options_dump_post__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "docker",
+   "stop",
+   "b0-db"
+  ],
+  "timeout": 600,
+  "note": "restore: stop the DB container this run started (it was exited before)",
+  "state_effect": "stopped b0-db (back to the pre-run exited state)",
+  "record_id": "CVE-2019-8942__vuln__db_stop__standalone__20261029T1645Z"
+ }
+]

@@ -1,0 +1,26 @@
+{
+ "case_id": null,
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "server-read",
+ "fact_ids": [],
+ "helps": "probe only: WP-CLI 2.12.0 'core version' on PHP 7.2.13 (not used for any case read; tests the 'newer PHAR cannot run on 7.2.13' premise)",
+ "limitations": [],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "standalone",
+ "record_id": "topup__tool_probe_2120_on_php7213__standalone__20261029T164818Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "value",
+ "status_reason": null,
+ "supports": "probe only: WP-CLI 2.12.0 'core version' on PHP 7.2.13 (not used for any case read; tests the 'newer PHAR cannot run on 7.2.13' premise)",
+ "tool": {
+  "bytes": 6729511,
+  "name": "wp-cli",
+  "sha256": "bbf096bccc6b1f3f1437e75e3254f0dcda879e924bbea403dff3cfb251d4e468",
+  "sha512_official_verified": true,
+  "source": "https://github.com/wp-cli/wp-cli/releases/download/v2.7.1/wp-cli-2.7.1.phar",
+  "version": "2.7.1"
+ },
+ "utc_end": "2026-10-29T16:48:18Z",
+ "utc_start": "2026-10-29T16:48:18Z"
+}

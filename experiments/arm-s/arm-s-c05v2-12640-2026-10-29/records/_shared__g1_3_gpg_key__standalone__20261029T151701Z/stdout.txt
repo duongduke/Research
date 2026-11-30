@@ -1,0 +1,6 @@
+curl_rc=6
+import_rc=2
+--- keys matching the pinned fingerprint
+tru::1:1793287038:0:3:1:5
+list_rc=2
+--- exported fingerprint check

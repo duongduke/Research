@@ -1,0 +1,28 @@
+### D-107 capture — listener containment (loopback only)
+
+The dev clone publishes exactly one port, bound to 127.0.0.1:
+
+  d105-wp420-dev  127.0.0.1:19110->80/tcp
+
+Docker inspect (HostConfig.PortBindings, captured in provenance/dev-clones.txt):
+
+  ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"19110"}]}
+
+ss before the POST (captures/01-preflight.txt):
+
+  LISTEN 0  4096  127.0.0.1:19110  0.0.0.0:*
+
+ss after the POST + restore (captures/08-postflight.txt):
+
+  LISTEN 0  4096  127.0.0.1:19110  0.0.0.0:*
+
+Whole-daemon check in the same preflight: every published container port on the host
+(`docker ps --format '{{.Names}} {{.Ports}}' | grep -E '0\.0\.0\.0|\[::\]'`) → none.
+No container in the arm-u cohort publishes on a non-loopback address.
+
+The database the probe wrote to is b3-db, published only at 127.0.0.1:13309.
+
+Conclusion: the probe request and its DB read never left the VM loopback interface.
+No ingress allowlist (D-076) was involved; D-107's own admission matched the origin
+as loopback (`state_changing_probe_authorizes(...) -> (True, "ok")`, see
+captures/09-runtime-verdict.txt).

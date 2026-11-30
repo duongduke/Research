@@ -1,0 +1,10 @@
+# record_id: _shared__b0_3_net_volume_pre__standalone__20261029T151443Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'echo '"'"'--- networks'"'"'; docker network ls; echo '"'"'--- volumes'"'"'; docker volume ls; echo '"'"'--- volume count'"'"'; docker volume ls -q | wc -l'
+
+# executed command string:
+echo '--- networks'; docker network ls; echo '--- volumes'; docker volume ls; echo '--- volume count'; docker volume ls -q | wc -l

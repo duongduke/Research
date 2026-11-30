@@ -1,0 +1,18 @@
+### STEP-3 MUTATION (on labtest): deactivate wps-hide-login on the VULN case (s7h) only
+--- s7h plugin status BEFORE ---
+active
+--- s7h: wp plugin deactivate wps-hide-login ---
+Plugin 'wps-hide-login' deactivated.
+Success: Deactivated 1 of 1 plugins.
+--- s7h plugin status AFTER ---
+inactive
+--- s7h plugin list ---
+name	status	version
+wps-hide-login	inactive	1.9
+
+--- SIBLING (scm/fixed) state immediately after mutating s7h ---
+scm plugin status : active
+scm plugin version: 1.9.1
+scm siteurl       : http://case-scm.lab.test:18080
+scm home          : http://case-scm.lab.test:18080
+scm whl_page      : rqsecret

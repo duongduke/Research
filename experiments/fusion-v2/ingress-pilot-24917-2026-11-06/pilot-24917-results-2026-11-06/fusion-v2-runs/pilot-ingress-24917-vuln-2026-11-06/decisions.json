@@ -1,0 +1,63 @@
+{
+ "decisions": [
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_secret_login_configured",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_referer_disclosure",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-ad274cffa675913e27323a63",
+   "conflicts": [],
+   "cve_id": "CVE-2021-24917",
+   "decision_id": "dec-5b3249f619469c59ba29",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "852b5571fff72394fafc75130f9f16762609a90639351b2c91d95d7a536212b8"
+     ],
+     "assertion_id": "p_secret_login_configured",
+     "claims": [
+      "claim-72903a17fd488c2e52a0"
+     ],
+     "observations": [
+      "obs-437da3025388f52fe798"
+     ],
+     "reason": "Excerpt shows status line 'HTTP/1.1 301 Moved Permanently' with 'Location: http://127.0.0.1:18029/-/-/-/-/-/-/-/-/-/-/' — a 3xx redirect whose Location does not point to /wp-login.php, matching the contract's true_when ('redirect 3xx (301/302) và Location KHÔNG trỏ tới chính /wp-login.php'), i.e. the default login is hidden. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True"
+    },
+    {
+     "artifact_sha256": [
+      "b41fd09c3c62068bc626adc6ffdd82cbf213e05bbd359adf28bad28d4ed61e77"
+     ],
+     "assertion_id": "p_version_observed",
+     "claims": [
+      "claim-1e8c6edc50686bb9372e"
+     ],
+     "observations": [
+      "obs-e4225fad43ed3fc28506"
+     ],
+     "reason": "Contract true_when satisfied: the readme body contains the line 'Stable tag: 1.9', a parseable version token. Status line 'HTTP/1.1 200 OK' confirms the readme was served. Matched line: 'Stable tag: 1.9'. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_id": "pilot-ingress-24917-vuln-2026-11-06",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-06T16:27:39Z",
+   "unresolved_claims": []
+  }
+ ],
+ "mode": "assess",
+ "run_id": "pilot-ingress-24917-vuln-2026-11-06"
+}

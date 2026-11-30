@@ -1,0 +1,11 @@
+item: mcv::config
+check_type: drupal_field_config
+command: docker exec armu-db mariadb -uroot -p"$ARMU_DB_ROOT_PASS" -N -B armu_mcv -e "SELECT CONCAT('unsafe_ext_fields=', COUNT(*)) FROM config WHERE name LIKE 'field.storage.node.%' AND data LIKE '%php%';"
+rc: 0
+
+--- stdout ---
+unsafe_ext_fields=0
+
+--- stderr ---
+
+--- end ---

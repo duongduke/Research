@@ -1,0 +1,11 @@
+item: m3s::version
+check_type: wpcli_plugin_header
+command: docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_m3s -e WORDPRESS_DB_PASSWORD="$ARMU_CLONE_DB_PASS" -e WORDPRESS_DB_NAME=armu_m3s -e WORDPRESS_TABLE_PREFIX=wp_ -v "$ARMU_CLONE_ROOT/cases/m3s/html:/var/www/html" wordpress:cli-php7.4 wp --allow-root plugin get wp-file-manager --field=version
+rc: 0
+
+--- stdout ---
+8.0.6
+
+--- stderr ---
+
+--- end ---

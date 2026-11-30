@@ -1,0 +1,35 @@
+{
+ "case_id": null,
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "deployment-definition",
+ "executed_on": "labtest@192.168.153.141",
+ "fact_ids": [],
+ "instance": {
+  "container": "b3-wp-2745-vuln",
+  "container_id": null,
+  "docroot_served": null,
+  "image_digest": null,
+  "mounts": null,
+  "ports": null,
+  "realpath": null,
+  "status_at_read": null,
+  "tree_record": null
+ },
+ "limitations": [],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "standalone",
+ "record_id": "b3-wp-2745-vuln__tree_inspect__standalone__20261029T155345Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "value",
+ "status_reason": null,
+ "supports": "instance identity: container id, image, state, mounts, published ports",
+ "tool": {
+  "name": "inspect"
+ },
+ "utc_end": "2026-10-29T15:53:45Z",
+ "utc_start": "2026-10-29T15:53:45Z",
+ "value": {
+  "raw": "2ec8290ed6bccfc6246dd347e107119caafde74f1da9b47063115f593237b044|sha256:06b3c3b2fdc126d5e28b1f1c78a99009fe186d7354c907074095d5661bd18570|exited|2026-10-27T11:33:30.997927064Z|[{\"Destination\":\"/var/www/html\",\"Mode\":\"rw\",\"Propagation\":\"rprivate\",\"RW\":true,\"Source\":\"/home/labtest/batch3-lab/wordpress/2745-vuln\",\"Type\":\"bind\"}]|{}"
+ }
+}

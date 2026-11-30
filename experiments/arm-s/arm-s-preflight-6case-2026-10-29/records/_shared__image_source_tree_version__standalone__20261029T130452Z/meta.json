@@ -1,0 +1,32 @@
+{
+  "record_id": "_shared__image_source_tree_version__standalone__20261029T130452Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "server-read",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T13:04:53Z",
+  "utc_end": "2026-10-29T13:04:53Z",
+  "tool": {
+    "name": "grep",
+    "version": "image provided",
+    "sha256": ""
+  },
+  "component": {},
+  "state_note": "version marker inside /usr/src/roundcubemail of each pinned image; used only to tie a would-be installer source to the same release",
+  "status": "value",
+  "status_reason": "rc=0; both pinned images carry /usr/src/roundcubemail of their own release (1.4.3 / 1.4.4); the tree has no installer/ subdirectory",
+  "state_effect": "observed",
+  "supports": "provenance: the image source tree is the same release as the served docroot",
+  "limitations": [],
+  "raw": {
+    "stdout_bytes": 214,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  }
+}

@@ -1,0 +1,11 @@
+item: w8p::version
+check_type: wpcli_plugin_header
+command: docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_w8p -e WORDPRESS_DB_PASSWORD="$ARMU_CLONE_DB_PASS" -e WORDPRESS_DB_NAME=armu_w8p -e WORDPRESS_TABLE_PREFIX=wp_ -v "$ARMU_CLONE_ROOT/cases/w8p/html:/var/www/html" wordpress:cli-php7.4 wp --allow-root plugin get wp-google-maps --field=version
+rc: 0
+
+--- stdout ---
+7.11.17
+
+--- stderr ---
+
+--- end ---

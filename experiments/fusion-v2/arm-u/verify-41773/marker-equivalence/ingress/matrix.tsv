@@ -1,0 +1,10 @@
+token	variant	request_uri	http_status	body_bytes	body_head	server	served_by
+83w	A_approved_cgibin	/cgi-bin/.%2e/lab-marker.txt	403	199	<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML	Apache/2.4.49 (Unix)	apache-backend
+83w	B_plain_dotdot	/.%2e/lab-marker.txt	400	157	<html> <head><title>400 Bad Request</ti	nginx/1.26.3	nginx-ingress
+83w	C_depth2	/cgi-bin/.%2e/.%2e/lab-marker.txt	400	157	<html> <head><title>400 Bad Request</ti	nginx/1.26.3	nginx-ingress
+76a	A_approved_cgibin	/cgi-bin/.%2e/lab-marker.txt	404	196	<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML	Apache/2.4.51 (Unix)	apache-backend
+76a	B_plain_dotdot	/.%2e/lab-marker.txt	400	157	<html> <head><title>400 Bad Request</ti	nginx/1.26.3	nginx-ingress
+76a	C_depth2	/cgi-bin/.%2e/.%2e/lab-marker.txt	400	157	<html> <head><title>400 Bad Request</ti	nginx/1.26.3	nginx-ingress
+5tm	A_approved_cgibin	/cgi-bin/.%2e/lab-marker.txt	200	17	RQ-C1-LAB-MARKER	Apache/2.4.49 (Unix)	apache-backend
+5tm	B_plain_dotdot	/.%2e/lab-marker.txt	400	157	<html> <head><title>400 Bad Request</ti	nginx/1.26.3	nginx-ingress
+5tm	C_depth2	/cgi-bin/.%2e/.%2e/lab-marker.txt	400	157	<html> <head><title>400 Bad Request</ti	nginx/1.26.3	nginx-ingress

@@ -1,0 +1,2 @@
+target=HOST
+argv=["sh", "-c", "docker exec pilot-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb-dump -uroot --single-transaction --no-create-info --skip-extended-insert --order-by-primary drupal_vuln config' | sha256sum; docker exec pilot-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb-dump -uroot --single-transaction --no-create-info --skip-extended-insert --order-by-primary drupal_fixed config' | sha256sum"]

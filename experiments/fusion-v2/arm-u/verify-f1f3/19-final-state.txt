@@ -1,0 +1,37 @@
+### Final lab state after F1–F3 (both cases ready; nothing else changed)
+date -u: 2026-11-06T19:03:47Z
+
+--- armu containers ---
+armu-pilot24917-db	Up 47 minutes (healthy)	127.0.0.1:13330->3306/tcp
+armu-pilot24917-fixed	Up 46 minutes	127.0.0.1:18831->80/tcp
+armu-pilot24917-ingress	Up 46 minutes	
+armu-pilot24917-vuln	Up 46 minutes	127.0.0.1:18830->80/tcp
+
+--- 24917 pilot stack (must stay stopped, volume intact) ---
+armu-pilot24917-db	Up 47 minutes (healthy)
+armu-pilot24917-fixed	Up 46 minutes
+armu-pilot24917-ingress	Up 46 minutes
+armu-pilot24917-vuln	Up 46 minutes
+pilot24917-db	Exited (0) 47 minutes ago
+pilot24917-fixed	Exited (0) 47 minutes ago
+pilot24917-ingress	Exited (0) 47 minutes ago
+pilot24917-vuln	Exited (0) 47 minutes ago
+
+armu-pilot-24917_armu-pilot24917-db-data
+pilot24917-lab_pilot24917-db-data
+
+--- listeners ---
+LISTEN 0      511        127.0.0.1:80         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13330      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:18830      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:18831      0.0.0.0:*          
+
+--- final options (both clones) ---
+f	blogname	WordPress
+f	home	http://case-scm.lab.test:18080
+f	siteurl	http://case-scm.lab.test:18080
+f	whl_page	rqsecret
+v	blogname	WordPress
+v	home	http://case-s7h.lab.test:18080
+v	siteurl	http://case-s7h.lab.test:18080
+v	whl_page	rqsecret

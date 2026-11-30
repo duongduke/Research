@@ -1,0 +1,2 @@
+target=HOST
+argv=docker cp rq-c1-apache49-lab:/usr/local/apache2/conf/httpd.conf - | grep -inE 'cgi|ScriptAlias|LoadModule.*cgi' || echo NO_CGI_DIRECTIVES; docker inspect -f '{{json .NetworkSettings.Ports}}' rq-c1-apache49-lab

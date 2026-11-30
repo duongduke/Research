@@ -1,0 +1,1 @@
+wp-file-manager,inactive,6.0

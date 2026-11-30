@@ -1,0 +1,6 @@
+4ss	4ss/4ta	PASS	http=200	gen=content="WordPress 6.2.1"	mo=a62b20df	scan=0
+4ta	4ss/4ta	PASS	http=200	gen=content="WordPress 6.2"	mo=a62b20df	scan=0
+amh	6553	PASS	http=200	gen=content="WordPress 6.7.1"	scan=0	leak=0	pluginfile=1.3.7
+s8k	6553	PASS	http=200	gen=content="WordPress 6.7.1"	scan=0	leak=0	pluginfile=1.3.7
+mcv	13671	PASS	field=present	ext=png php	comp=present	ver=8.9.9	http=200	scan=0	title=<title>Welcome to Drupal | Drupal</title>
+38d	13671	PASS	field=present	ext=png php	comp=present	ver=8.9.8	http=200	scan=0	title=<title>Welcome to Drupal | Drupal</title>

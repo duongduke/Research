@@ -1,0 +1,62 @@
+{
+ "decisions": [
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_rest_reachable",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_rest_content_injection",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-77ad25ecd06601ee59c2c7c2",
+   "conflicts": [],
+   "cve_id": "CVE-2017-1001000",
+   "decision_id": "dec-7468eef0f95607db3baa",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "f011ab389f9644d24cef27fab944a79fa188df76fde53599ce3a8c93274fd450"
+     ],
+     "assertion_id": "p_rest_reachable",
+     "claims": [
+      "claim-b9ad024a0dcc55b4d282"
+     ],
+     "observations": [
+      "obs-6daad7bd23e672c10647"
+     ],
+     "reason": "contract true_when matched: HTTP/1.1 200 OK\nDate: Thu, 12 Nov 2026 03:58:23 GMT\nContent-Type: application/json; charset=UTF-8\nTransfer-Encoding: chunked\nConnection: close\nServer: Apache/2.4.10 (Debian)\nX-Powered-By: PHP/5.6.30\nX-Robots-Tag: noindex\nLink: <<redacted>>; rel=\"https://api.w.org/\"\nX-Content-Type-Options: nosniff\nAccess-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages\nAccess-Control-Allow-Headers: <redacted>, Content-Type\nAllow: GET\n\n{\"name\":\"WordPress\",\"description\":\"Just another WordPress site\",\"url\":\"http:\\/\\/case-q7r.lab.test:18080\",\"home\":\"http:\\/\\/case-q7r.lab.test:18080\",\"namespaces\":[\"oembed\\/1.0\",\"wp\\/v2\"],\"authentication\":[],\"routes\":{\"\\/\":{\"namespace\":\"\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/\"}},\"\\/oembed\\/1.0\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"oembed\\/1.0\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\"}},\"\\/oembed\\/1.0\\/embed\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"url\":{\"required\":true},\"format\":{\"required\":false,\"default\":\"json\"},\"maxwidth\":{\"required\":false,\"default\":600}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\\/embed\"}},\"\\/wp\\/v2\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"wp\\/v2\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/wp\\/v2\"}},\"\\/wp\\/v2\\/posts\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"page\":{\"required\":false,\"default\":1,\"description\":\"Current page of the collection.\",\"type\":\"integer\"},\"per_page\":{\"required\":false,\"default\":10,\"description\":\"Maximum number of items to be returned in result set.\",\"type\":\"integer\"},\"search\":{\"required\":false,\"description\":\"Limit results to those matching a string.\",\"type\":\"string\"},\"after\":{\"required\":false,\"description\":\"Limit response to posts published after a given ISO8601 compliant date.\",\"type\":\"string\"},\"author\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"author_exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"before\":{\"required\":false,\"description\":\"Limit response to posts published before a given ISO8601 compliant date.\",\"type\":\"string\"},\"exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"include\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"offset\":{\"required\":false,\"description\":\"Offset the result set by a specific number of items.\",\"type\":\"integer\"},\"order\":{\"required\":false,\"default\":\"desc\",\"enum\":[\"asc\",\"desc\"],\"description\":\"Order sort attribute ascending or descending.\",\"type\":\"string\"},\"orderby\":{\"required\":false,\"default\":\"date\",\"enum\":[\"date\",\"relevance\",\"id\",\"include\",\"title\",\"slug\"],\"description\":\"Sort collection by object attribute.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"Limit result set to posts with one or more specific slugs.\",\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"status\":{\"required\":false,\"default\":\"publish\",\"description\":\"Limit result set to posts assigned one or more statuses.\",\"type\":\"array\",\"items\":{\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\",\"trash\",\"auto-draft\",\"inherit\",\"any\"],\"type\":\"string\"}},\"categories\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"categories_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"sticky\":{\"required\":false,\"description\":\"Limit result set to items that are sticky.\",\"type\":\"boolean\"}}},{\"methods\":[\"POST\"],\"args\":{\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\"date_gmt\":{\"required\":false,\"description\":\"The date the object was published, as GMT.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"An alphanumeric identifier for the object unique to its type.\",\"type\":\"string\"},\"status\":{\"required\":false,\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\"],\"description\":\"A named status for the object.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"A password to protect access to the content and excerpt.\",\"type\":\"string\"},\"title\":{\"required\":false,\"description\":\"The title for the object.\",\"type\":\"object\"},\"content\":{\"required\":false,\"description\":\"The content for the object.\",\"type\":\"object\"},\"author\":{\"required\":false,\"description\":\"The ID for the author of the object.\",\"type\":\"integer\"},\"excerpt\":{\"required\":false,\"description\":\"The excerpt for the object.\",\"type\":\"object\"},\"featured_media\":{\"required\":false,\"description\":\"The ID of the featured media for the object.\",\"type\":\"integer\"},\"comment_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not comments are open on the object.\",\"type\":\"string\"},\"ping_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not the object can be pinged.\",\"type\":\"string\"},\"format\":{\"required\":false,\"enum\":[\"standard\",\"aside\",\"image\",\"video\",\"quote\",\"link\",\"gallery\",\"audio\"],\"description\":\"The format for the object.\",\"type\":\"string\"},\"meta\":{\"required\":false,\"description\":\"Meta fields.\",\"type\":\"object\"},\"sticky\":{\"required\":false,\"description\":\"Whether or not the object should be treated as sticky.\",\"type\":\"boolean\"},\"template\":{\"required\":false,\"enum\":[\"\"],\"description\":\"The theme file to use to display the object.\",\"type\":\"string\"},\"categories\":{\"required\":false,\"description\":\"The terms assigned to the object in the category taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"description\":\"The terms assigned to the object in the post_tag taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/wp\\/v2\\/posts\"}},\"\\/wp\\/v2\\/posts\\/(?P<id>[\\\\d]+)\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"The password for the post if it is password protected.\",\"type\":\"string\"}}},{\"methods\":[\"POST\",\"PUT\",\"PATCH\"],\"args\":{\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\"date_gmt\":{\"required\":false,\"description\":\"The date the object was published, as GMT.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"An alphanumeric identifier for the obj | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True"
+    },
+    {
+     "artifact_sha256": [
+      "9c001d448120d3c2c6f000d90403d78f270311d710256eb422772e8acb7583cc"
+     ],
+     "assertion_id": "p_version_observed",
+     "claims": [
+      "claim-ceb2ea72badee3e390a7"
+     ],
+     "observations": [
+      "obs-83b507fa82a84d09efe1"
+     ],
+     "reason": "contract true_when matched: 4.7.1 | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_id": "d086-q7r-gen7-2026-11-12",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-12T03:58:23Z",
+   "unresolved_claims": []
+  }
+ ],
+ "run_id": "d086-q7r-gen7-2026-11-12"
+}

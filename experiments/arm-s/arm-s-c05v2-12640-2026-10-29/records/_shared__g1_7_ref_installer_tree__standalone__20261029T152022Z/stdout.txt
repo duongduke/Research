@@ -1,0 +1,48 @@
+=== 1.4.3 (ref143)
+--- installer per-file sha256
+5f774ad70614be9f26ce742bb0391b6772b81532d124feea1954335bdf8b5e75  ./check.php
+ca9d8f2365a061b6ef4428ab8f8832cf11b87b112e49a5e5a30b7f5752085454  ./client.js
+48953f4105684fa1c168f2bd625092185da15254684d9fb2d1b71f511a218392  ./config.php
+7fae2cbe825c70319e0a65eb74e1207fb52f84b5fc71ae481ee4979b3c5df3b3  ./images/add.png
+c8ddf74f76b76a69d8926dc6435e6f3220eefd921e78ecc987587fe60c387f5b  ./images/banner_gradient.gif
+92fc97ceb6d564e0f11435b7103469a80e8d9802f43cb0c784fecc9773b5f016  ./images/banner_schraffur.gif
+c9afd2dc178fd043189d10dff8d7cbaba0a212ca1e344ce21fbfd31f7f9b928c  ./images/delete.png
+6d781a8d346a2886a8a551736b7728526fe76138613a34dce4c237ffe8406a70  ./images/error.png
+ef542b38fd5786b11c24d045ece5e309a2080504e9962981d573cd38a388c6cd  ./images/roundcube_logo.png
+bae6022b887601f777e1afe7c0a6e6e4efcd355ad4efeab768683a57a436cf6c  ./index.php
+4d90c3977ca0ba6806940f3e14d567a8eb07845b320e7c0535704cea9e2b6700  ./styles.css
+4b896c9df1c2613b742a19686c4384b59db37243c519968c2187b5ecb5bd245b  ./test.php
+--- installer tree-hash
+08d79bf3d919c1ed194e5a2b0209304d85255b264da9287e877a9cade0cfa1e7  -
+--- installer file count / bytes: 12 / 80643
+--- RCMAIL_VERSION in ref tree
+ref143/program/include/iniset.php:23:define('RCMAIL_VERSION', '1.4.3');
+--- CHANGELOG head
+CHANGELOG Roundcube Webmail
+===========================
+
+RELEASE 1.4.3
+=== 1.4.4 (ref144)
+--- installer per-file sha256
+5f774ad70614be9f26ce742bb0391b6772b81532d124feea1954335bdf8b5e75  ./check.php
+ca9d8f2365a061b6ef4428ab8f8832cf11b87b112e49a5e5a30b7f5752085454  ./client.js
+48953f4105684fa1c168f2bd625092185da15254684d9fb2d1b71f511a218392  ./config.php
+7fae2cbe825c70319e0a65eb74e1207fb52f84b5fc71ae481ee4979b3c5df3b3  ./images/add.png
+c8ddf74f76b76a69d8926dc6435e6f3220eefd921e78ecc987587fe60c387f5b  ./images/banner_gradient.gif
+92fc97ceb6d564e0f11435b7103469a80e8d9802f43cb0c784fecc9773b5f016  ./images/banner_schraffur.gif
+c9afd2dc178fd043189d10dff8d7cbaba0a212ca1e344ce21fbfd31f7f9b928c  ./images/delete.png
+6d781a8d346a2886a8a551736b7728526fe76138613a34dce4c237ffe8406a70  ./images/error.png
+ef542b38fd5786b11c24d045ece5e309a2080504e9962981d573cd38a388c6cd  ./images/roundcube_logo.png
+92eab099bdac0f6820da85f1e2f6352a34456cd69ad909cda357e256d1a245bc  ./index.php
+4d90c3977ca0ba6806940f3e14d567a8eb07845b320e7c0535704cea9e2b6700  ./styles.css
+d803deb827f5364eee93bb724c94835d2dcb93d2846d37cdb1dcae81f530f1aa  ./test.php
+--- installer tree-hash
+68096863f4b39e3965991a4408a1f65adc7dd90bebbdcd06d511e6e4a082ca9f  -
+--- installer file count / bytes: 12 / 80743
+--- RCMAIL_VERSION in ref tree
+ref144/program/include/iniset.php:23:define('RCMAIL_VERSION', '1.4.4');
+--- CHANGELOG head
+CHANGELOG Roundcube Webmail
+===========================
+
+RELEASE 1.4.4

@@ -1,0 +1,38 @@
+# record_id: _shared__retain_source_bundle__standalone__20261029T152852Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'RETAIN=/home/labtest/rc12640-v2-source/arm-s-c05v2-12640-2026-10-29
+mkdir -p $RETAIN
+cp -a /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/src $RETAIN/src; echo "cp_src_rc=$?"
+export GNUPGHOME=/tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/gnupg
+gpg --batch --export F3E4C04BB3DB5D4215C45F7F5AB2BAA141C4F7D5 > $RETAIN/roundcube-devs-key.exported.asc; echo "key_export_rc=$?"
+cd $RETAIN/src
+sha256sum *.tar.gz *.asc > SHA256SUMS.txt; echo "sha_rc=$?"
+gpg --batch --verify roundcubemail-1.4.3-complete.tar.gz.asc roundcubemail-1.4.3-complete.tar.gz 2> gpg_verify_1.4.3.txt; echo "gpg143_rc=$?"
+gpg --batch --verify roundcubemail-1.4.4-complete.tar.gz.asc roundcubemail-1.4.4-complete.tar.gz 2> gpg_verify_1.4.4.txt; echo "gpg144_rc=$?"
+echo '"'"'--- retained bundle'"'"'
+ls -l $RETAIN $RETAIN/src
+echo '"'"'--- retained hashes'"'"'
+cat SHA256SUMS.txt
+echo '"'"'--- retained gpg results'"'"'
+grep -h '"'"'Good signature\|Primary key fingerprint'"'"' gpg_verify_1.4.3.txt gpg_verify_1.4.4.txt'
+
+# executed command string:
+RETAIN=/home/labtest/rc12640-v2-source/arm-s-c05v2-12640-2026-10-29
+mkdir -p $RETAIN
+cp -a /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/src $RETAIN/src; echo "cp_src_rc=$?"
+export GNUPGHOME=/tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/gnupg
+gpg --batch --export F3E4C04BB3DB5D4215C45F7F5AB2BAA141C4F7D5 > $RETAIN/roundcube-devs-key.exported.asc; echo "key_export_rc=$?"
+cd $RETAIN/src
+sha256sum *.tar.gz *.asc > SHA256SUMS.txt; echo "sha_rc=$?"
+gpg --batch --verify roundcubemail-1.4.3-complete.tar.gz.asc roundcubemail-1.4.3-complete.tar.gz 2> gpg_verify_1.4.3.txt; echo "gpg143_rc=$?"
+gpg --batch --verify roundcubemail-1.4.4-complete.tar.gz.asc roundcubemail-1.4.4-complete.tar.gz 2> gpg_verify_1.4.4.txt; echo "gpg144_rc=$?"
+echo '--- retained bundle'
+ls -l $RETAIN $RETAIN/src
+echo '--- retained hashes'
+cat SHA256SUMS.txt
+echo '--- retained gpg results'
+grep -h 'Good signature\|Primary key fingerprint' gpg_verify_1.4.3.txt gpg_verify_1.4.4.txt

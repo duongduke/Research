@@ -1,0 +1,19 @@
+### Step 0 — scanner reachability + tunnel (workspace/WSL host)
+date: 2026-11-06T18:24:58Z
+
+--- sshpass availability ---
+/usr/bin/sshpass
+(SSH_ASKPASS helper: not needed, none created)
+
+--- TCP reachability labtest:22 from the workspace host ---
+192.168.153.141:22 OPEN
+
+--- tunnel command used ---
+sshpass -p '<labtest-password>' ssh -o StrictHostKeyChecking=no -o ExitOnForwardFailure=yes -N -f -L 18080:127.0.0.1:80 labtest@192.168.153.141
+
+--- live tunnel process ---
+28330 ssh -o StrictHostKeyChecking=no -o ExitOnForwardFailure=yes -N -f -L 18080:127.0.0.1:80 labtest@192.168.153.141
+
+--- scanner-side listener ---
+LISTEN 0      128         127.0.0.1:18080      0.0.0.0:*   
+LISTEN 0      128             [::1]:18080         [::]:*   

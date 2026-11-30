@@ -1,0 +1,32 @@
+{
+  "record_id": "_shared__tool_curl_version__standalone__20261029T130308Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T13:03:08Z",
+  "utc_end": "2026-10-29T13:03:08Z",
+  "tool": {
+    "name": "curl",
+    "version": "recorded in stdout",
+    "sha256": ""
+  },
+  "component": {},
+  "state_note": "curl build used for every http record",
+  "status": "value",
+  "status_reason": "rc=0; curl 8.5.0 (Ubuntu 8.5.0-2ubuntu10.15) recorded",
+  "state_effect": "observed",
+  "supports": "tool identity for http channel",
+  "limitations": [],
+  "raw": {
+    "stdout_bytes": 573,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  }
+}

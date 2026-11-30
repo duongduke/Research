@@ -1,0 +1,4 @@
+[[34mINF[0m] Nuclei Engine Version: v3.11.1
+[[34mINF[0m] Nuclei Config Directory: /home/labtest/.config/nuclei
+[[34mINF[0m] Nuclei Cache Directory: /home/labtest/.cache/nuclei
+[[34mINF[0m] PDCP Directory: /home/labtest/.pdcp

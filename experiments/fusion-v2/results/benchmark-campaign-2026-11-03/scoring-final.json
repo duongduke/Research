@@ -1,0 +1,3120 @@
+{
+  "generated_at_utc": "2026-11-03T12:29:09Z",
+  "method": "fusion_v2",
+  "evaluator_only": true,
+  "note": "labels joined after the decision was stored; metrics computed by experiments/methods/metrics.py::evaluate (D-026, not re-implemented)",
+  "metric_source": {
+    "module": "experiments/methods/metrics.py",
+    "sha256": "507b07e8fd3c321bca9df35d9b7f1767085b62a26b1d72c669981b7966e69ae2",
+    "entrypoint": "evaluate(per_method_predictions, cases)"
+  },
+  "manifest": {
+    "path": "runs/campaign-manifest-2026-11-03.json",
+    "n_runs": 3
+  },
+  "cases": {
+    "path": "../methods/data/cases.json",
+    "sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f"
+  },
+  "cohort": {
+    "n_cases": 70,
+    "n_scored": 65,
+    "n_unique_cves": 32,
+    "n_labels": {
+      "Applicable": 32,
+      "Not Applicable": 37,
+      "Unresolved": 1
+    },
+    "excluded_unresolved": [
+      {
+        "case_id": "CVE-2019-6341__unresolved",
+        "cve_id": "CVE-2019-6341",
+        "ground_truth_label": "Unresolved",
+        "reason": "Unresolved GT \u2014 outside the metric denominator (D-024/D-068)"
+      }
+    ],
+    "excluded_from_denominator": [
+      {
+        "case_id": "CVE-2020-12640__config_on_vuln",
+        "cve_id": "CVE-2020-12640",
+        "ground_truth_label": "Applicable",
+        "reason": "excluded by D-068: historical GT used a simulated impact config (planted traversal plugin / planted file); not reproduced by the bounded recipe B v2 (pending equivalence)"
+      },
+      {
+        "case_id": "CVE-2020-12640__config_on_fixed",
+        "cve_id": "CVE-2020-12640",
+        "ground_truth_label": "Not Applicable",
+        "reason": "excluded by D-068: historical GT used a simulated impact config (planted traversal plugin / planted file); not reproduced by the bounded recipe B v2 (pending equivalence)"
+      },
+      {
+        "case_id": "CVE-2020-12641__config_on_vuln",
+        "cve_id": "CVE-2020-12641",
+        "ground_truth_label": "Applicable",
+        "reason": "excluded by D-068: historical GT used a simulated impact config (planted traversal plugin / planted file); not reproduced by the bounded recipe B v2 (pending equivalence)"
+      },
+      {
+        "case_id": "CVE-2020-12641__config_on_fixed",
+        "cve_id": "CVE-2020-12641",
+        "ground_truth_label": "Not Applicable",
+        "reason": "excluded by D-068: historical GT used a simulated impact config (planted traversal plugin / planted file); not reproduced by the bounded recipe B v2 (pending equivalence)"
+      },
+      {
+        "case_id": "CVE-2019-6341__unresolved",
+        "cve_id": "CVE-2019-6341",
+        "ground_truth_label": "Unresolved",
+        "reason": "Unresolved GT \u2014 outside the metric denominator (D-024/D-068)"
+      }
+    ],
+    "eligibility_manifest": {
+      "path": "config/benchmark-eligibility.json",
+      "sha256": "89f565dc6ce8d2cb050caacffcf9220f09bae4a901e1413a70ebf069c62c89d0",
+      "revision": "2026-11-03 (D-068)",
+      "n_scored": 65
+    }
+  },
+  "validation": {
+    "invalid_id": [],
+    "duplicate_case_replicate": [],
+    "missing_prediction": [],
+    "missing_case": [],
+    "ok": true,
+    "excluded_case_absent": [
+      {
+        "replicate": 1,
+        "case_id": "CVE-2020-12640__config_on_fixed"
+      },
+      {
+        "replicate": 1,
+        "case_id": "CVE-2020-12640__config_on_vuln"
+      },
+      {
+        "replicate": 1,
+        "case_id": "CVE-2020-12641__config_on_fixed"
+      },
+      {
+        "replicate": 1,
+        "case_id": "CVE-2020-12641__config_on_vuln"
+      },
+      {
+        "replicate": 2,
+        "case_id": "CVE-2020-12640__config_on_fixed"
+      },
+      {
+        "replicate": 2,
+        "case_id": "CVE-2020-12640__config_on_vuln"
+      },
+      {
+        "replicate": 2,
+        "case_id": "CVE-2020-12641__config_on_fixed"
+      },
+      {
+        "replicate": 2,
+        "case_id": "CVE-2020-12641__config_on_vuln"
+      },
+      {
+        "replicate": 3,
+        "case_id": "CVE-2020-12640__config_on_fixed"
+      },
+      {
+        "replicate": 3,
+        "case_id": "CVE-2020-12640__config_on_vuln"
+      },
+      {
+        "replicate": 3,
+        "case_id": "CVE-2020-12641__config_on_fixed"
+      },
+      {
+        "replicate": 3,
+        "case_id": "CVE-2020-12641__config_on_vuln"
+      }
+    ]
+  },
+  "final_mode": {
+    "enabled": true,
+    "ok": true,
+    "eligibility_manifest": {
+      "path": "config/benchmark-eligibility.json",
+      "sha256": "89f565dc6ce8d2cb050caacffcf9220f09bae4a901e1413a70ebf069c62c89d0",
+      "n_scored": 65
+    },
+    "expected_replicates": [
+      1,
+      2,
+      3
+    ],
+    "present_replicates": [
+      1,
+      2,
+      3
+    ],
+    "n_expected_scored_cases": 65,
+    "excluded_from_denominator": [
+      {
+        "case_id": "CVE-2019-6341__unresolved",
+        "reason": "Unresolved GT \u2014 outside the metric denominator (D-024/D-068)"
+      },
+      {
+        "case_id": "CVE-2020-12640__config_on_fixed",
+        "reason": "excluded by D-068: historical GT used a simulated impact config (planted traversal plugin / planted file); not reproduced by the bounded recipe B v2 (pending equivalence)"
+      },
+      {
+        "case_id": "CVE-2020-12640__config_on_vuln",
+        "reason": "excluded by D-068: historical GT used a simulated impact config (planted traversal plugin / planted file); not reproduced by the bounded recipe B v2 (pending equivalence)"
+      },
+      {
+        "case_id": "CVE-2020-12641__config_on_fixed",
+        "reason": "excluded by D-068: historical GT used a simulated impact config (planted traversal plugin / planted file); not reproduced by the bounded recipe B v2 (pending equivalence)"
+      },
+      {
+        "case_id": "CVE-2020-12641__config_on_vuln",
+        "reason": "excluded by D-068: historical GT used a simulated impact config (planted traversal plugin / planted file); not reproduced by the bounded recipe B v2 (pending equivalence)"
+      }
+    ],
+    "per_replicate": {
+      "r1": {
+        "present": true,
+        "run_dirs": [
+          "/mnt/d/ADMIN/Documents/do_an_tot_nghiep/experiments/fusion-v2/runs/bench-rep1"
+        ],
+        "n_expected": 65,
+        "n_present": 65,
+        "n_missing": 0,
+        "n_unscorable": 0,
+        "missing_case_ids": [],
+        "unscorable_case_ids": [],
+        "n_completed": 53,
+        "n_partial": 12,
+        "n_error": 1,
+        "n_prediction_overridden": 0
+      },
+      "r2": {
+        "present": true,
+        "run_dirs": [
+          "/mnt/d/ADMIN/Documents/do_an_tot_nghiep/experiments/fusion-v2/runs/bench-rep2"
+        ],
+        "n_expected": 65,
+        "n_present": 65,
+        "n_missing": 0,
+        "n_unscorable": 0,
+        "missing_case_ids": [],
+        "unscorable_case_ids": [],
+        "n_completed": 57,
+        "n_partial": 8,
+        "n_error": 1,
+        "n_prediction_overridden": 0
+      },
+      "r3": {
+        "present": true,
+        "run_dirs": [
+          "/mnt/d/ADMIN/Documents/do_an_tot_nghiep/experiments/fusion-v2/runs/bench-rep3"
+        ],
+        "n_expected": 65,
+        "n_present": 65,
+        "n_missing": 0,
+        "n_unscorable": 0,
+        "missing_case_ids": [],
+        "unscorable_case_ids": [],
+        "n_completed": 56,
+        "n_partial": 9,
+        "n_error": 1,
+        "n_prediction_overridden": 0
+      }
+    },
+    "errors": []
+  },
+  "per_replicate": {
+    "r1": {
+      "run_dirs": [
+        "/mnt/d/ADMIN/Documents/do_an_tot_nghiep/experiments/fusion-v2/runs/bench-rep1"
+      ],
+      "n_expected": 65,
+      "n_present": 65,
+      "n_missing": 0,
+      "n_expected_scored": 65,
+      "n_present_scored": 65,
+      "complete_scored": true,
+      "n_completed": 53,
+      "n_partial": 12,
+      "n_error": 1,
+      "n_scored": 65,
+      "n_prediction_overridden": 0,
+      "completeness": true,
+      "missing_case_ids": [],
+      "confusion": {
+        "TP": 3,
+        "FP": 0,
+        "TN": 12,
+        "FN_def": 0,
+        "U_A": 27,
+        "U_N": 23
+      },
+      "scores": {
+        "N": 65,
+        "n_determined": 15,
+        "n_abstained": 50,
+        "precision": 1.0,
+        "recall": 0.1,
+        "F1": 0.18181818181818182,
+        "coverage": 0.23076923076923078,
+        "unknown_rate": 0.7692307692307693
+      },
+      "excluded_unresolved": [],
+      "invalid_id": []
+    },
+    "r2": {
+      "run_dirs": [
+        "/mnt/d/ADMIN/Documents/do_an_tot_nghiep/experiments/fusion-v2/runs/bench-rep2"
+      ],
+      "n_expected": 65,
+      "n_present": 65,
+      "n_missing": 0,
+      "n_expected_scored": 65,
+      "n_present_scored": 65,
+      "complete_scored": true,
+      "n_completed": 57,
+      "n_partial": 8,
+      "n_error": 1,
+      "n_scored": 65,
+      "n_prediction_overridden": 0,
+      "completeness": true,
+      "missing_case_ids": [],
+      "confusion": {
+        "TP": 3,
+        "FP": 0,
+        "TN": 12,
+        "FN_def": 0,
+        "U_A": 27,
+        "U_N": 23
+      },
+      "scores": {
+        "N": 65,
+        "n_determined": 15,
+        "n_abstained": 50,
+        "precision": 1.0,
+        "recall": 0.1,
+        "F1": 0.18181818181818182,
+        "coverage": 0.23076923076923078,
+        "unknown_rate": 0.7692307692307693
+      },
+      "excluded_unresolved": [],
+      "invalid_id": []
+    },
+    "r3": {
+      "run_dirs": [
+        "/mnt/d/ADMIN/Documents/do_an_tot_nghiep/experiments/fusion-v2/runs/bench-rep3"
+      ],
+      "n_expected": 65,
+      "n_present": 65,
+      "n_missing": 0,
+      "n_expected_scored": 65,
+      "n_present_scored": 65,
+      "complete_scored": true,
+      "n_completed": 56,
+      "n_partial": 9,
+      "n_error": 1,
+      "n_scored": 65,
+      "n_prediction_overridden": 0,
+      "completeness": true,
+      "missing_case_ids": [],
+      "confusion": {
+        "TP": 3,
+        "FP": 0,
+        "TN": 12,
+        "FN_def": 0,
+        "U_A": 27,
+        "U_N": 23
+      },
+      "scores": {
+        "N": 65,
+        "n_determined": 15,
+        "n_abstained": 50,
+        "precision": 1.0,
+        "recall": 0.1,
+        "F1": 0.18181818181818182,
+        "coverage": 0.23076923076923078,
+        "unknown_rate": 0.7692307692307693
+      },
+      "excluded_unresolved": [],
+      "invalid_id": []
+    }
+  },
+  "attribution": {
+    "n_decisions": 198,
+    "n_cases": 66,
+    "by_run_status": {
+      "completed": 166,
+      "partial": 29,
+      "error": 3
+    },
+    "by_stop_reason": {
+      "enough-evidence": 45,
+      "no-allowed-action": 104,
+      "plan-rejected": 1,
+      "planner-stop-error": 20,
+      "relevant-actions-exhausted": 28
+    },
+    "by_status_and_stop_reason": [
+      {
+        "run_status": "completed",
+        "stop_reason": "no-allowed-action",
+        "n": 102,
+        "case_ids": [
+          "CVE-2015-3440__vuln",
+          "CVE-2015-3440__vuln",
+          "CVE-2015-3440__vuln",
+          "CVE-2018-7602__fixed",
+          "CVE-2018-7602__fixed",
+          "CVE-2018-7602__fixed",
+          "CVE-2018-7602__vuln",
+          "CVE-2018-7602__vuln",
+          "CVE-2018-7602__vuln",
+          "CVE-2019-10692__fixed",
+          "CVE-2019-10692__fixed",
+          "CVE-2019-10692__fixed",
+          "CVE-2019-10692__vuln",
+          "CVE-2019-10692__vuln",
+          "CVE-2019-10692__vuln",
+          "CVE-2019-6340__both_off_869",
+          "CVE-2019-6340__both_off_869",
+          "CVE-2019-6340__rest_off_jsonapi_on_869",
+          "CVE-2019-6340__rest_on_8610_fixed",
+          "CVE-2020-12625__1_4_3",
+          "CVE-2020-12625__1_4_3",
+          "CVE-2020-12625__1_4_3",
+          "CVE-2020-12625__1_4_4_fixed",
+          "CVE-2020-12625__1_4_4_fixed",
+          "CVE-2020-12625__1_4_4_fixed",
+          "CVE-2020-12640__config_off",
+          "CVE-2020-12640__config_off",
+          "CVE-2020-12640__config_off",
+          "CVE-2020-12641__config_off",
+          "CVE-2020-12641__config_off",
+          "CVE-2020-12641__config_off",
+          "CVE-2020-13671__config_off",
+          "CVE-2020-13671__config_off",
+          "CVE-2020-13671__config_off",
+          "CVE-2020-13671__config_on_fixed",
+          "CVE-2020-13671__config_on_fixed",
+          "CVE-2020-13671__config_on_fixed",
+          "CVE-2020-13671__config_on_vuln",
+          "CVE-2020-13671__config_on_vuln",
+          "CVE-2020-13671__config_on_vuln",
+          "CVE-2020-25213__fixed",
+          "CVE-2020-25213__fixed",
+          "CVE-2020-25213__vuln",
+          "CVE-2020-25213__vuln",
+          "CVE-2020-25213__vuln",
+          "CVE-2021-23017__backport_na_a",
+          "CVE-2021-23017__backport_na_a",
+          "CVE-2021-23017__backport_na_a",
+          "CVE-2021-41773__default_249",
+          "CVE-2021-41773__default_249",
+          "CVE-2021-41773__default_249",
+          "CVE-2021-41773__weakened_249",
+          "CVE-2021-41773__weakened_249",
+          "CVE-2021-41773__weakened_249",
+          "CVE-2021-42013__vuln",
+          "CVE-2021-42013__vuln",
+          "CVE-2021-42013__vuln",
+          "CVE-2021-44026__fixed",
+          "CVE-2021-44026__fixed",
+          "CVE-2021-44026__fixed",
+          "CVE-2021-44026__vuln",
+          "CVE-2021-44026__vuln",
+          "CVE-2021-44026__vuln",
+          "CVE-2022-21661__fixed",
+          "CVE-2022-21661__vuln",
+          "CVE-2022-21661__vuln",
+          "CVE-2023-2745__fixed",
+          "CVE-2023-2745__fixed",
+          "CVE-2023-2745__fixed",
+          "CVE-2023-2745__vuln",
+          "CVE-2023-2745__vuln",
+          "CVE-2023-2745__vuln",
+          "CVE-2023-28121__fixed",
+          "CVE-2023-28121__fixed",
+          "CVE-2023-28121__fixed",
+          "CVE-2023-28121__vuln",
+          "CVE-2023-28121__vuln",
+          "CVE-2023-32243__fixed",
+          "CVE-2023-32243__fixed",
+          "CVE-2023-32243__fixed",
+          "CVE-2023-32243__vuln",
+          "CVE-2023-32243__vuln",
+          "CVE-2023-32243__vuln",
+          "CVE-2023-5631__fixed",
+          "CVE-2023-5631__fixed",
+          "CVE-2023-5631__fixed",
+          "CVE-2023-5631__vuln",
+          "CVE-2023-5631__vuln",
+          "CVE-2023-5631__vuln",
+          "CVE-2023-5798__fixed",
+          "CVE-2024-28000__fixed",
+          "CVE-2024-28000__fixed",
+          "CVE-2024-28000__fixed",
+          "CVE-2024-28000__vuln",
+          "CVE-2024-28000__vuln",
+          "CVE-2024-28000__vuln",
+          "CVE-2024-37383__fixed",
+          "CVE-2024-37383__fixed",
+          "CVE-2024-37383__fixed",
+          "CVE-2024-37383__vuln",
+          "CVE-2024-37383__vuln",
+          "CVE-2024-37383__vuln"
+        ]
+      },
+      {
+        "run_status": "completed",
+        "stop_reason": "enough-evidence",
+        "n": 45,
+        "case_ids": [
+          "CVE-2015-3440__fixed",
+          "CVE-2015-3440__fixed",
+          "CVE-2015-3440__fixed",
+          "CVE-2017-1001000__fixed",
+          "CVE-2017-1001000__fixed",
+          "CVE-2017-1001000__fixed",
+          "CVE-2017-1001000__vuln",
+          "CVE-2017-1001000__vuln",
+          "CVE-2017-1001000__vuln",
+          "CVE-2019-8942__fixed",
+          "CVE-2019-8942__fixed",
+          "CVE-2019-8942__fixed",
+          "CVE-2021-24917__fixed",
+          "CVE-2021-24917__fixed",
+          "CVE-2021-24917__fixed",
+          "CVE-2021-29447__fixed",
+          "CVE-2021-29447__fixed",
+          "CVE-2021-29447__fixed",
+          "CVE-2021-41773__fixed_251",
+          "CVE-2021-41773__fixed_251",
+          "CVE-2021-41773__fixed_251",
+          "CVE-2021-42013__fixed",
+          "CVE-2021-42013__fixed",
+          "CVE-2021-42013__fixed",
+          "CVE-2023-23752__4_2_7_default",
+          "CVE-2023-23752__4_2_7_default",
+          "CVE-2023-23752__4_2_7_default",
+          "CVE-2023-23752__4_2_8_default_fixed",
+          "CVE-2023-23752__4_2_8_default_fixed",
+          "CVE-2023-23752__4_2_8_default_fixed",
+          "CVE-2023-3460__fixed",
+          "CVE-2023-3460__fixed",
+          "CVE-2023-3460__fixed",
+          "CVE-2023-6553__1_3_8_active_fixed",
+          "CVE-2023-6553__1_3_8_active_fixed",
+          "CVE-2023-6553__1_3_8_active_fixed",
+          "CVE-2024-10924__9_1_1_1_2fa_off",
+          "CVE-2024-10924__9_1_1_1_2fa_off",
+          "CVE-2024-10924__9_1_1_1_2fa_off",
+          "CVE-2024-10924__9_1_1_1_2fa_on",
+          "CVE-2024-10924__9_1_1_1_2fa_on",
+          "CVE-2024-10924__9_1_1_1_2fa_on",
+          "CVE-2024-10924__9_1_2_2fa_on_fixed",
+          "CVE-2024-10924__9_1_2_2fa_on_fixed",
+          "CVE-2024-10924__9_1_2_2fa_on_fixed"
+        ]
+      },
+      {
+        "run_status": "partial",
+        "stop_reason": "planner-stop-error",
+        "n": 20,
+        "case_ids": [
+          "CVE-2019-6340__both_off_869",
+          "CVE-2019-6340__rest_off_jsonapi_on_869",
+          "CVE-2019-6340__rest_off_jsonapi_on_869",
+          "CVE-2019-6340__rest_on_8610_fixed",
+          "CVE-2019-6340__rest_on_8610_fixed",
+          "CVE-2019-6340__rest_on_869",
+          "CVE-2019-6340__rest_on_869",
+          "CVE-2019-6340__rest_on_869",
+          "CVE-2019-8942__vuln",
+          "CVE-2019-8942__vuln",
+          "CVE-2019-8942__vuln",
+          "CVE-2020-25213__fixed",
+          "CVE-2021-29447__vuln",
+          "CVE-2021-29447__vuln",
+          "CVE-2023-28121__vuln",
+          "CVE-2023-5798__fixed",
+          "CVE-2023-5798__fixed",
+          "CVE-2023-5798__vuln",
+          "CVE-2023-5798__vuln",
+          "CVE-2023-5798__vuln"
+        ]
+      },
+      {
+        "run_status": "completed",
+        "stop_reason": "relevant-actions-exhausted",
+        "n": 19,
+        "case_ids": [
+          "CVE-2014-3704__fixed",
+          "CVE-2014-3704__fixed",
+          "CVE-2014-3704__fixed",
+          "CVE-2014-3704__vuln",
+          "CVE-2014-3704__vuln",
+          "CVE-2014-3704__vuln",
+          "CVE-2018-7600__fixed",
+          "CVE-2018-7600__fixed",
+          "CVE-2018-7600__fixed",
+          "CVE-2018-7600__vuln",
+          "CVE-2018-7600__vuln",
+          "CVE-2018-7600__vuln",
+          "CVE-2019-6341__unresolved",
+          "CVE-2019-6341__unresolved",
+          "CVE-2019-6341__unresolved",
+          "CVE-2021-29447__vuln",
+          "CVE-2023-3460__vuln",
+          "CVE-2023-3460__vuln",
+          "CVE-2023-3460__vuln"
+        ]
+      },
+      {
+        "run_status": "partial",
+        "stop_reason": "relevant-actions-exhausted",
+        "n": 9,
+        "case_ids": [
+          "CVE-2021-24917__vuln",
+          "CVE-2021-24917__vuln",
+          "CVE-2021-24917__vuln",
+          "CVE-2023-6553__1_3_7_active",
+          "CVE-2023-6553__1_3_7_active",
+          "CVE-2023-6553__1_3_7_active",
+          "CVE-2023-6553__1_3_7_inactive",
+          "CVE-2023-6553__1_3_7_inactive",
+          "CVE-2023-6553__1_3_7_inactive"
+        ]
+      },
+      {
+        "run_status": "error",
+        "stop_reason": "no-allowed-action",
+        "n": 2,
+        "case_ids": [
+          "CVE-2022-21661__fixed",
+          "CVE-2022-21661__fixed"
+        ]
+      },
+      {
+        "run_status": "error",
+        "stop_reason": "plan-rejected",
+        "n": 1,
+        "case_ids": [
+          "CVE-2022-21661__vuln"
+        ]
+      }
+    ],
+    "n_prediction_overrides": 0,
+    "prediction_overrides": [],
+    "prediction_transitions": {},
+    "by_replicate": {
+      "1": {
+        "n_decisions": 66,
+        "by_run_status": {
+          "completed": 53,
+          "partial": 12,
+          "error": 1
+        },
+        "by_stop_reason": {
+          "enough-evidence": 15,
+          "no-allowed-action": 33,
+          "planner-stop-error": 9,
+          "relevant-actions-exhausted": 9
+        }
+      },
+      "2": {
+        "n_decisions": 66,
+        "by_run_status": {
+          "completed": 57,
+          "partial": 8,
+          "error": 1
+        },
+        "by_stop_reason": {
+          "enough-evidence": 15,
+          "no-allowed-action": 36,
+          "planner-stop-error": 5,
+          "relevant-actions-exhausted": 10
+        }
+      },
+      "3": {
+        "n_decisions": 66,
+        "by_run_status": {
+          "completed": 56,
+          "partial": 9,
+          "error": 1
+        },
+        "by_stop_reason": {
+          "enough-evidence": 15,
+          "no-allowed-action": 35,
+          "plan-rejected": 1,
+          "planner-stop-error": 6,
+          "relevant-actions-exhausted": 9
+        }
+      }
+    }
+  },
+  "consistency": {
+    "n_cases": 66,
+    "replicates": [
+      1,
+      2,
+      3
+    ],
+    "n_replicates_expected": 3,
+    "agreement_counts": {
+      "3/3": 66
+    },
+    "counts_by_kind": {
+      "unanimous": 66
+    },
+    "unanimous_case_ids": [
+      "CVE-2014-3704__fixed",
+      "CVE-2014-3704__vuln",
+      "CVE-2015-3440__fixed",
+      "CVE-2015-3440__vuln",
+      "CVE-2017-1001000__fixed",
+      "CVE-2017-1001000__vuln",
+      "CVE-2018-7600__fixed",
+      "CVE-2018-7600__vuln",
+      "CVE-2018-7602__fixed",
+      "CVE-2018-7602__vuln",
+      "CVE-2019-10692__fixed",
+      "CVE-2019-10692__vuln",
+      "CVE-2019-6340__both_off_869",
+      "CVE-2019-6340__rest_off_jsonapi_on_869",
+      "CVE-2019-6340__rest_on_8610_fixed",
+      "CVE-2019-6340__rest_on_869",
+      "CVE-2019-6341__unresolved",
+      "CVE-2019-8942__fixed",
+      "CVE-2019-8942__vuln",
+      "CVE-2020-12625__1_4_3",
+      "CVE-2020-12625__1_4_4_fixed",
+      "CVE-2020-12640__config_off",
+      "CVE-2020-12641__config_off",
+      "CVE-2020-13671__config_off",
+      "CVE-2020-13671__config_on_fixed",
+      "CVE-2020-13671__config_on_vuln",
+      "CVE-2020-25213__fixed",
+      "CVE-2020-25213__vuln",
+      "CVE-2021-23017__backport_na_a",
+      "CVE-2021-24917__fixed",
+      "CVE-2021-24917__vuln",
+      "CVE-2021-29447__fixed",
+      "CVE-2021-29447__vuln",
+      "CVE-2021-41773__default_249",
+      "CVE-2021-41773__fixed_251",
+      "CVE-2021-41773__weakened_249",
+      "CVE-2021-42013__fixed",
+      "CVE-2021-42013__vuln",
+      "CVE-2021-44026__fixed",
+      "CVE-2021-44026__vuln",
+      "CVE-2022-21661__fixed",
+      "CVE-2022-21661__vuln",
+      "CVE-2023-23752__4_2_7_default",
+      "CVE-2023-23752__4_2_8_default_fixed",
+      "CVE-2023-2745__fixed",
+      "CVE-2023-2745__vuln",
+      "CVE-2023-28121__fixed",
+      "CVE-2023-28121__vuln",
+      "CVE-2023-32243__fixed",
+      "CVE-2023-32243__vuln",
+      "CVE-2023-3460__fixed",
+      "CVE-2023-3460__vuln",
+      "CVE-2023-5631__fixed",
+      "CVE-2023-5631__vuln",
+      "CVE-2023-5798__fixed",
+      "CVE-2023-5798__vuln",
+      "CVE-2023-6553__1_3_7_active",
+      "CVE-2023-6553__1_3_7_inactive",
+      "CVE-2023-6553__1_3_8_active_fixed",
+      "CVE-2024-10924__9_1_1_1_2fa_off",
+      "CVE-2024-10924__9_1_1_1_2fa_on",
+      "CVE-2024-10924__9_1_2_2fa_on_fixed",
+      "CVE-2024-28000__fixed",
+      "CVE-2024-28000__vuln",
+      "CVE-2024-37383__fixed",
+      "CVE-2024-37383__vuln"
+    ],
+    "majority_case_ids": [],
+    "all_different_case_ids": [],
+    "no_replicate_case_ids": [],
+    "incomplete_case_ids": [],
+    "cases": [
+      {
+        "case_id": "CVE-2014-3704__fixed",
+        "cve_id": "CVE-2014-3704",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2014-3704__vuln",
+        "cve_id": "CVE-2014-3704",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2015-3440__fixed",
+        "cve_id": "CVE-2015-3440",
+        "replicates": {
+          "r1": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Not Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2015-3440__vuln",
+        "cve_id": "CVE-2015-3440",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2017-1001000__fixed",
+        "cve_id": "CVE-2017-1001000",
+        "replicates": {
+          "r1": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Not Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2017-1001000__vuln",
+        "cve_id": "CVE-2017-1001000",
+        "replicates": {
+          "r1": {
+            "prediction": "Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Applicable",
+          "r2": "Applicable",
+          "r3": "Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Applicable",
+          "r2": "Applicable",
+          "r3": "Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2018-7600__fixed",
+        "cve_id": "CVE-2018-7600",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2018-7600__vuln",
+        "cve_id": "CVE-2018-7600",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2018-7602__fixed",
+        "cve_id": "CVE-2018-7602",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2018-7602__vuln",
+        "cve_id": "CVE-2018-7602",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2019-10692__fixed",
+        "cve_id": "CVE-2019-10692",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2019-10692__vuln",
+        "cve_id": "CVE-2019-10692",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2019-6340__both_off_869",
+        "cve_id": "CVE-2019-6340",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2019-6340__rest_off_jsonapi_on_869",
+        "cve_id": "CVE-2019-6340",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2019-6340__rest_on_8610_fixed",
+        "cve_id": "CVE-2019-6340",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2019-6340__rest_on_869",
+        "cve_id": "CVE-2019-6340",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2019-6341__unresolved",
+        "cve_id": "CVE-2019-6341",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2019-8942__fixed",
+        "cve_id": "CVE-2019-8942",
+        "replicates": {
+          "r1": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Not Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2019-8942__vuln",
+        "cve_id": "CVE-2019-8942",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2020-12625__1_4_3",
+        "cve_id": "CVE-2020-12625",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2020-12625__1_4_4_fixed",
+        "cve_id": "CVE-2020-12625",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2020-12640__config_off",
+        "cve_id": "CVE-2020-12640",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2020-12641__config_off",
+        "cve_id": "CVE-2020-12641",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2020-13671__config_off",
+        "cve_id": "CVE-2020-13671",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2020-13671__config_on_fixed",
+        "cve_id": "CVE-2020-13671",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2020-13671__config_on_vuln",
+        "cve_id": "CVE-2020-13671",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2020-25213__fixed",
+        "cve_id": "CVE-2020-25213",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2020-25213__vuln",
+        "cve_id": "CVE-2020-25213",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2021-23017__backport_na_a",
+        "cve_id": "CVE-2021-23017",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2021-24917__fixed",
+        "cve_id": "CVE-2021-24917",
+        "replicates": {
+          "r1": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Not Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2021-24917__vuln",
+        "cve_id": "CVE-2021-24917",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2021-29447__fixed",
+        "cve_id": "CVE-2021-29447",
+        "replicates": {
+          "r1": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Not Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2021-29447__vuln",
+        "cve_id": "CVE-2021-29447",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2021-41773__default_249",
+        "cve_id": "CVE-2021-41773",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2021-41773__fixed_251",
+        "cve_id": "CVE-2021-41773",
+        "replicates": {
+          "r1": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Not Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2021-41773__weakened_249",
+        "cve_id": "CVE-2021-41773",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2021-42013__fixed",
+        "cve_id": "CVE-2021-42013",
+        "replicates": {
+          "r1": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Not Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2021-42013__vuln",
+        "cve_id": "CVE-2021-42013",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2021-44026__fixed",
+        "cve_id": "CVE-2021-44026",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2021-44026__vuln",
+        "cve_id": "CVE-2021-44026",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2022-21661__fixed",
+        "cve_id": "CVE-2022-21661",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "error"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "error"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2022-21661__vuln",
+        "cve_id": "CVE-2022-21661",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "error"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-23752__4_2_7_default",
+        "cve_id": "CVE-2023-23752",
+        "replicates": {
+          "r1": {
+            "prediction": "Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Applicable",
+          "r2": "Applicable",
+          "r3": "Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Applicable",
+          "r2": "Applicable",
+          "r3": "Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-23752__4_2_8_default_fixed",
+        "cve_id": "CVE-2023-23752",
+        "replicates": {
+          "r1": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Not Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-2745__fixed",
+        "cve_id": "CVE-2023-2745",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-2745__vuln",
+        "cve_id": "CVE-2023-2745",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-28121__fixed",
+        "cve_id": "CVE-2023-28121",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-28121__vuln",
+        "cve_id": "CVE-2023-28121",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-32243__fixed",
+        "cve_id": "CVE-2023-32243",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-32243__vuln",
+        "cve_id": "CVE-2023-32243",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-3460__fixed",
+        "cve_id": "CVE-2023-3460",
+        "replicates": {
+          "r1": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Not Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-3460__vuln",
+        "cve_id": "CVE-2023-3460",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-5631__fixed",
+        "cve_id": "CVE-2023-5631",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-5631__vuln",
+        "cve_id": "CVE-2023-5631",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-5798__fixed",
+        "cve_id": "CVE-2023-5798",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-5798__vuln",
+        "cve_id": "CVE-2023-5798",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-6553__1_3_7_active",
+        "cve_id": "CVE-2023-6553",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-6553__1_3_7_inactive",
+        "cve_id": "CVE-2023-6553",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "partial"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2023-6553__1_3_8_active_fixed",
+        "cve_id": "CVE-2023-6553",
+        "replicates": {
+          "r1": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Not Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2024-10924__9_1_1_1_2fa_off",
+        "cve_id": "CVE-2024-10924",
+        "replicates": {
+          "r1": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Not Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2024-10924__9_1_1_1_2fa_on",
+        "cve_id": "CVE-2024-10924",
+        "replicates": {
+          "r1": {
+            "prediction": "Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Applicable",
+          "r2": "Applicable",
+          "r3": "Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Applicable",
+          "r2": "Applicable",
+          "r3": "Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2024-10924__9_1_2_2fa_on_fixed",
+        "cve_id": "CVE-2024-10924",
+        "replicates": {
+          "r1": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Not Applicable",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "scored_predictions": {
+          "r1": "Not Applicable",
+          "r2": "Not Applicable",
+          "r3": "Not Applicable"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Not Applicable"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2024-28000__fixed",
+        "cve_id": "CVE-2024-28000",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2024-28000__vuln",
+        "cve_id": "CVE-2024-28000",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2024-37383__fixed",
+        "cve_id": "CVE-2024-37383",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      },
+      {
+        "case_id": "CVE-2024-37383__vuln",
+        "cve_id": "CVE-2024-37383",
+        "replicates": {
+          "r1": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r2": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          },
+          "r3": {
+            "prediction": "Unknown",
+            "run_status": "completed"
+          }
+        },
+        "raw_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "scored_predictions": {
+          "r1": "Unknown",
+          "r2": "Unknown",
+          "r3": "Unknown"
+        },
+        "n_replicates": 3,
+        "missing_replicates": [],
+        "incomplete": false,
+        "distinct_predictions": [
+          "Unknown"
+        ],
+        "agreement": "3/3",
+        "agreement_kind": "unanimous"
+      }
+    ],
+    "voting": "none \u2014 replicates are reported separately; no vote and no replicate selection"
+  }
+}

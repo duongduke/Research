@@ -1,0 +1,16 @@
+== 869  2026-11-25T06:26:09Z
+core VERSION:   const VERSION = '8.6.9';
+module core.extension sha256: 8b31380532993756844f093a94031a11b0fc05e82101ae78643a1bb2a475a45f
+modules (db):
+
+rest.resource.entity.node:
+field_link configs:
+field.field.node.article.field_link
+field.storage.node.field_link
+nodes:
+1	article	Pilot article
+2	article	rq-benign
+node__field_link:
+2	0	http://example.com/benign
+node_revision count: 2
+marker file /tmp/rq-c1-poc-marker: ABSENT

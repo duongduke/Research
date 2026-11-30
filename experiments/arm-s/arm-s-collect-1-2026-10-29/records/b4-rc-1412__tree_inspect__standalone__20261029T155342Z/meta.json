@@ -1,0 +1,35 @@
+{
+ "case_id": null,
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "deployment-definition",
+ "executed_on": "labtest@192.168.153.141",
+ "fact_ids": [],
+ "instance": {
+  "container": "b4-rc-1412",
+  "container_id": null,
+  "docroot_served": null,
+  "image_digest": null,
+  "mounts": null,
+  "ports": null,
+  "realpath": null,
+  "status_at_read": null,
+  "tree_record": null
+ },
+ "limitations": [],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "standalone",
+ "record_id": "b4-rc-1412__tree_inspect__standalone__20261029T155342Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "value",
+ "status_reason": null,
+ "supports": "instance identity: container id, image, state, mounts, published ports",
+ "tool": {
+  "name": "inspect"
+ },
+ "utc_end": "2026-10-29T15:53:42Z",
+ "utc_start": "2026-10-29T15:53:42Z",
+ "value": {
+  "raw": "ede55e42a784a54ba6878be1594fe7d5fed41f6fe6a993c719b19e070bd5f69b|sha256:8fbf7251c54a4f1cd74e1158c6b5f17c1198f07e6fa36a1bb9f8addf9db4e37b|running|2026-10-29T14:19:26.851856946Z|[{\"Destination\":\"/tmp/roundcube-temp\",\"Driver\":\"local\",\"Mode\":\"\",\"Name\":\"a68c56167e198c13ab942388554e1681adf0c9d883af3597e1c6e21629fca2d1\",\"Propagation\":\"\",\"RW\":true,\"Source\":\"/var/lib/docker/volumes/a68c56167e198c13ab942388554e1681adf0c9d883af3597e1c6e21629fca2d1/_data\",\"Type\":\"volume\"},{\"Destination\":\"/var/roundcube/config\",\"Driver\":\"local\",\"Mode\":\"\",\"Name\":\"2df848023d3de1f3db58e6a6a20835d2f4a88867fffa9c56f397042d23de49db\",\"Propagation\":\"\",\"RW\":true,\"Source\":\"/var/lib/docker/volumes/2df848023d3de1f3db58e6a6a20835d2f4a88867fffa9c56f397042d23de49db/_data\",\"Type\":\"volume\"},{\"Destination\":\"/var/roundcube/db\",\"Driver\":\"local\",\"Mode\":\"\",\"Name\":\"1e146d89a1c420beff38ecb501a724b594f30ef572272ad68f05dc313a74115f\",\"Propagation\":\"\",\"RW\":true,\"Source\":\"/var/lib/docker/volumes/1e146d89a1c420beff38ecb501a724b594f30ef572272ad68f05dc313a74115f/_data\",\"Type\":\"volume\"},{\"Destination\":\"/var/www/html\",\"Driver\":\"local\",\"Mode\":\"\",\"Name\":\"575821411f51445e9d6cb43bde81bec36a17463d47157da8ea4103260b93c596\",\"Propagation\":\"\",\"RW\":true,\"Source\":\"/var/lib/docker/volumes/575821411f51445e9d6cb43bde81bec36a17463d47157da8ea4103260b93c596/_data\",\"Type\":\"volume\"}]|{\"80/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"8844\"}]}"
+ }
+}

@@ -1,0 +1,10 @@
+### Scanner-side tunnel (workspace/WSL host) — loopback only
+Fri Nov  6 07:02:22 PM UTC 2026
+LISTEN 0      128         127.0.0.1:18080      0.0.0.0:*    users:(("ssh",pid=28330,fd=5))    
+LISTEN 0      128             [::1]:18080         [::]:*    users:(("ssh",pid=28330,fd=4))    
+
+--- tunnel target: labtest 127.0.0.1:80 (ingress) ---
+--- backend ports 13330/18830/18831 are NOT reachable from the scanner ---
+port 13330: closed on scanner (expected)
+port 18830: closed on scanner (expected)
+port 18831: closed on scanner (expected)

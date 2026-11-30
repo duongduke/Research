@@ -1,0 +1,9 @@
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 127.0.0.1:19040
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 13_5_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Safari/605.1.15
+Content-Length: 184
+Content-Type: application/x-www-form-urlencoded
+Accept-Encoding: gzip
+
+action=ecsload&query={"tax_query":{"0":{"field":"term_taxonomy_id","terms":["1"]}}}&ecs_ajax_settings={"post_id":"1", "current_page":1, "widget_id":1, "theme_id":1, "max_num_pages":10}
+[CVE-2022-21661]

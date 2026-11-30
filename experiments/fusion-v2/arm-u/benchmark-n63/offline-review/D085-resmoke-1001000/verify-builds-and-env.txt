@@ -1,0 +1,47 @@
+# D-085 re-smoke environment / build verification (from walkzz, scanner side)
+# generated: 2026-11-11T23:55:33Z
+
+## fixture HTTP (via 127.0.0.1 tunnel -> labtest ingress :80)
+case-q7r generator: content="WordPress 4.7.1"
+case-vrs generator: content="WordPress 4.7.2"
+case-q7r http=200 bytes=51750
+case-vrs http=200 bytes=51772
+bogus host through tunnel http=421
+
+## nuclei binary pin
+c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251  /home/walkzz/nuclei-pinned/nuclei
+[INF] Nuclei Engine Version: v3.11.1
+
+## catalog pin
+394a2b9c8bd18cb264a4bdae18a1f7db6d5978212f2df79b1265601e116a5a73  /home/walkzz/armu/experiments/fusion-v2/config/nuclei-template-catalog.json
+
+## code hashes (workspace == walkzz for all 100 .py files except the new offline test)
+11e1f382257a5659cf3a2899272d6cc44aaf69208e9d5e633c2efbd51dfdb01b  /home/walkzz/armu/experiments/fusion-v2/cli.py
+677fa1dff4a04c5f3ffb8ac62c7c3777b5dd6107aa3089b63bfdb483bef99197  /home/walkzz/armu/experiments/fusion-v2/runtime/coordinator.py
+1c53a3e994332f941eb417f43c89aed0f6b2f0fffccc0356d4c95110f1f88827  /home/walkzz/armu/experiments/fusion-v2/runtime/template_research.py
+6f1eb5cf7c5a8650dcf36b4a6f958dbdb8268942cf70e23e128bec01784de8a3  /home/walkzz/armu/experiments/fusion-v2/runtime/template_draft.py
+403ec54aa5573e9b5f302157661895134a7f05e8196b779c28d13923fc15996c  /home/walkzz/armu/experiments/fusion-v2/runtime/nuclei_admission.py
+75ffc4880a2a3553eb0d8864ba09729cc8260f891afae94dbac31af347917040  /home/walkzz/armu/experiments/fusion-v2/runtime/nuclei_matchers.py
+590f1d96d1ceb22423120fca0a7f567d314b878f20e006d12e9e3e6c63fe7655  /home/walkzz/armu/experiments/fusion-v2/runtime/nuclei_runner.py
+
+## drafter env variable names present (values never printed)
+FUSION_V2_COORDINATOR_MODEL=set
+FUSION_V2_DEEPSEEK_COORDINATOR_API_KEY=set
+FUSION_V2_DEEPSEEK_DRAFTER_API_KEY=set
+FUSION_V2_DEEPSEEK_NUCLEI_API_KEY=set
+FUSION_V2_DEEPSEEK_RECON_API_KEY=set
+FUSION_V2_DEEPSEEK_SPECIALIST_API_KEY=set
+FUSION_V2_DEEPSEEK_VERIFIER_API_KEY=set
+FUSION_V2_DRAFTER_MODEL=set
+FUSION_V2_NUCLEI_MODEL=set
+FUSION_V2_RECON_MODEL=set
+FUSION_V2_SPECIALIST_MODEL=set
+FUSION_V2_VERIFIER_MODEL=set
+
+## fixture registry / captures
+37e285faaab3e6d15fddfbb39f607b6c0e3d8d3b17d2bcbb15080b20e9f84f44  /home/walkzz/armu/experiments/fusion-v2/config/template-drafts/fixture-registry.json
+6d2937d90961d86a6a8d713bec745625dcccdcd2ff33737d958f2f2e621031a3  /home/walkzz/armu/experiments/fusion-v2/config/template-drafts/fixtures/CVE-2017-1001000__vuln__observe_wp_generator-0.txt
+c0694ef5c2c6bb49cc8820b87f46777ef2b2e518d4562b0207808d33f7613954  /home/walkzz/armu/experiments/fusion-v2/config/template-drafts/fixtures/CVE-2017-1001000__fixed__observe_wp_generator-0.txt
+
+## tunnel
+LISTEN 0      128        127.0.0.1:18080      0.0.0.0:*    users:(("ssh",pid=12936,fd=4))

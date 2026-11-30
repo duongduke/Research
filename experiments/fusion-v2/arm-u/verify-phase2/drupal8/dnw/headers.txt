@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Date: Fri, 06 Nov 2026 19:53:36 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: Apache/2.4.25 (Debian)
+X-Powered-By: PHP/7.2.15
+Set-Cookie: SESS2a57a0082aa4c1d040177b010bbe8046=3HXSjWC03hbsWN5EEMmSs6RCJmgaKZI8_5_aLnxnd88; expires=Sun, 29-Nov-2026 23:26:56 GMT; Max-Age=2000000; path=/; domain=.case-dnw.lab.test; HttpOnly
+Cache-Control: must-revalidate, no-cache, private
+X-Drupal-Dynamic-Cache: MISS
+X-UA-Compatible: IE=edge
+Content-language: en
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Expires: Sun, 19 Nov 1978 05:00:00 GMT
+Vary: Accept-Encoding
+X-Generator: Drupal 8 (https://www.drupal.org)
+

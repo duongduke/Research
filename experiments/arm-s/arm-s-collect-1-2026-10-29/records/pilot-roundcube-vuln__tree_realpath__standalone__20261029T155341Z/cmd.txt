@@ -1,0 +1,2 @@
+target=pilot-roundcube-vuln
+argv=["docker", "exec", "pilot-roundcube-vuln", "sh", "-c", "readlink -f /var/www/html"]

@@ -1,0 +1,5 @@
+## post plugin list (armu-kwf)
++ wp plugin list --fields=name,status,version --format=csv | grep -E '^(elementor|essential-addons-for-elementor-lite),' | sort
+elementor,active,3.5.6
+essential-addons-for-elementor-lite,active,5.7.1
+rc=0

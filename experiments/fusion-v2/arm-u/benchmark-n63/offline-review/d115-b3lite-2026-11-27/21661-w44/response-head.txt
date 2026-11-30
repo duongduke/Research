@@ -1,0 +1,14 @@
+
+HTTP/1.1 500 Internal Server Error
+Connection: close
+Content-Length: 178
+Cache-Control: no-cache, must-revalidate, max-age=0
+Content-Type: text/html; charset=UTF-8
+Date: Fri, 27 Nov 2026 16:11:48 GMT
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Referrer-Policy: strict-origin-when-cross-origin
+Server: Apache/2.4.51 (Debian)
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Powered-By: PHP/7.4.27
+X-Robots-Tag: noindex

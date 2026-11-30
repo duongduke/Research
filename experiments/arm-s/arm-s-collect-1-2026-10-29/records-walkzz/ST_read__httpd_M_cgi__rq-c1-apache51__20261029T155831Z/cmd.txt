@@ -1,0 +1,2 @@
+target=rq-c1-apache51
+argv=httpd -M | grep -i cgi || echo NO_CGI_MODULE

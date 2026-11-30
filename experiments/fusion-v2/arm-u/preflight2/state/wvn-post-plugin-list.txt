@@ -1,0 +1,4 @@
+## post plugin list (armu-wvn)
++ wp plugin list --fields=name,status,version --format=csv | grep -E '^(litespeed-cache),' | sort
+litespeed-cache,active,6.4
+rc=0

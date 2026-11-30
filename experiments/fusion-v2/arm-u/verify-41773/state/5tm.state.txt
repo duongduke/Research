@@ -1,0 +1,22 @@
+captured_at=2026-11-06T23:21:46Z
+token=5tm
+hostname=case-5tm.lab.test:18080
+source_container=rq-c1-apache49-lab
+source_image_id=sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc
+clone_image_id=sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc
+clone_state=running running=true
+ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"19034"}]}
+mounts=[{"Type":"bind","Source":"/home/labtest/armu-phase2/cases/5tm/html","Destination":"/usr/local/apache2/htdocs","Mode":"","RW":true,"Propagation":"rprivate"},{"Type":"bind","Source":"/home/labtest/armu-phase2/cases/5tm/lab-marker.txt","Destination":"/usr/local/apache2/lab-marker.txt","Mode":"ro","RW":false,"Propagation":"rprivate"},{"Type":"bind","Source":"/home/labtest/armu-phase2/cases/5tm/httpd.conf","Destination":"/usr/local/apache2/conf/httpd.conf","Mode":"ro","RW":false,"Propagation":"rprivate"}]
+httpd_v=Server version: Apache/2.4.49 (Unix)
+conf_sha256=ea0c63561d71312979f47f0ec84eb552cb7216149762c5b090eb7262bccee14d
+docroot_listing=index.html 
+docroot_index_sha256=f2dcc96deec8bca2facba9ad0db55c89f3c4937cd6d2d28e5c4869216ffa81cf
+directory_root_rule=    Require all granted
+alias_lab_count=1
+cgi_module_count=0
+cgi_verdict=NO_CGI_MODULE
+marker=present
+marker_sha256=7f842c7761bf40994cfa22c2f830455a299939983696d2ae3eaacb1dfcd0ef04
+marker_stat=-rw-r--r-- root:root 17 2026-09-30 00:13:55.775464000 +0000
+marker_body=RQ-C1-LAB-MARKER
+marker_in_docroot=no

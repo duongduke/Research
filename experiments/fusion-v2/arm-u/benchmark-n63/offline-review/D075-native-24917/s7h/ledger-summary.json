@@ -1,0 +1,90 @@
+{
+ "assertions": {
+  "asm-ad274cffa675913e27323a63": {
+   "CVE-2021-24917|{\"access_mod": {
+    "B": {
+     "acceptance": "pending",
+     "assertion_id": "B",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2021-24917",
+     "evidence": [],
+     "reason": "initial state (no evidence yet)",
+     "record_id": "rec-000001",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-ad274cffa675913e27323a63\",\"component\":\"WP plugin WPS Hide Login\",\"cve_id\":\"CVE-2021-24917\",\"target_id\":\"tgt-530f939c5669a74848b5ef50\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-530f939c5669a74848b5ef50\"}}",
+     "supersedes": null,
+     "value": "Unknown"
+    },
+    "p_secret_login_configured": {
+     "acceptance": "accepted",
+     "assertion_id": "p_secret_login_configured",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2021-24917",
+     "evidence": [
+      {
+       "artifact_sha256": [
+        "d61f490d905d343644a280f56a2b06fab1e7bda243c5a0135041ae12f5da8bef"
+       ],
+       "check_id": "nuclei_24917",
+       "claim_id": "claim-924fc0ff64f19e3a7629",
+       "claim_record": "rec-000017",
+       "excerpt_sha256": "5243ccb3b2b1718ad412405e0c9872f4d8b7814dac086a7e03fc636f4a3c2899",
+       "observation_id": "obs-153220697a0b007dcfd5",
+       "value": "True"
+      }
+     ],
+     "reason": "Observation obs-153220697a0b007dcfd5 shows HTTP/1.1 302 with Location containing redirect_to=%2Fwp-admin%2Fsomething&reauth=1 and no wp-login.php, matching the contract true_when pattern; the ambiguity pattern does not apply because status is 302 and Location lacks wp-login.php. Template branch: nuclei check nuclei_24917. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "record_id": "rec-000018",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-ad274cffa675913e27323a63\",\"component\":\"WP plugin WPS Hide Login\",\"cve_id\":\"CVE-2021-24917\",\"target_id\":\"tgt-530f939c5669a74848b5ef50\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-530f939c5669a74848b5ef50\"}}",
+     "supersedes": "rec-000003",
+     "value": "True"
+    },
+    "p_version_observed": {
+     "acceptance": "accepted",
+     "assertion_id": "p_version_observed",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2021-24917",
+     "evidence": [
+      {
+       "artifact_sha256": [
+        "73b3a36159cd706c2670bebf0c8c47916d8f9bedbd78d618333a0f29598c2cc3"
+       ],
+       "check_id": "observe_plugin_readme_version",
+       "claim_id": "claim-5a00bf9669ca696c112d",
+       "claim_record": "rec-000010",
+       "excerpt_sha256": "da9603a0a844b2323778d320276d99ca2f705bcfe156c198fe98a726b21f4fec",
+       "observation_id": "obs-15848fdb6076f28a24fc",
+       "value": "True"
+      }
+     ],
+     "reason": "Contract true_when satisfied: the readme body contains the line \"Stable tag: 1.9\", a parseable version token, so the observed plugin version is 1.9. The excerpt (truncated later in the body) already contains the deciding line, so truncation does not affect this claim. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "record_id": "rec-000011",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-ad274cffa675913e27323a63\",\"component\":\"WP plugin WPS Hide Login\",\"cve_id\":\"CVE-2021-24917\",\"target_id\":\"tgt-530f939c5669a74848b5ef50\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-530f939c5669a74848b5ef50\"}}",
+     "supersedes": "rec-000002",
+     "value": "True"
+    }
+   }
+  }
+ },
+ "fingerprints": [
+  {
+   "accepted_claims_at_run": 0,
+   "assessment_id": "asm-ad274cffa675913e27323a63",
+   "fingerprint": "ae53583e6f54b162fa75a4fc80d19e07f2b058c34b1e4d23e20fcf52a756b55c",
+   "first_seq": 7,
+   "task_id": "task-1308ece8d5f559076c06"
+  },
+  {
+   "accepted_claims_at_run": 1,
+   "assessment_id": "asm-ad274cffa675913e27323a63",
+   "fingerprint": "f3c282772313a2841c3c98ee528fd53e629390d78c29ce31f7ecdb6ff84f2264",
+   "first_seq": 12,
+   "task_id": "task-7db6ce72b4d57a005fa2"
+  }
+ ],
+ "n_records": 21,
+ "run_id": "d075-s7h-2026-11-10",
+ "version": "fusion-v2/ledger-2"
+}

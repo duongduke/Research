@@ -1,0 +1,14 @@
+HTTP/1.1 302 Found
+Date: Mon, 23 Nov 2026 15:06:48 GMT
+Server: Apache/2.4.10 (Debian)
+X-Powered-By: PHP/5.6.30
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0
+Pragma: no-cache
+Set-Cookie: comment_author_bfb3a4d4eb838c7b3ca61a46d1ed7af7=D107Probe; expires=Fri, 05-Nov-2027 20:26:48 GMT; Max-Age=30000000; path=/
+Set-Cookie: comment_author_email_bfb3a4d4eb838c7b3ca61a46d1ed7af7=d107%40example.invalid; expires=Fri, 05-Nov-2027 20:26:48 GMT; Max-Age=30000000; path=/
+Set-Cookie: comment_author_url_bfb3a4d4eb838c7b3ca61a46d1ed7af7=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; Max-Age=0; path=/
+Location: http://127.0.0.1:19110/?p=1#comment-3
+Content-Length: 0
+Content-Type: text/html; charset=UTF-8
+

@@ -1,0 +1,13 @@
+# loopback listener check with the dev clones running (2026-11-22T17:58:49Z)
+## ss -tlnp for the three dev ports
+LISTEN 0      4096       127.0.0.1:19112      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19110      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19111      0.0.0.0:*          
+
+## published host bindings (docker)
+d105-snappymail-dev	9000/tcp, 127.0.0.1:19112->8888/tcp
+d105-rc143-dev	127.0.0.1:19111->80/tcp
+d105-wp420-dev	127.0.0.1:19110->80/tcp
+
+## non-loopback published ports among docker containers (expect none)
+none

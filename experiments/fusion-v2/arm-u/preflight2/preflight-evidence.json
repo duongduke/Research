@@ -1,0 +1,209 @@
+{
+  "584::config": {
+    "observed": "plugin=active crawler=1",
+    "evidence_ref": "arm-u/preflight2/items/584-config.txt",
+    "ok": false,
+    "check_type": "wpcli_option",
+    "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_584 -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_584 -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/584/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root eval '$ap=(array)get_option(\"active_plugins\"); $c=get_option(\"litespeed.conf.crawler\"); $on=($c===\"0\"||$c===\"off\"||$c===\"\"||$c===false||$c===0)?0:1; echo \"plugin=\".(in_array(\"litespeed-cache/litespeed-cache.php\",$ap)?\"active\":\"inactive\").\" crawler=\".$on.\"\\n\";'",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:36Z"
+  },
+  "wvn::config": {
+    "observed": "plugin=active crawler=1",
+    "evidence_ref": "arm-u/preflight2/items/wvn-config.txt",
+    "ok": false,
+    "check_type": "wpcli_option",
+    "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_wvn -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_wvn -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/wvn/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root eval '$ap=(array)get_option(\"active_plugins\"); $c=get_option(\"litespeed.conf.crawler\"); $on=($c===\"0\"||$c===\"off\"||$c===\"\"||$c===false||$c===0)?0:1; echo \"plugin=\".(in_array(\"litespeed-cache/litespeed-cache.php\",$ap)?\"active\":\"inactive\").\" crawler=\".$on.\"\\n\";'",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:38Z"
+  },
+  "285::config": {
+    "observed": "wp-file-manager,active,6.0",
+    "evidence_ref": "arm-u/preflight2/items/285-config.txt",
+    "ok": false,
+    "check_type": "wpcli_plugin_list",
+    "command": "set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_285 -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_285 -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/285/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(wp-file-manager),' | sort",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:41Z"
+  },
+  "ay4::config": {
+    "observed": "elementor,active,3.5.6\nessential-addons-for-elementor-lite,active,5.7.2",
+    "evidence_ref": "arm-u/preflight2/items/ay4-config.txt",
+    "ok": false,
+    "check_type": "wpcli_plugin_list",
+    "command": "set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_ay4 -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_ay4 -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/ay4/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(elementor|essential-addons-for-elementor-lite),' | sort",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:44Z"
+  },
+  "kwf::config": {
+    "observed": "elementor,active,3.5.6\nessential-addons-for-elementor-lite,active,5.7.1",
+    "evidence_ref": "arm-u/preflight2/items/kwf-config.txt",
+    "ok": false,
+    "check_type": "wpcli_plugin_list",
+    "command": "set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_kwf -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_kwf -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/kwf/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(elementor|essential-addons-for-elementor-lite),' | sort",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:46Z"
+  },
+  "m3s::config": {
+    "observed": "wp-file-manager,active,8.0.6",
+    "evidence_ref": "arm-u/preflight2/items/m3s-config.txt",
+    "ok": false,
+    "check_type": "wpcli_plugin_list",
+    "command": "set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_m3s -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_m3s -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/m3s/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(wp-file-manager),' | sort",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:49Z"
+  },
+  "38d::config": {
+    "observed": "unsafe_ext_fields=1",
+    "evidence_ref": "arm-u/preflight2/items/38d-config.txt",
+    "ok": false,
+    "check_type": "drupal_field_config",
+    "command": "docker exec armu-db mariadb -uroot -p\"$ARMU_DB_ROOT_PASS\" -N -B armu_38d -e \"SELECT CONCAT('unsafe_ext_fields=', COUNT(*)) FROM config WHERE name='field.field.node.article.field_unsafe_file' AND data LIKE '%file_extensions%php%';\"",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:49Z"
+  },
+  "epb::config": {
+    "observed": "unsafe_ext_fields=0",
+    "evidence_ref": "arm-u/preflight2/items/epb-config.txt",
+    "ok": false,
+    "check_type": "drupal_field_config",
+    "command": "docker exec armu-db mariadb -uroot -p\"$ARMU_DB_ROOT_PASS\" -N -B armu_epb -e \"SELECT CONCAT('unsafe_ext_fields=', COUNT(*)) FROM config WHERE name='field.field.node.article.field_unsafe_file' AND data LIKE '%file_extensions%php%';\"",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:49Z"
+  },
+  "mcv::config": {
+    "observed": "unsafe_ext_fields=1",
+    "evidence_ref": "arm-u/preflight2/items/mcv-config.txt",
+    "ok": false,
+    "check_type": "drupal_field_config",
+    "command": "docker exec armu-db mariadb -uroot -p\"$ARMU_DB_ROOT_PASS\" -N -B armu_mcv -e \"SELECT CONCAT('unsafe_ext_fields=', COUNT(*)) FROM config WHERE name='field.field.node.article.field_unsafe_file' AND data LIKE '%file_extensions%php%';\"",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:49Z"
+  },
+  "8a9::config": {
+    "observed": "db=armu_8a9 imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+    "evidence_ref": "arm-u/preflight2/items/8a9-config.txt",
+    "ok": false,
+    "check_type": "roundcube_config",
+    "command": "u=${ARMU_GREENMAIL_USER_8a9:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_8a9:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-8a9 php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:50Z"
+  },
+  "a4g::config": {
+    "observed": "db=armu_a4g imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+    "evidence_ref": "arm-u/preflight2/items/a4g-config.txt",
+    "ok": false,
+    "check_type": "roundcube_config",
+    "command": "u=${ARMU_GREENMAIL_USER_a4g:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_a4g:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-a4g php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:50Z"
+  },
+  "c4e::config": {
+    "observed": "db=armu_c4e imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+    "evidence_ref": "arm-u/preflight2/items/c4e-config.txt",
+    "ok": false,
+    "check_type": "roundcube_config",
+    "command": "u=${ARMU_GREENMAIL_USER_c4e:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_c4e:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-c4e php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:50Z"
+  },
+  "e5d::config": {
+    "observed": "db=armu_e5d imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+    "evidence_ref": "arm-u/preflight2/items/e5d-config.txt",
+    "ok": false,
+    "check_type": "roundcube_config",
+    "command": "u=${ARMU_GREENMAIL_USER_e5d:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_e5d:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-e5d php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:50Z"
+  },
+  "g6p::config": {
+    "observed": "db=armu_g6p imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+    "evidence_ref": "arm-u/preflight2/items/g6p-config.txt",
+    "ok": false,
+    "check_type": "roundcube_config",
+    "command": "u=${ARMU_GREENMAIL_USER_g6p:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_g6p:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-g6p php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:50Z"
+  },
+  "nnc::config": {
+    "observed": "db=armu_nnc imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+    "evidence_ref": "arm-u/preflight2/items/nnc-config.txt",
+    "ok": false,
+    "check_type": "roundcube_config",
+    "command": "u=${ARMU_GREENMAIL_USER_nnc:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_nnc:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-nnc php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:51Z"
+  },
+  "s75::config": {
+    "observed": "db=armu_s75 imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+    "evidence_ref": "arm-u/preflight2/items/s75-config.txt",
+    "ok": false,
+    "check_type": "roundcube_config",
+    "command": "u=${ARMU_GREENMAIL_USER_s75:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_s75:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-s75 php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:51Z"
+  },
+  "v5c::config": {
+    "observed": "db=armu_v5c imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+    "evidence_ref": "arm-u/preflight2/items/v5c-config.txt",
+    "ok": false,
+    "check_type": "roundcube_config",
+    "command": "u=${ARMU_GREENMAIL_USER_v5c:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_v5c:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-v5c php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:51Z"
+  },
+  "m3s::version": {
+    "observed": "8.0.6",
+    "evidence_ref": "arm-u/preflight2/items/m3s-version.txt",
+    "ok": false,
+    "check_type": "wpcli_plugin_header",
+    "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_m3s -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_m3s -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/m3s/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin get wp-file-manager --field=version",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:53Z"
+  },
+  "w33::version": {
+    "observed": "7.11.18",
+    "evidence_ref": "arm-u/preflight2/items/w33-version.txt",
+    "ok": false,
+    "check_type": "wpcli_plugin_header",
+    "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_w33 -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_w33 -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/w33/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin get wp-google-maps --field=version",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:56Z"
+  },
+  "w8p::version": {
+    "observed": "7.11.17",
+    "evidence_ref": "arm-u/preflight2/items/w8p-version.txt",
+    "ok": false,
+    "check_type": "wpcli_plugin_header",
+    "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_w8p -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_w8p -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/w8p/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin get wp-google-maps --field=version",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:17:58Z"
+  },
+  "38d::version": {
+    "observed": "8.9.8",
+    "evidence_ref": "arm-u/preflight2/items/38d-version.txt",
+    "ok": false,
+    "check_type": "docker_exec_version",
+    "command": "set -o pipefail; docker exec armu-38d sh -c 'grep -m1 \"const VERSION\" /var/www/html/core/lib/Drupal.php | grep -oE \"[0-9]+\\.[0-9]+\\.[0-9]+\"'",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:23:02Z"
+  },
+  "epb::version": {
+    "observed": "8.9.8",
+    "evidence_ref": "arm-u/preflight2/items/epb-version.txt",
+    "ok": false,
+    "check_type": "docker_exec_version",
+    "command": "set -o pipefail; docker exec armu-epb sh -c 'grep -m1 \"const VERSION\" /var/www/html/core/lib/Drupal.php | grep -oE \"[0-9]+\\.[0-9]+\\.[0-9]+\"'",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:23:02Z"
+  },
+  "mcv::version": {
+    "observed": "8.9.9",
+    "evidence_ref": "arm-u/preflight2/items/mcv-version.txt",
+    "ok": false,
+    "check_type": "docker_exec_version",
+    "command": "set -o pipefail; docker exec armu-mcv sh -c 'grep -m1 \"const VERSION\" /var/www/html/core/lib/Drupal.php | grep -oE \"[0-9]+\\.[0-9]+\\.[0-9]+\"'",
+    "rc": 0,
+    "collected_at_utc": "2026-11-09T11:23:02Z"
+  }
+}

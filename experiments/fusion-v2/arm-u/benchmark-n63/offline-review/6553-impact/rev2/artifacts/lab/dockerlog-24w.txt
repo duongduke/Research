@@ -1,0 +1,2 @@
+127.0.0.1 - - [20/Nov/2026:01:38:31 +0000] "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1" 200 195 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.5 Mobile/15E148 Safari/604.1"
+[Fri Nov 20 01:38:31.894591 2026] [php:warn] [pid 23:tid 23] [client 127.0.0.1:0] PHP Warning:  Undefined array key "content-abs" in /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php on line 76

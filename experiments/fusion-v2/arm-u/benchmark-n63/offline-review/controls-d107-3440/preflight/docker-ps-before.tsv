@@ -1,0 +1,9 @@
+### docker ps — capture preflight (from captures/01-preflight.txt, 2026-11-23T15:06:45Z)
+
+d105-wp420-dev | 9e397d900023 | 127.0.0.1:19110->80/tcp | Up 25 minutes
+b3-db           | 7db29378d4fd | 127.0.0.1:13309->3306/tcp (healthy)   [db server of the clone]
+
+### published-port containment check recorded in the same preflight
+
+command : docker ps --format '{{.Names}} {{.Ports}}' | grep -E '0\.0\.0\.0|\[::\]'
+result  : none

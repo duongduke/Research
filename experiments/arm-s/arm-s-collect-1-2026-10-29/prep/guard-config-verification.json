@@ -1,0 +1,18 @@
+{
+ "drupal_vuln": {
+  "rows_before": 181,
+  "rows_after": 181,
+  "changed_rows": [],
+  "canonical_sha256_before": "edbd23c703313518d95343f12b9928ce5ed16fe1f7db75860ab5a0a51c562260",
+  "canonical_sha256_after": "edbd23c703313518d95343f12b9928ce5ed16fe1f7db75860ab5a0a51c562260",
+  "identical": true
+ },
+ "drupal_fixed": {
+  "rows_before": 181,
+  "rows_after": 181,
+  "changed_rows": [],
+  "canonical_sha256_before": "b09226ac25a68e7e47ebcdb7248a51a2b0ba30ca62a61efda8d0d73969012a83",
+  "canonical_sha256_after": "b09226ac25a68e7e47ebcdb7248a51a2b0ba30ca62a61efda8d0d73969012a83",
+  "identical": true
+ }
+}

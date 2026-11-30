@@ -1,0 +1,48 @@
+{
+ "cases": {
+  "CVE-2021-24917__fixed": {
+   "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/pilot-24917-results-2026-11-06/nuclei-native/CVE-2021-24917__fixed/nuclei.jsonl",
+   "coverage_status": "template_found",
+   "cve_id": "CVE-2021-24917",
+   "matched": false,
+   "matched_at": null,
+   "note": "native nuclei v3.11.1 against http://127.0.0.1:18030 through the pilot ingress; 0 result line(s)",
+   "runnable": true,
+   "scan_status": "scanned_pilot_ingress_rc0",
+   "state_valid": true,
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2021-24917.yaml",
+   "template_ids": [
+    "CVE-2021-24917"
+   ],
+   "template_type": "payload"
+  },
+  "CVE-2021-24917__vuln": {
+   "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/pilot-24917-results-2026-11-06/nuclei-native/CVE-2021-24917__vuln/nuclei.jsonl",
+   "coverage_status": "template_found",
+   "cve_id": "CVE-2021-24917",
+   "matched": true,
+   "matched_at": "http://127.0.0.1:18029/wp-admin/options.php",
+   "note": "native nuclei v3.11.1 against http://127.0.0.1:18029 through the pilot ingress; 1 result line(s)",
+   "runnable": true,
+   "scan_status": "scanned_pilot_ingress_rc0",
+   "state_valid": true,
+   "template_artifact": "experiments/methods/nuclei/templates/CVE-2021-24917.yaml",
+   "template_ids": [
+    "CVE-2021-24917"
+   ],
+   "template_type": "payload"
+  }
+ },
+ "purpose": "native nuclei scan through the pilot ingress (one template per scan)",
+ "scanner": {
+  "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+  "name": "ProjectDiscovery nuclei",
+  "scanner_host": "walkzz@192.168.153.136",
+  "template_id": "CVE-2021-24917",
+  "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+  "templates_commit": "ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5",
+  "transport": "ssh tunnel -> labtest loopback ingress",
+  "version": "v3.11.1"
+ },
+ "schema": "pilot-armu-ingress-nuclei-scan/1"
+}

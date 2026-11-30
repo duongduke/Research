@@ -1,0 +1,21 @@
+# Percent-encoding case is preserved end-to-end (controlled check, 2026-11-06T23:28:27Z)
+
+The workspace curl is 8.21.0, which upper-cases percent escapes when it serialises the URL;
+labtest's curl 8.5.0 keeps the case as written. Both were checked:
+
+workspace:  curl --path-as-is 'http://case-5tm.lab.test:18080/cgi-bin/.%2e/lab-marker.txt'
+            -> request line sent:  GET /cgi-bin/.%2E/lab-marker.txt HTTP/1.1   (curl upper-cases)
+            -> nginx log:          GET /cgi-bin/.%2E/lab-marker.txt ... 200 17
+            -> apache log:         GET /cgi-bin/.%2E/lab-marker.txt ... 200 17
+
+labtest:    curl --path-as-is 'http://127.0.0.1:19034/cgi-bin/.%2e/lab-marker.txt'
+            -> apache log:         GET /cgi-bin/.%2e/lab-marker.txt ... 200 17
+
+labtest:    curl --path-as-is -H 'Host: case-5tm.lab.test:18080' 'http://127.0.0.1:80/cgi-bin/.%2e/lab-marker.txt'
+            -> nginx log:          GET /cgi-bin/.%2e/lab-marker.txt ... 200 17
+            -> apache log:         GET /cgi-bin/.%2e/lab-marker.txt ... 200 17
+
+=> nginx forwards the escape byte-identically (no decode-to-'.', no case change, no collapse).
+   The %2E vs %2e difference in the logs is the client's curl, not the proxy.
+
+Bodies: both 17 bytes, 'RQ-C1-LAB-MARKER\n' (sha256 7f842c77...), ETag "11-65ca82cc72be8".

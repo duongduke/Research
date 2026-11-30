@@ -1,0 +1,2 @@
+target=HOST
+argv=for c in rq-c1-apache49-lab rq-c1-apache49 rq-c1-apache51; do echo "$c:$(docker inspect -f '{{.State.Status}}' $c)"; done

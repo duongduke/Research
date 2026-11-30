@@ -1,0 +1,2 @@
+target=HOST
+argv=["sh", "-c", "docker ps -a --format '{{.Names}}|{{.Status}}' | sort"]

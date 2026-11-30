@@ -1,0 +1,4 @@
+target=HOST
+argv=["sh", "-c", "rm -f /tmp/opencode/topup-wpcli/env-*.env; echo -n 'env files left: '; ls /tmp/opencode/topup-wpcli/env-*.env 2>/dev/null | wc -l; echo -n 'phar files left: '; ls -1 /tmp/opencode/topup-wpcli/*.phar | wc -l; sha256sum /tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar"]
+note=delete the run-owned helper env files (they contained the target DB password); records and recovery dumps stay on the VM at /home/labtest/rq-topup-wpcli and in the workspace
+state_effect=removed /tmp/opencode/topup-wpcli/env-*.env

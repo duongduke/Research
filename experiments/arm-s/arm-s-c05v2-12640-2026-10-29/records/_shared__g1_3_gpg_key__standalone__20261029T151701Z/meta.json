@@ -1,0 +1,34 @@
+{
+  "record_id": "_shared__g1_3_gpg_key__standalone__20261029T151701Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T15:17:01Z",
+  "utc_end": "2026-10-29T15:17:22Z",
+  "tool": {},
+  "component": {},
+  "state_note": "creates RUN_ROOT/gnupg keyring and imports the Roundcube Developers key fetched by pinned fingerprint",
+  "status": "unavailable",
+  "status_reason": "network/DNS failure: curl rc=6 'Could not resolve host: keyserver.ubuntu.com'; no key was imported. This is a collection error, recorded as-is, not a negative about the signature",
+  "state_effect": "changed",
+  "supports": "signature-verification key identity equals the reviewed fingerprint F3E4C04BB3DB5D4215C45F7F5AB2BAA141C4F7D5 (keyring is per-run, temporary)",
+  "limitations": [
+    "the uid 'Roundcube Developers <devs@roundcube.net>' is NOT certified out-of-band; this establishes key fingerprint match and signature validity, not signer identity beyond that"
+  ],
+  "raw": {
+    "stdout_bytes": 130,
+    "stderr_bytes": 531,
+    "rc": 1,
+    "artifacts": []
+  },
+  "run_id": "arm-s-c05v2-12640-2026-10-29",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "spec_d055_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540"
+}

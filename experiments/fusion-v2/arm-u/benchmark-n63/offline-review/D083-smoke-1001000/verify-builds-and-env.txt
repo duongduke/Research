@@ -1,0 +1,33 @@
+# D-083 build/ingress verification (from walkzz, scanner side, 2026-11-11T17:21:18Z)
+case-q7r: http=200 bytes=51750 content="WordPress 4.7.1"
+case-vrs: http=200 bytes=51772 content="WordPress 4.7.2"
+bogus host through tunnel: http=421
+
+# nuclei binary / template pins
+c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251  /home/walkzz/nuclei-pinned/nuclei
+[[34mINF[0m] Nuclei Engine Version: v3.11.1
+
+# catalog pin
+394a2b9c8bd18cb264a4bdae18a1f7db6d5978212f2df79b1265601e116a5a73  /home/walkzz/armu/experiments/fusion-v2/config/nuclei-template-catalog.json
+
+# code hashes synced from workspace (must match workspace)
+7080c2a41030af13c7d6c59f7bb7c2d5dff3a73c870a6b12647ee0be93473b73  /home/walkzz/armu/experiments/fusion-v2/cli.py
+403ec54aa5573e9b5f302157661895134a7f05e8196b779c28d13923fc15996c  /home/walkzz/armu/experiments/fusion-v2/runtime/nuclei_admission.py
+75ffc4880a2a3553eb0d8864ba09729cc8260f891afae94dbac31af347917040  /home/walkzz/armu/experiments/fusion-v2/runtime/nuclei_matchers.py
+1632911d1624e2e33fc2fdefd32821e26e3e87af8a2a7219e196654a2daba357  /home/walkzz/armu/experiments/fusion-v2/runtime/template_research.py
+590f1d96d1ceb22423120fca0a7f567d314b878f20e006d12e9e3e6c63fe7655  /home/walkzz/armu/experiments/fusion-v2/runtime/nuclei_runner.py
+e213500fb6e76f47c3ef2f847d88c16713c0a9d6e470b529c46c7664dc4fac5a  /home/walkzz/armu/experiments/fusion-v2/runtime/coordinator.py
+
+# .env variable names present (values never printed)
+FUSION_V2_DEEPSEEK_COORDINATOR_API_KEY set
+FUSION_V2_DEEPSEEK_RECON_API_KEY set
+FUSION_V2_DEEPSEEK_NUCLEI_API_KEY set
+FUSION_V2_DEEPSEEK_SPECIALIST_API_KEY set
+FUSION_V2_DEEPSEEK_VERIFIER_API_KEY set
+FUSION_V2_COORDINATOR_MODEL set
+FUSION_V2_RECON_MODEL set
+FUSION_V2_NUCLEI_MODEL set
+FUSION_V2_SPECIALIST_MODEL set
+FUSION_V2_VERIFIER_MODEL set
+FUSION_V2_DEEPSEEK_DRAFTER_API_KEY set
+FUSION_V2_DRAFTER_MODEL set

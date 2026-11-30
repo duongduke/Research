@@ -1,0 +1,2 @@
+target=HOST
+argv=docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}' b1-httpd-2450

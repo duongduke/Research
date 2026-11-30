@@ -1,0 +1,5 @@
+== 8a9 (old entrypoint: config.inc.php direct edit)
+4:    $config['default_host'] = 'armu-greenmail';
+5:    $config['default_port'] = '3143';
+6:    $config['smtp_server'] = 'armu-greenmail';
+7:    $config['smtp_port'] = '3025';

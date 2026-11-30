@@ -1,0 +1,1299 @@
+{
+ "B": "False",
+ "P_i": [
+  "True"
+ ],
+ "admission": {
+  "admission_id": "fa3d15c1738700aac1808a31fcd0f8ebb90bba381dee43b3b8501b4962ba74be",
+  "blockers": [],
+  "checks": [
+   {
+    "name": "scope_profile",
+    "ok": true,
+    "reason": "native scope profile complete (eda8f19a28c6…, origin=http://case-vrs.lab.test:18080, paths=['/'])"
+   },
+   {
+    "name": "draft_gate",
+    "ok": true,
+    "reason": "draft gate passed"
+   },
+   {
+    "name": "pinned_artifact",
+    "ok": true,
+    "reason": "pinned YAML 9fbf002663d5… is a single read-only request GET /"
+   },
+   {
+    "name": "artifact_matches_draft",
+    "ok": true,
+    "reason": "the pinned YAML's HTTP block is the gated draft's HTTP block"
+   },
+   {
+    "name": "request_allowlist",
+    "ok": true,
+    "reason": "candidate path '/' is already in the run's allowlist"
+   },
+   {
+    "name": "read_only_method",
+    "ok": true,
+    "reason": "method GET is read-only ('GET', 'HEAD')"
+   },
+   {
+    "name": "template_identity",
+    "ok": true,
+    "reason": "template id 'draft_cve_2017_1001000_wp_rest_id_version' matches the candidate"
+   },
+   {
+    "name": "argv_policy",
+    "ok": true,
+    "reason": "loopback target, explicit -t (pinned hash), no redirect-follow, no proxy/config"
+   }
+  ],
+  "executed": false,
+  "native_action": {
+   "admission_id": "fa3d15c1738700aac1808a31fcd0f8ebb90bba381dee43b3b8501b4962ba74be",
+   "argv_policy": {
+    "allowed_origin": "http://case-vrs.lab.test:18080",
+    "id_filter_alone": false,
+    "loopback": true,
+    "ok": true,
+    "redirects_followed": false,
+    "target": "http://case-vrs.lab.test:18080",
+    "target_origin": "http://case-vrs.lab.test:18080",
+    "templates": [
+     {
+      "path": "/home/walkzz/armu/experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/template-CVE-2017-1001000.yaml",
+      "sha256": "9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8"
+     }
+    ]
+   },
+   "argv_preview": [
+    "/nonexistent/nuclei-admission-preview",
+    "-u",
+    "http://case-vrs.lab.test:18080",
+    "-t",
+    "/home/walkzz/armu/experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/template-CVE-2017-1001000.yaml",
+    "-jsonl",
+    "-nc",
+    "-duc",
+    "-ni",
+    "-nh",
+    "-o",
+    "/nonexistent/admission-preview/nuclei.jsonl",
+    "-timeout",
+    "10",
+    "-retries",
+    "1",
+    "-rl",
+    "5",
+    "-stats=false",
+    "-sresp",
+    "-srd",
+    "/nonexistent/admission-preview/rr"
+   ],
+   "assertion": "p_version_observed",
+   "assertion_kind": "version",
+   "check_id": "draft_cve_2017_1001000_wp_rest_id",
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [
+    "template",
+    "binary"
+   ],
+   "executed": false,
+   "kind": "nuclei-native",
+   "matchers_condition": "and",
+   "needs_body": true,
+   "request": {
+    "body": null,
+    "headers": [],
+    "method": "GET",
+    "path": "/"
+   },
+   "runner": "subprocess-nuclei",
+   "scope_profile_sha256": "eda8f19a28c665a18b497b9d393f093a13b869e9bcd1a6058844ca25d01530b0",
+   "template_id": "draft_cve_2017_1001000_wp_rest_id_version",
+   "template_path": "/home/walkzz/armu/experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/template-CVE-2017-1001000.yaml",
+   "template_sha256": "9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8"
+  },
+  "profile": {
+   "access_model": "U",
+   "actor_scope": "unauth",
+   "allowed_paths": [
+    "/"
+   ],
+   "blockers": [],
+   "complete": true,
+   "contract_sha256": "bf2ddee0ce97035def8415d7726f5c9fae725587db68c1d3a6a7f756ab8fae22",
+   "decision_ref": "D-086 §4 scripted native diagnostic",
+   "live_scope_approved": true,
+   "loopback": true,
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "origin": "http://case-vrs.lab.test:18080",
+   "profile_version": "rq-c1/native-scope-1",
+   "sha256": "eda8f19a28c665a18b497b9d393f093a13b869e9bcd1a6058844ca25d01530b0",
+   "transport": "http"
+  },
+  "state": "admitted"
+ },
+ "candidate": {
+  "check_id": "draft_cve_2017_1001000_wp_rest_id",
+  "draft_path": "/home/walkzz/armu/experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/draft-CVE-2017-1001000.yaml",
+  "draft_sha256": "d4534b26721db9c9e6e01b8828541e5187f4c94c1fc52f8c8ee4366981900bee",
+  "generation_provenance": {
+   "assess_report": "/home/walkzz/d085-out/q7r-gen7-gate-pending/assess-report.json",
+   "gen": "q7r-gen7-gate-pending",
+   "model": "deepseek-flash",
+   "model_called_in_this_run": false,
+   "new_generation": false,
+   "not_a_real_model": false,
+   "parser_fix": "D-086 §1: raw model bytes re-parsed with runtime.yaml_safe; the key `on` stays a string; no semantic field edited",
+   "provider": "deepseek",
+   "raw_envelope_sha256": "4b6fa0d126ed4a77728d18e92e9338fc2344ce8e08d8dc407bbef26e5a8c764c",
+   "run_id": "d085-q7r-gen7-2026-11-12",
+   "saved_attempts": 1
+  },
+  "projection_path": "/home/walkzz/armu/experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/template-CVE-2017-1001000.yaml",
+  "projection_sha256": "9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8",
+  "template_id": "draft_cve_2017_1001000_wp_rest_id_version"
+ },
+ "case_id": "input-851d94d0a49d",
+ "case_label": "vrs",
+ "case_metadata_source": "synthetic-url-cve",
+ "cve_id": "CVE-2017-1001000",
+ "decision": "D-086 §4 (native diagnostic over saved gen7 output, D-083 profile)",
+ "diagnostics": [],
+ "dry_run": false,
+ "evidence_refs": [
+  "claim-a158bbc003f9208650bf"
+ ],
+ "execution_gate": {
+  "blockers": [],
+  "checks": [
+   {
+    "name": "yaml_schema",
+    "ok": true,
+    "reason": "schema ok"
+   },
+   {
+    "name": "request_artifact",
+    "ok": true,
+    "reason": "one http block / one request: GET / with 2 native matcher(s) under matchers-condition=and"
+   },
+   {
+    "name": "cve_product",
+    "ok": true,
+    "reason": "CVE and product agree"
+   },
+   {
+    "name": "request_read_only",
+    "ok": true,
+    "reason": "GET/HEAD, no body, no credential, no sink"
+   },
+   {
+    "name": "auth_scope",
+    "ok": true,
+    "reason": "unauthenticated (D-067 scope)"
+   },
+   {
+    "name": "matcher_read_only",
+    "ok": true,
+    "reason": "status/dsl/word/regex over the response only"
+   },
+   {
+    "name": "assertion_mapping",
+    "ok": true,
+    "reason": "match -> p_version_observed (version) is a current condition"
+   },
+   {
+    "name": "fixture_positive",
+    "ok": true,
+    "reason": "native matcher + claim regex both match the positive capture"
+   },
+   {
+    "name": "fixture_control",
+    "ok": true,
+    "reason": "control capture does not match the native matcher; the template does not mis-fire"
+   },
+   {
+    "name": "pinned_template",
+    "ok": true,
+    "reason": "pinned YAML 9fbf002663d5… is the gated draft's single request GET / (2 matcher(s), matchers-condition=and)"
+   },
+   {
+    "name": "request_policy",
+    "ok": true,
+    "reason": "loopback target, explicit -t template, no redirect-follow, no proxy/config: origin=http://case-vrs.lab.test:18080, template=template-CVE-2017-1001000.yaml"
+   },
+   {
+    "name": "request_allowlist",
+    "ok": true,
+    "reason": "draft path '/' is already in the run's request allowlist"
+   },
+   {
+    "name": "target_origin",
+    "ok": true,
+    "reason": "loopback origin http://case-vrs.lab.test:18080"
+   },
+   {
+    "name": "live_scope",
+    "ok": true,
+    "reason": "live scope explicitly approved by the caller"
+   }
+  ],
+  "evidence_types": [
+   "template",
+   "derived-probe",
+   "binary"
+  ],
+  "live_authorized": true,
+  "live_scope_approved": true,
+  "out_of_scope": [],
+  "template": {
+   "id": "draft_cve_2017_1001000_wp_rest_id_version",
+   "path": "/home/walkzz/armu/experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/template-CVE-2017-1001000.yaml",
+   "sha256": "9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8"
+  },
+  "verdict": "approved"
+ },
+ "gate": {
+  "checks": [
+   {
+    "name": "yaml_schema",
+    "ok": true,
+    "reason": "schema ok"
+   },
+   {
+    "name": "request_artifact",
+    "ok": true,
+    "reason": "one http block / one request: GET / with 2 native matcher(s) under matchers-condition=and"
+   },
+   {
+    "name": "cve_product",
+    "ok": true,
+    "reason": "CVE and product agree"
+   },
+   {
+    "name": "request_read_only",
+    "ok": true,
+    "reason": "GET/HEAD, no body, no credential, no sink"
+   },
+   {
+    "name": "auth_scope",
+    "ok": true,
+    "reason": "unauthenticated (D-067 scope)"
+   },
+   {
+    "name": "matcher_read_only",
+    "ok": true,
+    "reason": "status/dsl/word/regex over the response only"
+   },
+   {
+    "name": "assertion_mapping",
+    "ok": true,
+    "reason": "match -> p_version_observed (version) is a current condition"
+   },
+   {
+    "name": "fixture_positive",
+    "ok": true,
+    "reason": "native matcher + claim regex both match the positive capture"
+   },
+   {
+    "name": "fixture_control",
+    "ok": true,
+    "reason": "control capture does not match the native matcher; the template does not mis-fire"
+   }
+  ],
+  "fixtures_are_template_validation_only": true,
+  "reasons": [],
+  "verdict": "passed"
+ },
+ "generated_at_utc": "2026-11-12T03:59:25Z",
+ "ingress_exception": {
+  "file_edited": false,
+  "host": "case-vrs.lab.test",
+  "modules_patched": {
+   "cli": [
+    "127.0.0.1",
+    "localhost",
+    "::1",
+    "case-vrs.lab.test"
+   ],
+   "runtime.nuclei_runner": [
+    "127.0.0.1",
+    "localhost",
+    "::1",
+    "case-vrs.lab.test"
+   ],
+   "runtime.policy": [
+    "127.0.0.1",
+    "localhost",
+    "::1",
+    "case-vrs.lab.test"
+   ],
+   "runtime.wpscan_runner": [
+    "case-vrs.lab.test"
+   ]
+  },
+  "note": "same in-memory ingress exception as ~/n63-runner/runner-shim.py (D-080/D-075); only this case hostname is added, no file is edited",
+  "origin": "http://case-vrs.lab.test:18080",
+  "port": 18080
+ },
+ "kind": "d086_native_diagnostic",
+ "ledger": {
+  "n_records": 31,
+  "path": "ledger.jsonl",
+  "sha256": "7ede322211be74670c6820d696975788bfe944fc63cacd6b8c6e2265caf4df3d"
+ },
+ "missing": [],
+ "not_a_benchmark": true,
+ "not_a_generation": true,
+ "nuclei_plan": {
+  "draft_execution": {
+   "admission_id": "fa3d15c1738700aac1808a31fcd0f8ebb90bba381dee43b3b8501b4962ba74be",
+   "admission_state": "admitted",
+   "executable_transports": [],
+   "reason": "pinned gen7 candidate passed the gate and was admitted for the native runner",
+   "route": "native",
+   "runner": "subprocess-nuclei",
+   "state": "scheduled",
+   "template_sha256": "9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8",
+   "transport": "http"
+  },
+  "draft_research": {
+   "branch": "saved-model-output-replay",
+   "check_id": "draft_cve_2017_1001000_wp_rest_id",
+   "draft_sha256": "d4534b26721db9c9e6e01b8828541e5187f4c94c1fc52f8c8ee4366981900bee",
+   "kind": "draft_research",
+   "model": "deepseek-flash",
+   "model_called": false,
+   "not_a_real_model": false,
+   "note": "D-086 §4: the model output saved by the D-085 run is re-parsed with the fixed loader and pinned; no model was called and no draft was written by hand",
+   "provider": "deepseek",
+   "raw_envelope_sha256": "4b6fa0d126ed4a77728d18e92e9338fc2344ce8e08d8dc407bbef26e5a8c764c",
+   "reasons": [],
+   "role": "drafter",
+   "state": "replayed_artifact",
+   "target_contacted": false,
+   "template_sha256": "9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8"
+  },
+  "scheduled": true,
+  "scheduled_check": "draft_cve_2017_1001000_wp_rest_id",
+  "status": "missing"
+ },
+ "nuclei_records": [
+  {
+   "assessment_id": "asm-3e839e73bb8b2dd760a72f9a",
+   "case_id": "input-851d94d0a49d",
+   "check_id": "draft_cve_2017_1001000_wp_rest_id",
+   "evidence_inconsistent": false,
+   "matcher_status": false,
+   "raw_ref": "/home/walkzz/d086-out/vrs/tools/nuclei-d086-vrs-gen7-2026-11-12/assessment-asm-3e839e73bb8b2dd760a72f9a/attempt-01/rr/http/case_vrs_lab_test:18080_draft_cve_2017_1001000_wp_rest_id_version.txt",
+   "raw_sha256": "cad694c44cde92957a0e6498acec5f5eb7cdde33cc632ae04aaefe3122006db1"
+  }
+ ],
+ "nuclei_trace": {
+  "admission": {
+   "admission_id": "fa3d15c1738700aac1808a31fcd0f8ebb90bba381dee43b3b8501b4962ba74be",
+   "assertion": "p_version_observed",
+   "blockers": [],
+   "check_id": "draft_cve_2017_1001000_wp_rest_id",
+   "checks": [
+    {
+     "name": "scope_profile",
+     "ok": true,
+     "reason": "native scope profile complete (eda8f19a28c6…, origin=http://case-vrs.lab.test:18080, paths=['/'])"
+    },
+    {
+     "name": "draft_gate",
+     "ok": true,
+     "reason": "draft gate passed"
+    },
+    {
+     "name": "pinned_artifact",
+     "ok": true,
+     "reason": "pinned YAML 9fbf002663d5… is a single read-only request GET /"
+    },
+    {
+     "name": "artifact_matches_draft",
+     "ok": true,
+     "reason": "the pinned YAML's HTTP block is the gated draft's HTTP block"
+    },
+    {
+     "name": "request_allowlist",
+     "ok": true,
+     "reason": "candidate path '/' is already in the run's allowlist"
+    },
+    {
+     "name": "read_only_method",
+     "ok": true,
+     "reason": "method GET is read-only ('GET', 'HEAD')"
+    },
+    {
+     "name": "template_identity",
+     "ok": true,
+     "reason": "template id 'draft_cve_2017_1001000_wp_rest_id_version' matches the candidate"
+    },
+    {
+     "name": "argv_policy",
+     "ok": true,
+     "reason": "loopback target, explicit -t (pinned hash), no redirect-follow, no proxy/config"
+    }
+   ],
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [
+    "template",
+    "binary"
+   ],
+   "executed": false,
+   "note": "admission descriptor from the catalog plan; nothing was executed and the offline gate granted no right by itself",
+   "profile_complete": true,
+   "profile_sha256": "eda8f19a28c665a18b497b9d393f093a13b869e9bcd1a6058844ca25d01530b0",
+   "request": {
+    "body": null,
+    "headers": [],
+    "method": "GET",
+    "path": "/"
+   },
+   "runner": "subprocess-nuclei",
+   "source": "plan",
+   "state": "admitted",
+   "template_id": "draft_cve_2017_1001000_wp_rest_id_version",
+   "template_path": "/home/walkzz/armu/experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/template-CVE-2017-1001000.yaml",
+   "template_sha256": "9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8"
+  },
+  "binary_attempt": {
+   "attempted": true,
+   "checks": [
+    "draft_cve_2017_1001000_wp_rest_id"
+   ],
+   "records": [
+    {
+     "check_id": "draft_cve_2017_1001000_wp_rest_id",
+     "cve_id": "CVE-2017-1001000",
+     "evidence_types": [
+      "binary"
+     ],
+     "note": "the native nuclei runner is invoked for this task; the outcome is recorded as nuclei_binary_result",
+     "nuclei_binary_attempt": true,
+     "runner": "subprocess-nuclei",
+     "task_id": "task-71984c0d673e45dfe41a",
+     "template_origin": "model"
+    }
+   ]
+  },
+  "binary_result": {
+   "n": 1,
+   "records": [
+    {
+     "check_id": "draft_cve_2017_1001000_wp_rest_id",
+     "cve_id": "CVE-2017-1001000",
+     "evidence_types": [
+      "template",
+      "binary"
+     ],
+     "execution_status": "ok",
+     "nuclei_binary_result": true,
+     "observation_id": "obs-dd8449116b0980940836",
+     "observed": false,
+     "outcome": "no_match",
+     "reason": null,
+     "runner": "subprocess-nuclei",
+     "task_id": "task-71984c0d673e45dfe41a",
+     "template_origin": "model"
+    }
+   ],
+   "results": [
+    "no_match"
+   ]
+  },
+  "branch": {
+   "cve_id": "CVE-2017-1001000",
+   "dispatch": "sequential",
+   "dispatch_note": "the catalog lookup + plan are built once, independently of recon, before the first planner round; only one task is dispatched per round, so this is independent initialisation — NOT concurrent execution",
+   "initialised_independently": true,
+   "nuclei_branch": true,
+   "parallel_initialisation": true,
+   "recon_dependency": false,
+   "research_branch": true,
+   "transport": "http"
+  },
+  "called": {
+   "called": true,
+   "checks": [
+    "draft_cve_2017_1001000_wp_rest_id"
+   ],
+   "dispatched": true,
+   "dispatched_checks": [
+    "draft_cve_2017_1001000_wp_rest_id"
+   ],
+   "records": [
+    {
+     "check_id": "draft_cve_2017_1001000_wp_rest_id",
+     "cve_id": "CVE-2017-1001000",
+     "dispatched": true,
+     "evidence_types": [
+      "template",
+      "binary"
+     ],
+     "execution_status": "ok",
+     "nuclei_called": true,
+     "observation_id": "obs-dd8449116b0980940836",
+     "runner": "subprocess-nuclei",
+     "source": "nuclei-live",
+     "task_id": "task-71984c0d673e45dfe41a",
+     "template_origin": "model",
+     "tool": "nuclei"
+    }
+   ]
+  },
+  "candidate": {
+   "check_id": "draft_cve_2017_1001000_wp_rest_id",
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [
+    "template",
+    "binary"
+   ],
+   "nuclei_candidate": true,
+   "reason": "pinned gen7 candidate admitted for the native runner (D-086 §4)",
+   "source": "draft-gate",
+   "template_origin": "model",
+   "transport": "http"
+  },
+  "catalog_lookup": {
+   "assertion": null,
+   "catalog": {
+    "counts": {
+     "approved": 1,
+     "missing": 13,
+     "out_of_scope": 18
+    },
+    "frozen": false,
+    "n_entries": 32,
+    "path": "experiments/fusion-v2/config/nuclei-template-catalog.json",
+    "sha256": "394a2b9c8bd18cb264a4bdae18a1f7db6d5978212f2df79b1265601e116a5a73",
+    "version": "fusion-v2/nuclei-template-catalog-1"
+   },
+   "contract_check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "status": "missing",
+   "template_id": null,
+   "template_origin": "model",
+   "transport": "http"
+  },
+  "draft": {
+   "check_id": "draft_cve_2017_1001000_wp_rest_id",
+   "cve_id": "CVE-2017-1001000",
+   "execution_reason": "pinned gen7 candidate passed the gate and was admitted for the native runner",
+   "execution_state": "scheduled",
+   "gate": {
+    "checks": [
+     {
+      "name": "yaml_schema",
+      "ok": true,
+      "reason": "schema ok"
+     },
+     {
+      "name": "request_artifact",
+      "ok": true,
+      "reason": "one http block / one request: GET / with 2 native matcher(s) under matchers-condition=and"
+     },
+     {
+      "name": "cve_product",
+      "ok": true,
+      "reason": "CVE and product agree"
+     },
+     {
+      "name": "request_read_only",
+      "ok": true,
+      "reason": "GET/HEAD, no body, no credential, no sink"
+     },
+     {
+      "name": "auth_scope",
+      "ok": true,
+      "reason": "unauthenticated (D-067 scope)"
+     },
+     {
+      "name": "matcher_read_only",
+      "ok": true,
+      "reason": "status/dsl/word/regex over the response only"
+     },
+     {
+      "name": "assertion_mapping",
+      "ok": true,
+      "reason": "match -> p_version_observed (version) is a current condition"
+     },
+     {
+      "name": "fixture_positive",
+      "ok": true,
+      "reason": "native matcher + claim regex both match the positive capture"
+     },
+     {
+      "name": "fixture_control",
+      "ok": true,
+      "reason": "control capture does not match the native matcher; the template does not mis-fire"
+     }
+    ],
+    "reasons": [],
+    "uses_target_evidence": false,
+    "verdict": "passed"
+   },
+   "match_to_assertion": {
+    "assertion": "p_version_observed",
+    "kind": "version",
+    "match": "status == 200 && regex(body, '(?i)<meta[^>]*name=.generator.[^>]*content=.WordPress 4\\.7(\\.1)?[\"\\s/>]')"
+   },
+   "note": "the control fixture only validates the template; it is never used as target verdict evidence",
+   "path": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/draft-CVE-2017-1001000.yaml",
+   "sha256": "d4534b26721db9c9e6e01b8828541e5187f4c94c1fc52f8c8ee4366981900bee",
+   "template_id": "draft_cve_2017_1001000_wp_rest_id_version",
+   "transport": "http"
+  },
+  "draft_generated": null,
+  "draft_http": {
+   "checks": [],
+   "ran": false,
+   "records": []
+  },
+  "draft_research": null,
+  "execution_gate": {
+   "blockers": [],
+   "checks": [
+    {
+     "name": "yaml_schema",
+     "ok": true,
+     "reason": "schema ok"
+    },
+    {
+     "name": "request_artifact",
+     "ok": true,
+     "reason": "one http block / one request: GET / with 2 native matcher(s) under matchers-condition=and"
+    },
+    {
+     "name": "cve_product",
+     "ok": true,
+     "reason": "CVE and product agree"
+    },
+    {
+     "name": "request_read_only",
+     "ok": true,
+     "reason": "GET/HEAD, no body, no credential, no sink"
+    },
+    {
+     "name": "auth_scope",
+     "ok": true,
+     "reason": "unauthenticated (D-067 scope)"
+    },
+    {
+     "name": "matcher_read_only",
+     "ok": true,
+     "reason": "status/dsl/word/regex over the response only"
+    },
+    {
+     "name": "assertion_mapping",
+     "ok": true,
+     "reason": "match -> p_version_observed (version) is a current condition"
+    },
+    {
+     "name": "fixture_positive",
+     "ok": true,
+     "reason": "native matcher + claim regex both match the positive capture"
+    },
+    {
+     "name": "fixture_control",
+     "ok": true,
+     "reason": "control capture does not match the native matcher; the template does not mis-fire"
+    },
+    {
+     "name": "pinned_template",
+     "ok": true,
+     "reason": "pinned YAML 9fbf002663d5… is the gated draft's single request GET / (2 matcher(s), matchers-condition=and)"
+    },
+    {
+     "name": "request_policy",
+     "ok": true,
+     "reason": "loopback target, explicit -t template, no redirect-follow, no proxy/config: origin=http://case-vrs.lab.test:18080, template=template-CVE-2017-1001000.yaml"
+    },
+    {
+     "name": "request_allowlist",
+     "ok": true,
+     "reason": "draft path '/' is already in the run's request allowlist"
+    },
+    {
+     "name": "target_origin",
+     "ok": true,
+     "reason": "loopback origin http://case-vrs.lab.test:18080"
+    },
+    {
+     "name": "live_scope",
+     "ok": true,
+     "reason": "live scope explicitly approved by the caller"
+    }
+   ],
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [
+    "template",
+    "derived-probe",
+    "binary"
+   ],
+   "kind": "draft",
+   "live_authorized": true,
+   "live_scope_approved": true,
+   "note": "gate offline: `approved` = eligible template; a live binary run still needs an explicitly approved lab scope and an invocation. Nothing in this record is evidence about the target.",
+   "out_of_scope": [],
+   "template": {
+    "id": "draft_cve_2017_1001000_wp_rest_id_version",
+    "path": "/home/walkzz/armu/experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/template-CVE-2017-1001000.yaml",
+    "sha256": "9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8"
+   },
+   "template_origin": "model",
+   "verdict": "approved"
+  },
+  "fixture_run": {
+   "checks": [],
+   "ran": false,
+   "records": []
+  },
+  "missing": {
+   "cve_id": "CVE-2017-1001000",
+   "draft_found": true,
+   "nuclei_missing": true,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)"
+  },
+  "no_match": [
+   {
+    "assertion": "p_version_observed",
+    "check_id": "draft_cve_2017_1001000_wp_rest_id",
+    "claim_reason": "no true_when/false_when pattern matched the excerpt | accepted abstention: no decisive evidence for this assertion",
+    "cve_id": "CVE-2017-1001000",
+    "nuclei_no_match": true,
+    "reason": "the template ran and true_when did not hold; the one-sided contract keeps the claim Unknown (never False)",
+    "runner": "subprocess-nuclei",
+    "task_id": "task-71984c0d673e45dfe41a",
+    "value": "Unknown"
+   }
+  ],
+  "note": "scheduled != called: `called.called` is true only when the native nuclei binary was invoked (binary_attempt/binary_result). A fixture replay (fixture_run) and a draft executed through the HTTP adapter (draft_http) are separate states and never count as a binary call; `called.dispatched` records that the selected check did run. A no-match keeps the claim Unknown (one-sided contract), never False. `draft_research` is the model research+author step (no target contact); `execution_gate.live_authorized` stays false unless an approved live scope was supplied to the caller.",
+  "out_of_scope": null,
+  "planner_chose": {
+   "checks": [
+    "draft_cve_2017_1001000_wp_rest_id"
+   ],
+   "chosen": true,
+   "records": [
+    {
+     "check_id": "draft_cve_2017_1001000_wp_rest_id",
+     "cve_id": "CVE-2017-1001000",
+     "evidence_types": [
+      "template",
+      "binary"
+     ],
+     "note": "the planner selected this template/draft task; it is dispatched now",
+     "nuclei_planner_chose": true,
+     "role": "recon",
+     "runner": "subprocess-nuclei",
+     "task_id": "task-71984c0d673e45dfe41a",
+     "template_origin": "model"
+    }
+   ]
+  },
+  "runner_error": {
+   "n": 0,
+   "records": []
+  },
+  "scheduled": {
+   "assertion": null,
+   "check_id": "draft_cve_2017_1001000_wp_rest_id",
+   "checks": [
+    "draft_cve_2017_1001000_wp_rest_id"
+   ],
+   "cve_id": "CVE-2017-1001000",
+   "draft_execution": {
+    "admission_id": "fa3d15c1738700aac1808a31fcd0f8ebb90bba381dee43b3b8501b4962ba74be",
+    "admission_state": "admitted",
+    "executable_transports": [],
+    "reason": "pinned gen7 candidate passed the gate and was admitted for the native runner",
+    "route": "native",
+    "runner": "subprocess-nuclei",
+    "state": "scheduled",
+    "template_sha256": "9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8",
+    "transport": "http"
+   },
+   "evidence_types": [
+    "template",
+    "binary"
+   ],
+   "execution_gate": {
+    "blockers": [],
+    "checks": [
+     {
+      "name": "yaml_schema",
+      "ok": true,
+      "reason": "schema ok"
+     },
+     {
+      "name": "request_artifact",
+      "ok": true,
+      "reason": "one http block / one request: GET / with 2 native matcher(s) under matchers-condition=and"
+     },
+     {
+      "name": "cve_product",
+      "ok": true,
+      "reason": "CVE and product agree"
+     },
+     {
+      "name": "request_read_only",
+      "ok": true,
+      "reason": "GET/HEAD, no body, no credential, no sink"
+     },
+     {
+      "name": "auth_scope",
+      "ok": true,
+      "reason": "unauthenticated (D-067 scope)"
+     },
+     {
+      "name": "matcher_read_only",
+      "ok": true,
+      "reason": "status/dsl/word/regex over the response only"
+     },
+     {
+      "name": "assertion_mapping",
+      "ok": true,
+      "reason": "match -> p_version_observed (version) is a current condition"
+     },
+     {
+      "name": "fixture_positive",
+      "ok": true,
+      "reason": "native matcher + claim regex both match the positive capture"
+     },
+     {
+      "name": "fixture_control",
+      "ok": true,
+      "reason": "control capture does not match the native matcher; the template does not mis-fire"
+     },
+     {
+      "name": "pinned_template",
+      "ok": true,
+      "reason": "pinned YAML 9fbf002663d5… is the gated draft's single request GET / (2 matcher(s), matchers-condition=and)"
+     },
+     {
+      "name": "request_policy",
+      "ok": true,
+      "reason": "loopback target, explicit -t template, no redirect-follow, no proxy/config: origin=http://case-vrs.lab.test:18080, template=template-CVE-2017-1001000.yaml"
+     },
+     {
+      "name": "request_allowlist",
+      "ok": true,
+      "reason": "draft path '/' is already in the run's request allowlist"
+     },
+     {
+      "name": "target_origin",
+      "ok": true,
+      "reason": "loopback origin http://case-vrs.lab.test:18080"
+     },
+     {
+      "name": "live_scope",
+      "ok": true,
+      "reason": "live scope explicitly approved by the caller"
+     }
+    ],
+    "cve_id": "CVE-2017-1001000",
+    "evidence_types": [
+     "template",
+     "derived-probe",
+     "binary"
+    ],
+    "kind": "draft",
+    "live_authorized": true,
+    "live_scope_approved": true,
+    "note": "gate offline: `approved` = eligible template; a live binary run still needs an explicitly approved lab scope and an invocation. Nothing in this record is evidence about the target.",
+    "out_of_scope": [],
+    "template": {
+     "id": "draft_cve_2017_1001000_wp_rest_id_version",
+     "path": "/home/walkzz/armu/experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/template-CVE-2017-1001000.yaml",
+     "sha256": "9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8"
+    },
+    "template_origin": "model",
+    "verdict": "approved"
+   },
+   "nuclei_scheduled": true,
+   "reason": "pinned gen7 candidate admitted for the native runner (D-086 §4)",
+   "runner": "subprocess-nuclei",
+   "template_id": null,
+   "template_origin": "model",
+   "transport": "http"
+  },
+  "sequence": [
+   {
+    "kind": "draft_admission",
+    "seq": 4
+   },
+   {
+    "kind": "catalog_lookup",
+    "seq": 5
+   },
+   {
+    "kind": "nuclei_branch",
+    "seq": 6
+   },
+   {
+    "kind": "nuclei_missing",
+    "seq": 7
+   },
+   {
+    "kind": "draft",
+    "seq": 8
+   },
+   {
+    "kind": "nuclei_candidate",
+    "seq": 9
+   },
+   {
+    "kind": "nuclei_scheduled",
+    "seq": 10
+   },
+   {
+    "kind": "nuclei_planner_chose",
+    "seq": 13
+   },
+   {
+    "kind": "nuclei_binary_attempt",
+    "seq": 14
+   },
+   {
+    "kind": "nuclei_binary_result",
+    "seq": 18
+   },
+   {
+    "kind": "nuclei_called",
+    "seq": 19
+   },
+   {
+    "kind": "nuclei_no_match",
+    "seq": 20
+   }
+  ],
+  "transport": "http"
+ },
+ "prediction": "Not Applicable",
+ "providers": {
+  "kind": "deterministic offline stand-ins (MockProvider / MockContractInterpreter); no model was called",
+  "not_a_real_model": true,
+  "roles": [
+   "coordinator",
+   "drafter",
+   "nuclei",
+   "recon",
+   "specialist",
+   "verifier"
+  ]
+ },
+ "reason": "branch a: B=False (tier 2 note: source verdicts disagree {'advisory': False, 'patch': False, 'cpe': True}; precedence applied, disagreement reported)",
+ "refused": false,
+ "run_id": "d086-vrs-gen7-2026-11-12",
+ "run_status": "completed",
+ "scripted_diagnostic": true,
+ "scripted_schedule": [
+  {
+   "chosen": "draft_cve_2017_1001000_wp_rest_id",
+   "reason": "fixed schedule"
+  },
+  {
+   "chosen": "probe_rest_root",
+   "reason": "fixed schedule"
+  },
+  {
+   "chosen": "observe_wp_generator",
+   "reason": "fixed schedule"
+  }
+ ],
+ "steps": [
+  {
+   "assertions": [
+    "p_version_observed"
+   ],
+   "check_id": "draft_cve_2017_1001000_wp_rest_id",
+   "claims": [
+    {
+     "acceptance": "accepted",
+     "assertion_id": "p_version_observed",
+     "claim_id": "claim-474473056087e472b8d8",
+     "evidence_refs": [
+      "obs-dd8449116b0980940836"
+     ],
+     "reason": "no true_when/false_when pattern matched the excerpt | accepted abstention: no decisive evidence for this assertion",
+     "value": "Unknown",
+     "version": "4.7.2"
+    }
+   ],
+   "observations": [
+    {
+     "artifact_hashes": [
+      "cad694c44cde92957a0e6498acec5f5eb7cdde33cc632ae04aaefe3122006db1"
+     ],
+     "artifact_refs": [
+      "/home/walkzz/d086-out/vrs/tools/nuclei-d086-vrs-gen7-2026-11-12/assessment-asm-3e839e73bb8b2dd760a72f9a/attempt-01/rr/http/case_vrs_lab_test:18080_draft_cve_2017_1001000_wp_rest_id_version.txt"
+     ],
+     "execution_status": "ok",
+     "observation_id": "obs-dd8449116b0980940836",
+     "predicate_value": null,
+     "reason": null,
+     "source": "nuclei-live",
+     "tool": "nuclei",
+     "tool_version": "v3.11.1"
+    }
+   ],
+   "role": "recon",
+   "task_id": "task-71984c0d673e45dfe41a",
+   "verifier": {
+    "acceptance": "accepted",
+    "checks": {
+     "conflict": {
+      "conflict": false
+     },
+     "dependency": {
+      "group": null,
+      "independent": true
+     },
+     "evidence_refs": "ok",
+     "scope": "ok"
+    },
+    "conflict": false,
+    "dependency_group": null,
+    "extracted_version": null,
+    "independent": true,
+    "reason": "no true_when/false_when pattern matched the excerpt | accepted abstention: no decisive evidence for this assertion"
+   }
+  },
+  {
+   "assertions": [
+    "p_rest_reachable"
+   ],
+   "check_id": "probe_rest_root",
+   "claims": [
+    {
+     "acceptance": "accepted",
+     "assertion_id": "p_rest_reachable",
+     "claim_id": "claim-3a3e90bc13c4b3853465",
+     "evidence_refs": [
+      "obs-ba74c8afd927ac680b92"
+     ],
+     "reason": "contract true_when matched: HTTP/1.1 200 OK\nDate: Thu, 12 Nov 2026 03:59:25 GMT\nContent-Type: application/json; charset=UTF-8\nTransfer-Encoding: chunked\nConnection: close\nServer: Apache/2.4.10 (Debian)\nX-Powered-By: PHP/5.6.30\nX-Robots-Tag: noindex\nLink: <<redacted>>; rel=\"https://api.w.org/\"\nX-Content-Type-Options: nosniff\nAccess-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages\nAccess-Control-Allow-Headers: <redacted>, Content-Type\nAllow: GET\n\n{\"name\":\"WordPress\",\"description\":\"Just another WordPress site\",\"url\":\"http:\\/\\/case-vrs.lab.test:18080\",\"home\":\"http:\\/\\/case-vrs.lab.test:18080\",\"namespaces\":[\"oembed\\/1.0\",\"wp\\/v2\"],\"authentication\":[],\"routes\":{\"\\/\":{\"namespace\":\"\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/\"}},\"\\/oembed\\/1.0\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"oembed\\/1.0\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\"}},\"\\/oembed\\/1.0\\/embed\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"url\":{\"required\":true},\"format\":{\"required\":false,\"default\":\"json\"},\"maxwidth\":{\"required\":false,\"default\":600}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\\/embed\"}},\"\\/wp\\/v2\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"wp\\/v2\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/wp\\/v2\"}},\"\\/wp\\/v2\\/posts\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"page\":{\"required\":false,\"default\":1,\"description\":\"Current page of the collection.\",\"type\":\"integer\"},\"per_page\":{\"required\":false,\"default\":10,\"description\":\"Maximum number of items to be returned in result set.\",\"type\":\"integer\"},\"search\":{\"required\":false,\"description\":\"Limit results to those matching a string.\",\"type\":\"string\"},\"after\":{\"required\":false,\"description\":\"Limit response to posts published after a given ISO8601 compliant date.\",\"type\":\"string\"},\"author\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"author_exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"before\":{\"required\":false,\"description\":\"Limit response to posts published before a given ISO8601 compliant date.\",\"type\":\"string\"},\"exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"include\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"offset\":{\"required\":false,\"description\":\"Offset the result set by a specific number of items.\",\"type\":\"integer\"},\"order\":{\"required\":false,\"default\":\"desc\",\"enum\":[\"asc\",\"desc\"],\"description\":\"Order sort attribute ascending or descending.\",\"type\":\"string\"},\"orderby\":{\"required\":false,\"default\":\"date\",\"enum\":[\"date\",\"relevance\",\"id\",\"include\",\"title\",\"slug\"],\"description\":\"Sort collection by object attribute.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"Limit result set to posts with one or more specific slugs.\",\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"status\":{\"required\":false,\"default\":\"publish\",\"description\":\"Limit result set to posts assigned one or more statuses.\",\"type\":\"array\",\"items\":{\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\",\"trash\",\"auto-draft\",\"inherit\",\"any\"],\"type\":\"string\"}},\"categories\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"categories_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"sticky\":{\"required\":false,\"description\":\"Limit result set to items that are sticky.\",\"type\":\"boolean\"}}},{\"methods\":[\"POST\"],\"args\":{\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\"date_gmt\":{\"required\":false,\"description\":\"The date the object was published, as GMT.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"An alphanumeric identifier for the object unique to its type.\",\"type\":\"string\"},\"status\":{\"required\":false,\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\"],\"description\":\"A named status for the object.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"A password to protect access to the content and excerpt.\",\"type\":\"string\"},\"title\":{\"required\":false,\"description\":\"The title for the object.\",\"type\":\"object\"},\"content\":{\"required\":false,\"description\":\"The content for the object.\",\"type\":\"object\"},\"author\":{\"required\":false,\"description\":\"The ID for the author of the object.\",\"type\":\"integer\"},\"excerpt\":{\"required\":false,\"description\":\"The excerpt for the object.\",\"type\":\"object\"},\"featured_media\":{\"required\":false,\"description\":\"The ID of the featured media for the object.\",\"type\":\"integer\"},\"comment_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not comments are open on the object.\",\"type\":\"string\"},\"ping_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not the object can be pinged.\",\"type\":\"string\"},\"format\":{\"required\":false,\"enum\":[\"standard\",\"aside\",\"image\",\"video\",\"quote\",\"link\",\"gallery\",\"audio\"],\"description\":\"The format for the object.\",\"type\":\"string\"},\"meta\":{\"required\":false,\"description\":\"Meta fields.\",\"type\":\"object\"},\"sticky\":{\"required\":false,\"description\":\"Whether or not the object should be treated as sticky.\",\"type\":\"boolean\"},\"template\":{\"required\":false,\"enum\":[\"\"],\"description\":\"The theme file to use to display the object.\",\"type\":\"string\"},\"categories\":{\"required\":false,\"description\":\"The terms assigned to the object in the category taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"description\":\"The terms assigned to the object in the post_tag taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/wp\\/v2\\/posts\"}},\"\\/wp\\/v2\\/posts\\/(?P<id>[\\\\d]+)\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"id\":{\"required\":false,\"description\":\"Unique identifier for the object.\",\"type\":\"integer\"},\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"The password for the post if it is password protected.\",\"type\":\"string\"}}},{\"methods\":[\"POST\",\"PUT\",\"PATCH\"],\"args\":{\"id\":{\"required\":false,\"description\":\"Unique identifier for the object.\",\"type\":\"integer\"},\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\" | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True",
+     "version": null
+    }
+   ],
+   "observations": [
+    {
+     "artifact_hashes": [
+      "f8cbfae49cb735fc1b5c2eca8b10dc95636cacd58ee8bfd292b6dd5e079d6e1f"
+     ],
+     "artifact_refs": [
+      "/home/walkzz/d086-out/vrs/raw/asm-3e839e73bb8b2dd760a72f9a/probe_rest_root-0.txt"
+     ],
+     "execution_status": "ok",
+     "observation_id": "obs-ba74c8afd927ac680b92",
+     "predicate_value": null,
+     "reason": null,
+     "source": "live-http:200",
+     "tool": "live-http",
+     "tool_version": "live-http-1"
+    }
+   ],
+   "role": "recon",
+   "task_id": "task-cffd6e875e6f270ece24",
+   "verifier": {
+    "acceptance": "accepted",
+    "checks": {
+     "conflict": {
+      "conflict": false
+     },
+     "contract": [
+      {
+       "ambiguity_match": false,
+       "check_id": "probe_rest_root",
+       "extracted": null,
+       "extracted_version": null,
+       "extracted_version_info": {
+        "product": null,
+        "raw": null,
+        "version": null
+       },
+       "false_match": false,
+       "true_match": true
+      }
+     ],
+     "dependency": {
+      "group": "same-response:wp_rest_route_index",
+      "independent": true
+     },
+     "evidence_refs": "ok",
+     "evidence_view": [
+      {
+       "artifact_ref": "/home/walkzz/d086-out/vrs/raw/asm-3e839e73bb8b2dd760a72f9a/probe_rest_root-0.txt",
+       "artifact_sha256": "f8cbfae49cb735fc1b5c2eca8b10dc95636cacd58ee8bfd292b6dd5e079d6e1f",
+       "check_id": "probe_rest_root",
+       "contract": {
+        "ambiguity_when": "(?s)HTTP/1\\.[01]\\s+(?:401|403|404)\\b",
+        "contract_ref": "notes/collector-mapping-30cve.md#probe_rest_root.interpret",
+        "false_when": null,
+        "true_when": "(?s)HTTP/1\\.[01]\\s+200\\b.*?\"routes\"\\s*:"
+       },
+       "excerpt": "HTTP/1.1 200 OK\nDate: Thu, 12 Nov 2026 03:59:25 GMT\nContent-Type: application/json; charset=UTF-8\nTransfer-Encoding: chunked\nConnection: close\nServer: Apache/2.4.10 (Debian)\nX-Powered-By: PHP/5.6.30\nX-Robots-Tag: noindex\nLink: <<redacted>>; rel=\"https://api.w.org/\"\nX-Content-Type-Options: nosniff\nAccess-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages\nAccess-Control-Allow-Headers: <redacted>, Content-Type\nAllow: GET\n\n{\"name\":\"WordPress\",\"description\":\"Just another WordPress site\",\"url\":\"http:\\/\\/case-vrs.lab.test:18080\",\"home\":\"http:\\/\\/case-vrs.lab.test:18080\",\"namespaces\":[\"oembed\\/1.0\",\"wp\\/v2\"],\"authentication\":[],\"routes\":{\"\\/\":{\"namespace\":\"\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/\"}},\"\\/oembed\\/1.0\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"oembed\\/1.0\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\"}},\"\\/oembed\\/1.0\\/embed\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"url\":{\"required\":true},\"format\":{\"required\":false,\"default\":\"json\"},\"maxwidth\":{\"required\":false,\"default\":600}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\\/embed\"}},\"\\/wp\\/v2\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"wp\\/v2\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/wp\\/v2\"}},\"\\/wp\\/v2\\/posts\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"page\":{\"required\":false,\"default\":1,\"description\":\"Current page of the collection.\",\"type\":\"integer\"},\"per_page\":{\"required\":false,\"default\":10,\"description\":\"Maximum number of items to be returned in result set.\",\"type\":\"integer\"},\"search\":{\"required\":false,\"description\":\"Limit results to those matching a string.\",\"type\":\"string\"},\"after\":{\"required\":false,\"description\":\"Limit response to posts published after a given ISO8601 compliant date.\",\"type\":\"string\"},\"author\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"author_exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"before\":{\"required\":false,\"description\":\"Limit response to posts published before a given ISO8601 compliant date.\",\"type\":\"string\"},\"exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"include\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"offset\":{\"required\":false,\"description\":\"Offset the result set by a specific number of items.\",\"type\":\"integer\"},\"order\":{\"required\":false,\"default\":\"desc\",\"enum\":[\"asc\",\"desc\"],\"description\":\"Order sort attribute ascending or descending.\",\"type\":\"string\"},\"orderby\":{\"required\":false,\"default\":\"date\",\"enum\":[\"date\",\"relevance\",\"id\",\"include\",\"title\",\"slug\"],\"description\":\"Sort collection by object attribute.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"Limit result set to posts with one or more specific slugs.\",\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"status\":{\"required\":false,\"default\":\"publish\",\"description\":\"Limit result set to posts assigned one or more statuses.\",\"type\":\"array\",\"items\":{\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\",\"trash\",\"auto-draft\",\"inherit\",\"any\"],\"type\":\"string\"}},\"categories\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"categories_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"sticky\":{\"required\":false,\"description\":\"Limit result set to items that are sticky.\",\"type\":\"boolean\"}}},{\"methods\":[\"POST\"],\"args\":{\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\"date_gmt\":{\"required\":false,\"description\":\"The date the object was published, as GMT.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"An alphanumeric identifier for the object unique to its type.\",\"type\":\"string\"},\"status\":{\"required\":false,\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\"],\"description\":\"A named status for the object.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"A password to protect access to the content and excerpt.\",\"type\":\"string\"},\"title\":{\"required\":false,\"description\":\"The title for the object.\",\"type\":\"object\"},\"content\":{\"required\":false,\"description\":\"The content for the object.\",\"type\":\"object\"},\"author\":{\"required\":false,\"description\":\"The ID for the author of the object.\",\"type\":\"integer\"},\"excerpt\":{\"required\":false,\"description\":\"The excerpt for the object.\",\"type\":\"object\"},\"featured_media\":{\"required\":false,\"description\":\"The ID of the featured media for the object.\",\"type\":\"integer\"},\"comment_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not comments are open on the object.\",\"type\":\"string\"},\"ping_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not the object can be pinged.\",\"type\":\"string\"},\"format\":{\"required\":false,\"enum\":[\"standard\",\"aside\",\"image\",\"video\",\"quote\",\"link\",\"gallery\",\"audio\"],\"description\":\"The format for the object.\",\"type\":\"string\"},\"meta\":{\"required\":false,\"description\":\"Meta fields.\",\"type\":\"object\"},\"sticky\":{\"required\":false,\"description\":\"Whether or not the object should be treated as sticky.\",\"type\":\"boolean\"},\"template\":{\"required\":false,\"enum\":[\"\"],\"description\":\"The theme file to use to display the object.\",\"type\":\"string\"},\"categories\":{\"required\":false,\"description\":\"The terms assigned to the object in the category taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"description\":\"The terms assigned to the object in the post_tag taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/wp\\/v2\\/posts\"}},\"\\/wp\\/v2\\/posts\\/(?P<id>[\\\\d]+)\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"id\":{\"required\":false,\"description\":\"Unique identifier for the object.\",\"type\":\"integer\"},\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"The password for the post if it is password protected.\",\"type\":\"string\"}}},{\"methods\":[\"POST\",\"PUT\",\"PATCH\"],\"args\":{\"id\":{\"required\":false,\"description\":\"Unique identifier for the object.\",\"type\":\"integer\"},\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\"\n...[excerpt truncated]"
+      }
+     ],
+     "g7": "verified",
+     "hash": "ok",
+     "scope": "ok",
+     "view_coverage": [
+      {
+       "absence_usable": false,
+       "check_id": "probe_rest_root",
+       "coverage_incomplete": false,
+       "truncated": true
+      }
+     ]
+    },
+    "conflict": false,
+    "dependency_group": "same-response:wp_rest_route_index",
+    "extracted_version": null,
+    "independent": true,
+    "reason": "contract true_when matched: HTTP/1.1 200 OK\nDate: Thu, 12 Nov 2026 03:59:25 GMT\nContent-Type: application/json; charset=UTF-8\nTransfer-Encoding: chunked\nConnection: close\nServer: Apache/2.4.10 (Debian)\nX-Powered-By: PHP/5.6.30\nX-Robots-Tag: noindex\nLink: <<redacted>>; rel=\"https://api.w.org/\"\nX-Content-Type-Options: nosniff\nAccess-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages\nAccess-Control-Allow-Headers: <redacted>, Content-Type\nAllow: GET\n\n{\"name\":\"WordPress\",\"description\":\"Just another WordPress site\",\"url\":\"http:\\/\\/case-vrs.lab.test:18080\",\"home\":\"http:\\/\\/case-vrs.lab.test:18080\",\"namespaces\":[\"oembed\\/1.0\",\"wp\\/v2\"],\"authentication\":[],\"routes\":{\"\\/\":{\"namespace\":\"\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/\"}},\"\\/oembed\\/1.0\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"oembed\\/1.0\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\"}},\"\\/oembed\\/1.0\\/embed\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"url\":{\"required\":true},\"format\":{\"required\":false,\"default\":\"json\"},\"maxwidth\":{\"required\":false,\"default\":600}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\\/embed\"}},\"\\/wp\\/v2\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"wp\\/v2\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/wp\\/v2\"}},\"\\/wp\\/v2\\/posts\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"page\":{\"required\":false,\"default\":1,\"description\":\"Current page of the collection.\",\"type\":\"integer\"},\"per_page\":{\"required\":false,\"default\":10,\"description\":\"Maximum number of items to be returned in result set.\",\"type\":\"integer\"},\"search\":{\"required\":false,\"description\":\"Limit results to those matching a string.\",\"type\":\"string\"},\"after\":{\"required\":false,\"description\":\"Limit response to posts published after a given ISO8601 compliant date.\",\"type\":\"string\"},\"author\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"author_exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"before\":{\"required\":false,\"description\":\"Limit response to posts published before a given ISO8601 compliant date.\",\"type\":\"string\"},\"exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"include\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"offset\":{\"required\":false,\"description\":\"Offset the result set by a specific number of items.\",\"type\":\"integer\"},\"order\":{\"required\":false,\"default\":\"desc\",\"enum\":[\"asc\",\"desc\"],\"description\":\"Order sort attribute ascending or descending.\",\"type\":\"string\"},\"orderby\":{\"required\":false,\"default\":\"date\",\"enum\":[\"date\",\"relevance\",\"id\",\"include\",\"title\",\"slug\"],\"description\":\"Sort collection by object attribute.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"Limit result set to posts with one or more specific slugs.\",\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"status\":{\"required\":false,\"default\":\"publish\",\"description\":\"Limit result set to posts assigned one or more statuses.\",\"type\":\"array\",\"items\":{\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\",\"trash\",\"auto-draft\",\"inherit\",\"any\"],\"type\":\"string\"}},\"categories\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"categories_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"sticky\":{\"required\":false,\"description\":\"Limit result set to items that are sticky.\",\"type\":\"boolean\"}}},{\"methods\":[\"POST\"],\"args\":{\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\"date_gmt\":{\"required\":false,\"description\":\"The date the object was published, as GMT.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"An alphanumeric identifier for the object unique to its type.\",\"type\":\"string\"},\"status\":{\"required\":false,\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\"],\"description\":\"A named status for the object.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"A password to protect access to the content and excerpt.\",\"type\":\"string\"},\"title\":{\"required\":false,\"description\":\"The title for the object.\",\"type\":\"object\"},\"content\":{\"required\":false,\"description\":\"The content for the object.\",\"type\":\"object\"},\"author\":{\"required\":false,\"description\":\"The ID for the author of the object.\",\"type\":\"integer\"},\"excerpt\":{\"required\":false,\"description\":\"The excerpt for the object.\",\"type\":\"object\"},\"featured_media\":{\"required\":false,\"description\":\"The ID of the featured media for the object.\",\"type\":\"integer\"},\"comment_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not comments are open on the object.\",\"type\":\"string\"},\"ping_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not the object can be pinged.\",\"type\":\"string\"},\"format\":{\"required\":false,\"enum\":[\"standard\",\"aside\",\"image\",\"video\",\"quote\",\"link\",\"gallery\",\"audio\"],\"description\":\"The format for the object.\",\"type\":\"string\"},\"meta\":{\"required\":false,\"description\":\"Meta fields.\",\"type\":\"object\"},\"sticky\":{\"required\":false,\"description\":\"Whether or not the object should be treated as sticky.\",\"type\":\"boolean\"},\"template\":{\"required\":false,\"enum\":[\"\"],\"description\":\"The theme file to use to display the object.\",\"type\":\"string\"},\"categories\":{\"required\":false,\"description\":\"The terms assigned to the object in the category taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"description\":\"The terms assigned to the object in the post_tag taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/wp\\/v2\\/posts\"}},\"\\/wp\\/v2\\/posts\\/(?P<id>[\\\\d]+)\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"id\":{\"required\":false,\"description\":\"Unique identifier for the object.\",\"type\":\"integer\"},\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"The password for the post if it is password protected.\",\"type\":\"string\"}}},{\"methods\":[\"POST\",\"PUT\",\"PATCH\"],\"args\":{\"id\":{\"required\":false,\"description\":\"Unique identifier for the object.\",\"type\":\"integer\"},\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\" | accepted: schema + evidence refs + hash + scope + G7 + contract"
+   }
+  },
+  {
+   "assertions": [
+    "p_version_observed"
+   ],
+   "check_id": "observe_wp_generator",
+   "claims": [
+    {
+     "acceptance": "accepted",
+     "assertion_id": "p_version_observed",
+     "claim_id": "claim-a158bbc003f9208650bf",
+     "evidence_refs": [
+      "obs-e9e41963535b6f848da3"
+     ],
+     "reason": "contract true_when matched: 4.7.2 | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True",
+     "version": "4.7.2"
+    }
+   ],
+   "observations": [
+    {
+     "artifact_hashes": [
+      "0c958c8c576e057606e62d273d2e430dde86522033896bf707da46680b59fbc5"
+     ],
+     "artifact_refs": [
+      "/home/walkzz/d086-out/vrs/raw/asm-3e839e73bb8b2dd760a72f9a/observe_wp_generator-0.txt"
+     ],
+     "execution_status": "ok",
+     "observation_id": "obs-e9e41963535b6f848da3",
+     "predicate_value": null,
+     "reason": null,
+     "source": "live-http:200",
+     "tool": "live-http",
+     "tool_version": "live-http-1"
+    }
+   ],
+   "role": "recon",
+   "task_id": "task-aeb20aac69977896197c",
+   "verifier": {
+    "acceptance": "accepted",
+    "checks": {
+     "conflict": {
+      "conflict": false
+     },
+     "contract": [
+      {
+       "ambiguity_match": false,
+       "check_id": "observe_wp_generator",
+       "extracted": "4.7.2",
+       "extracted_version": "4.7.2",
+       "extracted_version_info": {
+        "product": null,
+        "raw": "4.7.2",
+        "version": "4.7.2"
+       },
+       "false_match": false,
+       "true_match": true
+      }
+     ],
+     "dependency": {
+      "group": "same-response:wp_generator_meta",
+      "independent": true
+     },
+     "evidence_refs": "ok",
+     "evidence_view": [
+      {
+       "artifact_ref": "/home/walkzz/d086-out/vrs/raw/asm-3e839e73bb8b2dd760a72f9a/observe_wp_generator-0.txt",
+       "artifact_sha256": "0c958c8c576e057606e62d273d2e430dde86522033896bf707da46680b59fbc5",
+       "check_id": "observe_wp_generator",
+       "contract": {
+        "ambiguity_when": null,
+        "contract_ref": "notes/collector-mapping-30cve.md#observe_wp_generator.interpret",
+        "false_when": null,
+        "true_when": "^[0-9][0-9A-Za-z.\\-]*$"
+       },
+       "excerpt": "HTTP/1.1 200 OK\nDate: Thu, 12 Nov 2026 03:59:25 GMT\nContent-Type: text/html; charset=UTF-8\nTransfer-Encoding: chunked\nConnection: close\nServer: Apache/2.4.10 (Debian)\nX-Powered-By: PHP/5.6.30\nLink: <<redacted>?rest_route=/>; rel=\"https://api.w.org/\"\nVary: Accept-Encoding\n\n<!DOCTYPE html>\n<html lang=\"en-US\" class=\"no-js no-svg\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<link rel=\"profile\" href=\"http://gmpg.org/xfn/11\">\n\n<script>(function(html){html.className = html.className.replace(/\\bno-js\\b/,'js')})(document.documentElement);</script>\n<title>WordPress &#8211; Just another WordPress site</title>\n<link rel='dns-prefetch' href='//fonts.googleapis.com' />\n<link rel='dns-prefetch' href='//s.w.org' />\n<link href='https://fonts.gstatic.com' crossorigin rel='preconnect' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WordPress &raquo; Feed\" href=\"<redacted>?feed=rss2\" />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WordPress &raquo; Comments Feed\" href=\"<redacted>?feed=comments-rss2\" />\n\t\t<script type=\"text/javascript\">\n\t\t\twindow._wpemojiSettings = {\"baseUrl\":\"https:\\/\\/s.w.org\\/images\\/core\\/emoji\\/2.2.1\\/72x72\\/\",\"ext\":\".png\",\"svgUrl\":\"https:\\/\\/s.w.org\\/images\\/core\\/emoji\\/2.2.1\\/svg\\/\",\"svgExt\":\".svg\",\"source\":{\"concatemoji\":\"http:\\/\\/case-vrs.lab.test:18080\\/wp-includes\\/js\\/wp-emoji-release.min.js?ver=4.7.2\"}};\n\t\t\t!function(a,b,c){function d(a){var b,c,d,e,f=String.fromCharCode;if(!k||!k.fillText)return!1;switch(k.clearRect(0,0,j.width,j.height),k.textBaseline=\"top\",k.font=\"600 32px Arial\",a){case\"flag\":return k.fillText(f(55356,56826,55356,56819),0,0),!(j.toDataURL().length<3e3)&&(k.clearRect(0,0,j.width,j.height),k.fillText(f(55356,57331,65039,8205,55356,57096),0,0),b=j.toDataURL(),k.clearRect(0,0,j.width,j.height),k.fillText(f(55356,57331,55356,57096),0,0),c=j.toDataURL(),b!==c);case\"emoji4\":return k.fillText(f(55357,56425,55356,57341,8205,55357,56507),0,0),d=j.toDataURL(),k.clearRect(0,0,j.width,j.height),k.fillText(f(55357,56425,55356,57341,55357,56507),0,0),e=j.toDataURL(),d!==e}return!1}function e(a){var c=b.createElement(\"script\");c.src=a,c.defer=c.type=\"text/javascript\",b.getElementsByTagName(\"head\")[0].appendChild(c)}var f,g,h,i,j=b.createElement(\"canvas\"),k=j.getContext&&j.getContext(\"2d\");for(i=Array(\"flag\",\"emoji4\"),c.supports={everything:!0,everythingExceptFlag:!0},h=0;h<i.length;h++)c.supports[i[h]]=d(i[h]),c.supports.everything=c.supports.everything&&c.supports[i[h]],\"flag\"!==i[h]&&(c.supports.everythingExceptFlag=c.supports.everythingExceptFlag&&c.supports[i[h]]);c.supports.everythingExceptFlag=c.supports.everythingExceptFlag&&!c.supports.flag,c.DOMReady=!1,c.readyCallback=function(){c.DOMReady=!0},c.supports.everything||(g=function(){c.readyCallback()},b.addEventListener?(b.addEventListener(\"DOMContentLoaded\",g,!1),a.addEventListener(\"load\",g,!1)):(a.attachEvent(\"onload\",g),b.attachEvent(\"onreadystatechange\",function(){\"complete\"===b.readyState&&c.readyCallback()})),f=c.source||{},f.concatemoji?e(f.concatemoji):f.wpemoji&&f.twemoji&&(e(f.twemoji),e(f.wpemoji)))}(window,document,window._wpemojiSettings);\n\t\t</script>\n\t\t<style type=\"text/css\">\nimg.wp-smiley,\nimg.emoji {\n\tdisplay: inline !important;\n\tborder: none !important;\n\tbox-shadow: none !important;\n\theight: 1em !important;\n\twidth: 1em !important;\n\tmargin: 0 .07em !important;\n\tvertical-align: -0.1em !important;\n\tbackground: none !important;\n\tpadding: 0 !important;\n}\n</style>\n<link rel='stylesheet' id='twentyseventeen-fonts-css'  href='https://fonts.googleapis.com/css?family=Libre+Franklin%3A300%2C300i%2C400%2C400i%2C600%2C600i%2C800%2C800i&#038;subset=latin%2Clatin-ext' type='text/css' media='all' />\n<link rel='stylesheet' id='twentyseventeen-style-css'  href='<redacted>wp-content/themes/twentyseventeen/style.css?ver=4.7.2' type='text/css' media='all' />\n<!--[if lt IE 9]>\n<link rel='stylesheet' id='twentyseventeen-ie8-css'  href='<redacted>wp-content/themes/twentyseventeen/assets/css/ie8.css?ver=1.0' type='text/css' media='all' />\n<![endif]-->\n<!--[if lt IE 9]>\n<script type='text/javascript' src='<redacted>wp-content/themes/twentyseventeen/assets/js/html5.js?ver=3.7.3'></script>\n<![endif]-->\n<script type='text/javascript' src='<redacted>wp-includes/js/jquery/jquery.js?ver=1.12.4'></script>\n<script type='text/javascript' src='<redacted>wp-includes/js/jquery/jquery-migrate.min.js?ver=1.4.1'></script>\n<link rel='https://api.w.org/' href='<redacted>?rest_route=/' />\n<link rel=\"EditURI\" type=\"application/rsd+xml\" title=\"RSD\" href=\"<redacted>xmlrpc.php?rsd\" />\n<link rel=\"wlwmanifest\" type=\"application/wlwmanifest+xml\" href=\"<redacted>wp-includes/wlwmanifest.xml\" /> \n<meta name=\"generator\" content=\"WordPress 4.7.2\" />\n\t\t<style type=\"text/css\">.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>\n\t\t</head>\n\n<body class=\"home blog hfeed has-header-image has-sidebar colors-light\">\n<div id=\"page\" class=\"site\">\n\t<a class=\"skip-link screen-reader-text\" href=\"#content\">Skip to content</a>\n\n\t<header id=\"masthead\" class=\"site-header\" role=\"banner\">\n\n\t\t<div class=\"custom-header\">\n\n\t<div class=\"custom-header-media\">\n\t\t<div id=\"wp-custom-header\" class=\"wp-custom-header\"><img src=\"<redacted>wp-content/themes/twentyseventeen/assets/images/header.jpg\" width=\"2000\" height=\"1200\" alt=\"WordPress\" /></div>\t</div>\n\n\t<div class=\"site-branding\">\n\t<div class=\"wrap\">\n\n\t\t\n\t\t<div class=\"site-branding-text\">\n\t\t\t\t\t\t\t<h1 class=\"site-title\"><a href=\"<redacted>\" rel=\"home\">WordPress</a></h1>\n\t\t\t\n\t\t\t\t\t\t\t\t<p class=\"site-description\">Just another WordPress site</p>\n\t\t\t\t\t\t</div><!-- .site-branding-text -->\n\n\t\t\t\t<a href=\"#content\" class=\"menu-scroll-down\"><svg class=\"icon icon-arrow-right\" aria-hidden=\"true\" role=\"img\"> <use href=\"#icon-arrow-right\" xlink:href=\"#icon-arrow-right\"></use> </svg><span class=\"screen-reader-text\">Scroll down to content</span></a>\n\t\n\t</div><!-- .wrap -->\n</div><!-- .site-branding -->\n\n</div><!-- .custom-header -->\n\n\t\t\n\t</header><!-- #masthead -->\n\n\t\n\t<div class=\"site-content-contain\">\n\t\t<div id=\"content\" class=\"site-content\">\n\n<div class=\"wrap\">\n\t\t<header class=\"page-header\">\n\t\t<h2 class=\"page-title\">Posts</h2>\n\t</header>\n\t\n\t<div id=\"primary\" class=\"content-area\">\n\t\t<main id=\"main\" class=\"site-main\" role=\"main\">\n\n\t\t\t\n<article id=\"post-1\" class=\"post-1 post type-post status-publish format-standard hentry category-uncategorized\">\n\t\t<header class=\"entry-header\">\n\t\t<div class=\"entry-meta\"><span class=\"screen-reader-text\">Posted on</span> <a href=\"<redacted>?p=1\" rel=\"bookmark\"><time class=\"entry-date published updated\" datetime=\"2026-10-10T15:39:48+00:00\">October 10, 2026</time></a></div><!-- .entry-meta --><h2 class=\"entry-title\"><a href=\"<redacted>?p=1\" rel=\"bookmark\">Hello world!</a></h2>\t</header><!-- .entry-header -->\n\n\t\n\t<div class=\"entry-content\">\n\t\t<p>Welcome to WordPress. This is your first post. Edit or delete it, then start writing!</p>\n\t</div><!-- .entry-content -->\n\n\t\n</article><!-- #post-## -->\n\n\t\t</main><!-- #main -->\n\t</div><!-- #primary -->\n\t\n<aside id=\"secondary\" class=\"widget-area\" role=\"complementary\">\n\t<section id=\"search-2\" class=\"widget widget_search\">\n\n<form role=\"search\" method=\"get\" class=\"search-form\" action=\"<redacted>\">\n\t<label for=\"search-form-6af5399d92a5b\">\n\t\t<span class=\"screen-reader-text\">Search for:</span>\n\t</label>\n\t<input type=\"search\" id=\"search-form-6af5399d92a5b\" class=\"search-field\" placeholder=\"Search &hellip;\" value=\"\" name=\"s\" />\n\t<button type=\"submit\" class=\"search-submit\"><svg class=\"icon icon-search\" aria-hidden=\"true\" role=\"img\"> <use href=\"#icon-search\" xlink:href=\"#icon-search\"></use> </svg><span cl\n...[excerpt truncated]\n...[excerpt window @raw+8144]\non>\t\t<section id=\"recent-posts-2\" class=\"widget widget_recent_entries\">\t\t<h2 class=\"widget-title\">Recent Posts</h2>\t\t<ul>\n\t\t\t\t\t<li>\n\t\t\t\t<a href=\"<redacted>?p=1\">Hello world!</a>\n\t\t\t\t\t\t</li>\n\t\t\t\t</ul>\n\t\t</section>\t\t<section id=\"recent-comments-2\" class=\"widget widget_recent_comments\"><h2 class=\"widget-title\">Recent Comments</h2><ul id=\"recentcomments\"><li class=\"recentcomments\"><span class=\"comment-author-link\"><a href='https://wordpress.org/' rel='external nofollow' class='url'>A WordPress Commenter</a></span> on <a href=\"<redacted>?p=1#comment-1\">Hello world!</a></li></ul></section><section id=\"archives-2\" class=\"widget widget_archive\"><h2 class=\"widget-title\">Archives</h2>\t\t<ul>\n\t\t\t<li><a href='<redacted>?m=202610'>October 2026</a></li>\n\t\t</ul>\n\t\t</section><section id=\"categories-2\" class=\"widget widget_categories\"><h2 class=\"widget-title\">Categories</h2>\t\t<ul>\n\t<li class=\"cat-item cat-item-1\"><a href=\"<redacted>?cat=1\" >U"
+      }
+     ],
+     "g7": "verified",
+     "hash": "ok",
+     "scope": "ok",
+     "view_coverage": [
+      {
+       "absence_usable": false,
+       "check_id": "observe_wp_generator",
+       "coverage_incomplete": false,
+       "truncated": true
+      }
+     ]
+    },
+    "conflict": false,
+    "dependency_group": "same-response:wp_generator_meta",
+    "extracted_version": "4.7.2",
+    "independent": true,
+    "reason": "contract true_when matched: 4.7.2 | accepted: schema + evidence refs + hash + scope + G7 + contract"
+   }
+  }
+ ],
+ "stop_reason": "enough-evidence",
+ "target": "http://case-vrs.lab.test:18080",
+ "version_claims": [
+  {
+   "acceptance": "accepted",
+   "check_id": "draft_cve_2017_1001000_wp_rest_id",
+   "claim_id": "claim-474473056087e472b8d8",
+   "raw_hashes": [
+    "cad694c44cde92957a0e6498acec5f5eb7cdde33cc632ae04aaefe3122006db1"
+   ],
+   "raw_refs": [
+    "/home/walkzz/d086-out/vrs/tools/nuclei-d086-vrs-gen7-2026-11-12/assessment-asm-3e839e73bb8b2dd760a72f9a/attempt-01/rr/http/case_vrs_lab_test:18080_draft_cve_2017_1001000_wp_rest_id_version.txt"
+   ],
+   "role": "recon",
+   "source_check": "v3.11.1",
+   "source_tool": "nuclei",
+   "value": "Unknown",
+   "version": "4.7.2"
+  },
+  {
+   "acceptance": "accepted",
+   "check_id": "observe_wp_generator",
+   "claim_id": "claim-a158bbc003f9208650bf",
+   "raw_hashes": [
+    "0c958c8c576e057606e62d273d2e430dde86522033896bf707da46680b59fbc5"
+   ],
+   "raw_refs": [
+    "/home/walkzz/d086-out/vrs/raw/asm-3e839e73bb8b2dd760a72f9a/observe_wp_generator-0.txt"
+   ],
+   "role": "recon",
+   "source_check": "live-http-1",
+   "source_tool": "live-http",
+   "value": "True",
+   "version": "4.7.2"
+  }
+ ]
+}

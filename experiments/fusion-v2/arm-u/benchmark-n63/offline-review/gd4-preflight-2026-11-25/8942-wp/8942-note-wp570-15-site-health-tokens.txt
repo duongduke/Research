@@ -1,0 +1,11 @@
+== Site Health token scan (5.7.0 survey page) ==
+      1 GD version
+      1 imagemagick
+      2 ImageMagick
+      1 themes directory
+      2 Themes directory
+      1 uploads directory
+      2 Uploads directory
+      2 WP_Image_Editor_GD
+      5 writable
+      5 Writable

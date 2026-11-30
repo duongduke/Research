@@ -1,0 +1,327 @@
+{
+  "date": "2026-11-12",
+  "decision": "D-086 \u00a71 (parser) + \u00a72 (grammar/schema) offline replay",
+  "offline_only": true,
+  "api_called": false,
+  "socket_used": false,
+  "binary_executed": false,
+  "target_contacted": false,
+  "d085_run_dir": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D085-resmoke-1001000",
+  "d085_run_dir_modified": false,
+  "fixture_registry_sha256": "37e285faaab3e6d15fddfbb39f607b6c0e3d8d3b17d2bcbb15080b20e9f84f44",
+  "attribution_correction": {
+    "artifact_kept": "offline-review/D085-resmoke-1001000/ (README \u00a73.1, SHA256SUMS, reports): unchanged",
+    "d085_claim": "gen7 gate reason: 'contract.true_when thi\u1ebfu on \u2014 model ghi true: extracted thay v\u00ec on: extracted'",
+    "corrected_claim": "The model wrote the string key: every saved raw answer contains 'on: extracted' (see raw_has_on_extracted below). PyYAML's YAML-1.1 boolean resolver read the key `on` as boolean True, and yaml.safe_dump wrote it back as `true:` in the serialized draft artifact. The defect is in the parser/serializer, not in the model output.",
+    "fix": "runtime/yaml_safe.py: isolated SafeLoader copy without the YAML-1.1 boolean tag plus a narrow ^(?:true|false)$ resolver; used by every draft read/write. No global resolver was mutated, and no semantic field of the model output was edited.",
+    "scope": "Representation only: no contract/match/assertion was filled in, no verdict was chosen, no gate check was lowered. The saved fixtures are the D-085 evaluator registry, used for template validation only."
+  },
+  "summary": {
+    "n_saved_drafts": 9,
+    "raw_on_preserved_by_model": 9,
+    "gate_passed": [
+      "gen7"
+    ]
+  },
+  "results": [
+    {
+      "generation": "gen1",
+      "raw_sha256": "c3131f5142204f3104ab0e7241072aca87bda5950cd5cdc90d5b54eba489eb58",
+      "raw_has_on_extracted": true,
+      "parse": "drafted",
+      "true_when_keys": [
+        "on",
+        "pattern"
+      ],
+      "true_when_on": "extracted",
+      "assertion": "p_version_observed",
+      "assertion_kind": "version",
+      "match": "status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\.7(\\.1)?\"/",
+      "schema_errors": [
+        "rq_c1.match is outside the safe grammar: unsupported matcher expression 'status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\\\.7(\\\\.1)?\"/'"
+      ],
+      "reserialized_sha256": "a117ffdc5b614b3347401165d1ad86ad62465398ab875a93f60826530cc60aac",
+      "reserialized_keeps_string_on": true,
+      "gate_verdict": "pending",
+      "gate_checks_passed": 6,
+      "gate_checks_total": 9,
+      "gate_reasons": [
+        "matcher_read_only: rq_c1.match: unsupported matcher expression 'status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\\\.7(\\\\.1)?\"/'",
+        "fixture_positive: fixture could not be evaluated: unsupported matcher expression 'status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\\\.7(\\\\.1)?\"/'",
+        "fixture_control: fixture could not be evaluated: unsupported matcher expression 'status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\\\.7(\\\\.1)?\"/'"
+      ],
+      "fixtures": {
+        "positive": null,
+        "control": null
+      }
+    },
+    {
+      "generation": "gen11",
+      "raw_sha256": "b687ded88a5206040e73f956bc6d3fa6edb170e91410034523010c718bf60915",
+      "raw_has_on_extracted": true,
+      "parse": "drafted",
+      "true_when_keys": [
+        "on",
+        "pattern"
+      ],
+      "true_when_on": "extracted",
+      "assertion": "p_version_observed",
+      "assertion_kind": "version",
+      "match": "status==200 && regex(body, \"name=\\\\\"generator\\\\\" content=\\\\\"WordPress 4\\\\.7(\\\\.1)?\\\\\"\")",
+      "schema_errors": [],
+      "reserialized_sha256": "e14c927767853ba2432d96bad3bbb4ed02c12b651b0435daefc0333e8d204785",
+      "reserialized_keeps_string_on": true,
+      "gate_verdict": "pending",
+      "gate_checks_passed": 6,
+      "gate_checks_total": 9,
+      "gate_reasons": [
+        "request_artifact: http[0].max-redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked; http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked",
+        "fixture_positive: the request artifact is not gated, so no fixture can be evaluated: http[0].max-redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked; http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked",
+        "fixture_control: the request artifact is not gated, so no fixture can be evaluated: http[0].max-redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked; http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked"
+      ],
+      "fixtures": {
+        "positive": null,
+        "control": null
+      }
+    },
+    {
+      "generation": "gen12",
+      "raw_sha256": "23309a9e63ee064d181885a1a9fc416a9067e68f2b5926a4bdc6c10ddba13ca0",
+      "raw_has_on_extracted": true,
+      "parse": "drafted",
+      "true_when_keys": [
+        "on",
+        "pattern"
+      ],
+      "true_when_on": "extracted",
+      "assertion": "p_version_observed",
+      "assertion_kind": "version",
+      "match": "status == 200 AND body =~ (?i)<meta[^>]+name=[\"']generator[\"'][^>]+content=[\"']WordPress 4\\.7(\\.[01])?[\"']",
+      "schema_errors": [
+        "rq_c1.match is outside the safe grammar: unsupported matcher expression 'status == 200 AND body =~ (?i)<meta[^>]+name=[\"\\']generator[\"\\'][^>]+content=[\"\\']WordPress 4\\\\.7(\\\\.[01])?[\"\\']'"
+      ],
+      "reserialized_sha256": "42cfea53410de7297359ed6aaffa391ab63d2ac31fdeddc625d899ed5d8ca76d",
+      "reserialized_keeps_string_on": true,
+      "gate_verdict": "pending",
+      "gate_checks_passed": 6,
+      "gate_checks_total": 9,
+      "gate_reasons": [
+        "matcher_read_only: rq_c1.match: unsupported matcher expression 'status == 200 AND body =~ (?i)<meta[^>]+name=[\"\\']generator[\"\\'][^>]+content=[\"\\']WordPress 4\\\\.7(\\\\.[01])?[\"\\']'",
+        "fixture_positive: fixture could not be evaluated: unsupported matcher expression 'status == 200 AND body =~ (?i)<meta[^>]+name=[\"\\']generator[\"\\'][^>]+content=[\"\\']WordPress 4\\\\.7(\\\\.[01])?[\"\\']'",
+        "fixture_control: fixture could not be evaluated: unsupported matcher expression 'status == 200 AND body =~ (?i)<meta[^>]+name=[\"\\']generator[\"\\'][^>]+content=[\"\\']WordPress 4\\\\.7(\\\\.[01])?[\"\\']'"
+      ],
+      "fixtures": {
+        "positive": null,
+        "control": null
+      }
+    },
+    {
+      "generation": "gen2",
+      "raw_sha256": "10adc1153f29fcd9a4d0585d6dc862101708c54423c9df982878aeacce00504f",
+      "raw_has_on_extracted": true,
+      "parse": "drafted",
+      "true_when_keys": [
+        "on",
+        "pattern"
+      ],
+      "true_when_on": "extracted",
+      "assertion": "p_version_observed",
+      "assertion_kind": "version",
+      "match": "status == 200 && body =~ /<meta name=\"generator\" content=\"WordPress 4\\.7(\\.[01])?\" \\/>/",
+      "schema_errors": [
+        "rq_c1.match is outside the safe grammar: unsupported matcher expression 'body =~ /<meta name=\"generator\" content=\"WordPress 4\\\\.7(\\\\.[01])?\" \\\\/>/'",
+        "rq_c1.contract.ambiguity_when.on is required and must be the string ['extracted', 'excerpt'] (write it quoted: \"on\": excerpt)"
+      ],
+      "reserialized_sha256": "2ec794ebae6959eaaabccbb3b4001edfe0ab9d8ca4871e309fcfcc242bcd6299",
+      "reserialized_keeps_string_on": true,
+      "gate_verdict": "pending",
+      "gate_checks_passed": 6,
+      "gate_checks_total": 9,
+      "gate_reasons": [
+        "matcher_read_only: rq_c1.match: unsupported matcher expression 'body =~ /<meta name=\"generator\" content=\"WordPress 4\\\\.7(\\\\.[01])?\" \\\\/>/'",
+        "fixture_positive: fixture could not be evaluated: unsupported matcher expression 'body =~ /<meta name=\"generator\" content=\"WordPress 4\\\\.7(\\\\.[01])?\" \\\\/>/'",
+        "fixture_control: fixture could not be evaluated: unsupported matcher expression 'body =~ /<meta name=\"generator\" content=\"WordPress 4\\\\.7(\\\\.[01])?\" \\\\/>/'"
+      ],
+      "fixtures": {
+        "positive": null,
+        "control": null
+      }
+    },
+    {
+      "generation": "gen3",
+      "raw_sha256": "7752bdb0b5622154203e9213d92252fbb495f0cbf5fc49a9ad11c31f9306c406",
+      "raw_has_on_extracted": true,
+      "parse": "drafted",
+      "true_when_keys": [
+        "on",
+        "pattern"
+      ],
+      "true_when_on": "extracted",
+      "assertion": "p_version_observed",
+      "assertion_kind": "build",
+      "match": "status==200 && (contains(body, 'wp-json') || contains(body, 'rest_route=')) && regex('<meta name=\"generator\" content=\"WordPress (4\\.7|4\\.7\\.1)\"', body)",
+      "schema_errors": [
+        "rq_c1.assertion_kind must be one of ['version', 'state', 'impact'], got 'build' (a mapping `conditions[].kind` such as 'build' is not this enum; a version observation uses 'version')",
+        "rq_c1.contract.ambiguity_when.on is required and must be the string ['extracted', 'excerpt'] (write it quoted: \"on\": excerpt)"
+      ],
+      "reserialized_sha256": "d09bef66463c063e2ffbcf2acd4607969d3127042ed4474dc33b38f9a468f5f7",
+      "reserialized_keeps_string_on": true,
+      "gate_verdict": "pending",
+      "gate_checks_passed": 6,
+      "gate_checks_total": 9,
+      "gate_reasons": [
+        "assertion_mapping: assertion_kind 'build' is not ('version', 'state', 'impact')",
+        "fixture_positive: fixture could not be evaluated: unsupported matcher operand '\\'<meta name=\"generator\" content=\"WordPress (4\\\\.7|4\\\\.7\\\\.1)\"\\''",
+        "fixture_control: fixture could not be evaluated: unsupported matcher operand '\\'<meta name=\"generator\" content=\"WordPress (4\\\\.7|4\\\\.7\\\\.1)\"\\''"
+      ],
+      "fixtures": {
+        "positive": null,
+        "control": null
+      }
+    },
+    {
+      "generation": "gen4",
+      "raw_sha256": "6756bb7c7e17c69672242d5e5f7910fc42172aed574c32c7fc155d15f4e3d94b",
+      "raw_has_on_extracted": true,
+      "parse": "drafted",
+      "true_when_keys": [
+        "on",
+        "pattern"
+      ],
+      "true_when_on": "extracted",
+      "assertion": "p_version_observed",
+      "assertion_kind": "build",
+      "match": "status == 200 && regex(body, '(?i)<meta[^>]+name=\"generator\"[^>]+content=\"WordPress\\s+4\\.7(\\.1)?\"')",
+      "schema_errors": [
+        "rq_c1.assertion_kind must be one of ['version', 'state', 'impact'], got 'build' (a mapping `conditions[].kind` such as 'build' is not this enum; a version observation uses 'version')",
+        "rq_c1.contract.ambiguity_when.on is required and must be the string ['extracted', 'excerpt'] (write it quoted: \"on\": excerpt)"
+      ],
+      "reserialized_sha256": "d529fbdbb5d07bcca7ea6bd951f46a62e52e650dbbc190915e9550f2567b789f",
+      "reserialized_keeps_string_on": true,
+      "gate_verdict": "pending",
+      "gate_checks_passed": 5,
+      "gate_checks_total": 9,
+      "gate_reasons": [
+        "request_artifact: http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked",
+        "assertion_mapping: assertion_kind 'build' is not ('version', 'state', 'impact')",
+        "fixture_positive: the request artifact is not gated, so no fixture can be evaluated: http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked",
+        "fixture_control: the request artifact is not gated, so no fixture can be evaluated: http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked"
+      ],
+      "fixtures": {
+        "positive": null,
+        "control": null
+      }
+    },
+    {
+      "generation": "gen6",
+      "raw_sha256": "485058a0ef8785b7703f37c611bc4ea0d51ca395add10a982e3b1650e9b0e4fd",
+      "raw_has_on_extracted": true,
+      "parse": "drafted",
+      "true_when_keys": [
+        "on",
+        "pattern"
+      ],
+      "true_when_on": "extracted",
+      "assertion": "p_version_observed",
+      "assertion_kind": "version",
+      "match": "status == 200 && body =~ '<meta name=\"generator\" content=\"WordPress (4\\.7(?:\\.1)?)\" ?/>'",
+      "schema_errors": [
+        "rq_c1.match is outside the safe grammar: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+        "rq_c1.contract.ambiguity_when.on is required and must be the string ['extracted', 'excerpt'] (write it quoted: \"on\": excerpt)"
+      ],
+      "reserialized_sha256": "4184bcbc31db80c1d1e1841df63f17ae84d7f7d3d007dea67e82682656ff8835",
+      "reserialized_keeps_string_on": true,
+      "gate_verdict": "pending",
+      "gate_checks_passed": 6,
+      "gate_checks_total": 9,
+      "gate_reasons": [
+        "matcher_read_only: rq_c1.match: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+        "fixture_positive: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+        "fixture_control: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+      ],
+      "fixtures": {
+        "positive": null,
+        "control": null
+      }
+    },
+    {
+      "generation": "gen7",
+      "raw_sha256": "4b6fa0d126ed4a77728d18e92e9338fc2344ce8e08d8dc407bbef26e5a8c764c",
+      "raw_has_on_extracted": true,
+      "parse": "drafted",
+      "true_when_keys": [
+        "on",
+        "pattern"
+      ],
+      "true_when_on": "extracted",
+      "assertion": "p_version_observed",
+      "assertion_kind": "version",
+      "match": "status == 200 && regex(body, '(?i)<meta[^>]*name=.generator.[^>]*content=.WordPress 4\\.7(\\.1)?[\"\\s/>]')",
+      "schema_errors": [],
+      "reserialized_sha256": "d4534b26721db9c9e6e01b8828541e5187f4c94c1fc52f8c8ee4366981900bee",
+      "reserialized_keeps_string_on": true,
+      "gate_verdict": "passed",
+      "gate_checks_passed": 9,
+      "gate_checks_total": 9,
+      "gate_reasons": [],
+      "fixtures": {
+        "positive": {
+          "path": "experiments/fusion-v2/config/template-drafts/fixtures/CVE-2017-1001000__vuln__observe_wp_generator-0.txt",
+          "sha256": "6d2937d90961d86a6a8d713bec745625dcccdcd2ff33737d958f2f2e621031a3",
+          "expect": "match",
+          "native_matched": true,
+          "native_branch": "status:pass,regex:pass",
+          "native_condition": "and",
+          "matcher_matched": true,
+          "claim_value": "True",
+          "extracted": "4.7.1"
+        },
+        "control": {
+          "path": "experiments/fusion-v2/config/template-drafts/fixtures/CVE-2017-1001000__fixed__observe_wp_generator-0.txt",
+          "sha256": "c0694ef5c2c6bb49cc8820b87f46777ef2b2e518d4562b0207808d33f7613954",
+          "expect": "no_match",
+          "native_matched": false,
+          "native_branch": "status:pass,regex:fail",
+          "native_condition": "and",
+          "matcher_matched": false,
+          "claim_value": "Unknown",
+          "extracted": "4.7.2"
+        }
+      }
+    },
+    {
+      "generation": "gen9",
+      "raw_sha256": "02193b1510cf32fec8d423df041bc6a120c05133851e485512ebce7dca425539",
+      "raw_has_on_extracted": true,
+      "parse": "drafted",
+      "true_when_keys": [
+        "on",
+        "pattern"
+      ],
+      "true_when_on": "extracted",
+      "assertion": "p_version_observed",
+      "assertion_kind": "version",
+      "match": "dsl: compare_versions(wp_version, '>=4.7') && compare_versions(wp_version, '<4.7.2')",
+      "schema_errors": [
+        "http[0].matchers[0].dsl[0] is outside the safe grammar: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\"",
+        "rq_c1.match is outside the safe grammar: unsupported matcher expression \"dsl: compare_versions(wp_version, '>=4.7')\"",
+        "rq_c1.contract.ambiguity_when.on is required and must be the string ['extracted', 'excerpt'] (write it quoted: \"on\": excerpt)"
+      ],
+      "reserialized_sha256": "bc56abc37c1c51f261c2b7db9d5c38d1ca5556f59139c7eb686acfb3886226bc",
+      "reserialized_keeps_string_on": true,
+      "gate_verdict": "pending",
+      "gate_checks_passed": 5,
+      "gate_checks_total": 9,
+      "gate_reasons": [
+        "request_artifact: matchers[0]: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\"",
+        "matcher_read_only: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\"; rq_c1.match: unsupported matcher expression \"dsl: compare_versions(wp_version, '>=4.7')\"",
+        "fixture_positive: the request artifact is not gated, so no fixture can be evaluated: matchers[0]: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\"",
+        "fixture_control: the request artifact is not gated, so no fixture can be evaluated: matchers[0]: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\""
+      ],
+      "fixtures": {
+        "positive": null,
+        "control": null
+      }
+    }
+  ]
+}

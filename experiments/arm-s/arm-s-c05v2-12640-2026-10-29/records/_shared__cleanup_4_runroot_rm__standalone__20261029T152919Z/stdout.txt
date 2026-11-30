@@ -1,0 +1,13 @@
+resolved RUN_ROOT: /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+rm_runroot_rc=0
+RUN_ROOT still exists: test_rc=1
+/tmp/rc12640-v2 still exists: test_rc=1
+--- no leftover run scratch in /tmp
+/tmp/arm-s-c05v2-tools
+none
+--- retained source bundle must still be present
+total 13764
+-rw-rw-r-- 1 labtest labtest     559 Oct 29 15:28 gpg_verify_1.4.3.txt
+-rw-rw-r-- 1 labtest labtest     559 Oct 29 15:28 gpg_verify_1.4.4.txt
+-rw-rw-r-- 1 labtest labtest    8431 Oct 29 15:19 roundcube-devs-key.asc
+-rw-rw-r-- 1 labtest labtest 7028284 Oct 29 15:16 roundcubemail-1.4.3-complete.tar.gz

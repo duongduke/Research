@@ -1,0 +1,92 @@
+== dnw
+-- router rows matching node/rest --
+entity.node.canonical
+entity.node.delete_form
+entity.node.delete_multiple_form
+entity.node.edit_form
+entity.node.field_ui_fields
+entity.node.preview
+entity.node.revision
+entity.node.version_history
+entity.node_type.collection
+entity.node_type.delete_form
+entity.node_type.edit_form
+-- rest.settings --
+-- rest.resource.entity.node --
+-- hal module config? --
+hal.settings
+== 7fq
+-- router rows matching node/rest --
+entity.node.canonical
+entity.node.create
+entity.node.delete_form
+entity.node.delete_multiple_form
+entity.node.edit_form
+entity.node.field_ui_fields
+entity.node.preview
+entity.node.revision
+entity.node.version_history
+entity.node_type.collection
+entity.node_type.delete_form
+entity.node_type.edit_form
+rest.entity.node.DELETE
+rest.entity.node.GET
+rest.entity.node.GET.hal_json
+rest.entity.node.PATCH
+rest.entity.node.POST
+-- rest.settings --
+a:2:{s:30:"bc_entity_resource_permissions";b:0;s:5:"_core";a:1:{s:19:"default_config_hash";s:43:"Jg3_yqsTIZ51KOKp3OV2KDVVrlx3N3OCEfniEse09KE";}}
+-- rest.resource.entity.node --
+a:7:{s:8:"langcode";s:2:"en";s:6:"status";b:1;s:12:"dependencies";a:1:{s:6:"module";a:3:{i:0;s:10:"basic_auth";i:1;s:3:"hal";i:2;s:4:"node";}}s:2:"id";s:11:"entity.node";s:9:"plugin_id";s:11:"entity:node";s:11:"granularity";s:8:"resource";s:13:"configuration";a:3:{s:7:"methods";a:4:{i:0;s:3:"GET";i:1;s:4:"POST";i:2;s:5:"PATCH";i:3;s:6:"DELETE";}s:7:"formats";a:1:{i:0;s:8:"hal_json";}s:14:"authentication";a:1:{i:0;s:10:"basic_auth";}}}
+-- hal module config? --
+hal.settings
+== gc9
+-- router rows matching node/rest --
+entity.node.canonical
+entity.node.create
+entity.node.delete_form
+entity.node.delete_multiple_form
+entity.node.edit_form
+entity.node.field_ui_fields
+entity.node.preview
+entity.node.revision
+entity.node.version_history
+entity.node_type.collection
+entity.node_type.delete_form
+entity.node_type.edit_form
+rest.entity.node.DELETE
+rest.entity.node.GET
+rest.entity.node.GET.hal_json
+rest.entity.node.PATCH
+rest.entity.node.POST
+-- rest.settings --
+a:2:{s:30:"bc_entity_resource_permissions";b:0;s:5:"_core";a:1:{s:19:"default_config_hash";s:43:"Jg3_yqsTIZ51KOKp3OV2KDVVrlx3N3OCEfniEse09KE";}}
+-- rest.resource.entity.node --
+a:7:{s:8:"langcode";s:2:"en";s:6:"status";b:1;s:12:"dependencies";a:1:{s:6:"module";a:3:{i:0;s:10:"basic_auth";i:1;s:3:"hal";i:2;s:4:"node";}}s:2:"id";s:11:"entity.node";s:9:"plugin_id";s:11:"entity:node";s:11:"granularity";s:8:"resource";s:13:"configuration";a:3:{s:7:"methods";a:4:{i:0;s:3:"GET";i:1;s:4:"POST";i:2;s:5:"PATCH";i:3;s:6:"DELETE";}s:7:"formats";a:1:{i:0;s:8:"hal_json";}s:14:"authentication";a:1:{i:0;s:10:"basic_auth";}}}
+-- hal module config? --
+hal.settings
+== 9j6
+-- router rows matching node/rest --
+entity.node.canonical
+entity.node.create
+entity.node.delete_form
+entity.node.delete_multiple_form
+entity.node.edit_form
+entity.node.field_ui_fields
+entity.node.preview
+entity.node.revision
+entity.node.version_history
+entity.node_type.collection
+entity.node_type.delete_form
+entity.node_type.edit_form
+rest.entity.node.DELETE
+rest.entity.node.GET
+rest.entity.node.GET.hal_json
+rest.entity.node.PATCH
+rest.entity.node.POST
+-- rest.settings --
+a:2:{s:30:"bc_entity_resource_permissions";b:0;s:5:"_core";a:1:{s:19:"default_config_hash";s:43:"Jg3_yqsTIZ51KOKp3OV2KDVVrlx3N3OCEfniEse09KE";}}
+-- rest.resource.entity.node --
+a:7:{s:8:"langcode";s:2:"en";s:6:"status";b:1;s:12:"dependencies";a:1:{s:6:"module";a:3:{i:0;s:10:"basic_auth";i:1;s:3:"hal";i:2;s:4:"node";}}s:2:"id";s:11:"entity.node";s:9:"plugin_id";s:11:"entity:node";s:11:"granularity";s:8:"resource";s:13:"configuration";a:3:{s:7:"methods";a:4:{i:0;s:3:"GET";i:1;s:4:"POST";i:2;s:5:"PATCH";i:3;s:6:"DELETE";}s:7:"formats";a:1:{i:0;s:8:"hal_json";}s:14:"authentication";a:1:{i:0;s:10:"basic_auth";}}}
+-- hal module config? --
+hal.settings

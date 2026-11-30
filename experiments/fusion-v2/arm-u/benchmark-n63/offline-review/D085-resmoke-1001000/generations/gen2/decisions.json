@@ -1,0 +1,63 @@
+{
+ "decisions": [
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_rest_reachable",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_rest_content_injection",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-77ad25ecd06601ee59c2c7c2",
+   "conflicts": [],
+   "cve_id": "CVE-2017-1001000",
+   "decision_id": "dec-29004d523625d020dbbc",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "fb7b58490636dcedf0540f2d3ad52acc05e4cb289ffb1692b71a9170fdaafd61"
+     ],
+     "assertion_id": "p_rest_reachable",
+     "claims": [
+      "claim-02811cffdcee85e4cd5b"
+     ],
+     "observations": [
+      "obs-9440ccef794c7470a8a4"
+     ],
+     "reason": "Contract true_when: \"HTTP 200 và body JSON có 'routes'\". Evidence status line is \"HTTP/1.1 200 OK\" with \"Content-Type: application/json; charset=UTF-8\" and the body is a JSON API root containing \"namespaces\":[...] and \"routes\":{...} (e.g. \\/wp\\/v2 entries). Both conditions of true_when are matched by the received status/headers/body, so the REST root is reachable and exposed; not ambiguity_when (not 404/401/403/redirect) and not false_when (body is JSON, not an HTML page). | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True"
+    },
+    {
+     "artifact_sha256": [
+      "bb3cc1fa31e40171c76c659f3b02bbf4ee5c8a5e4574ed573cbd617b09117b2e"
+     ],
+     "assertion_id": "p_version_observed",
+     "claims": [
+      "claim-6035759a0e0a07025779"
+     ],
+     "observations": [
+      "obs-1358eee534c595a3549d"
+     ],
+     "reason": "Contract true_when: generator content = \"WordPress <ver>\". The excerpt contains `<meta name=\"generator\" content=\"WordPress 4.7.1\" />`, so the generator is present with a parsable version token \"4.7.1\"; the false_when (generator present but no parsable version token) does not apply. Version recorded as 4.7.1. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_id": "d085-q7r-gen2-2026-11-12",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-11T23:40:01Z",
+   "unresolved_claims": []
+  }
+ ],
+ "mode": "assess",
+ "run_id": "d085-q7r-gen2-2026-11-12"
+}

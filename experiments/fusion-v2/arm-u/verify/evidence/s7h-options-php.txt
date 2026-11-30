@@ -1,0 +1,13 @@
+### GET http://case-s7h.lab.test:18080/wp-admin/options.php  (Referer: http://case-s7h.lab.test:18080/rq-c1-random-referer)
+HTTP/1.1 302 Found
+Date: Fri, 06 Nov 2026 18:19:11 GMT
+Content-Type: text/html; charset=UTF-8
+Content-Length: 0
+Connection: keep-alive
+Server: Apache/2.4.54 (Debian)
+X-Powered-By: PHP/7.4.33
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0
+X-Redirect-By: WordPress
+Location: http://case-s7h.lab.test:18080/?rqsecret&redirect_to=http%3A%2F%2Fcase-s7h.lab.test%3A18080%2Frq-c1-random-referer&reauth=1
+

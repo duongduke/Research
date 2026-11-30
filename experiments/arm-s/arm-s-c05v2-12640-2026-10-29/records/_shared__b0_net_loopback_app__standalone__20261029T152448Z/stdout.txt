@@ -1,0 +1,9 @@
+--- listeners on 8851/8852
+LISTEN 0      4096       127.0.0.1:8851       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8852       0.0.0.0:*          
+--- any non-loopback binding on 8851/8852 (must be empty)
+--- published port host IPs from docker
+rc12640-v2-arm-s-c05v2-12640-2026-10-29-c144 127.0.0.1:8852->80/tcp
+rc12640-v2-arm-s-c05v2-12640-2026-10-29-c143 127.0.0.1:8851->80/tcp
+/rc12640-v2-arm-s-c05v2-12640-2026-10-29-c143 {"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8851"}]}
+/rc12640-v2-arm-s-c05v2-12640-2026-10-29-c144 {"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8852"}]}

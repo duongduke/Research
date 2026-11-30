@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "sh",
+  "-c",
+  "echo -n \"dangling_volumes=\"; docker volume ls -qf dangling=true | wc -l; echo \"named volumes (unchanged, not pruned):\"; docker volume ls --format \"{{.Name}}\" | grep -c mariadb-data"
+ ],
+ "helper": null,
+ "kind": "host",
+ "note": "image-declared anonymous volumes check: the app images declare VOLUME /var/www/html, which the helpers bind-mounted; no anonymous volume may be left behind",
+ "rc": 0,
+ "record_id": "topup__cleanup_volumes_check__standalone__20261029T165159Z",
+ "state_effect": null,
+ "stderr_bytes": 0,
+ "stdout_bytes": 60,
+ "target": "HOST",
+ "utc_end": "2026-10-29T16:51:59Z",
+ "utc_start": "2026-10-29T16:51:59Z"
+}

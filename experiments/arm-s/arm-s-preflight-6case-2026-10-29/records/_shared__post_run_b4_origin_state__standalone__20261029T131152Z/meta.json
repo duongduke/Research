@@ -1,0 +1,32 @@
+{
+  "record_id": "_shared__post_run_b4_origin_state__standalone__20261029T131152Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "server-read",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T13:11:52Z",
+  "utc_end": "2026-10-29T13:11:53Z",
+  "tool": {
+    "name": "test/sha256sum",
+    "version": "coreutils",
+    "sha256": ""
+  },
+  "component": {},
+  "state_note": "post-run check that the Roundcube origin instances still have no installer directory and an unchanged config, i.e. nothing was added/removed by this run",
+  "status": "value",
+  "status_reason": "rc=0; installer still ABSENT in all four Roundcube instances and config hashes captured post-run",
+  "state_effect": "observed",
+  "supports": "no in-place mutation of the original Roundcube instances (D-056 5)",
+  "limitations": [],
+  "raw": {
+    "stdout_bytes": 573,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  }
+}

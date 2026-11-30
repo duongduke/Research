@@ -1,0 +1,4 @@
+./CVE-2015-3440/01-comments-open	status=200	body_sha256=0d024f883e41016eba5a2135f7668f0c082cc3655c0663ad463aa19a23b0c16e
+./CVE-2015-3440/02-comments-closed	status=200	body_sha256=f4c6a543dc84b5ed8aaa9ec44a3154094b36f027b9d5e964c31802d7c0cbb675
+./CVE-2020-12625/01-roundcube-positive	status=200	body_sha256=78d8292a24f6b4c54c12ba1d2ab85931df1bb36e4bc72c7fe13768fc41610351
+./CVE-2020-12625/02-snappymail-wrong-product	status=200	body_sha256=ea897cdf167c90b3b96cb2f7b951963d9bd795436e873a9e401b791498c4e572

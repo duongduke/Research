@@ -1,0 +1,25 @@
+{
+ "case_id": null,
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "deployment-definition",
+ "executed_on": "labtest@192.168.153.141",
+ "fact_ids": [],
+ "instance": null,
+ "limitations": [],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "standalone",
+ "record_id": "run__container_states_after_all__standalone__20261029T160550Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "value",
+ "status_reason": null,
+ "supports": "run-level post-collection state/loopback/guard check",
+ "tool": {
+  "name": "host_state"
+ },
+ "utc_end": "2026-10-29T16:05:50Z",
+ "utc_start": "2026-10-29T16:05:50Z",
+ "value": {
+  "raw": "b0-attacker|Exited (137) 2 weeks ago\nb0-db|Exited (0) 2 days ago\nb0-nginx-jammy|Up 2 hours\nb0-wp-21661-fixed|Exited (0) 2 days ago\nb0-wp-21661-vuln|Exited (0) 2 days ago\nb0-wp-29447-fixed|Exited (0) 2 weeks ago\nb0-wp-29447-vuln|Exited (0) 2 weeks ago\nb0-wp-8942-fixed|Exited (0) 2 weeks ago\nb0-wp-8942-vuln|Exited (0) 2 weeks ago\nb1-d7-731|Up 2 hours\nb1-d7-732|Up 2 hours\nb1-d7-758|Up 2 hours\nb1-d7-759|Up 2 hours\nb1-d8-850|Up 2 hours\nb1-d8-851|Up 2 hours\nb1-d8-852|Up 2 hours\nb1-d8-853|Up 2 hours\nb1-d8-8612|Up 2 hours\nb1-d8-8613|Up 2 hours\nb1-d8-898|Up 2 hours\nb1-d8-899|Up 2 hours\nb1-db|Up 2 hours (healthy)\nb1-httpd-2450|Exited (0) 7 minutes ago\nb1-httpd-2451|Exited (0) 7 minutes ago\nb2-attacker|Exited (137) 2 weeks ago\nb2-db|Up 2 hours (healthy)\nb2-wp-f|Up 2 hours\nb2-wp-v|Up 2 hours\nb3-db|Up 2 hours (healthy)\nb3-wp-1701-fixed|Up 2 hours\nb3-wp-1701-vuln|Up 2 hours\nb3-wp-2745-fixed|Exited (0) 2 days ago\nb3-wp-2745-vuln|Exited (0) 2 days ago\nb3-wp-3440-fixed|Exited (0) 2 weeks ago\nb3-wp-3440-vuln|Exited (0) 2 weeks ago\nb4-db|Up 2 hours (healthy)\nb4-imap|Up 2 hours\nb4-rc-1411|Up 2 hours\nb4-rc-1412|Up 2 hours\nb4-rc-1443|Up 2 hours\nb4-rc-1444|Up 2 hours\nb4-rc-153|Up 2 hours\nb4-rc-155|Up 2 hours\nb4-rc-156|Up 2 hours\nb4-rc-157|Up 2 hours\nbrepl-attacker|Exited (137) 2 weeks ago\nbrepl-db|Exited (0) 2 weeks ago\nbrepl-wp-fixed|Exited (0) 2 weeks ago\nbrepl-wp-vuln|Exited (0) 2 weeks ago\npilot-db|Up 2 hours (healthy)\npilot-drupal-fixed|Up 2 hours\npilot-drupal-vuln|Up 2 hours\npilot-imap|Up 2 hours\npilot-roundcube-fixed|Up 2 hours\npilot-roundcube-vuln|Up 2 hours\npilot-wp-fixed|Up 2 hours\npilot-wp-vuln|Up 2 hours\ntopup-db|Up 2 hours (healthy)\ntopup-jl427|Up 2 hours\ntopup-jl428|Up 2 hours\ntopup-wp|Up 2 hours\n"
+ }
+}

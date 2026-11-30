@@ -1,0 +1,32 @@
+{
+  "record_id": "_shared__b0_net_ports_targets__standalone__20261029T125923Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T12:59:23Z",
+  "utc_end": "2026-10-29T12:59:23Z",
+  "tool": {
+    "name": "docker",
+    "version": "29.8.2-server",
+    "sha256": ""
+  },
+  "component": {},
+  "state_note": "published-port bindings of the six-case containers (deployment definition)",
+  "status": "value",
+  "status_reason": "rc=0; every target publishes HostIp 127.0.0.1 only",
+  "state_effect": "observed",
+  "supports": "bind address of each published port is loopback only",
+  "limitations": [],
+  "raw": {
+    "stdout_bytes": 3482,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  }
+}

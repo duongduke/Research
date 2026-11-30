@@ -1,0 +1,74 @@
+{
+ "excerpts": [
+  {
+   "artifact_sha256": "55fa592c7b57b29f193ae50bc8614dd5dd50e72aa69d6a39033b9e315a84f3e4",
+   "assertion_id": "p_version_observed",
+   "bytes": 8650,
+   "check_id": "observe_wp_generator",
+   "coverage_gaps": [],
+   "coverage_incomplete": false,
+   "excerpt_bytes": 8650,
+   "excerpt_length": 8000,
+   "excerpt_offset": 81,
+   "excerpt_sha256": "a6846f4112cb720b47e9dff2d15fdb19fdf8da34cb2fe98afe2b5ac8e6a7be1d",
+   "kind": "excerpt",
+   "path": "/home/walkzz/d083-out/q7r/raw/asm-77ad25ecd06601ee59c2c7c2/observe_wp_generator-0.txt",
+   "raw_sha256": "55fa592c7b57b29f193ae50bc8614dd5dd50e72aa69d6a39033b9e315a84f3e4",
+   "read_at_utc": "2026-11-11T17:15:21Z",
+   "sha256": "a6846f4112cb720b47e9dff2d15fdb19fdf8da34cb2fe98afe2b5ac8e6a7be1d",
+   "source": "live:asm-77ad25ecd06601ee59c2c7c2:observe_wp_generator",
+   "truncated": true,
+   "truncated_at": 8081,
+   "windows": [
+    {
+     "kind": "match",
+     "length": 1022,
+     "raw_offset": 8131
+    }
+   ]
+  },
+  {
+   "artifact_sha256": "daf745ffb06e98a3e51e33a4d4cc89faf475d42aa03483fbba0fdf2b1ff6bc7d",
+   "assertion_id": "p_rest_reachable",
+   "bytes": 7972,
+   "check_id": "probe_rest_root",
+   "coverage_gaps": [],
+   "coverage_incomplete": false,
+   "excerpt_bytes": 7972,
+   "excerpt_length": 8000,
+   "excerpt_offset": 76,
+   "excerpt_sha256": "bda0106298879f70585b6d2e37b650acb08adee4293663b6bf00dbcebda4312d",
+   "kind": "excerpt",
+   "path": "/home/walkzz/d083-out/q7r/raw/asm-77ad25ecd06601ee59c2c7c2/probe_rest_root-0.txt",
+   "raw_sha256": "daf745ffb06e98a3e51e33a4d4cc89faf475d42aa03483fbba0fdf2b1ff6bc7d",
+   "read_at_utc": "2026-11-11T17:15:38Z",
+   "sha256": "bda0106298879f70585b6d2e37b650acb08adee4293663b6bf00dbcebda4312d",
+   "source": "live:asm-77ad25ecd06601ee59c2c7c2:probe_rest_root",
+   "truncated": true,
+   "truncated_at": 8076,
+   "windows": []
+  }
+ ],
+ "files": [
+  {
+   "bytes": 52125,
+   "kind": "file",
+   "path": "/home/walkzz/d083-out/q7r/raw/asm-77ad25ecd06601ee59c2c7c2/observe_wp_generator-0.txt",
+   "read_at_utc": "2026-11-11T17:15:21Z",
+   "sha256": "55fa592c7b57b29f193ae50bc8614dd5dd50e72aa69d6a39033b9e315a84f3e4",
+   "source": "live:asm-77ad25ecd06601ee59c2c7c2:observe_wp_generator"
+  },
+  {
+   "bytes": 49027,
+   "kind": "file",
+   "path": "/home/walkzz/d083-out/q7r/raw/asm-77ad25ecd06601ee59c2c7c2/probe_rest_root-0.txt",
+   "read_at_utc": "2026-11-11T17:15:38Z",
+   "sha256": "daf745ffb06e98a3e51e33a4d4cc89faf475d42aa03483fbba0fdf2b1ff6bc7d",
+   "source": "live:asm-77ad25ecd06601ee59c2c7c2:probe_rest_root"
+  }
+ ],
+ "n_excerpts": 2,
+ "n_files": 2,
+ "run_id": "d083-q7r-2026-11-12",
+ "version": "fusion-v2/raw-manifest-1"
+}

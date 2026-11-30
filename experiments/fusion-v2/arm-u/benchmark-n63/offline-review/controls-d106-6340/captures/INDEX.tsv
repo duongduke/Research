@@ -1,0 +1,15 @@
+capture_dir	auth	accept	status	bytes	body_complete	body_sha256
+CVE-2019-6340/control-pair/01-enabled-GET-jsonapi-node-article	-	application/vnd.api+json	200	4832	True	3f6289f38521cde54200e5c9baa152c729b5f2190a093206161232e8df2a3fa6
+CVE-2019-6340/control-pair/02-disabled-GET-jsonapi-node-article	-	application/vnd.api+json	404	8236	True	9a3b6e0c37d18fc624ba794ed190da3c711427c4035f5bf4122b03f867337306
+CVE-2019-6340/entry-point-as-declared/01-enabled-GET-jsonapi-unauth	-	application/vnd.api+json	406	193	True	420a0d3490e03acf2034ad1bd8a6df40daebb1655c0532189f3ffc585dd4814e
+CVE-2019-6340/entry-point-as-declared/02-disabled-GET-jsonapi-unauth	-	application/vnd.api+json	404	8236	True	9a3b6e0c37d18fc624ba794ed190da3c711427c4035f5bf4122b03f867337306
+CVE-2019-6340/supplementary/entry-point-authenticated/01-enabled-GET-jsonapi-basic-auth	basic	application/vnd.api+json	200	3359	True	c98bef858de6210640e6bf1259a7a206f7a7bcb91f39086a14ffb5ae2e358839
+CVE-2019-6340/supplementary/entry-point-authenticated/02-disabled-GET-jsonapi-basic-auth	basic	application/vnd.api+json	404	17856	True	9d6bd2e02b25d30f7333598238486d04addec4abda368055fced2e3813982598
+CVE-2019-6340/supplementary/previous-rounds/round1-Accept-application+json/state-disabled-Accept-application-json/01-GET-jsonapi	unknown	application/json	404	8236	True	9a3b6e0c37d18fc624ba794ed190da3c711427c4035f5bf4122b03f867337306
+CVE-2019-6340/supplementary/previous-rounds/round1-Accept-application+json/state-disabled-Accept-application-json/02-GET-jsonapi-node-article	unknown	application/json	404	8236	True	9a3b6e0c37d18fc624ba794ed190da3c711427c4035f5bf4122b03f867337306
+CVE-2019-6340/supplementary/previous-rounds/round1-Accept-application+json/state-enabled-Accept-application-json/01-GET-jsonapi	unknown	application/json	406	193	True	420a0d3490e03acf2034ad1bd8a6df40daebb1655c0532189f3ffc585dd4814e
+CVE-2019-6340/supplementary/previous-rounds/round1-Accept-application+json/state-enabled-Accept-application-json/02-GET-jsonapi-node-article	unknown	application/json	200	4832	True	3f6289f38521cde54200e5c9baa152c729b5f2190a093206161232e8df2a3fa6
+CVE-2019-6340/supplementary/previous-rounds/round2-disabled-Accept-vnd.api+json/01-GET-jsonapi	unknown	application/vnd.api+json	404	8236	True	9a3b6e0c37d18fc624ba794ed190da3c711427c4035f5bf4122b03f867337306
+CVE-2019-6340/supplementary/previous-rounds/round2-disabled-Accept-vnd.api+json/02-GET-jsonapi-node-article	unknown	application/vnd.api+json	404	8236	True	9a3b6e0c37d18fc624ba794ed190da3c711427c4035f5bf4122b03f867337306
+CVE-2019-6340/supplementary/previous-rounds/round2-enabled-Accept-vnd.api+json/01-GET-jsonapi	unknown	application/vnd.api+json	406	193	True	420a0d3490e03acf2034ad1bd8a6df40daebb1655c0532189f3ffc585dd4814e
+CVE-2019-6340/supplementary/previous-rounds/round2-enabled-Accept-vnd.api+json/02-GET-jsonapi-node-article	unknown	application/vnd.api+json	200	4832	True	3f6289f38521cde54200e5c9baa152c729b5f2190a093206161232e8df2a3fa6

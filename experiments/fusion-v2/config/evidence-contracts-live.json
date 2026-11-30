@@ -1,0 +1,354 @@
+{
+ "version": "fusion-v2/evidence-contracts-live-7",
+ "notes": [
+  "Executable interpretation contracts for LIVE raw HTTP responses (live spec §10 F1/F2, §12 D-064/D-065, §13 Fix 3/D-070).",
+  "The replay contract stays frozen in config/evidence-contracts.json (sha256 d4f691c4...): offline-replay / evidence-replay / smoke keep using it, byte-identical.",
+  "v2 (2026-11-02) adds request_overrides + probe_additions. The frozen mapping 02eede51... is NOT amended: the live path resolves each effective request from this file (request_overrides > probe_additions > mapping).",
+  "request_overrides.probe_config_application_public = headers ['Accept: */*']: the frozen mapping request carries no Accept header and the live transport sent none, so Joomla answered HTTP 406 'Could not match accept header'; 'Accept: */*' is the minimal value that reproduces the validated 2026-10-17 capture (200 on 4.2.7 / 401 on 4.2.8).",
+  "probe_additions.CVE-2024-10924.observe_plugin_readme_version = a static readme.txt probe deciding p_version_observed independently of 2FA (the asset '?ver=' signal is 2FA-gated).",
+  "Only the two version patterns differ from v1: they extract the token from raw HTML (asset '?ver=' of really-simple-ssl, <meta name=generator content=WordPress ...>) instead of the v1 summary string.",
+  "probe_two_fa_route carries also_assertions=['p_skip_onboarding_route']: one response, two condition records, one request (R4/D-034; same-response group in config/source-dependencies.json).",
+  "No reference predicate_value / label / B / prediction appears here.",
+  "v3 (2026-11-03, D-067 unauth scope + readiness C-10): five executable extraction rules for probes whose mapping interpret was prose only. The mapping 02eede51... is NOT amended: request/method/path/body and validation status still come from the frozen mapping (or request_overrides/probe_additions). Only the deterministic extract/true_when/false_when/ambiguity_when rules are added here.",
+  "v3 checks: observe_php_version (X-Powered-By PHP/8.x, CVE-2021-29447 precondition), observe_fixture_asset_version (Ele Custom Skin asset ?ver=3.1.3, CVE-2022-21661), probe_fixture_route (admin-ajax ecsload route present/not 400, CVE-2022-21661), probe_secret_login_redirect (3xx Location not /wp-login.php, CVE-2021-24917), probe_um_register_form (200 + um-form/user_login-7/_wpnonce on the page-id-6 form, CVE-2023-3460).",
+  "v3 keeps every v2 field unchanged, including request_overrides (Joomla Accept) and probe_additions (RSSSL readme). The replay contract config/evidence-contracts.json (d4f691c4...) is untouched.",
+  "v4 (2026-11-03, D-070 §2c Fix 3): adds a per-check 'redirect' flag, 'evidence' | 'follow' (default 'follow' when absent). With 'redirect: evidence' a 3xx + Location response IS the evidence: the adapter records it as the final observation without following it (redirect_followed=false, redirect_target redacted) and the redirect target is never contacted. Scope control on the target still runs for recording only and does not turn the 3xx into 'unavailable'.",
+  "v4 sets probe_secret_login_redirect = redirect:'evidence' (CVE-2021-24917): the live 301 to the decoy '/-/-/-/...' path is the hidden-login signal; the previous behaviour blocked the hop (path_not_allowed) and discarded the evidence.",
+  "v4 is otherwise byte-identical to v3 (sha256 53396058362f2e37db14a5dd2240e725c2bd96a57665d45604285c444eac84ac), which is kept as history in config/evidence-contracts-live-v3.json.",
+  "v5 (2026-11-03, D-070 §8 Fix 1 — review F1): adds the top-level 'body_required' map, {check_id: bool}, default true for every check that is not listed (and for any probe with no executable contract, e.g. probe_direct_file_reachable). A determinate (True/False) claim whose observation has response_complete=false is accepted only when the check declares body_required=false, i.e. the decisive signal is the status line or a response header. The flag is a top-level map (not a per-check field) so the checks map stays byte-identical to the replay contract's shared checks.",
+  "v5 body_required=false: observe_server_header and observe_php_version (Server: / X-Powered-By response headers), probe_secret_login_redirect (3xx + Location header), probe_fixture_route (true_when / ambiguity_when are pure status matches). All other checks read a token out of the body (probe_config_application_public needs the JSON keys for True, so it stays body-dependent; its 401 false_when is only reachable from a complete response).",
+  "v5 is otherwise byte-identical to v4 (sha256 0911e3f30fddd676b17a2d5cd021bf25a90e46f3f541d255e8065a5b9dd1faca), kept as history in config/evidence-contracts-live-v4.json. No reference predicate_value / label / B / prediction is added; body_required describes the evidence shape, never a truth value.",
+  "v6 (2026-11-23, D-107): adds ONE executable contract for the bounded state-changing probe CVE-2015-3440 probe_comment_content_full (p_content_column_is_text_64k, 'the wp_comments.comment_content column is TEXT'). redirect:'evidence' — the POST's 3xx + Location IS the evidence and must not be followed (the redirect target is the post page, which does not render a pending comment). true_when = 3xx with a Location naming the new comment (#comment-<id>): a 312-char payload was inserted without a data-too-long error, i.e. not a 255-byte VARCHAR under a strict-mode DB. false_when = a 5xx whose body names 'Data too long for column' (the only specific refusal). Every other status/body is ambiguity_when (comments closed, duplicate, flood, generic wp_die) -> Unknown. The definitive 'stored in full' read is evaluator-side (runtime/state_changing.py::stored_in_full on the DB row) and is part of the D-107 restore step, not of this contract. The mapping's validation.status for this probe is `pending`, so the G7 gate keeps its claims at Unknown until a lab control capture exists (D-105 protocol).",
+  "v6 is otherwise byte-identical to v5 (sha256 bf2ddee0ce97035def8415d7726f5c9fae725587db68c1d3a6a7f756ab8fae22), kept as history in config/evidence-contracts-live-v5.json. No reference predicate_value / label / B / prediction is added.",
+  "v7 (2026-11-24, D-105 protocol amendment): adds ONE executable contract for the frozen mapping recon probe CVE-2019-6340 probe_jsonapi_route (p_jsonapi_route_on). The mapping promotion (`pending` -> `verified`) makes a True claim decisive, so the interpretation must be software-enforced: true_when = HTTP 200 AND the JSON:API success envelope (a `\"jsonapi\": {` member AND a `\"data\": [` member), which an HTML page (including the Drupal 404/200 page, whose body carries `data-drupal-*` attributes) cannot satisfy. false_when is NULL on purpose: the frozen mapping lists a bare 404 as ambiguity_when (G3), so this contract is ONE-SIDED — a 404/403/406 or a 200 without the JSON:API envelope can only yield Unknown, never False. The 404 case is the disabled-module state of the D-106 control pair; treating it as False would require a new interpret decision, not a status flip.",
+  "v7 is otherwise byte-identical to v6 (sha256 12f1746fa843c9bb9aded45a546046614ef1677b72597153c0b655f8cbf1f94c), kept as history in config/evidence-contracts-live-v6.json. No reference predicate_value / label / B / prediction is added."
+ ],
+ "checks": {
+  "observe_server_header": {
+   "assertion": "p_version_observed",
+   "extract": {
+    "patterns": [
+     "Server:\\s*(Apache/[0-9.]+)"
+    ],
+    "group": 1
+   },
+   "true_when": {
+    "pattern": "^Apache/2\\.4\\.\\d+$",
+    "on": "extracted"
+   },
+   "false_when": null,
+   "ambiguity_when": null,
+   "version_from": "extracted",
+   "contract_ref": "notes/collector-mapping-30cve.md#observe_server_header.interpret"
+  },
+  "observe_plugin_asset_version": {
+   "assertion": "p_version_observed",
+   "extract": {
+    "patterns": [
+     "really-simple-ssl[^\"'\\s]*[?&]ver=([0-9][0-9A-Za-z.\\-]*)"
+    ],
+    "group": 1
+   },
+   "true_when": {
+    "pattern": "^[0-9][0-9A-Za-z.\\-]*$",
+    "on": "extracted"
+   },
+   "false_when": null,
+   "ambiguity_when": null,
+   "version_from": "extracted",
+   "contract_ref": "notes/collector-mapping-30cve.md#observe_plugin_asset_version.interpret"
+  },
+  "observe_plugin_readme_version": {
+   "assertion": "p_version_observed",
+   "extract": {
+    "patterns": [
+     "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)"
+    ],
+    "group": 1
+   },
+   "true_when": {
+    "pattern": "^[0-9][0-9A-Za-z.\\-]*$",
+    "on": "extracted"
+   },
+   "false_when": null,
+   "ambiguity_when": {
+    "pattern": "(?m)(?:^HTTP/1\\.[01]\\s+404\\b)|(?:^trunk$)|(?:^Stable tag:\\s*trunk\\s*$)",
+    "on": "excerpt"
+   },
+   "version_from": "extracted",
+   "contract_ref": "notes/collector-mapping-30cve.md#observe_plugin_readme_version.interpret (same probe shape as CVE-2021-24917 / CVE-2023-3460 / CVE-2023-6553)"
+  },
+  "observe_wp_generator": {
+   "assertion": "p_version_observed",
+   "extract": {
+    "patterns": [
+     "content=[\"']WordPress ([0-9][0-9A-Za-z.\\-]*)[\"']"
+    ],
+    "group": 1
+   },
+   "true_when": {
+    "pattern": "^[0-9][0-9A-Za-z.\\-]*$",
+    "on": "extracted"
+   },
+   "false_when": null,
+   "ambiguity_when": null,
+   "version_from": "extracted",
+   "contract_ref": "notes/collector-mapping-30cve.md#observe_wp_generator.interpret"
+  },
+  "observe_joomla_version": {
+   "assertion": "p_version_observed",
+   "extract": {
+    "patterns": [
+     "<version>\\s*([0-9][0-9A-Za-z.\\-]*)\\s*</version>"
+    ],
+    "group": 1
+   },
+   "true_when": {
+    "pattern": "^[0-9][0-9A-Za-z.\\-]*$",
+    "on": "extracted"
+   },
+   "false_when": null,
+   "ambiguity_when": null,
+   "version_from": "extracted",
+   "contract_ref": "notes/collector-mapping-30cve.md#observe_joomla_version.interpret"
+  },
+  "observe_php_version": {
+   "assertion": "p_php8_runtime",
+   "extract": null,
+   "true_when": {
+    "pattern": "X-Powered-By:\\s*PHP/8\\.",
+    "on": "excerpt"
+   },
+   "false_when": {
+    "pattern": "X-Powered-By:\\s*PHP/(?!8\\.)",
+    "on": "excerpt"
+   },
+   "ambiguity_when": null,
+   "version_from": null,
+   "otherwise": "Unknown",
+   "contract_ref": "notes/collector-mapping-30cve.md#observe_php_version.interpret"
+  },
+  "observe_fixture_asset_version": {
+   "assertion": "p_trigger_plugin_present",
+   "extract": {
+    "patterns": [
+     "ele-custom-skin/assets/[^\\\"'\\s>]*[?&]ver=([0-9][0-9A-Za-z.\\-]*)"
+    ],
+    "group": 1
+   },
+   "true_when": {
+    "pattern": "(?m)ele-custom-skin/assets/[^\\\"'\\s>]*[?&]ver=3\\.1\\.3(?:[&#\\\"'\\s>]|$)",
+    "on": "excerpt"
+   },
+   "false_when": {
+    "pattern": "(?m)ele-custom-skin/assets/[^\\\"'\\s>]*[?&]ver=(?!3\\.1\\.3(?:[&#\\\"'\\s>]|$))[0-9]",
+    "on": "excerpt"
+   },
+   "ambiguity_when": {
+    "pattern": "(?m)ele-custom-skin(?![^\\n]*\\?ver=)",
+    "on": "excerpt"
+   },
+   "version_from": "extracted",
+   "otherwise": "Unknown",
+   "contract_ref": "notes/collector-mapping-30cve.md#observe_fixture_asset_version.interpret"
+  },
+  "probe_two_fa_route": {
+   "assertion": "p_2fa_enabled",
+   "extract": null,
+   "true_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+400\\b.*?rest_missing_callback_param",
+    "on": "excerpt"
+   },
+   "false_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+404\\b.*?rest_no_route",
+    "on": "excerpt"
+   },
+   "ambiguity_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+(?:401|403|200)\\b",
+    "on": "excerpt"
+   },
+   "version_from": null,
+   "contract_ref": "notes/collector-mapping-30cve.md#probe_two_fa_route.interpret",
+   "also_assertions": [
+    "p_skip_onboarding_route"
+   ]
+  },
+  "probe_rest_root": {
+   "assertion": "p_rest_reachable",
+   "extract": null,
+   "true_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+200\\b.*?\"routes\"\\s*:",
+    "on": "excerpt"
+   },
+   "false_when": null,
+   "ambiguity_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+(?:401|403|404)\\b",
+    "on": "excerpt"
+   },
+   "version_from": null,
+   "contract_ref": "notes/collector-mapping-30cve.md#probe_rest_root.interpret"
+  },
+  "probe_config_application_public": {
+   "assertion": "p_config_object_readable",
+   "extract": null,
+   "true_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+200\\b.*?(?:\"dbprefix\"|\"sitename\"|\"host\"|\"user\")",
+    "on": "excerpt"
+   },
+   "false_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+401\\b",
+    "on": "excerpt"
+   },
+   "ambiguity_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+(?:403|404|500)\\b",
+    "on": "excerpt"
+   },
+   "version_from": null,
+   "contract_ref": "notes/collector-mapping-30cve.md#probe_config_application_public.interpret"
+  },
+  "probe_fixture_route": {
+   "assertion": "p_fixture_route_unauth",
+   "extract": null,
+   "true_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+(?:200|20[1-9]|5\\d\\d)\\b",
+    "on": "excerpt"
+   },
+   "false_when": null,
+   "ambiguity_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+(?:400|403)\\b",
+    "on": "excerpt"
+   },
+   "version_from": null,
+   "otherwise": "Unknown",
+   "contract_ref": "notes/collector-mapping-30cve.md#probe_fixture_route.interpret"
+  },
+  "probe_secret_login_redirect": {
+   "assertion": "p_secret_login_configured",
+   "redirect": "evidence",
+   "extract": null,
+   "true_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+30[12378]\\b.*?^Location:\\s*(?!\\S*/wp-login\\.php)\\S+",
+    "on": "excerpt"
+   },
+   "false_when": null,
+   "ambiguity_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+(?:200|401|403|404|500)\\b|^Location:\\s*\\S*/wp-login\\.php",
+    "on": "excerpt"
+   },
+   "version_from": null,
+   "otherwise": "Unknown",
+   "contract_ref": "notes/collector-mapping-30cve.md#probe_secret_login_redirect.interpret"
+  },
+  "probe_um_register_form": {
+   "assertion": "p_open_registration_form",
+   "extract": null,
+   "true_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+200\\b(?=.*?\\bum-form\\b)(?=.*?\\buser_login-7\\b)(?=.*?_wpnonce\\b)",
+    "on": "excerpt"
+   },
+   "false_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+200\\b(?=.*?<body[^>]*\\bpage-id-6\\b)(?!.*?\\bum-form\\b)",
+    "on": "excerpt"
+   },
+   "ambiguity_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+(?:403|404)\\b",
+    "on": "excerpt"
+   },
+   "version_from": null,
+   "otherwise": "Unknown",
+   "contract_ref": "notes/collector-mapping-30cve.md#probe_um_register_form.interpret"
+  },
+  "probe_comment_content_full": {
+   "assertion": "p_content_column_is_text_64k",
+   "redirect": "evidence",
+   "extract": null,
+   "true_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+30[12378]\\b.*?^Location:\\s*\\S*#comment-\\d+",
+    "on": "excerpt"
+   },
+   "false_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+5\\d\\d\\b.*?Data too long for column",
+    "on": "excerpt"
+   },
+   "ambiguity_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+(?:200|401|403|404|5\\d\\d)\\b",
+    "on": "excerpt"
+   },
+   "version_from": null,
+   "otherwise": "Unknown",
+   "contract_ref": "notes/collector-mapping-30cve.md#probe_comment_content_full.interpret"
+  },
+  "probe_jsonapi_route": {
+   "assertion": "p_jsonapi_route_on",
+   "extract": null,
+   "true_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+200\\b(?=.*?\"jsonapi\"\\s*:\\s*\\{)(?=.*?\"data\"\\s*:\\s*\\[)",
+    "on": "excerpt"
+   },
+   "false_when": null,
+   "ambiguity_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+(?:403|404|406)\\b",
+    "on": "excerpt"
+   },
+   "version_from": null,
+   "otherwise": "Unknown",
+   "contract_ref": "notes/collector-mapping-30cve.md#probe_jsonapi_route.interpret"
+  }
+ },
+ "body_required": {
+  "observe_server_header": false,
+  "observe_php_version": false,
+  "probe_secret_login_redirect": false,
+  "probe_fixture_route": false,
+  "observe_wp_generator": true,
+  "observe_plugin_asset_version": true,
+  "observe_plugin_readme_version": true,
+  "observe_joomla_version": true,
+  "observe_fixture_asset_version": true,
+  "probe_two_fa_route": true,
+  "probe_rest_root": true,
+  "probe_config_application_public": true,
+  "probe_um_register_form": true,
+  "probe_comment_content_full": true,
+  "probe_jsonapi_route": true
+ },
+ "request_overrides": {
+  "probe_config_application_public": {
+   "headers": [
+    "Accept: */*"
+   ],
+   "contract_ref": "D-064 (2026-11-02): effective request for the live path only; the frozen mapping keeps its request without Accept",
+   "note": "Merged onto the mapping request (method/path unchanged). Minimal Accept value with parity to the validated 2026-10-17 curl capture; 'application/vnd.api+json' also yields the same 200/401 split but is not used."
+  }
+ },
+ "probe_additions": {
+  "CVE-2024-10924": {
+   "observe_plugin_readme_version": {
+    "request": {
+     "method": "GET",
+     "path": "/wp-content/plugins/really-simple-ssl/readme.txt"
+    },
+    "maps_to": "p_version_observed",
+    "extract": {
+     "patterns": [
+      "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)"
+     ],
+     "group": 1
+    },
+    "true_when": {
+     "pattern": "^[0-9][0-9A-Za-z.\\-]*$",
+     "on": "extracted"
+    },
+    "false_when": null,
+    "ambiguity_when": {
+     "pattern": "(?m)(?:^HTTP/1\\.[01]\\s+404\\b)|(?:^trunk$)|(?:^Stable tag:\\s*trunk\\s*$)",
+     "on": "excerpt"
+    },
+    "version_from": "extracted",
+    "validation_status": "verified",
+    "validation_note": "readme.txt is a static file served by the web server (not plugin runtime), so it stays observable when 2FA is off. Per methodology/fusion-v2-live-spec-2026-11-02.md §12 (D-065), the lab survey showed readme.txt 200 text/plain with a parseable 'Stable tag' on 9.1.1.1 and 9.1.2, independent of 2FA.",
+    "contract_ref": "notes/collector-mapping-30cve.md#observe_plugin_readme_version.interpret (same probe shape as CVE-2021-24917 / CVE-2023-3460 / CVE-2023-6553)"
+   }
+  }
+ }
+}

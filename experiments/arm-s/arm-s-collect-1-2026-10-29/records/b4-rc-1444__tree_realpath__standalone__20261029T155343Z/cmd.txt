@@ -1,0 +1,2 @@
+target=b4-rc-1444
+argv=["docker", "exec", "b4-rc-1444", "sh", "-c", "readlink -f /var/www/html"]

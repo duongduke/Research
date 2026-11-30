@@ -1,0 +1,3 @@
+# GT re-check CVE-2023-2745 — planted rq-c1.mo + wp_lang traversal (read-only, 1 GET/state)
+4ta status=200 marker_count=2 lang_attr=lang="../uploads/rq-c1" mo_present=yes
+4ss status=200 marker_count=0 lang_attr=lang="uploadsrq-c1" mo_present=yes

@@ -1,0 +1,8 @@
+### postflight 2026-11-23T15:06:50Z
+## post page still 200
+GET /?p=1 -> 200
+## listeners (still loopback only)
+LISTEN 0      4096       127.0.0.1:19110      0.0.0.0:*          
+## marker rows (must be 0)
+marker_rows_postflight
+0

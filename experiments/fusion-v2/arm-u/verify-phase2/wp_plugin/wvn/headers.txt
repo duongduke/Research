@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Date: Fri, 06 Nov 2026 19:47:15 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: Apache/2.4.54 (Debian)
+X-Powered-By: PHP/7.4.33
+Link: <http://case-wvn.lab.test:18080/index.php?rest_route=/>; rel="https://api.w.org/"
+Vary: Accept-Encoding
+

@@ -1,0 +1,17 @@
+HTTP/1.1 200 OK
+Date: Fri, 06 Nov 2026 19:49:27 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: Apache/2.4.56 (Debian)
+X-Powered-By: PHP/8.0.30
+Set-Cookie: 5917272379ed5e3a3c2e28e04f61cfc0=50d22d1c4344d0161f5a92b03578a82d; path=/; HttpOnly
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+cross-origin-opener-policy: same-origin
+Expires: Wed, 17 Aug 2005 00:00:00 GMT
+Last-Modified: Fri, 06 Nov 2026 19:49:27 GMT
+Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+Pragma: no-cache
+Vary: Accept-Encoding
+

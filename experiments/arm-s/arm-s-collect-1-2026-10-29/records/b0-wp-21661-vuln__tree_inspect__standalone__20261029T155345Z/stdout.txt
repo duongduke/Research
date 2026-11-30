@@ -1,0 +1,1 @@
+2d961f8b8cf1e611ac0cdf3d799909aa9df166ea95932f1df074bf67f7fba5d4|sha256:fc33b796b04162a0db2e9ea9b4c361a07058b21597b1317ad9ab3ea4593de241|exited|2026-10-27T11:33:30.195383392Z|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"/home/labtest/batch0-lab/wordpress/21661-vuln","Type":"bind"}]|{}

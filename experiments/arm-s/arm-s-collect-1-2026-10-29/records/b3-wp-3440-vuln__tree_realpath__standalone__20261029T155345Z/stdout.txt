@@ -1,0 +1,1 @@
+/home/labtest/batch3-lab/wordpress/3440-vuln

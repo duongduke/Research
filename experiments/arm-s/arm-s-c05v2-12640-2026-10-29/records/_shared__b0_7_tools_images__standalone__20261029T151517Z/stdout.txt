@@ -1,0 +1,40 @@
+=== roundcube/roundcubemail:1.4.3-apache
+tar: /bin/tar
+test: test
+ls: /bin/ls
+grep: /bin/grep
+sha256sum: /usr/bin/sha256sum
+head: /usr/bin/head
+getent: /usr/bin/getent
+nc: MISSING
+timeout: /usr/bin/timeout
+curl: /usr/bin/curl
+apache2ctl: /usr/sbin/apache2ctl
+php: /usr/local/bin/php
+diff: /usr/bin/diff
+awk: /usr/bin/awk
+---
+PHP 7.3.14 (cli) (built: Feb  1 2020 20:10:52) ( NTS )
+---
+ls: cannot access '/usr/src/roundcubemail/installer': No such file or directory
+rc=2
+=== roundcube/roundcubemail:1.4.4-apache
+tar: /bin/tar
+test: test
+ls: /bin/ls
+grep: /bin/grep
+sha256sum: /usr/bin/sha256sum
+head: /usr/bin/head
+getent: /usr/bin/getent
+nc: MISSING
+timeout: /usr/bin/timeout
+curl: /usr/bin/curl
+apache2ctl: /usr/sbin/apache2ctl
+php: /usr/local/bin/php
+diff: /usr/bin/diff
+awk: /usr/bin/awk
+---
+PHP 7.3.17 (cli) (built: Apr 23 2020 17:10:56) ( NTS )
+---
+ls: cannot access '/usr/src/roundcubemail/installer': No such file or directory
+rc=2

@@ -1,0 +1,23 @@
+{
+  "_README": [
+    "Evaluator-side live target map for `python3 cli.py live --target-config <file>`.",
+    "Schema: {case_id: {base_url: str, transport_location?: str}}. Keys starting with '_' are documentation and are ignored.",
+    "This .example file is committed and contains NO real port and NO ground truth: every base_url is the placeholder http://127.0.0.1:<port>.",
+    "Copy to config/live-targets.json (gitignored) and replace <port> with the actual loopback port of each case.",
+    "The transport must run WHERE 127.0.0.1:<port> is reachable:",
+    "  (a) run this CLI on the lab VM itself (all case containers publish to VM loopback), or",
+    "  (b) open SSH local-forward tunnels from the analysis host to the VM loopback ports.",
+    "transport_location records how loopback was reached (e.g. 'on-vm-loopback' or 'ssh-tunnel-from-kali'); it is written to the run manifest.",
+    "The coordinator chooses checks from the frozen mapping; it may stop before every row is used. 17 requests / 10 cases is NOMINAL only."
+  ],
+  "CVE-2021-41773__weakened_249": {"base_url": "http://127.0.0.1:<port>", "transport_location": "on-vm-loopback"},
+  "CVE-2021-41773__default_249": {"base_url": "http://127.0.0.1:<port>", "transport_location": "on-vm-loopback"},
+  "CVE-2021-41773__fixed_251": {"base_url": "http://127.0.0.1:<port>", "transport_location": "on-vm-loopback"},
+  "CVE-2024-10924__9_1_1_1_2fa_on": {"base_url": "http://127.0.0.1:<port>", "transport_location": "on-vm-loopback"},
+  "CVE-2024-10924__9_1_1_1_2fa_off": {"base_url": "http://127.0.0.1:<port>", "transport_location": "on-vm-loopback"},
+  "CVE-2024-10924__9_1_2_2fa_on_fixed": {"base_url": "http://127.0.0.1:<port>", "transport_location": "on-vm-loopback"},
+  "CVE-2023-23752__4_2_7_default": {"base_url": "http://127.0.0.1:<port>", "transport_location": "on-vm-loopback"},
+  "CVE-2023-23752__4_2_8_default_fixed": {"base_url": "http://127.0.0.1:<port>", "transport_location": "on-vm-loopback"},
+  "CVE-2017-1001000__vuln": {"base_url": "http://127.0.0.1:<port>", "transport_location": "on-vm-loopback"},
+  "CVE-2017-1001000__fixed": {"base_url": "http://127.0.0.1:<port>", "transport_location": "on-vm-loopback"}
+}

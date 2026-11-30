@@ -1,0 +1,14 @@
+=== roundcubemail-1.4.3-complete.tar.gz
+list_rc=0
+top-level dirs: roundcubemail-1.4.3 
+entries: 3413
+entries not under single top dir: 0
+absolute or .. entries: 0
+installer entries: 14
+=== roundcubemail-1.4.4-complete.tar.gz
+list_rc=0
+top-level dirs: roundcubemail-1.4.4 
+entries: 3413
+entries not under single top dir: 0
+absolute or .. entries: 0
+installer entries: 14

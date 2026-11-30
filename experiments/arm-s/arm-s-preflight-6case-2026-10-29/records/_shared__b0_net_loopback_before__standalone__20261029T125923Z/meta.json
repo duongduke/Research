@@ -1,0 +1,32 @@
+{
+  "record_id": "_shared__b0_net_loopback_before__standalone__20261029T125923Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T12:59:23Z",
+  "utc_end": "2026-10-29T12:59:23Z",
+  "tool": {
+    "name": "ss",
+    "version": "iproute2 (util-linux)",
+    "sha256": ""
+  },
+  "component": {},
+  "state_note": "loopback-only check before any preflight work",
+  "status": "value",
+  "status_reason": "rc=0; only loopback listeners plus sshd on 0.0.0.0:22 (host service, not a lab container)",
+  "state_effect": "observed",
+  "supports": "confirm no vulnerable container publishes a non-loopback port",
+  "limitations": [],
+  "raw": {
+    "stdout_bytes": 3234,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  }
+}

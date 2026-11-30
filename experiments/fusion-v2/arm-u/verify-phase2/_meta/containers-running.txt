@@ -1,0 +1,5 @@
+armu-db	Up 36 minutes	127.0.0.1:13340->3306/tcp
+armu-ingress	Up 37 minutes	
+armu-pilot24917-db	Up 2 hours (healthy)	127.0.0.1:13330->3306/tcp
+armu-pilot24917-fixed	Up 2 hours	127.0.0.1:18831->80/tcp
+armu-pilot24917-vuln	Up 2 hours	127.0.0.1:18830->80/tcp

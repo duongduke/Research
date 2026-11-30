@@ -1,0 +1,4 @@
+token	hostname	status	server	expected_server	body_bytes	body	backend_container	backend_log_evidence
+83w	case-83w.lab.test:18080	200	Apache/2.4.49 (Unix)	Apache/2.4.49	45	<html><body><h1>It works!</h1></body></html>	armu-83w	armu-83w log has ?route-probe-83w-20261106T231853Z (200); siblings 0 hits
+76a	case-76a.lab.test:18080	200	Apache/2.4.51 (Unix)	Apache/2.4.51	45	<html><body><h1>It works!</h1></body></html>	armu-76a	armu-76a log has ?route-probe-76a-20261106T231853Z (200); siblings 0 hits
+5tm	case-5tm.lab.test:18080	200	Apache/2.4.49 (Unix)	Apache/2.4.49	45	<html><body><h1>It works!</h1></body></html>	armu-5tm	armu-5tm log has ?route-probe-5tm-20261106T231853Z (200); siblings 0 hits

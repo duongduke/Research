@@ -1,0 +1,63 @@
+{
+ "decisions": [
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_rest_reachable",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_rest_content_injection",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-77ad25ecd06601ee59c2c7c2",
+   "conflicts": [],
+   "cve_id": "CVE-2017-1001000",
+   "decision_id": "dec-fc036cc6731db119a9ce",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "89eee2c9b2870787292b98e9c218a191f3ee835e8bd9a56c9ee878b3fded008d"
+     ],
+     "assertion_id": "p_rest_reachable",
+     "claims": [
+      "claim-cc002d5977b00d417457"
+     ],
+     "observations": [
+      "obs-83a895004d4219605e85"
+     ],
+     "reason": "Status line 'HTTP/1.1 200 OK' with 'Content-Type: application/json; charset=UTF-8' and a JSON body containing a top-level \"routes\" object (\"routes\":{\"\\/\":{...},\"\\/wp\\/v2\":...}), matching true_when 'HTTP 200 và body JSON có routes'. Truncation does not affect this decision since the deciding token is visible. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True"
+    },
+    {
+     "artifact_sha256": [
+      "34124a8f9097a320408f26cb2fbfef25bffb08b07ecc260e98a5c902aa0b9a8b"
+     ],
+     "assertion_id": "p_version_observed",
+     "claims": [
+      "claim-54dfdc981be95c13cc58"
+     ],
+     "observations": [
+      "obs-08f9a6689cd6494fa80d"
+     ],
+     "reason": "Excerpt contains the generator meta tag matching true_when (generator content = \"WordPress <ver>\"): <meta name=\"generator\" content=\"WordPress 4.7.1\" />, yielding version 4.7.1 (also corroborated by ?ver=4.7.1 asset query strings, same response, not an independent source). | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_id": "d085-q7r-gen10-2026-11-12",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-11T23:53:29Z",
+   "unresolved_claims": []
+  }
+ ],
+ "mode": "assess",
+ "run_id": "d085-q7r-gen10-2026-11-12"
+}

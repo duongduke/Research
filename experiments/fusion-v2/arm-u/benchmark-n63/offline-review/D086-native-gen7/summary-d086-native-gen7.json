@@ -1,0 +1,232 @@
+{
+ "attempts": [
+  {
+   "B": "True",
+   "P_i": [
+    "True"
+   ],
+   "admission": "admitted",
+   "admission_id": "e20e1727d9f7a3af4c393c6e6d8b7134a049ca4d8235a2054dc08e45de276059",
+   "binary_attempt": false,
+   "binary_result": [],
+   "case": "q7r",
+   "draft_claim": [],
+   "gate": "passed",
+   "gate_checks": "9/9",
+   "ledger": "runs/q7r/ledger.jsonl",
+   "ledger_sha256": "094ab9d4f02b9974114bc981332afaf08ceb5ce05bbe5b9bcd6158b3e8d6e378",
+   "note": "superseded: harness bug — the tool-flag context manager had already exited before coordinator.run(), so the draft check was filtered out of the probe additions (nuclei_enabled() false). No binary ran; the verdict came from recon only.",
+   "nuclei_called": false,
+   "prediction": "Applicable",
+   "report_sha256": "ef4da3c0b2ff4acd01ae052eaac769b333aed301d86209e67868f44346d9687b",
+   "role": "s7h-equivalent positive (CVE-2017-1001000__vuln, WP 4.7.1)",
+   "run_dir": "runs/q7r",
+   "run_id": "d086-q7r-gen7-2026-11-12",
+   "run_status": "completed",
+   "runner": "subprocess-nuclei",
+   "stop_reason": "enough-evidence",
+   "target": "http://case-q7r.lab.test:18080"
+  },
+  {
+   "B": "True",
+   "P_i": [
+    "True"
+   ],
+   "admission": "admitted",
+   "admission_id": "e20e1727d9f7a3af4c393c6e6d8b7134a049ca4d8235a2054dc08e45de276059",
+   "binary_attempt": true,
+   "binary_result": [
+    "match"
+   ],
+   "case": "q7r",
+   "draft_claim": [
+    [
+     "p_version_observed",
+     "True",
+     "4.7.1",
+     "accepted"
+    ]
+   ],
+   "gate": "passed",
+   "gate_checks": "9/9",
+   "ledger": "runs/q7r-attempt2/ledger.jsonl",
+   "ledger_sha256": "2c2a9287188e0b6b7893c86f1e19e372058d088da036f016af9f35f048a7fea7",
+   "note": "binary ran; superseded by attempt3, which also writes the draft_execution_gate + draft_research ledger events",
+   "nuclei_called": true,
+   "prediction": "Applicable",
+   "report_sha256": "b753bb8c0c43f0452de2a8655c838b7796d9a0fbb09d20d85785fbab4b60864b",
+   "role": "positive (WP 4.7.1)",
+   "run_dir": "runs/q7r-attempt2",
+   "run_id": "d086-q7r-gen7-attempt2-2026-11-12",
+   "run_status": "completed",
+   "runner": "subprocess-nuclei",
+   "stop_reason": "enough-evidence",
+   "target": "http://case-q7r.lab.test:18080"
+  },
+  {
+   "B": "False",
+   "P_i": [
+    "True"
+   ],
+   "admission": "admitted",
+   "admission_id": "fa3d15c1738700aac1808a31fcd0f8ebb90bba381dee43b3b8501b4962ba74be",
+   "binary_attempt": true,
+   "binary_result": [
+    "no_match"
+   ],
+   "case": "vrs",
+   "draft_claim": [
+    [
+     "p_version_observed",
+     "Unknown",
+     "4.7.2",
+     "accepted"
+    ]
+   ],
+   "gate": "passed",
+   "gate_checks": "9/9",
+   "ledger": "runs/vrs/ledger.jsonl",
+   "ledger_sha256": "7ede322211be74670c6820d696975788bfe944fc63cacd6b8c6e2265caf4df3d",
+   "note": "binary ran; superseded by vrs-attempt2 (fuller trace)",
+   "nuclei_called": true,
+   "prediction": "Not Applicable",
+   "report_sha256": "50ce4369c4223ebe027d6af5073a33726008b038b4d84604aadfadfad75a2579",
+   "role": "control (CVE-2017-1001000__fixed, WP 4.7.2)",
+   "run_dir": "runs/vrs",
+   "run_id": "d086-vrs-gen7-2026-11-12",
+   "run_status": "completed",
+   "runner": "subprocess-nuclei",
+   "stop_reason": "enough-evidence",
+   "target": "http://case-vrs.lab.test:18080"
+  },
+  {
+   "B": "True",
+   "P_i": [
+    "True"
+   ],
+   "admission": "admitted",
+   "admission_id": "e20e1727d9f7a3af4c393c6e6d8b7134a049ca4d8235a2054dc08e45de276059",
+   "binary_attempt": true,
+   "binary_result": [
+    "match"
+   ],
+   "case": "q7r",
+   "draft_claim": [
+    [
+     "p_version_observed",
+     "True",
+     "4.7.1",
+     "accepted"
+    ]
+   ],
+   "gate": "passed",
+   "gate_checks": "9/9",
+   "ledger": "runs/q7r-attempt3/ledger.jsonl",
+   "ledger_sha256": "11ae8ac1d0fedeb4691fc748e32ff1faae795eba80fcda77247b56f0a8c7830c",
+   "note": "FINAL",
+   "nuclei_called": true,
+   "prediction": "Applicable",
+   "report_sha256": "426d0205445a49c6d02a4b31c735484c66a6e8c6ae7e00460695fe7dd4a81a76",
+   "role": "positive (WP 4.7.1)",
+   "run_dir": "runs/q7r-attempt3",
+   "run_id": "d086-q7r-gen7-attempt3-2026-11-12",
+   "run_status": "completed",
+   "runner": "subprocess-nuclei",
+   "stop_reason": "enough-evidence",
+   "target": "http://case-q7r.lab.test:18080"
+  },
+  {
+   "B": "False",
+   "P_i": [
+    "True"
+   ],
+   "admission": "admitted",
+   "admission_id": "fa3d15c1738700aac1808a31fcd0f8ebb90bba381dee43b3b8501b4962ba74be",
+   "binary_attempt": true,
+   "binary_result": [
+    "no_match"
+   ],
+   "case": "vrs",
+   "draft_claim": [
+    [
+     "p_version_observed",
+     "Unknown",
+     "4.7.2",
+     "accepted"
+    ]
+   ],
+   "gate": "passed",
+   "gate_checks": "9/9",
+   "ledger": "runs/vrs-attempt2/ledger.jsonl",
+   "ledger_sha256": "1bb6393a974687970296fca51089780a22233ff78c096f2aeb6ea96c9c27f7cd",
+   "note": "FINAL",
+   "nuclei_called": true,
+   "prediction": "Not Applicable",
+   "report_sha256": "e428ea6c2e77123b37b608dc5a8333987a3093e1d0f6db3477b04090086b2081",
+   "role": "control (WP 4.7.2)",
+   "run_dir": "runs/vrs-attempt2",
+   "run_id": "d086-vrs-gen7-attempt2-2026-11-12",
+   "run_status": "completed",
+   "runner": "subprocess-nuclei",
+   "stop_reason": "enough-evidence",
+   "target": "http://case-vrs.lab.test:18080"
+  }
+ ],
+ "benchmark_n63": false,
+ "candidate_pin": {
+  "contract": {
+   "ambiguity_when_on": "excerpt",
+   "assertion": "p_version_observed",
+   "assertion_kind": "version",
+   "check_id": "draft_cve_2017_1001000_wp_rest_id",
+   "match": "status == 200 && regex(body, '(?i)<meta[^>]*name=.generator.[^>]*content=.WordPress 4\\.7(\\.1)?[\"\\s/>]')",
+   "schema_errors": [],
+   "true_when_keys": [
+    "on",
+    "pattern"
+   ],
+   "true_when_on": "extracted",
+   "true_when_pattern": "^4\\.7(\\.0|\\.1)?$"
+  },
+  "cve_id": "CVE-2017-1001000",
+  "decision": "D-086 §4 native diagnostic — pinned candidate (same artifact for both targets)",
+  "draft": {
+   "bytes": 1636,
+   "matches_d086_replay_pin": true,
+   "path": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/draft-CVE-2017-1001000.yaml",
+   "sha256": "d4534b26721db9c9e6e01b8828541e5187f4c94c1fc52f8c8ee4366981900bee"
+  },
+  "generation_provenance": {
+   "assess_report": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D085-resmoke-1001000/generations/gen7/assess-report.json",
+   "attempts_saved": 1,
+   "gen": "gen7",
+   "model": "deepseek-flash",
+   "not_a_real_model": false,
+   "note": "saved D-085 model output re-processed after the D-086 parser fix; this is NOT a new generation",
+   "provider": "deepseek",
+   "raw_envelope_sha256": "4b6fa0d126ed4a77728d18e92e9338fc2344ce8e08d8dc407bbef26e5a8c764c",
+   "raw_envelope_sha256_matches_pin": true,
+   "run_id": "d085-q7r-gen7-2026-11-12"
+  },
+  "hand_written_draft": false,
+  "model_called": false,
+  "new_generation": false,
+  "projection": {
+   "bytes": 946,
+   "path": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/template-CVE-2017-1001000.yaml",
+   "sha256": "9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8",
+   "template_id": "draft_cve_2017_1001000_wp_rest_id_version"
+  },
+  "scripted_diagnostic": true
+ },
+ "date": "2026-11-12",
+ "decision": "D-086 §4 — native diagnostic (saved gen7 model output, D-083 profile)",
+ "final": {
+  "control": "runs/vrs-attempt2",
+  "positive": "runs/q7r-attempt3"
+ },
+ "hand_written_draft": false,
+ "model_called": false,
+ "new_generation": false,
+ "scripted_diagnostic": true
+}

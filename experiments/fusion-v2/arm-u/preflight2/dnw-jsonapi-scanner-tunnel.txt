@@ -1,0 +1,18 @@
+# dnw JSON:API state fix — scanner-side verify via SSH tunnel (workspace -> labtest 127.0.0.1:80)
+# captured: 2026-11-09T11:35:25Z
+
+local 18080 free
+tunnel pid=28867
+
+--- scanner GET http://127.0.0.1:18080/jsonapi/node/article  (Host: case-dnw.lab.test:18080)
+http_code=200 bytes=5016
+content-type: Content-Type: application/vnd.api+json
+body head: {"data":[{"type":"node--article","id":"f2688837-f90f-4d53-aa51-6a1f5cb03e31","attributes":{"nid":1,"uuid":"f2688837-f90f-4d53-aa51-6a1f5cb03e31","vid":1,"langco
+
+--- scanner GET http://127.0.0.1:18080/node/1?_format=hal_json  (Host: case-dnw.lab.test:18080)
+http_code=406 bytes=45
+content-type: Content-Type: application/hal+json
+body head: {"message":"Not acceptable format: hal_json"}
+
+--- unknown Host control (expect 421)
+http_code=421

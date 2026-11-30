@@ -1,0 +1,40 @@
+{
+ "decisions": [
+  {
+   "B": "Unknown",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_rest_reachable",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_rest_content_injection",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-77ad25ecd06601ee59c2c7c2",
+   "conflicts": [],
+   "cve_id": "CVE-2017-1001000",
+   "decision_id": "dec-381784bd897150090298",
+   "decisive_evidence": [],
+   "prediction": "Unknown",
+   "rounds": 2,
+   "run_id": "d083-q7r-2026-11-12",
+   "run_status": "completed",
+   "stop_reason": "relevant-actions-exhausted",
+   "timestamp": "2026-11-11T17:15:50Z",
+   "unresolved_claims": [
+    {
+     "acceptance": "pending",
+     "assertion_id": "B",
+     "reason": "build affectedness not determined",
+     "value": "Unknown"
+    }
+   ]
+  }
+ ],
+ "mode": "assess",
+ "run_id": "d083-q7r-2026-11-12"
+}

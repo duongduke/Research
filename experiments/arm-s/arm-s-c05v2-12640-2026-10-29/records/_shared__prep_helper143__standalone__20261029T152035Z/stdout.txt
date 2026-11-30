@@ -1,0 +1,4 @@
+volumes before helper: 32
+helper_rc=0
+recorded helper container id: a66fb2a7949c34c14ca0fdce8f989272147d21c0f395a90f103a407f52ed783fvolumes after helper: 32
+files copied: 3001

@@ -1,0 +1,2 @@
+TOOL_MISSING_wp
+/usr/local/bin/php

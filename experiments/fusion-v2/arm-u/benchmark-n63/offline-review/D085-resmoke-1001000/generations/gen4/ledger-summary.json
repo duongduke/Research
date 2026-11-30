@@ -1,0 +1,90 @@
+{
+ "assertions": {
+  "asm-77ad25ecd06601ee59c2c7c2": {
+   "CVE-2017-1001000|{\"access_mod": {
+    "B": {
+     "acceptance": "pending",
+     "assertion_id": "B",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2017-1001000",
+     "evidence": [],
+     "reason": "initial state (no evidence yet)",
+     "record_id": "rec-000001",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-77ad25ecd06601ee59c2c7c2\",\"component\":\"wordpress\",\"cve_id\":\"CVE-2017-1001000\",\"target_id\":\"tgt-ff2316c336cab5dbd45d7f75\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-ff2316c336cab5dbd45d7f75\"}}",
+     "supersedes": null,
+     "value": "Unknown"
+    },
+    "p_rest_reachable": {
+     "acceptance": "accepted",
+     "assertion_id": "p_rest_reachable",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2017-1001000",
+     "evidence": [
+      {
+       "artifact_sha256": [
+        "880294ff13fdb750c4ca4e1fa862ec94340b21fc22451809930ee2a6340a7fd3"
+       ],
+       "check_id": "probe_rest_root",
+       "claim_id": "claim-128c8ad767294316476b",
+       "claim_record": "rec-000022",
+       "excerpt_sha256": "7fa2da36a130917216579797fb4900645c012f95ce9ba04b4100eccc14274745",
+       "observation_id": "obs-0b78a5d7f72dbc6291af",
+       "value": "True"
+      }
+     ],
+     "reason": "Observation shows 'HTTP/1.1 200 OK' with 'Content-Type: application/json; charset=UTF-8' and a JSON body containing a 'routes' object (e.g. \"routes\":{\"\\/\":{...},\"\\/wp\\/v2\":{...}}). This matches the contract's true_when: HTTP 200 and body JSON có 'routes'. Truncation does not affect this positive match. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "record_id": "rec-000023",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-77ad25ecd06601ee59c2c7c2\",\"component\":\"wordpress\",\"cve_id\":\"CVE-2017-1001000\",\"target_id\":\"tgt-ff2316c336cab5dbd45d7f75\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-ff2316c336cab5dbd45d7f75\"}}",
+     "supersedes": "rec-000003",
+     "value": "True"
+    },
+    "p_version_observed": {
+     "acceptance": "accepted",
+     "assertion_id": "p_version_observed",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2017-1001000",
+     "evidence": [
+      {
+       "artifact_sha256": [
+        "3a4a60c9d3aa30680dffad68f5b1f60a34e73aa0cfdfbbb3567c058e8a9e81cf"
+       ],
+       "check_id": "observe_wp_generator",
+       "claim_id": "claim-eeabc55385b82cdf0dd5",
+       "claim_record": "rec-000017",
+       "excerpt_sha256": "2ddb02326dd72f5fb850531f3a1aa0682b3eb2acbaef0fac2fa333569ce0803c",
+       "observation_id": "obs-946d22f66ed48921b99e",
+       "value": "True"
+      }
+     ],
+     "reason": "Contract true_when: generator content = \"WordPress <ver>\". Excerpt body contains `<meta name=\"generator\" content=\"WordPress 4.7.1\" />`, matching the true_when pattern, so version 4.7.1 is recorded (consistent with ?ver=4.7.1 asset tokens, not used as independent source). | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "record_id": "rec-000018",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-77ad25ecd06601ee59c2c7c2\",\"component\":\"wordpress\",\"cve_id\":\"CVE-2017-1001000\",\"target_id\":\"tgt-ff2316c336cab5dbd45d7f75\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-ff2316c336cab5dbd45d7f75\"}}",
+     "supersedes": "rec-000002",
+     "value": "True"
+    }
+   }
+  }
+ },
+ "fingerprints": [
+  {
+   "accepted_claims_at_run": 0,
+   "assessment_id": "asm-77ad25ecd06601ee59c2c7c2",
+   "fingerprint": "9c061ce5094276ce1c808cab2dfdb21c74c2ec69184409565ade7a9ae1955529",
+   "first_seq": 14,
+   "task_id": "task-0d4e308ae85de3de0c89"
+  },
+  {
+   "accepted_claims_at_run": 1,
+   "assessment_id": "asm-77ad25ecd06601ee59c2c7c2",
+   "fingerprint": "ca88d4e98a34fbc3e36783c94ce75f01e450c7ba18620f9e3c626f6d4f5adfdc",
+   "first_seq": 19,
+   "task_id": "task-20e3c95990a4e33fad43"
+  }
+ ],
+ "n_records": 24,
+ "run_id": "d085-q7r-gen4-2026-11-12",
+ "version": "fusion-v2/ledger-2"
+}

@@ -1,0 +1,21 @@
+== verify CVE-2021-24917__fixed (case-scm.lab.test) via ingress 127.0.0.1:80 (Host: case-scm.lab.test:18080) ==
+PASS  plugin wps-hide-login active 1.9.1
+PASS  whl_page=rqsecret
+PASS  siteurl/home = http://case-scm.lab.test:18080
+PASS  blogname = neutral 'WordPress'
+PASS  GET / -> 200
+PASS  home <title> carries neutral 'WordPress' (got: WordPress)
+PASS  home <title> free of 'B2 v'/'B2 f'
+PASS  RSS (/?feed=rss2) <title> carries neutral 'WordPress'
+PASS  RSS (/?feed=rss2) <title> free of 'B2 v'/'B2 f'
+PASS  readme Stable tag = 1.9.1 (ingress)
+PASS  readme body identical ingress vs direct backend (1.9.1)
+PASS  /wp-login.php -> 301
+PASS  /wp-login.php Location on ingress origin: http://case-scm.lab.test:18080/-/-/-/-/-/-/-/-/-/-/
+PASS  /wp-admin/options.php (+Referer) -> 302
+PASS  options.php Location on ingress origin: http://case-scm.lab.test:18080/?404
+PASS  options.php Location carries the pilot marker '?404'
+PASS  no backend-port leak (18830/18831 absent)
+PASS  sibling CVE-2021-24917__vuln unchanged by verify (siteurl=http://case-s7h.lab.test:18080 home=http://case-s7h.lab.test:18080 blogname=WordPress whl_page=rqsecret plugin=active/1.9)
+== verify OK (CVE-2021-24917__fixed) ==
+EXIT=0

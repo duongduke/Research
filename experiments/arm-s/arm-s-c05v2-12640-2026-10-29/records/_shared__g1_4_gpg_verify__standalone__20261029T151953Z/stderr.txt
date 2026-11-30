@@ -1,0 +1,16 @@
+gpg: Signature made Wed 19 Feb 2020 08:57:25 PM UTC
+gpg:                using RSA key 8970E37A698AF775D87D590DC2946A9609CD56B4
+gpg:                issuer "devs@roundcube.net"
+gpg: Good signature from "Roundcube Developers <devs@roundcube.net>" [unknown]
+gpg: WARNING: The key's User ID is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: F3E4 C04B B3DB 5D42 15C4  5F7F 5AB2 BAA1 41C4 F7D5
+     Subkey fingerprint: 8970 E37A 698A F775 D87D  590D C294 6A96 09CD 56B4
+gpg: Signature made Wed 29 Apr 2020 07:37:04 PM UTC
+gpg:                using RSA key 8970E37A698AF775D87D590DC2946A9609CD56B4
+gpg:                issuer "devs@roundcube.net"
+gpg: Good signature from "Roundcube Developers <devs@roundcube.net>" [unknown]
+gpg: WARNING: The key's User ID is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: F3E4 C04B B3DB 5D42 15C4  5F7F 5AB2 BAA1 41C4 F7D5
+     Subkey fingerprint: 8970 E37A 698A F775 D87D  590D C294 6A96 09CD 56B4

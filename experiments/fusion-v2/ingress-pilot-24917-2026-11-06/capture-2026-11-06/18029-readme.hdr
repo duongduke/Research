@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+Date: Fri, 06 Nov 2026 16:17:15 GMT
+Content-Type: text/plain
+Content-Length: 13053
+Connection: keep-alive
+Server: Apache/2.4.54 (Debian)
+Last-Modified: Sat, 10 Oct 2026 16:07:11 GMT
+ETag: "32fd-65d7ea8532934"
+Accept-Ranges: bytes
+Vary: Accept-Encoding
+

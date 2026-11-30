@@ -1,0 +1,24 @@
+### E — originals NOT touched: the b2-* fixtures still carry their original labels
+### b2 ports (8830/8831/13310) are VM-loopback only, so the reads run ON labtest.
+date -u: 2026-11-06T19:02:21Z
+
+--- b2-wp-v (127.0.0.1:8830, read-only GET on labtest) ---
+status=200
+<title>B2 v</title>
+
+--- b2-wp-f (127.0.0.1:8831, read-only GET on labtest) ---
+status=200
+<title>B2 f</title>
+
+--- b2 containers: StartedAt predates this pass (14:35Z); Running=true ---
+b2-wp-v	2026-11-06T14:35:33.527015766Z	true
+b2-wp-f	2026-11-06T14:35:31.631375852Z	true
+b2-db	2026-11-06T14:35:32.647282807Z	true
+
+--- b2 DB blogname (read-only SELECT; password read from the container env, never printed) ---
+wp_b2_v	B2 v
+wp_b2_f	B2 f
+
+--- armu clones (the ONLY DBs changed by this pass) ---
+wp_pilot24917_v	WordPress
+wp_pilot24917_f	WordPress

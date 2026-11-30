@@ -1,0 +1,15 @@
+== restore CVE-2021-24917__vuln (case-s7h.lab.test) — ready-for-next-benchmark state ==
+  target: plugin wps-hide-login active 1.9; whl_page=rqsecret;
+          siteurl/home=http://case-s7h.lab.test:18080; blogname='WordPress'
+  plugin wps-hide-login: active (unchanged)
+  siteurl: http://127.0.0.1:18830 -> http://case-s7h.lab.test:18080
+  home: http://127.0.0.1:18830 -> http://case-s7h.lab.test:18080
+  whl_page: rqsecret (unchanged)
+  blogname: WordPress (unchanged)
+PASS  build: plugin wps-hide-login active 1.9
+PASS  config: whl_page=rqsecret
+PASS  title: blogname='WordPress'
+PASS  ingress: siteurl/home=http://case-s7h.lab.test:18080
+PASS  sibling CVE-2021-24917__fixed unchanged by this restore (siteurl=http://case-scm.lab.test:18080 home=http://case-scm.lab.test:18080 blogname=WordPress whl_page=rqsecret plugin=active/1.9.1)
+== restore OK (CVE-2021-24917__vuln) ==
+EXIT=0

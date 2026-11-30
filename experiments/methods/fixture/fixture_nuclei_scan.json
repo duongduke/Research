@@ -1,0 +1,96 @@
+{
+ "_comment": "Synthetic fixture nuclei scan input (D-044 step 3). Same schema as experiments/methods/data/nuclei_scan.json: {scanner, coverage, run, cases:{case_id:{...}}}. Fake CVE ids, fake template ids, no real scan.",
+ "rule": {
+  "matched_true": "Applicable",
+  "matched_false_or_no_template_or_not_run": "Unknown",
+  "never_emits": "Not Applicable"
+ },
+ "scanner": {
+  "name": "ProjectDiscovery nuclei",
+  "version": "v0.0.0-fixture",
+  "binary_sha256": "fixture",
+  "templates_commit": "fixture",
+  "templates_tarball_sha256": "fixture"
+ },
+ "coverage": {
+  "n_cves": 1,
+  "n_cves_with_template": 1,
+  "n_cves_without_template": 1,
+  "n_cves_runnable": 1,
+  "n_cves_not_run_exploit_shape": 1,
+  "template_type_counts": {
+   "payload": 1,
+   "version_matcher": 0
+  }
+ },
+ "run": {
+  "n_cases": 5,
+  "n_cases_scanned": 2,
+  "n_cases_matched": 1,
+  "n_cases_scanned_state_invalid": 0
+ },
+ "cases": {
+  "CVE-9000-0020__f_nuclei_match": {
+   "cve_id": "CVE-9000-0020",
+   "template_ids": [
+    "CVE-9000-0020"
+   ],
+   "template_type": "payload",
+   "template_artifact": "fixture/templates/CVE-9000-0020.yaml",
+   "coverage_status": "template_found",
+   "runnable": true,
+   "matched": true,
+   "matched_at": "http://127.0.0.1:9999/probe",
+   "artifact_ref": "fixture/scans/CVE-9000-0020__f_nuclei_match/nuclei.jsonl",
+   "scan_status": "scanned",
+   "state_valid": true,
+   "note": "template CVE-9000-0020 matched: marker string in a 200 response"
+  },
+  "CVE-9000-0020__f_nuclei_silent": {
+   "cve_id": "CVE-9000-0020",
+   "template_ids": [
+    "CVE-9000-0020"
+   ],
+   "template_type": "payload",
+   "template_artifact": "fixture/templates/CVE-9000-0020.yaml",
+   "coverage_status": "template_found",
+   "runnable": true,
+   "matched": false,
+   "matched_at": null,
+   "artifact_ref": "fixture/scans/CVE-9000-0020__f_nuclei_silent/nuclei.jsonl",
+   "scan_status": "scanned",
+   "state_valid": true,
+   "note": "template did not match: the fixed build answers without the marker"
+  },
+  "CVE-9000-0020__f_nuclei_not_run": {
+   "cve_id": "CVE-9000-0020",
+   "template_ids": [
+    "CVE-9000-0020"
+   ],
+   "template_type": "payload",
+   "template_artifact": "fixture/templates/CVE-9000-0020.yaml",
+   "coverage_status": "template_found",
+   "runnable": false,
+   "matched": false,
+   "matched_at": null,
+   "artifact_ref": null,
+   "scan_status": "not_run_exploit_shape",
+   "state_valid": null,
+   "note": "template exists but is exploit-shaped (uploads a file); it was NOT run under the no-exploitation boundary -> Unknown"
+  },
+  "CVE-9000-0020__f_nuclei_no_template": {
+   "cve_id": "CVE-9000-0020",
+   "template_ids": [],
+   "template_type": null,
+   "template_artifact": null,
+   "coverage_status": "no_template",
+   "runnable": false,
+   "matched": false,
+   "matched_at": null,
+   "artifact_ref": null,
+   "scan_status": "not_scanned_no_template",
+   "state_valid": null,
+   "note": "no ProjectDiscovery nuclei template for this CVE -> the scanner is silent by construction -> Unknown"
+  }
+ }
+}

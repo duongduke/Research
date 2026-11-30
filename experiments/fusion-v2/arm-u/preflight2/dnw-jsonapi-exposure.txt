@@ -1,0 +1,48 @@
+# dnw JSON:API state fix — exposure / loopback check
+# captured: 2026-11-09T11:36:08Z
+
+== armu-dnw published port ==
+80/tcp -> 127.0.0.1:19014
+== host listeners for 19014 ==
+LISTEN 0      4096       127.0.0.1:19014      0.0.0.0:*          
+== all armu-* publishes (must be 127.0.0.1 only) ==
+armu-285: 80/tcp -> 127.0.0.1:19028
+armu-38d: 80/tcp -> 127.0.0.1:19026
+armu-584: 80/tcp -> 127.0.0.1:19062
+armu-5tm: 80/tcp -> 127.0.0.1:19034
+armu-76a: 80/tcp -> 127.0.0.1:19033
+armu-7fq: 80/tcp -> 127.0.0.1:19016
+armu-83w: 80/tcp -> 127.0.0.1:19032
+armu-8a9: 80/tcp -> 127.0.0.1:19020
+armu-8xm: 80/tcp -> 127.0.0.1:19059
+armu-9j6: 80/tcp -> 127.0.0.1:19015
+armu-a4g: 80/tcp -> 127.0.0.1:19038
+armu-ay4: 80/tcp -> 127.0.0.1:19047
+armu-b5n: 80/tcp -> 127.0.0.1:19058
+armu-bpv: 80/tcp -> 127.0.0.1:19008
+armu-c4e: 80/tcp -> 127.0.0.1:19063
+armu-db: 3306/tcp -> 127.0.0.1:13340
+armu-dnw: 80/tcp -> 127.0.0.1:19014
+armu-e5d: 80/tcp -> 127.0.0.1:19021
+armu-epb: 80/tcp -> 127.0.0.1:19024
+armu-g6p: 80/tcp -> 127.0.0.1:19037
+armu-gc9: 80/tcp -> 127.0.0.1:19013
+armu-greenmail: 
+armu-ingress: 
+armu-kwf: 80/tcp -> 127.0.0.1:19048
+armu-m3s: 80/tcp -> 127.0.0.1:19027
+armu-mcv: 80/tcp -> 127.0.0.1:19025
+armu-nnc: 80/tcp -> 127.0.0.1:19064
+armu-pilot24917-db: 3306/tcp -> 127.0.0.1:13330
+armu-pilot24917-fixed: 80/tcp -> 127.0.0.1:18831
+armu-pilot24917-vuln: 80/tcp -> 127.0.0.1:18830
+armu-s75: 80/tcp -> 127.0.0.1:19051
+armu-sdt: 80/tcp -> 127.0.0.1:19060
+armu-tp8: 80/tcp -> 127.0.0.1:19007
+armu-v5c: 80/tcp -> 127.0.0.1:19052
+armu-w33: 80/tcp -> 127.0.0.1:19011
+armu-w8p: 80/tcp -> 127.0.0.1:19012
+armu-wvn: 80/tcp -> 127.0.0.1:19061
+== non-loopback listeners on host (excluding sshd/resolved) ==
+0.0.0.0:22 
+[::]:22 

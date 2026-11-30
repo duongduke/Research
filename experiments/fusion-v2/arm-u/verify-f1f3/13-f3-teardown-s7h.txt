@@ -1,0 +1,21 @@
+### F3.4 — teardown is a SEPARATE action (pilot-style; never used in a benchmark)
+== teardown CVE-2021-24917__vuln (case-s7h.lab.test) ==
+  WARNING: pilot-style teardown only. siteurl/home -> http://127.0.0.1:18830.
+  While the ingress is serving, the backend may emit Location with the
+  backend port, exposing it to the scanner. NEVER run this between
+  benchmark runs — use 'restore' for the ready state.
+  siteurl: http://case-s7h.lab.test:18080 -> http://127.0.0.1:18830
+  home: http://case-s7h.lab.test:18080 -> http://127.0.0.1:18830
+PASS  teardown: siteurl/home=http://127.0.0.1:18830
+PASS  sibling CVE-2021-24917__fixed unchanged by this teardown (siteurl=http://case-scm.lab.test:18080 home=http://case-scm.lab.test:18080 blogname=WordPress whl_page=rqsecret plugin=active/1.9.1)
+== teardown OK (CVE-2021-24917__vuln) ==
+EXIT=0
+
+--- scanner view immediately after teardown (backend port may now leak) ---
+GET / status=301
+home title: options.php headers:
+HTTP/1.1 302 Found
+Location: http://127.0.0.1:18830/?rqsecret&redirect_to=http%3A%2F%2Fcase-s7h.lab.test%3A18080%2Fwp-admin%2Foptions.php&reauth=1
+wp-login.php headers:
+HTTP/1.1 301 Moved Permanently
+Location: http://case-s7h.lab.test:18830/-/-/-/-/-/-/-/-/-/-/

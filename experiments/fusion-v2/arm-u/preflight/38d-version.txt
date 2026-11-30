@@ -1,0 +1,11 @@
+item: 38d::version
+check_type: docker_exec_version
+command: set -o pipefail; docker exec armu-38d sh -c 'grep -m1 "const VERSION" /var/www/html/core/lib/Drupal.php | grep -oE "[0-9]+\.[0-9]+\.[0-9]+"'
+rc: 0
+
+--- stdout ---
+8.9.8
+
+--- stderr ---
+
+--- end ---

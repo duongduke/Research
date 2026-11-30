@@ -1,0 +1,1 @@
+f83e3fe1cd5c25e86fda95e4bcb5660fefd9a0a5af7ddb9924c1bad4d371f23f|sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b|exited|2026-10-10T15:27:36.083016276Z|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"/home/labtest/brepl-lab/wordpress/fixed","Type":"bind"}]|{}

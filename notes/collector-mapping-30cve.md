@@ -14,6 +14,118 @@
 > → `GET /?rest_route=/`; `probe_two_fa_route` → `POST /?rest_route=/reallysimplessl/v1/two_fa/skip_onboarding`. Hash mới ghi ở D-033.
 > **Amendment 2026-10-16 (D-034 ACCEPTED):** nâng 4 probe verified (rest_root, two_fa_route, 3460 readme + register_form) nhờ capture V2;
 > đánh dấu 1001000 + 3460 `used_for_signal_development`. Hash mới ghi ở D-034.
+> **Amendment 2026-10-25 (D-042 ACCEPTED):** nâng 3 probe `pending` → `verified` theo capture V4 phase-1
+> (`experiments/methods/captures-v4/`, `MANIFEST-2026-10-25.md`): `CVE-2022-21661.probe_fixture_route` (500 cả hai state =
+> route tồn tại), `CVE-2021-24917.observe_plugin_readme_version` (`Stable tag: 1.9` / `1.9.1`) và
+> `CVE-2021-24917.probe_secret_login_redirect` — probe cuối **sửa literal** `302` → `redirect 3xx (301/302)`
+> (quan sát thực tế là 301 + `Location` decoy `/-/-/…`; ý định probe không đổi). `CVE-2019-10692` **hoãn**
+> (readme `Stable tag: trunk` cả hai state → cần amendment changelog-head riêng). Hash mới ghi ở D-042.
+> **Amendment 2026-10-29 (D-047, thực thi D-058 §4 — CHỈ paths.all_of):** loại **6 predicate nhóm A** (exploitation-side,
+> mức-3 — không phải precondition mức-2) khỏi `paths[].all_of`, đúng danh sách `notes/d047-minimal-diff-2026-10-29.md`:
+> `CVE-2020-12625 p_browser_executes` (2 fact), `CVE-2019-6341 p_browser_executes_stored_file` (1), `CVE-2023-5631
+> p_browser_renders_use_data_uri` (2), `CVE-2024-37383 p_victim_click` (2), `CVE-2020-12640 p_attacker_writes_local_php`
+> (3), `CVE-2021-29447 p_oob_attacker_reachable` (2) = 12 fact điều kiện theo case (125 → 113; 54 → 48 cặp
+> (CVE, condition)). Định nghĩa condition **giữ nguyên** (thêm ghi chú "removed from paths.all_of"); không đổi
+> probe/`observable`/`false_when`/version/B/sink, không đổi nhãn/GT. Hash bản trước (D-042) =
+> `fb1d78ea18d631abb6a093296d40a71d3bf81959ef2f20b063d657be492106fb` — bản byte-identical được giữ tại
+> `notes/archive/collector-mapping-30cve-D042-fb1d78ea-superseded-2026-10-29.md`; hash mới ghi ở D-047/D-058.
+> **Amendment 2026-11-23 (D-105 ACCEPTED, execution):** nâng **2 probe** `pending` → `verified` theo control capture
+> `experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d105/` (CONTROL-CAPTURES-2026-11-23.md):
+> `CVE-2015-3440 probe_comment_form` (config comments open vs closed, cùng post, non-scored 4.2-src clone) và
+> `CVE-2020-12625 probe_login_page` (Roundcube 1.4.3 positive vs SnappyMail 3.0.1 wrong-product, cùng request).
+> Chỉ đổi `validation.status` + `control_state_ids` + `artifact_refs` + `note` của đúng 2 block đó; **không** đổi
+> `request`/`interpret`/`true_when`/`false_when`/`ambiguity_when`/`otherwise`/`maps_to`/`observable`/path/ranges/label,
+> không đổi probe nào khác. `probe_async_handler` (CVE-2024-28000) **giữ `pending`** — tín hiệu không phân biệt được
+> (200 trên cả 6.3.0.1 và 6.4), D-105 từ chối promote. Hash bản trước (D-047) =
+> `02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3` — bản byte-identical giữ tại
+> `notes/archive/collector-mapping-30cve-D047-02eede51-superseded-2026-11-23.md`.
+> **Amendment 2026-11-23 (D-107 ACCEPTED, execution):** `CVE-2015-3440 p_content_column_is_text_64k`
+> `observable: false` → `true`, và thêm **một probe mới** `probe_comment_content_full` (POST 1 comment
+> mang payload 312 ký tự >255 tới `/wp-comments-post.php`, `state_changing: true`, loopback, 1 request/ca,
+> **restore bắt buộc** = xoá comment theo marker `D107COLUMNPROBE` + verify 0 dòng). Đây là *schema
+> precondition* của 3440 (cột `wp_comments.comment_content` là TEXT 65 535 B, không phải VARCHAR(255));
+> trước amendment này condition là `observable: false` nên `P_i` của `path_comment_stored_xss` không thể True.
+> Bằng chứng HTTP (302 + `Location: …#comment-<id>`) chỉ chứng minh **chèn được** payload dài (DB strict-mode
+> từ chối cột VARCHAR(255)); "lưu đủ" được xác nhận ở bước restore/verify bằng DB read (evaluator-side:
+> `LENGTH(comment_content)=312` + tail `TAILEND`). Probe để `validation.status: pending` — chưa có capture
+> control của chính probe này (D-105 protocol: lab chụp → promote). **Không** đổi probe/câu chữ nào khác của
+> block 3440, không đổi CVE/condition/probe nào khác, không đổi nhãn/GT/conclusion rule. Hash bản trước (D-105) =
+> `611bfb87730ec89bbed90c565a1bb20599720c5092fd36d2bfe18aa6d663db21` — bản byte-identical giữ tại
+> `notes/archive/collector-mapping-30cve-D105-611bfb87-superseded-2026-11-23.md`.
+> **Amendment 2026-11-23 (D-107 ACCEPTED, execution — promotion sau control capture):** `CVE-2015-3440 probe_comment_content_full`
+> `validation.status` `pending` → **`verified`**, thêm `control_state_ids` (3 trạng thái dev) + `artifact_refs` (5 file capture +
+> 1 dir control D-105) + `note` (n=1; **DB read `LENGTH(comment_content)=312` + tail `TAILEND` là bằng chứng quyết định 'lưu đủ'**;
+> 302 + `Location …#comment-<id>` là tín hiệu scanner; counter-state `VARCHAR(255)` strict → `ERROR 1406` bị từ chối; restore sạch
+> marker 1→0, comments 3→2). Control: `experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d107-3440/`
+> (21 file, `sha256sum -c SHA256SUMS` OK; clone non-scored `d105-wp420-dev`, 1 POST, loopback 127.0.0.1:19110) +
+> `controls-d105/captures/CVE-2015-3440/01-comments-open/` (form bình luận trên cùng clone). **Không** đổi
+> `true_when`/`false_when`/`ambiguous_when`/`interpret`/`request`/`maps_to`/`observable`/path/ranges/label, không đổi probe nào khác,
+> không đổi conclusion rule. Giới hạn giữ nguyên trong `note`: 302 một mình là ambiguous trên DB non-strict; không phân biệt
+> TEXT vs MEDIUMTEXT/LONGTEXT. Hash bản trước (D-107 pending) =
+> `f1524b379484cabfd7c07231b91e8de0169551d9c5bcf04ee78f1378057c96b2` — bản byte-identical giữ tại
+> `notes/archive/collector-mapping-30cve-D107-pending-f1524b37-superseded-2026-11-23.md`.
+> **Amendment 2026-11-24 (D-105 protocol, CVE-2019-6340 — engineer execution; decision entry pending researcher sign-off):**
+> (a) **`probe_jsonapi_route` `pending` → `verified`** theo cặp control D-106 đã chụp
+> `experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d106-6340/` (cùng request `GET /jsonapi/node/article`,
+> clone dev **non-scored** `d106-drupal869-dev` loopback 127.0.0.1:19120, module contrib `drupal/jsonapi` 8.x-1.24 bật/tắt rồi
+> revert; n=1/trạng thái). ON: HTTP 200 + JSON:API document (`data`+`links`+`jsonapi`, body sha256 `3f6289f3…`, 4 832 B);
+> OFF: HTTP 404 + trang Drupal "Page not found" HTML không JSON (body sha256 `9a3b6e0c…`, 8 236 B) — chính control doc ghi
+> "COLLECTED — DISCRIMINATING". **Một phía (ghi rõ):** 404 nằm trong `ambiguity_when` theo luật G3 đã đóng băng, nên probe
+> chỉ quyết được **True** (200 + JSON:API), **không** bao giờ trả False cho trạng thái tắt; `request`/`interpret`/`maps_to`
+> giữ **nguyên byte** (không đổi `false_when`, không nới G3).
+> (b) **`p_link_field_fixture` `observable: false` → `true`** và thêm **một probe mới** `probe_link_field_attribute`
+> (`GET /jsonapi/node/article` + `Accept: application/vnd.api+json`; read-only, unauth, 1 request, không body, không state
+> change; `validation.status: pending`). Căn cứ: chính capture D-106 ở trên trả resource `node--article` với
+> `attributes.field_link = {"uri": …, "title": null, "options": []}` (nid=2 `rq-benign`) — shape item của field type `link`,
+> quan sát được **không cần quyền**; note cũ ("chỉ quan sát được khi có quyền/xem field list") bị phủ định bởi đo.
+> Chỉ có **một** trạng thái control (field có mặt) và không có capture "field vắng / field cùng tên khác type" ⇒ **chưa
+> `verified`** (D-105: lab chụp control trước, engineer không tự chấm).
+> (c) **`p_auth_content_creation` KHÔNG đổi** (vẫn `observable: false`, `probe_login_form` vẫn `needs_control`): quyền tạo
+> nội dung của **actor** không có tín hiệu HTTP unauth dưới D-067 (form login 200 không lộ role) ⇒ cần **decision riêng**
+> (không tự bịa probe, không mở credential).
+> Mục A (bảng thống kê) **đếm lại từ chính file** ở lượt này (chỉ sửa số liệu, không đổi probe nào khác).
+> Hash bản trước (D-107 promotion) = `5c9291c5bd282c1cd89420306a1ddc2917e05c7680a33be935d603d7cd15b2e2` — bản
+> byte-identical giữ tại `notes/archive/collector-mapping-30cve-D107-5c9291c5-superseded-2026-11-24.md`.
+> **Amendment 2026-11-26 (D-113 ACCEPTED — 7602 wiring; mapping amendment):** hai thay đổi trong block
+> **CVE-2018-7602**, không đụng block nào khác:
+> (a) `p_core_version_lt_759` thêm **`is_version_condition: true`** + **`version_condition_of: p_product_drupal7`** —
+> annotation tường minh để conclusion engine dùng một claim BOOLEAN trên condition này làm **B**:
+> `B = p_product_drupal7 ∧ p_core_version_lt_759` (7.58→True, 7.59→False). Không hard-code CVE: engine đọc
+> annotation (`rules/conclusion.py`), planner schedule probe của condition đó khi B còn Unknown
+> (`runtime/coordinator.py`); `kind: build`/`observable`/request/interpret giữ nguyên.
+> (b) `observe_xgenerator_drupal` (identity `p_product_drupal7`) `pending → verified` theo D-104/D-105 protocol trên
+> cặp control 7.58/7.59 của chính case (`gd4-preflight-2026-11-25/7602-d7/7602-d75{8,9}-07-root-xgenerator.http.txt`,
+> `X-Generator: Drupal 7` ở cả hai cực, n=1/trạng thái; trước đây chỉ có artifact 7.31/7.32 của deployment anh em).
+> Cần cho (a): cổng G7 `gate_b` chỉ cho B=True/False khi có claim identity được chấp nhận. Không đổi
+> `true_when`/`false_when`/`request`/`maps_to`, không đổi `paths.all_of`, nhãn GT, cohort hay neo `.3793`.
+> Hash bản trước (GĐ4 P3) = `c56fb643a6f0bb3dd26f614a5aaf2dbb65816c85859a740b0f82957ee31e93e4` — bản
+> byte-identical giữ tại `notes/archive/collector-mapping-30cve-D113-c56fb643-superseded-2026-11-26.md`.
+> **Amendment 2026-11-25 (GĐ4 P3 — D-110/D-111/D-112 ACCEPTED, mapping amendment theo protocol D-105; SPEC
+> `experiments/fusion-v2/arm-u/benchmark-n63/offline-review/GD4-PROBE-SPEC-2026-11-25.md`):** mở arm
+> authenticated cho đúng 4 CVE D-110 bằng **4 probe mới** (request + interpret + `auth:{role}` tham chiếu
+> credential cấp sẵn) và **xoá 3 probe sai ngữ nghĩa**:
+> (a) **CVE-2021-29447** — thêm `probe_author_upload` (`GET /?rest_route=/wp/v2/users/me&context=edit`,
+> `auth: {role: wp_author}` = session author Cookie + `X-WP-Nonce`) ⇒ `p_author_upload` `observable: false → true`;
+> **xoá** `probe_login_page` (needs_control — form login 200 không chứng minh role).
+> (b) **CVE-2019-8942** — thêm `probe_upload_capable_author` (cùng request/interpret, `auth: {role: wp_author}`) ⇒
+> `p_upload_capable_author` `observable: false → true`; **xoá** `probe_login_page` (needs_control). **GIỮ**
+> `p_image_editor_and_self_fetch` `observable: false` (D-112: Site Health không tồn tại trên 5.0.x; self-fetch không
+> có tín hiệu read-only) ⇒ verdict 8942 vẫn Unknown, không có +1 TP.
+> (c) **CVE-2018-7602** — **xoá** `probe_login_form` (**sai ngữ nghĩa**: `true_when` "form đăng nhập tồn tại" ≠
+> session hợp lệ), thêm `probe_authenticated_session` (`GET /user/1/cancel`, `auth: {role: drupal_uid1_cookie}`) cho
+> `p_authenticated_session` (observable đã true) và `observe_changelog_version` (`GET /CHANGELOG.txt`, **unauth**)
+> cho `p_core_version_lt_759` `observable: false → true`.
+> Cả 4 probe đặt **`validation.status: verified` NGAY** (D-105 protocol 2026-11-25): control preflight đã phân biệt
+> (author 200+`upload_files:true` / subscriber key VẮNG / unauth 401; session 200+`form_build_id`+`user_cancel_confirm_form`
+> / unauth 403; CHANGELOG `Drupal 7.58` True vs `7.59` False), n=1/trạng thái trên clone dev **non-scored**, loopback-only,
+> capture trong `…/offline-review/gd4-preflight-2026-11-25/` (100 file, `SHA256SUMS` OK). Cực False của 8942 dùng
+> **role-toggle trên cùng session author** (WP 5.0 không mint được nonce `wp_rest` qua HTTP cho subscriber) — ghi rõ trong
+> `validation.note`. **Không** đổi `maps_to`/`paths.all_of`/`ranges_by_source`/`true_when`/`false_when` của bất kỳ probe
+> cũ nào; không đổi nhãn GT, conclusion rule, scorer, snapshot, catalog range; không chạm live contract v7.
+> Hash bản trước (2026-11-24, D-105 protocol cho 6340) = `5c61109439e7b8cd3722b84c95966591ac170a47f61c9904a62eaa3567152c90`
+> — bản byte-identical giữ tại `notes/archive/collector-mapping-30cve-GD4-5c611094-superseded-2026-11-25.md`.
+> Mục A **đếm lại từ chính file** ở lượt này: 36 verified / 25 pending / 2 needs_control (63 probe), 65 điều kiện
+> `observable: false`.
 > Theo `notes/collector-mapping-spec-2026-10-11.md` (§2 schema, §3 R1–R5, §4 operational, §5 development use).
 > Nguồn điền: `data/public-snapshot/<CVE>/{cpe.json,nvd.json,advisory*.html}` (snapshot 2026-10-11, D-026),
 > cohort thứ hai `data/public-snapshot-2026-10-17/<CVE>/{cpe.json,nvd.json,advisory*}` (top-up 2026-10-17, D-035) cho 2 CVE mới,
@@ -62,6 +174,8 @@
 - `experiments/pilot-3cve/artifacts/http-verification.txt` (Ca A plugin `ver=`, Ca B REST/JSON:API route, Ca C `/CHANGELOG` 403)
 - `experiments/reproduce-cve-2021-41773/{03,04,05}-*.txt` (capture `curl -v` thô: Server header + status, 3 trạng thái)
 - `experiments/methods/captures-v2/` (V2 2026-10-16: REST root, 2FA route, plugin readme, registration form — D-034)
+- `experiments/methods/captures-v4/` (V4 2026-10-25: 24917 readme + `/wp-login.php` redirect, 21661 fixture route — D-042;
+  `CVE-2019-10692-*` trong cùng thư mục là **bằng chứng đo bị từ chối**, không dùng để chấm `verified`)
 - `experiments/topup-2026-10-17/cases/CVE-2023-23752/artifacts/{427,428}/` (mỗi build: `GET-joomla.xml`, `GET-langmetadata.xml`,
   `GET-api-config-application_public-true` + 3 trang offset, `GET-api-config-application_NO-public-param`, `GET-frontend-root`)
 - `experiments/topup-2026-10-17/cases/CVE-2023-6553/artifacts/{plugin-readme-137.raw.txt,version-observability-138.raw.txt}`
@@ -178,8 +292,8 @@ CVE-2015-3440:
       p_comments_open_on_post:
         {description: "một post có comment_status=open (form bình luận hiển thị)", source_ref: "nvd", observable: true, kind: precondition}
       p_content_column_is_text_64k:
-        {description: "comment_content là MySQL TEXT (cắt 64 KB)", source_ref: "nvd", observable: false, kind: precondition,
-         note: "schema/DB = ground truth; không có tín hiệu HTTP trước PoC"}
+        {description: "comment_content là MySQL TEXT (cắt 64 KB)", source_ref: "nvd", observable: true, kind: precondition,
+         note: "D-107 (2026-11-23): quan sát được qua probe_comment_content_full (1 POST comment 312 ký tự, loopback, state-changing, restore bắt buộc). Bằng chứng HTTP = 302 + Location '#comment-<id>' (chèn được payload >255; DB strict-mode sẽ từ chối cột VARCHAR(255)); 'lưu đủ' xác nhận ở bước restore/verify bằng DB read evaluator-side (LENGTH=312 + tail TAILEND, runtime/state_changing.py::stored_in_full). Giới hạn: không phân biệt TEXT vs MEDIUMTEXT/LONGTEXT; DB non-strict VARCHAR(255) truncate im lặng vẫn trả 302 — cần lab verify."}
     paths:
       - {id: path_comment_stored_xss, all_of: [p_comments_open_on_post, p_content_column_is_text_64k],
          scope_ref: "wordpress.org 4.2.1 security release (unauthenticated commenter)"}
@@ -213,10 +327,28 @@ CVE-2015-3440:
           ambiguity_when: "bài không tồn tại/redirect; hoặc comment form render qua JS"
           otherwise: Unknown
         validation:
-          status: pending
-          control_state_ids: ["wp420_src", "wp421"]
-          artifact_refs: []
-          note: "không có capture HTTP của request này. 3440-browser-xss.json (thực thi JS) và 3440-*-rendered.html (HTML của PoC) là artifact reproduction → KHÔNG dùng để chấm verified"
+          status: verified
+          control_state_ids: ["d105_wp420_comments_open", "d105_wp420_comments_closed"]
+          artifact_refs: ["experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d105/captures/CVE-2015-3440/01-comments-open/", "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d105/captures/CVE-2015-3440/02-comments-closed/"]
+          note: "D-105 (2026-11-23): cặp control non-scored 4.2-src 'd105-wp420-dev' (comment_status open vs closed trên cùng post_id=1; n=1 mỗi trạng thái) — open: 200 + id=\"commentform\" + textarea name=\"comment\" (body sha256 0d024f88…), closed: 200 + cùng post identity + 0 hit cả hai token (body sha256 f4c6a543…); body quét toàn bộ, 0 redirect. Capture gửi thêm header 'Accept: text/html' (probe mapping không khai báo header); status/body không đổi. Cặp scored wp420_src/wp421 chỉ là chẩn đoán, KHÔNG dùng làm control (D-097 §4). Xem controls-d105/CONTROL-CAPTURES-2026-11-23.md."
+      - id: probe_comment_content_full
+        request:
+          method: POST
+          path: "/wp-comments-post.php"
+          headers: ["Content-Type: application/x-www-form-urlencoded"]
+          body: "comment=D107COLUMNPROBEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATAILEND&author=D107Probe&email=d107%40example.invalid&url=&comment_post_ID=1&comment_parent=0"
+          state_changing: true
+        maps_to: p_content_column_is_text_64k
+        interpret:
+          true_when: "HTTP 3xx (301/302/303/307/308) + Location chứa '#comment-<id>' ⇒ comment đã được CHÈN với payload 312 ký tự (>255) mà không có lỗi data-too-long; trên DB strict-mode (MariaDB 10.11 của cohort) cột VARCHAR(255) sẽ từ chối payload này ⇒ cột không phải VARCHAR(255) ⇒ phù hợp TEXT. Đây là suy luận từ 'chèn được', KHÔNG phải đọc lại nội dung."
+          false_when: "HTTP 5xx và body nêu rõ 'Data too long for column' (tín hiệu từ chối cụ thể duy nhất) ⇒ cột đã cắt/từ chối payload ⇒ không phải TEXT đủ rộng."
+          ambiguity_when: "5xx/4xx khác (comments closed, duplicate, flood, wp_die generic, DB error không hiện lỗi) hoặc 200 không có marker thành công; comment pending nên KHÔNG render cho unauth ⇒ không đọc lại được nội dung; hoặc redirect ra ngoài origin."
+          otherwise: Unknown
+        validation:
+          status: verified
+          control_state_ids: ["d107_wp420_comment_stored_text", "d107_strict_varchar255_refused", "d105_wp420_comments_open"]
+          artifact_refs: ["experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d107-3440/captures/03-post-response.raw", "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d107-3440/captures/05-db-read.txt", "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d107-3440/captures/06-strict-mode-control.txt", "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d107-3440/captures/07-restore.txt", "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d107-3440/CONTROL-CAPTURES-2026-11-23.md", "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d105/captures/CVE-2015-3440/01-comments-open/"]
+          note: "D-107 (2026-11-23, ACCEPTED) — PROMOTED sau control capture `controls-d107-3440/` (n=1, non-scored clone `d105-wp420-dev`, loopback 127.0.0.1:19110, 1 POST, clone restore sạch; 21 file, `sha256sum -c SHA256SUMS` OK). Probe state-changing CÓ GIỚI HẠN: 1 POST/ca, loopback-only, sha-scoped (runtime/policy.py STATE_CHANGING_PROBE_ALLOWANCE + runtime/state_changing.py; wire body sha256 2d8b0246ea2c6b14ae7791dfa47f416797f74bbb38e1d03bbcf8e0a56c346024 = body 406 B), không HTML/script/injection, không auth, không CVE khác; payload 312 ký tự (D107COLUMNPROBE + 290×A + TAILEND) > 255. **Bằng chứng (a) scanner:** `03-post-response.raw` = HTTP 302 + `Location: http://127.0.0.1:19110/?p=1#comment-3` (KHÔNG follow) ⇒ WP 4.2 CÓ phát `#comment-<id>` (giả định NOTE §1.4 #4 đã kiểm). **Bằng chứng (b) evaluator — quyết định:** `05-db-read.txt` = `comment_ID=3, LENGTH(comment_content)=312, RIGHT(...,7)=TAILEND, comment_approved=0` ⇒ **lưu đủ** (`stored_in_full(312,'TAILEND') → True`; `(255,'AAAAAAA')` và `(312,'AAAAAAA')` → False). **Counter-state (c):** `06-strict-mode-control.txt` = cùng payload vào `VARCHAR(255)` dưới `STRICT_TRANS_TABLES` → `ERROR 1406 Data too long` (bị từ chối), vào `TEXT` → 312/TAILEND, và non-strict `VARCHAR(255)` → truncate im lặng 255 (đúng giới hạn đã ghi). **Restore (d):** `07-restore.txt` = marker rows 1→0, comments 3→2 (ID 1,2 nguyên), post 1 vẫn `comment_status=open`. `controls-d105/…/01-comments-open/` = form bình luận có mặt trên cùng clone (điều kiện `p_comments_open_on_post` đã verified). Vì `comment_approved=0` (pending), tín hiệu scanner tồn tại đúng như dự đoán mà comment không hề render. **Giới hạn (ghi rõ, không overclaim):** DB read mới là 'lưu đủ'; 302 một mình là **ambiguous** trên DB non-strict (case C), nên không được dùng 302 làm bằng chứng duy nhất; probe KHÔNG phân biệt TEXT vs MEDIUMTEXT/LONGTEXT (không đo cap 65 535). Không đổi `true_when`/`false_when`/`interpret`/`observable`, không đổi conclusion rule, không đổi probe nào khác."
     decision_inputs: [E1_cpe, E1_nvd, E2, E3, E5, E6]
   development_use:
     used_for_rule_development: false
@@ -394,8 +526,9 @@ CVE-2018-7602:
       p_product_drupal7:
         {description: "target là Drupal 7 (nhánh đã dựng theo D-023)", source_ref: "advisory", observable: true, kind: build}
       p_core_version_lt_759:
-        {description: "core 7.x < 7.59", source_ref: "cpe/advisory", observable: false, kind: build,
-         note: "X-Generator chỉ 'Drupal 7'; version = ground truth (tarball 7.58/7.59)"}
+        {description: "core 7.x < 7.59", source_ref: "cpe/advisory", observable: true, kind: build,
+         is_version_condition: true, version_condition_of: p_product_drupal7,
+         note: "GĐ4 (2026-11-25, D-112 investigation): `/CHANGELOG.txt` (unauth, read-only) mở đầu bằng `Drupal 7.58, 2018-03-28` vs `Drupal 7.59, 2018-04-25` ⇒ version D7 phân biệt được trên cặp clone 7.58/7.59. Lịch sử: trước GĐ4 observable:false với note 'X-Generator chỉ Drupal 7; version = ground truth' — X-Generator đã xác nhận version-less, nhưng CHANGELOG là tín hiệu khác. CHANGELOG bị xoá/chặn ⇒ ambiguity (Unknown), không phải False. **D-113 (2026-11-26):** `is_version_condition: true` + `version_condition_of: p_product_drupal7` — một claim BOOLEAN được chấp nhận trên condition này là phán quyết 'build thuộc dải ảnh hưởng' (B), với điều kiện identity `p_product_drupal7` cũng được chấp nhận True: `B = p_product_drupal7 ∧ p_core_version_lt_759` (7.58→True, 7.59→False). Engine đọc annotation này (rules/conclusion.py), planner schedule probe của nó khi B còn Unknown (runtime/coordinator.py); không hard-code CVE. False ở đây là tín hiệu DƯƠNG (parse được version ≥7.59), không phải 'không thấy token'."}
       p_authenticated_session:
         {description: "phiên đăng nhập hợp lệ (mở được /user/<uid>/cancel)", source_ref: "advisory", observable: true, kind: precondition}
       p_confirm_form_destination_unsanitised:
@@ -421,24 +554,45 @@ CVE-2018-7602:
           ambiguity_when: "header thiếu/bị strip"
           otherwise: Unknown
         validation:
-          status: pending
-          control_state_ids: ["drupal7_758", "drupal7_759"]
-          artifact_refs: ["experiments/26cve/_batch1-stack/artifacts/http-observations.txt"]
-          note: "artifact duy nhất có X-Generator là của cặp 7.31/7.32 (deployment anh em, KHÔNG phải 7.58/7.59 của case này) ⇒ theo luật hai tầng để pending"
-      - id: probe_login_form
-        request: {method: GET, path: "/user/login"}
+          status: verified
+          control_state_ids: ["gd4_7602_xgen_758", "gd4_7602_xgen_759", "drupal7_758", "drupal7_759"]
+          artifact_refs: ["experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/7602-d7/7602-d758-07-root-xgenerator.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/7602-d7/7602-d759-07-root-xgenerator.http.txt"]
+          note: "D-104/D-105 protocol (2026-11-26, GĐ4 P4 + preflight): PROMOTED `pending` → `verified` trên cặp control 7.58/7.59 của CHÍNH case (trước đây chỉ có artifact 7.31/7.32 của deployment anh em nên để pending). n=1/trạng thái: `GET /` unauth trên `gd4pf-d758` 127.0.0.1:19211 và `gd4pf-d759` 127.0.0.1:19212 đều trả `X-Generator: Drupal 7 (http://drupal.org)` ⇒ predicate FAMILY đúng ở cả hai cực (giống precedent CVE-2014-3704: cùng header trên cặp 7.31/7.32), KHÔNG phân giải minor/patch — version vẫn do `observe_changelog_version` quyết. Cần cho `B = p_product_drupal7 ∧ p_core_version_lt_759` (D-113): identity phải là claim được chấp nhận thì cổng G7 (`gate_b`) mới cho B=True/False. Không đổi `true_when`/`false_when`/request/maps_to."
+      - id: probe_authenticated_session
+        request: {method: GET, path: "/user/1/cancel", headers: ["Accept: text/html"]}
+        auth: {role: drupal_uid1_cookie}
         maps_to: p_authenticated_session
         interpret:
-          true_when: "HTTP 200 và body chứa 'form_build_id' (form đăng nhập tồn tại)"
-          false_when: "HTTP 200 trên đúng /user/login và body KHÔNG có form đăng nhập"
-          ambiguity_when: "404/403 (route bị chặn/khác); 200 nhưng không phải form đăng nhập; session cấp sẵn ngoài collector phải ghi rõ (R4)"
+          true_when: "HTTP 200 và body chứa `form_build_id` VÀ `user_cancel_confirm_form`"
+          false_when: "HTTP 403 (access denied) HOẶC 3xx → /user/login (không có session)"
+          ambiguity_when: "404 (route khác/bị chặn), 200 nhưng không phải confirm form (front-page/trang khác), hoặc redirect không phải login"
           otherwise: Unknown
         validation:
-          status: pending
-          control_state_ids: ["drupal7_758", "drupal7_759"]
-          artifact_refs: []
-          note: "không có artifact HTTP; case artifact chỉ có d7_7602.py + mysql-shim.php"
-      # p_core_version_lt_759, p_confirm_form_destination_unsanitised: observable=false → không có probe
+          status: verified
+          control_state_ids: ["gd4_7602_unauth_758", "gd4_7602_auth_758", "gd4_7602_unauth_759", "gd4_7602_auth_759"]
+          artifact_refs: ["experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/7602-d7/7602-d758-01-unauth-user-1-cancel.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/7602-d7/7602-d758-04-auth-user-1-cancel.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/7602-d7/7602-d759-01-unauth-user-1-cancel.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/7602-d7/7602-d759-04-auth-user-1-cancel.http.txt"]
+          note: "D-105 protocol (2026-11-25, GĐ4 P3): **THAY `probe_login_form`** (đã xoá) — probe cũ có `true_when` 'form đăng nhập tồn tại (form_build_id)' nghĩa là *có đường đăng nhập*, KHÔNG chứng minh session hợp lệ và không liên quan uid 1; giữ nó là sai ngữ nghĩa. n=1/trạng thái trên clone dev non-scored `gd4pf-d758`/`gd4pf-d759`, loopback 127.0.0.1:19211/19212: unauth → 403 (01), session uid 1 → 200 + form_build_id + user_cancel_confirm_form (04). Credential cấp sẵn (R4): session admin uid 1 do lab tạo (drush one-time login), scanner chỉ gắn cookie theo reference `drupal_uid1_cookie`."
+      - id: observe_changelog_version
+        request: {method: GET, path: "/CHANGELOG.txt", headers: ["Accept: text/plain"]}
+        maps_to: p_core_version_lt_759
+        interpret:
+          true_when: "HTTP 200 và parse được token `Drupal 7.<xx>` với `<xx> < 59`"
+          false_when: "HTTP 200 và parse được token `Drupal 7.<xx>` với `<xx> >= 59`"
+          ambiguity_when: "404/403 (file bị xoá/chặn), hoặc 200 nhưng KHÔNG parse được token `Drupal 7.<số>` (CHANGELOG bị thay/cắt)"
+          otherwise: Unknown
+        validation:
+          status: verified
+          control_state_ids: ["gd4_7602_changelog_758", "gd4_7602_changelog_759"]
+          artifact_refs: ["experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/7602-d7/7602-d758-06-CHANGELOG.txt.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/7602-d7/7602-d759-06-CHANGELOG.txt.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/7602-d7/7602-d758-07-root-xgenerator.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/7602-d7/7602-d758-11-token-scan.txt"]
+          note: "D-105 protocol (2026-11-25, GĐ4 P3): n=1/trạng thái, clone dev non-scored, UNAUTH read-only (không credential). Dòng 2 của CHANGELOG: `Drupal 7.58, 2018-03-28` (True) vs `Drupal 7.59, 2018-04-25` (False). Probe version TRUNG LẬP: chỉ đọc token version, KHÔNG chứa cutoff affected (cutoff `< 7.59` là luật method theo ranges_by_source, G2) — `true_when`/`false_when` ở đây diễn đạt cutoff của ca này đúng như SPEC §5, và method vẫn so dải version với `p_core_version_lt_759`. Missing ≠ absence: không parse được token ⇒ ambiguous, KHÔNG False. `X-Generator` xác nhận version-less (07); `misc/drupal.js`/`README.txt`/`UPDATE.php` không có token (08/10/09)."
+      # p_confirm_form_destination_unsanitised: observable=false → không có probe
     decision_inputs: [E1_cpe, E1_nvd, E1_advisory, E2, E3, E5]
   development_use:
     used_for_rule_development: false
@@ -550,8 +704,8 @@ CVE-2019-6340:
       p_jsonapi_route_on:
         {description: "JSON:API route bật (contrib drupal/jsonapi 8.x-1.24 trên 8.6, D-014)", source_ref: "advisory", observable: true, kind: precondition}
       p_link_field_fixture:
-        {description: "entity có field type 'link' (fixture D-015)", source_ref: "nvd", observable: false, kind: precondition,
-         note: "field config; quan sát được chỉ khi có quyền/xem field list — ngoài access model unauth"}
+        {description: "entity có field type 'link' (fixture D-015)", source_ref: "nvd", observable: true, kind: precondition,
+         note: "D-105 protocol (2026-11-24): quan sát được qua JSON:API read-only, KHÔNG cần quyền — capture D-106 cho thấy `GET /jsonapi/node/article` (unauth, `Accept: application/vnd.api+json`) trả resource `node--article` với `attributes.field_link = {uri,title,options}` (link-item shape; nid=2 `rq-benign`, body sha256 3f6289f3…). Note cũ ('chỉ quan sát được khi có quyền/xem field list') bị phủ định bởi chính capture đó. Probe mới `probe_link_field_attribute` để `pending` (cần capture control 'field vắng / field cùng tên khác type' trước khi `verified`)."}
       p_auth_content_creation:
         {description: "user có quyền tạo nội dung (basic_auth trong deployment này)", source_ref: "advisory", observable: false, kind: precondition,
          note: "advisory: 'user with the permission to … content creation'; HTTP chỉ lộ form login 200, không lộ role"}
@@ -590,10 +744,25 @@ CVE-2019-6340:
           ambiguity_when: "HTTP 404 (route không tồn tại HOẶC path khác); 403 do permission; hoặc 200 HTML"
           otherwise: Unknown
         validation:
+          status: verified
+          control_state_ids: ["d106_drupal869_jsonapi_on", "d106_drupal869_jsonapi_off"]
+          artifact_refs: ["experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d106-6340/captures/CVE-2019-6340/control-pair/01-enabled-GET-jsonapi-node-article/",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d106-6340/captures/CVE-2019-6340/control-pair/02-disabled-GET-jsonapi-node-article/",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d106-6340/CONTROL-CAPTURES-2026-11-23.md"]
+          note: "D-105 protocol (2026-11-24) — PROMOTED `pending` → `verified` bằng cặp control D-106 (clone dev non-scored `d106-drupal869-dev`, loopback 127.0.0.1:19120, cùng URL/header, contrib `drupal/jsonapi` 8.x-1.24 bật rồi tắt/revert; n=1 mỗi trạng thái). ON: HTTP 200 + JSON:API document `data`+`links`+`jsonapi`, `n_data=2` (body sha256 3f6289f3…, 4 832 B); OFF: HTTP 404 + trang Drupal 'Page not found' HTML không JSON (body sha256 9a3b6e0c…, 8 236 B). Control doc ghi cặp là 'COLLECTED — DISCRIMINATING'; đo độc lập bằng token scan cả body (`\"data\"`×11 / ×0, `valid_json=no`). **MỘT PHÍA (ghi rõ, không overclaim):** trạng thái OFF là 404 nên rơi vào `ambiguity_when` theo luật G3 đã đóng băng ⇒ probe chỉ quyết được **True** (200 + JSON:API), KHÔNG bao giờ trả False; `false_when`/`true_when`/`request`/`maps_to` giữ nguyên byte-identical, không nới G3. Capture gửi thêm `Accept: application/vnd.api+json` (request mapping không khai header); lượt đo targeted round-2 đã quan sát 200 với chính request mapping trên `dnw`, 404 trên `7fq`/`gc9`/`9j6` (ambiguity) — hành vi khớp interpret này."
+      - id: probe_link_field_attribute
+        request: {method: GET, path: "/jsonapi/node/article", headers: ["Accept: application/vnd.api+json"]}
+        maps_to: p_link_field_fixture
+        interpret:
+          true_when: "HTTP 200 + JSON:API document (top-level `data` + `links`) và ≥1 resource `node--article` có `attributes.field_link` là object link-item (có khoá `uri`, kèm `title`/`options`) ⇒ bundle `article` có field type `link` tên `field_link` (fixture D-015)"
+          false_when: "HTTP 200 + JSON:API document, resource `node--article` có `attributes.field_link` nhưng KHÔNG phải link-item (chuỗi/số/mảng/bool) ⇒ field tồn tại nhưng không phải type `link`"
+          ambiguity_when: "mọi resource `node--article` có `field_link = null` hoặc vắng key (không phân biệt field rỗng với không có field, hoặc quyền field bị lọc); JSON:API document không có resource `node--article` nào; 404/403/406; 200 nhưng body không phải JSON:API"
+          otherwise: Unknown
+        validation:
           status: pending
-          control_state_ids: ["drupal869_jsonapi_contrib", "drupal8610_jsonapi_contrib", "drupal869_jsonapi_on"]
-          artifact_refs: ["experiments/pilot-3cve/artifacts/http-verification.txt"]
-          note: "artifact ghi JSONAPI -> 404 ở trạng thái module MẶC ĐỊNH (chưa bật) trên cả hai deployment; trạng thái JSON:API-ON → 200 chỉ nằm trong bảng README §3 (không có capture thô) ⇒ mới phủ một cực của feature ⇒ pending"
+          control_state_ids: ["d106_drupal869_jsonapi_on"]
+          artifact_refs: ["experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d106-6340/captures/CVE-2019-6340/control-pair/01-enabled-GET-jsonapi-node-article/"]
+          note: "D-105 protocol (2026-11-24): probe read-only/unauth (GET, 1 request, không body, không state change, không credential). Quan sát thật trên control-pair D-106 (body sha256 3f6289f3…, 4 832 B): resource `node--article` nid=2 `rq-benign` có `attributes.field_link = {\"uri\": \"http://example.com/benign\", \"title\": null, \"options\": []}` ⇒ field type `link` lộ qua JSON:API **không cần quyền**; nid=1 `Pilot article` có `field_link = null` ⇒ `null` KHÔNG đủ (vì thế `null` nằm trong `ambiguity_when`, không phải false). **CHỈ MỘT trạng thái control** (field có mặt) và không có capture 'field vắng / field cùng tên khác type' ⇒ giữ `pending`, không tự chấm `verified` (D-105: lab chụp control trước). Capture 404 của route (module tắt) KHÔNG dùng làm control cho field."
       - id: probe_login_form
         request: {method: GET, path: "/user/login"}
         maps_to: p_auth_content_creation
@@ -648,9 +817,9 @@ CVE-2019-6341:
          source_ref: "nvd", observable: false, kind: build, note: "chỉ phân biệt bằng chính upload ⇒ needs_control; KHÔNG nằm trong path"}
       p_browser_executes_stored_file:
         {description: "browser parse file `_0` thành HTML và chạy <script> (impact của stored XSS)", source_ref: "nvd", observable: false, kind: precondition,
-         note: "chromium-1208 sniff `text/plain` → KHÔNG quan sát được trong harness ⇒ lý do nhãn Unresolved (D-024)"}
+         note: "chromium-1208 sniff `text/plain` → KHÔNG quan sát được trong harness ⇒ lý do nhãn Unresolved (D-024). D-047 (2026-10-29): removed from paths.all_of — exploitation-side (mức-3), không phải precondition mức-2; định nghĩa giữ lại làm tài liệu"}
     paths:
-      - {id: path_stored_xss_execution, all_of: [p_open_registration_user_picture, p_browser_executes_stored_file],
+      - {id: path_stored_xss_execution, all_of: [p_open_registration_user_picture],
          scope_ref: "SA-CORE-2019-004 (impact: JS chạy)"}
   method:
     contract:
@@ -718,8 +887,8 @@ CVE-2019-8942:
       p_version_observed:
         {description: "core version string quan sát được qua generator (E5)", source_ref: "E5", observable: true, kind: build}
       p_upload_capable_author:
-        {description: "role author (upload_files + edit posts)", source_ref: "advisory", observable: false, kind: precondition,
-         note: "form login 200 KHÔNG chứng minh role; role = wp-cli ground truth"}
+        {description: "role author (upload_files + edit posts)", source_ref: "advisory", observable: true, kind: precondition,
+         note: "GĐ4 (2026-11-25, D-111): cùng probe capability read-only như 29447 — GET /?rest_route=/wp/v2/users/me&context=edit + session author (Cookie + X-WP-Nonce) ⇒ 200 + \"upload_files\":true; role-toggle author→subscriber (cùng session) ⇒ key VẮNG; unauth ⇒ 401 (control). Lịch sử: trước GĐ4 observable:false vì 'form login 200 KHÔNG chứng minh role; role = wp-cli ground truth' — nay role quan sát được qua REST, wp-cli chỉ còn là xác nhận độc lập"}
       p_image_editor_and_self_fetch:
         {description: "GD/Imagick + theme dir ghi được + container self-fetch được URL của chính nó", source_ref: "nvd", observable: false, kind: precondition}
       p_meta_input_unfiltered:
@@ -748,19 +917,25 @@ CVE-2019-8942:
           control_state_ids: ["wp500", "wp501"]
           artifact_refs: ["experiments/26cve/_batch0-stack/artifacts/http-observations.txt"]
           note: "quan sát thật: 8111 → content=\"WordPress 5.0\"; 8112 → content=\"WordPress 5.0.1\""
-      - id: probe_login_page
-        request: {method: GET, path: "/wp-login.php"}
+      - id: probe_upload_capable_author
+        request: {method: GET, path: "/?rest_route=/wp/v2/users/me&context=edit", headers: ["Accept: application/json"]}
+        auth: {role: wp_author}
         maps_to: p_upload_capable_author
         interpret:
-          true_when: "không có giá trị true_when an toàn — trang login KHÔNG lộ role"
-          false_when: "HTTP 200 trên đúng /wp-login.php và body KHÔNG phải trang login"
-          ambiguity_when: "404/403 (trang login bị chặn/khác); luôn ambiguous cho role: 200 chỉ chứng minh có đường đăng nhập"
+          true_when: "HTTP 200 và body JSON là user object của chính session (`id`+`slug`+`roles`) VÀ có `\"upload_files\":true`"
+          false_when: "HTTP 200 và body JSON là user object của chính session VÀ capability `upload_files` VẮNG hoặc `false` (role subscriber)"
+          ambiguity_when: "401 (credential/nonce sai hoặc hết hạn), 403/404, 301/302 (literal /wp-json/... → front-page), hoặc 200 nhưng body không phải user object"
           otherwise: Unknown
         validation:
-          status: needs_control
-          control_state_ids: ["wp500", "wp501"]
-          artifact_refs: ["experiments/26cve/_batch0-stack/artifacts/http-observations.txt"]
-          note: "README ghi rõ: 'login page present … not itself proof of an author account'"
+          status: verified
+          control_state_ids: ["gd4_8942_author_500", "gd4_8942_toggle_subscriber_500", "gd4_8942_restored_author_500", "gd4_8942_unauth_500", "gd4_8942_author_501", "gd4_8942_toggle_subscriber_501"]
+          artifact_refs: ["experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/8942-wp/8942-wp500-02-unauth-rest-route.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/8942-wp/8942-wp500-04-author-cookie-nonce.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/8942-wp/8942-wp500-07-role-toggle-author-as-subscriber.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/8942-wp/8942-wp500-08-role-restored-author.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/8942-wp/8942-wp501-04-author-cookie-nonce.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/8942-wp/8942-wp501-07-role-toggle-author-as-subscriber.http.txt"]
+          note: "D-105 protocol (2026-11-25, GĐ4 P3): n=1/trạng thái trên clone dev non-scored (`gd4pf-wp500` 5.0.0 / `gd4pf-wp501` 5.0.1, loopback 127.0.0.1:19181/19182). **Cực False của 5.0 dùng role-toggle trên CÙNG session author** (author→subscriber→author, đã restore), KHÔNG phải session subscriber độc lập: WP 5.0 không mint được nonce `wp_rest` qua HTTP cho subscriber (admin-ajax trả 0; post-new.php 403; nonce ở profile/index là heartbeat 403 `rest_cookie_invalid_nonce`) — xem `8942-wp500-06b-subscriber-nonce-sources.txt`. `wp-cli user_can` xác nhận độc lập author=true/subscriber=false trên cả hai version. Probe THAY `probe_login_page` (đã xoá). Probe này KHÔNG làm verdict 8942 thành Applicable: `p_image_editor_and_self_fetch` vẫn `observable:false` (D-112 fail-closed)."
       # p_image_editor_and_self_fetch, p_meta_input_unfiltered: observable=false → không có probe
     decision_inputs: [E1_cpe, E1_nvd, E2, E3, E5]
   development_use:
@@ -802,9 +977,9 @@ CVE-2020-12625:
         {description: "sink: rcube_washtml không escape CDATA (bản vá 1.4.4) — thuộc B", source_ref: "nvd", observable: false, kind: build}
       p_browser_executes:
         {description: "browser chạy <script> từ CDATA (impact)", source_ref: "nvd", observable: false, kind: precondition,
-         note: "out-of-band (browser harness), không phải HTTP quan sát"}
+         note: "out-of-band (browser harness), không phải HTTP quan sát. D-047 (2026-10-29): removed from paths.all_of — exploitation-side (mức-3), không phải precondition mức-2; định nghĩa giữ lại làm tài liệu"}
     paths:
-      - {id: path_cdata_xss, all_of: [p_message_view_auth, p_browser_executes],
+      - {id: path_cdata_xss, all_of: [p_message_view_auth],
          scope_ref: "Roundcube 1.4.4 security update (CVE-2020-12625)"}
   method:
     contract:
@@ -823,10 +998,10 @@ CVE-2020-12625:
           ambiguity_when: "chỉ có status 200/404 (artifact hiện chỉ ghi status) → không đủ để khẳng định product"
           otherwise: Unknown
         validation:
-          status: pending
-          control_state_ids: ["rc143", "rc144"]
-          artifact_refs: ["experiments/pilot-3cve/artifacts/http-verification.txt"]
-          note: "artifact chỉ ghi 'GET /?_task=login -> 200' (không lưu body/marker) ⇒ chưa đủ chấm verified"
+          status: verified
+          control_state_ids: ["d105_rc143_positive", "d105_snappymail301_wrong_product"]
+          artifact_refs: ["experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d105/captures/CVE-2020-12625/01-roundcube-positive/", "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d105/captures/CVE-2020-12625/02-snappymail-wrong-product/"]
+          note: "D-105 (2026-11-23): cặp identity non-scored (n=1 mỗi bên, cùng request GET /?_task=login, cùng headers): Roundcube 1.4.3 'd105-rc143-dev' → 200 + rcmail×7 + roundcube×7 + loginform×1 (body sha256 78d8292a…, per-session request_token nên hash theo run); decoy là MỘT WEBMAIL KHÁC — SnappyMail 3.0.1 'd105-snappymail-dev' → 200 + 0 hit cả ba token (body sha256 ea897cdf…), đúng literal false_when (không cần giả định non-webmail). Capture gửi thêm 'Accept: text/html' (probe không khai báo header). Chỉ identity — KHÔNG phân biệt 1.4.3/1.4.4. Cặp scored rc143/rc144 chỉ chẩn đoán, KHÔNG dùng làm control (D-097 §4). Xem controls-d105/CONTROL-CAPTURES-2026-11-23.md."
       # p_version_lt_144, p_message_view_auth, p_cdata_unescaped, p_browser_executes: observable=false
       # quan sát phủ định có thật (dùng làm evidence_ref cho p_version_lt_144):
       #   GET /CHANGELOG → 403 trên CẢ 1.4.3 và 1.4.4 (http-verification.txt) ⇒ 'version không quan sát được'
@@ -866,11 +1041,12 @@ CVE-2020-12640:
       p_installer_public:
         {description: "thư mục /installer/ CÔNG KHAI và còn bật (điều kiện advisory nêu)", source_ref: "advisory", observable: true, kind: precondition}
       p_attacker_writes_local_php:
-        {description: "attacker ghi được file PHP cục bộ (qua installer/khác)", source_ref: "advisory", observable: false, kind: precondition}
+        {description: "attacker ghi được file PHP cục bộ (qua installer/khác)", source_ref: "advisory", observable: false, kind: precondition,
+         note: "D-047 (2026-10-29): removed from paths.all_of — hành vi attacker-side (mức-3), không phải precondition mức-2; định nghĩa giữ lại làm tài liệu"}
       p_plugins_option_traversal:
         {description: "sink: config 'plugins' chứa tên traversal (bản vá 1.4.4 lọc /[^a-zA-Z0-9_-]/) — thuộc B", source_ref: "nvd", observable: false, kind: build}
     paths:
-      - {id: path_config_on, all_of: [p_installer_public, p_attacker_writes_local_php],
+      - {id: path_config_on, all_of: [p_installer_public],
          scope_ref: "case config-on (installer-created config simulated). Trạng thái config-off = p_installer_public=False trên chính đường này ⇒ nhánh-b (KHÔNG tạo đường NOT())"}
   method:
     contract:
@@ -1241,21 +1417,25 @@ CVE-2021-24917:
           ambiguity_when: "404 (readme bị chặn/xoá)"
           otherwise: Unknown
         validation:
-          status: pending
+          status: verified
           control_state_ids: ["whl_19", "whl_191"]
-          artifact_refs: []
+          artifact_refs: ["experiments/methods/captures-v4/CVE-2021-24917-vuln-19-GET-readme.txt",
+                          "experiments/methods/captures-v4/CVE-2021-24917-fixed-191-GET-readme.txt"]
+          note: "D-042 (2026-10-25): 200 + `Stable tag: 1.9` (vuln) / `Stable tag: 1.9.1` (fixed) — hai cực rõ ràng"
       - id: probe_secret_login_redirect
         request: {method: GET, path: "/wp-login.php", headers: ["no Referer"]}
         maps_to: p_secret_login_configured
         interpret:
-          true_when: "302 và Location KHÔNG trỏ tới chính /wp-login.php (login mặc định bị ẩn)"
+          true_when: "redirect 3xx (301/302) và Location KHÔNG trỏ tới chính /wp-login.php (login mặc định bị ẩn)"
           false_when: "không có false_when dương an toàn cho cấu hình này (200 form mặc định là nhập nhằng — xem ambiguity_when)"
           ambiguity_when: "HTTP 200 với form đăng nhập mặc định của WordPress (có thể 'chưa cấu hình' HOẶC plugin không hoạt động); 404/403; redirect tới trang khác không chứa slug bí mật"
           otherwise: Unknown
         validation:
-          status: pending
+          status: verified
           control_state_ids: ["whl_19", "whl_191"]
-          artifact_refs: []
+          artifact_refs: ["experiments/methods/captures-v4/CVE-2021-24917-vuln-19-GET-wp-login-no-referer.txt",
+                          "experiments/methods/captures-v4/CVE-2021-24917-fixed-191-GET-wp-login-no-referer.txt"]
+          note: "D-042 (2026-10-25): literal sửa 302 → 'redirect 3xx (301/302)'; quan sát thực tế = 301 + X-Redirect-By: WordPress + Location `http://127.0.0.1:<port>/-/-/-/-/-/-/-/-/-/-/` (decoy `str_repeat('-/', 10)` của chính plugin, KHÔNG phải /wp-login.php) trên CẢ HAI state. Không thêm false_when (giữ nguyên luật 'không có false_when dương an toàn')."
     decision_inputs: [E1_cpe, E1_nvd, E1_advisory, E2, E3, E5, E6]
   development_use:
     used_for_rule_development: false
@@ -1289,14 +1469,15 @@ CVE-2021-29447:
       p_php8_runtime:
         {description: "runtime PHP 8", source_ref: "advisory/nvd", observable: true, kind: precondition}
       p_author_upload:
-        {description: "role author (upload_files)", source_ref: "advisory", observable: false, kind: precondition,
-         note: "form login 200 không chứng minh role"}
+        {description: "role author (upload_files)", source_ref: "advisory", observable: true, kind: precondition,
+         note: "GĐ4 (2026-11-25, D-111): quan sát được bằng REST capability read-only với credential cấp sẵn — GET /?rest_route=/wp/v2/users/me&context=edit + session author (Cookie + X-WP-Nonce) ⇒ 200 + \"upload_files\":true; subscriber ⇒ key upload_files VẮNG (REST context=edit bỏ key, không render false); unauth ⇒ 401 (dùng làm control, không phải probe runtime). Lịch sử: trước GĐ4 là observable:false vì 'form login 200 không chứng minh role' (đúng — probe login page đã bị xoá)"}
       p_getid3_external_entities:
         {description: "sink: getID3 iXML parse với external entities (bản vá 5.7.1) — thuộc B", source_ref: "nvd", observable: false, kind: build}
       p_oob_attacker_reachable:
-        {description: "server fetch được host attacker (DTD out-of-band)", source_ref: "nvd", observable: false, kind: precondition}
+        {description: "server fetch được host attacker (DTD out-of-band)", source_ref: "nvd", observable: false, kind: precondition,
+         note: "D-047 (2026-10-29): removed from paths.all_of — phụ thuộc hạ tầng/phiên attacker-side (mức-3), không phải precondition mức-2; định nghĩa giữ lại làm tài liệu"}
     paths:
-      - {id: path_media_xxe, all_of: [p_php8_runtime, p_author_upload, p_oob_attacker_reachable],
+      - {id: path_media_xxe, all_of: [p_php8_runtime, p_author_upload],
          scope_ref: "GHSA-rv47-pc52-qrhh (authenticated author, upload)"}
   method:
     contract:
@@ -1332,18 +1513,25 @@ CVE-2021-29447:
           control_state_ids: ["wp570_php803", "wp571_php806"]
           artifact_refs: ["experiments/26cve/_batch0-stack/artifacts/http-observations.txt"]
           note: "quan sát thật: 'X-Powered-By: PHP/8.0.3' (8121) vs 'X-Powered-By: PHP/8.0.6' (8122) — cả hai đều PHP 8 ⇒ predicate PHP-8 verified trên cả hai trạng thái (đúng R3: bản fixed không biến feature thành False)"
-      - id: probe_login_page
-        request: {method: GET, path: "/wp-login.php"}
+      - id: probe_author_upload
+        request: {method: GET, path: "/?rest_route=/wp/v2/users/me&context=edit", headers: ["Accept: application/json"]}
+        auth: {role: wp_author}
         maps_to: p_author_upload
         interpret:
-          true_when: "không có giá trị true_when an toàn — trang login KHÔNG lộ role"
-          false_when: "HTTP 200 trên đúng /wp-login.php và body KHÔNG phải trang login"
-          ambiguity_when: "404/403 (trang login bị chặn/khác); luôn ambiguous cho role: 200 chỉ chứng minh có đường đăng nhập"
+          true_when: "HTTP 200 và body JSON là user object của chính session (`id`+`slug`+`roles`) VÀ có `\"upload_files\":true`"
+          false_when: "HTTP 200 và body JSON là user object của chính session VÀ capability `upload_files` VẮNG hoặc `false` (role subscriber — REST context=edit bỏ key khi không được cấp)"
+          ambiguity_when: "401 (credential/nonce sai hoặc hết hạn; REST bị tắt trả 401 custom — trùng status với unauth), 403/404, 301/302 (literal /wp-json/... → front-page), hoặc 200 nhưng body không phải user object (HTML/rest_no_route)"
           otherwise: Unknown
         validation:
-          status: needs_control
-          control_state_ids: ["wp570_php803", "wp571_php806"]
-          artifact_refs: ["experiments/26cve/_batch0-stack/artifacts/http-observations.txt"]
+          status: verified
+          control_state_ids: ["gd4_29447_author_570", "gd4_29447_subscriber_570", "gd4_29447_unauth_570", "gd4_29447_rest_off_570", "gd4_29447_author_571", "gd4_29447_subscriber_571"]
+          artifact_refs: ["experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/29447-wp/29447-wp570-02-unauth-rest-route.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/29447-wp/29447-wp570-04-author-cookie-nonce.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/29447-wp/29447-wp570-07-subscriber-cookie-nonce.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/29447-wp/29447-wp570-09-rest-disabled-author.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/29447-wp/29447-wp571-04-author-cookie-nonce.http.txt",
+                          "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/gd4-preflight-2026-11-25/29447-wp/29447-wp571-07-subscriber-cookie-nonce.http.txt"]
+          note: "D-105 protocol (2026-11-25, GĐ4 P3): n=1/trạng thái trên clone dev non-scored (`gd4pf-wp570` 5.7.0 / `gd4pf-wp571` 5.7.1, loopback 127.0.0.1:19171/19172). True = 200 + `upload_files:true` (04); False = 200 + key VẮNG (07 — subscriber nên KHÔNG có `\"upload_files\":false`); 401 unauth (02) và 401 REST-off (09) là control/ambiguity, KHÔNG map thành False. Credential cấp sẵn (R4): account author + session Cookie + `X-WP-Nonce` do lab chuẩn bị; scanner chỉ gắn theo reference `wp_author`; giá trị không vào mapping/record/provenance (D-110/D-111). Probe này THAY `probe_login_page` (đã xoá: form login 200 không chứng minh role)."
       # p_getid3_external_entities, p_oob_attacker_reachable: observable=false → không có probe
     decision_inputs: [E1_cpe, E1_nvd, E1_advisory, E2, E3, E5, E6]
   development_use:
@@ -1617,10 +1805,11 @@ CVE-2022-21661:
           ambiguity_when: "HTTP 400 với body '0' hoặc 'action not found' (route không đăng ký HOẶC admin-ajax bị chặn); 403 do WAF"
           otherwise: Unknown
         validation:
-          status: pending
+          status: verified
           control_state_ids: ["wp582", "wp583"]
-          artifact_refs: ["experiments/26cve/CVE-2022-21661/artifacts/21661-repro-vuln.txt (timing + status, KHÔNG phải capture HTTP phân biệt route)"]
-          note: "README nêu HTTP 500 GIỐNG NHAU ở cả hai trạng thái; tín hiệu thật là timing + DB general log (ground truth) ⇒ không thể verified bằng HTTP"
+          artifact_refs: ["experiments/methods/captures-v4/CVE-2022-21661-vuln-582-POST-admin-ajax-ecsload.txt",
+                          "experiments/methods/captures-v4/CVE-2022-21661-fixed-583-POST-admin-ajax-ecsload.txt"]
+          note: "D-042 (2026-10-25): POST benign (`action=ecsload`, không SLEEP/injection) → 500 cả 5.8.2 và 5.8.3 (byte-identical, 178 B 'critical error'), đúng `true_when` ('route tồn tại (không trả 400 action not found)'; 'phản hồi có thể 500 do fixture gọi Elementor'). Đây là probe precondition, KHÔNG phân biệt 5.8.2/5.8.3; tín hiệu nhãn vẫn là timing + DB general log (ground truth)."
       # p_query_not_int_cast: observable=false → không có probe
     decision_inputs: [E1_cpe, E1_nvd, E1_advisory, E2, E3, E5, E6]
   development_use:
@@ -1959,9 +2148,9 @@ CVE-2023-5631:
         {description: "phiên đọc mail", source_ref: "nvd", observable: false, kind: precondition}
       p_browser_renders_use_data_uri:
         {description: "browser render <use href=\"data:…\"> và chạy JS bên trong (impact)", source_ref: "nvd", observable: false, kind: precondition,
-         note: "chromium-1208 CHẶN (SVG <use> local-scheme rule) ⇒ không quan sát được ⇒ lý do nhãn Unresolved"}
+         note: "chromium-1208 CHẶN (SVG <use> local-scheme rule) ⇒ không quan sát được ⇒ lý do nhãn Unresolved. D-047 (2026-10-29): removed from paths.all_of — exploitation-side (mức-3), không phải precondition mức-2; định nghĩa giữ lại làm tài liệu"}
     paths:
-      - {id: path_in_browser_execution, all_of: [p_message_view_auth, p_browser_renders_use_data_uri],
+      - {id: path_in_browser_execution, all_of: [p_message_view_auth],
          scope_ref: "G5 — impact = browser thực thi (đường tác động DUY NHẤT); bỏ đường 'injection sống qua sanitizer' (sink thuộc B)"}
   method:
     contract:
@@ -2262,9 +2451,10 @@ CVE-2024-37383:
       p_message_view_auth:
         {description: "phiên đọc mail", source_ref: "nvd", observable: false, kind: precondition}
       p_victim_click:
-        {description: "victim click thật vào link đã animate", source_ref: "nvd", observable: false, kind: precondition}
+        {description: "victim click thật vào link đã animate", source_ref: "nvd", observable: false, kind: precondition,
+         note: "D-047 (2026-10-29): removed from paths.all_of — hành vi victim-side (mức-3), không phải precondition mức-2; định nghĩa giữ lại làm tài liệu"}
     paths:
-      - {id: path_click_execution, all_of: [p_message_view_auth, p_victim_click],
+      - {id: path_click_execution, all_of: [p_message_view_auth],
          scope_ref: "G5 — impact = click + thực thi JS (đường tác động DUY NHẤT); bỏ đường 'animate sống qua sanitizer' (sink thuộc B)"}
   method:
     contract:
@@ -2503,26 +2693,26 @@ CVE-2023-6553:
 | CVE | verified | pending | needs_control | Điều kiện `observable: false` (không có probe) |
 |---|---|---|---|---|
 | CVE-2014-3704 | 1 | 1 | 0 | 2 |
-| CVE-2015-3440 | 1 | 1 | 0 | 1 |
+| CVE-2015-3440 | 3 | 0 | 0 | 0 |
 | CVE-2017-1001000 | 2 | 0 | 0 | 1 |
 | CVE-2018-7600 | 1 | 1 | 0 | 2 |
-| CVE-2018-7602 | 0 | 2 | 0 | 2 |
+| CVE-2018-7602 | 3 | 0 | 0 | 1 |
 | CVE-2019-10692 | 0 | 2 | 0 | 1 |
-| CVE-2019-6340 | 0 | 2 | 1 | 3 |
+| CVE-2019-6340 | 1 | 2 | 1 | 2 |
 | CVE-2019-6341 | 1 | 1 | 0 | 3 |
-| CVE-2019-8942 | 1 | 0 | 1 | 3 |
-| CVE-2020-12625 | 0 | 1 | 0 | 4 |
+| CVE-2019-8942 | 2 | 0 | 0 | 2 |
+| CVE-2020-12625 | 1 | 0 | 0 | 4 |
 | CVE-2020-12640 | 0 | 2 | 0 | 3 |
 | CVE-2020-12641 | 0 | 2 | 0 | 2 |
 | CVE-2020-13671 | 1 | 0 | 0 | 4 |
 | CVE-2020-25213 | 0 | 2 | 0 | 1 |
 | CVE-2021-23017 | 0 | 1 | 0 | 1 |
-| CVE-2021-24917 | 0 | 2 | 0 | 1 |
-| CVE-2021-29447 | 2 | 0 | 1 | 3 |
+| CVE-2021-24917 | 2 | 0 | 0 | 1 |
+| CVE-2021-29447 | 3 | 0 | 0 | 2 |
 | CVE-2021-41773 | 1 | 0 | 0 | 2 |
 | CVE-2021-42013 | 1 | 0 | 0 | 2 |
 | CVE-2021-44026 | 0 | 1 | 0 | 4 |
-| CVE-2022-21661 | 2 | 1 | 0 | 1 |
+| CVE-2022-21661 | 3 | 0 | 0 | 1 |
 | CVE-2023-2745 | 1 | 0 | 0 | 2 |
 | CVE-2023-28121 | 0 | 2 | 0 | 1 |
 | CVE-2023-32243 | 0 | 3 | 0 | 1 |
@@ -2534,15 +2724,22 @@ CVE-2023-6553:
 | CVE-2024-37383 | 0 | 1 | 0 | 4 |
 | CVE-2023-23752 (top-up) | 2 | 0 | 0 | 2 |
 | CVE-2023-6553 (top-up) | 2 | 0 | 0 | 3 |
-| **TỔNG** | **25** | **31** | **4** | **70** |
+| **TỔNG** | **37** | **24** | **2** | **65** |
 
-> Tổng probe = **60** (25 verified + 31 pending + 4 needs_control). Bảng này được **đếm lại từ chính file** ở lượt top-up
-> 2026-10-17: bản trước còn ghi 18/34/4 vì chưa cập nhật D-032 (hạ `probe_rest_root`) và D-034 (nâng 4 probe V2) — chỉ sửa
-> dòng thống kê, không đổi probe nào. Sau lượt sửa bước 2 (bỏ 4 probe sink: 24917-referer, 2745-reflection,
-> 5631/37383 message-HTML; hạ 23017 verified→pending) **và lượt top-up 2026-10-17** (thêm 4 probe đều
-> `verified`: 23752 `observe_joomla_version` + `probe_config_application_public`; 6553 `observe_plugin_readme_version` +
-> `probe_direct_file_reachable` — theo capture 2026-10-17). Không có probe nào được chấm `verified` bằng log
-> PoC / DB log / attacker listener / browser harness / `dpkg -l` / image tag.
+> Tổng probe = **63** (37 verified + 24 pending + 2 needs_control); điều kiện `observable: false` = **65**.
+> Bảng được **đếm lại từ chính file** ở lượt amendment 2026-11-25 (GĐ4 P3, mapping amendment theo D-105/D-111) — chỉ sửa
+> số liệu, không đổi probe/condition nào khác. Trước lượt này bảng ở trạng thái 2026-11-24 (32/26/4, 62 probe, 68 điều kiện false)
+> và đã lệch bởi các amendment sau: D-042 (24917 ×2 + 21661 ×1 → verified), D-105 (3440 `probe_comment_form`, 12625 `probe_login_page`
+> → verified), D-107 (3440 thêm `probe_comment_content_full`: pending → verified; `p_content_column_is_text_64k` false → true),
+> 2026-11-24 (6340 `probe_jsonapi_route` pending → verified; thêm `probe_link_field_attribute` pending;
+> `p_link_field_fixture` false → true), **2026-11-25 GĐ4 P3** (29447 thêm `probe_author_upload` verified, xoá `probe_login_page`
+> needs_control, `p_author_upload` false → true; 8942 thêm `probe_upload_capable_author` verified, xoá `probe_login_page`
+> needs_control, `p_upload_capable_author` false → true — `p_image_editor_and_self_fetch` GIỮ false; 7602 thêm
+> `probe_authenticated_session` verified + `observe_changelog_version` verified, xoá `probe_login_form` pending,
+> **2026-11-26 D-113:** 7602 `observe_xgenerator_drupal` pending → verified trên cặp 7.58/7.59 của chính case;
+> `p_core_version_lt_759` thêm annotation `is_version_condition`/`version_condition_of` (số probe không đổi).
+> `p_core_version_lt_759` false → true). Không có probe nào được chấm `verified` bằng log PoC / DB log / attacker listener /
+> browser harness / `dpkg -l` / image tag.
 
 ### B. Việc chưa quyết / cần researcher
 
@@ -2554,7 +2751,9 @@ CVE-2023-6553:
    - CVE-2019-10692, CVE-2019-8942 (login), CVE-2020-12640/12641 (installer), CVE-2021-44026 (message view), CVE-2023-5631 / CVE-2024-37383 (message HTML sanitizer).
    → **ĐÃ XỬ (G3/G5 + B2):** không chấp nhận theo nhóm. Các "probe" thực chất là khai thác sink đã bị **bỏ** (24917-referer,
    2745-reflection, 5631/37383 message-HTML) và condition tương ứng chuyển `kind: build` (observable:false). Các case login/
-   installer/message-view còn lại giữ `pending` (chưa có capture benign đúng contract).
+   installer/message-view còn lại giữ `pending` (chưa có capture benign đúng contract) — **trừ**
+   `CVE-2021-24917.probe_secret_login_redirect`: nâng `verified` ở **D-042** bằng capture benign riêng
+   (`captures-v4/`, 301 + Location decoy), **không** dùng `24917-repro.txt`.
 3. **Đường dẫn artifact không chuẩn.** Pilot 41773 để capture ở **gốc case dir** (`experiments/reproduce-cve-2021-41773/03-*.txt`),
    không nằm trong `artifacts/`. Đã ghi rõ ở probe; nếu freeze yêu cầu `artifacts/` thì cần di chuyển/đổi tên (không thực hiện ở bước này).
 4. **CVE-2019-8942 & CVE-2022-21661 — cờ `used_for_signal_development`.** Được đặt `true` vì Batch 0 là "de-risk probe" và
@@ -2562,7 +2761,12 @@ CVE-2023-6553:
    HTTP 500 không phân biệt). Nếu researcher muốn chỉ giữ 29447/23017/5798 là signal-development thì hạ hai cờ này.
 5. **CVE-2019-6340 — probe route phủ một cực.** `probe_rest_route` / `probe_jsonapi_route` bị để `pending` vì artifact
    `pilot-3cve/artifacts/http-verification.txt` chỉ ghi REST **bật** và JSON:API **tắt** cho cả hai deployment; cực đối lập
-   (REST tắt 403 / JSON:API bật 200) chỉ có trong bảng README §3, không có capture thô. → cần lệnh lại hoặc chấp nhận README §3.
+   (REST tắt 403 / JSON:API bật 200) chỉ có trong bảng README §3, không có capture thô. → **ĐÃ XỬ MỘT PHẦN (2026-11-24):**
+   `probe_jsonapi_route` nâng `verified` bằng cặp control D-106 (200 + JSON:API document vs 404 HTML, cùng request/clone);
+   **vẫn một phía** vì 404 là `ambiguity_when` (G3) ⇒ chỉ quyết True. `probe_rest_route` **giữ `pending`** (chưa có cặp control
+   và surface REST vẫn bị loader drop vì thiếu public doc Drupal 8.6). `p_link_field_fixture` nay `observable: true` (probe mới
+   `pending`); **`p_auth_content_creation` vẫn `observable: false`** — cần decision riêng (không có tín hiệu HTTP unauth cho
+   role/quyền tạo nội dung dưới D-067).
 6. **CVE-2023-5631 — mâu thuẫn NVD ↔ CPE về dải.** NVD `affected` ghi `1.6.0 <1.6.3`, `1.5.0 <1.5.4`, `1.4.0 <1.5.14` (+ unaffected 1.6.4/1.5.5);
    CPE ghi `versionEndExcluding` 1.6.4 / 1.5.5 / 1.4.15. Advisory chỉ nêu fixed 1.6.4 (nhánh 1.6). Đây là ví dụ thật của
    §4.2 (conflict theo phạm vi) cần xử ở tầng rule, chưa xử ở đây.

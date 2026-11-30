@@ -1,0 +1,30 @@
+# record_id: _shared__cleanup_5_post_inventory__standalone__20261029T152921Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'echo '"'"'--- docker ps -a (same format as the pre-run baseline)'"'"'
+docker ps -a --format '"'"'{{.ID}}\t{{.Names}}\t{{.Image}}\t{{.CreatedAt}}\t{{.Status}}'"'"'
+echo '"'"'--- container count'"'"'
+docker ps -aq | wc -l
+echo '"'"'--- per-container identity after the run (same fields as the baseline record)'"'"'
+docker inspect $(docker ps -aq) --format '"'"'{{.Name}} {{.Id}} {{.Image}} {{.State.StartedAt}}'"'"'
+echo '"'"'--- volume count and list'"'"'
+docker volume ls -q | wc -l
+docker volume ls
+echo '"'"'--- listeners'"'"'
+ss -tlnp'
+
+# executed command string:
+echo '--- docker ps -a (same format as the pre-run baseline)'
+docker ps -a --format '{{.ID}}\t{{.Names}}\t{{.Image}}\t{{.CreatedAt}}\t{{.Status}}'
+echo '--- container count'
+docker ps -aq | wc -l
+echo '--- per-container identity after the run (same fields as the baseline record)'
+docker inspect $(docker ps -aq) --format '{{.Name}} {{.Id}} {{.Image}} {{.State.StartedAt}}'
+echo '--- volume count and list'
+docker volume ls -q | wc -l
+docker volume ls
+echo '--- listeners'
+ss -tlnp

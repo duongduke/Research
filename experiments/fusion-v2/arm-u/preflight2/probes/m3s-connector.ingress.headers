@@ -1,0 +1,10 @@
+HTTP/1.1 301 Moved Permanently
+Date: Mon, 09 Nov 2026 11:18:46 GMT
+Content-Type: text/html; charset=UTF-8
+Content-Length: 0
+Connection: keep-alive
+Server: Apache/2.4.54 (Debian)
+X-Powered-By: PHP/7.4.33
+X-Redirect-By: WordPress
+Location: http://case-m3s.lab.test:18080/wp-content/plugins/wp-file-manager/lib/php/connector.minimal.php/
+

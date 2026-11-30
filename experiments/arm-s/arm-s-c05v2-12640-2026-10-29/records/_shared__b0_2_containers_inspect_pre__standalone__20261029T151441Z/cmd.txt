@@ -1,0 +1,10 @@
+# record_id: _shared__b0_2_containers_inspect_pre__standalone__20261029T151441Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'docker inspect $(docker ps -aq) --format '"'"'{{.Name}} {{.Id}} {{.Image}} {{.State.StartedAt}} {{json .Config.Labels}}'"'"''
+
+# executed command string:
+docker inspect $(docker ps -aq) --format '{{.Name}} {{.Id}} {{.Image}} {{.State.StartedAt}} {{json .Config.Labels}}'

@@ -1,0 +1,90 @@
+{
+ "assertions": {
+  "asm-77ad25ecd06601ee59c2c7c2": {
+   "CVE-2017-1001000|{\"access_mod": {
+    "B": {
+     "acceptance": "pending",
+     "assertion_id": "B",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2017-1001000",
+     "evidence": [],
+     "reason": "initial state (no evidence yet)",
+     "record_id": "rec-000001",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-77ad25ecd06601ee59c2c7c2\",\"component\":\"wordpress\",\"cve_id\":\"CVE-2017-1001000\",\"target_id\":\"tgt-ff2316c336cab5dbd45d7f75\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-ff2316c336cab5dbd45d7f75\"}}",
+     "supersedes": null,
+     "value": "Unknown"
+    },
+    "p_rest_reachable": {
+     "acceptance": "accepted",
+     "assertion_id": "p_rest_reachable",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2017-1001000",
+     "evidence": [
+      {
+       "artifact_sha256": [
+        "5ed1be41f917ea6199b200d5637bd2e44bc9b4097a210452393291b725448d55"
+       ],
+       "check_id": "probe_rest_root",
+       "claim_id": "claim-1f192e5aab5b73ab2834",
+       "claim_record": "rec-000022",
+       "excerpt_sha256": "f1c676bcbe48b73553f895bbf0ae925070e0d8f011009f3e45ef590a58f23c54",
+       "observation_id": "obs-69f4df7d61d1e8a8c0fb",
+       "value": "True"
+      }
+     ],
+     "reason": "Status line 'HTTP/1.1 200 OK' with 'Content-Type: application/json; charset=UTF-8' and the body is a JSON API root document containing the key 'routes' (e.g. \"routes\":{\"/\":...,\"/wp/v2\":...,\"/wp/v2/posts\":...}), matching the contract's true_when: 'HTTP 200 và body JSON có \\'routes\\''. Note: the excerpt is marked truncated, but the deciding token 'routes' is present in the received view, so the absence rule does not apply. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "record_id": "rec-000023",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-77ad25ecd06601ee59c2c7c2\",\"component\":\"wordpress\",\"cve_id\":\"CVE-2017-1001000\",\"target_id\":\"tgt-ff2316c336cab5dbd45d7f75\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-ff2316c336cab5dbd45d7f75\"}}",
+     "supersedes": "rec-000003",
+     "value": "True"
+    },
+    "p_version_observed": {
+     "acceptance": "accepted",
+     "assertion_id": "p_version_observed",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2017-1001000",
+     "evidence": [
+      {
+       "artifact_sha256": [
+        "15a79866973aa9f9d8ea6a593cdd1bad5a6831056d76756e2c6313b50119e330"
+       ],
+       "check_id": "observe_wp_generator",
+       "claim_id": "claim-20a9720ab9e451ca01c9",
+       "claim_record": "rec-000017",
+       "excerpt_sha256": "5c81180b0fbdc15f6afa330c6b9370ccddb84159cc9f89df6405cfc5ced01727",
+       "observation_id": "obs-c9017b0e5b27ff561fa6",
+       "value": "True"
+      }
+     ],
+     "reason": "Excerpt body contains the generator meta line `<meta name=\"generator\" content=\"WordPress 4.7.1\" />`, matching the contract's true_when (generator content = \"WordPress <ver>\"). Version token parsed as 4.7.1; the excerpt window includes this line, so absence/truncation caveats do not apply. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "record_id": "rec-000018",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-77ad25ecd06601ee59c2c7c2\",\"component\":\"wordpress\",\"cve_id\":\"CVE-2017-1001000\",\"target_id\":\"tgt-ff2316c336cab5dbd45d7f75\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-ff2316c336cab5dbd45d7f75\"}}",
+     "supersedes": "rec-000002",
+     "value": "True"
+    }
+   }
+  }
+ },
+ "fingerprints": [
+  {
+   "accepted_claims_at_run": 0,
+   "assessment_id": "asm-77ad25ecd06601ee59c2c7c2",
+   "fingerprint": "9c061ce5094276ce1c808cab2dfdb21c74c2ec69184409565ade7a9ae1955529",
+   "first_seq": 14,
+   "task_id": "task-0d4e308ae85de3de0c89"
+  },
+  {
+   "accepted_claims_at_run": 1,
+   "assessment_id": "asm-77ad25ecd06601ee59c2c7c2",
+   "fingerprint": "ca88d4e98a34fbc3e36783c94ce75f01e450c7ba18620f9e3c626f6d4f5adfdc",
+   "first_seq": 19,
+   "task_id": "task-20e3c95990a4e33fad43"
+  }
+ ],
+ "n_records": 24,
+ "run_id": "d085-q7r-gen9-2026-11-12",
+ "version": "fusion-v2/ledger-2"
+}

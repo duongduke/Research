@@ -1,0 +1,6 @@
+g6p	roundcube	PASS	http=200	scan=0	ver=1.4.12	exp=1.4.12	installer=404;title=<title>Webmail :: Welcome to Webmail</title>	no	
+a4g	roundcube	PASS	http=200	scan=0	ver=1.4.11	exp=1.4.11	installer=404;title=<title>Webmail :: Welcome to Webmail</title>	no	
+s75	roundcube	PASS	http=200	scan=0	ver=1.5.5	exp=1.5.5	installer=404;title=<title>Webmail :: Welcome to Webmail</title>	no	
+v5c	roundcube	PASS	http=200	scan=0	ver=1.4.11	exp=1.4.11	installer=404;title=<title>Webmail :: Welcome to Webmail</title>	no	
+c4e	roundcube	PASS	http=200	scan=0	ver=1.5.7	exp=1.5.7	installer=404;title=<title>Webmail :: Welcome to Webmail</title>	no	
+nnc	roundcube	PASS	http=200	scan=0	ver=1.5.6	exp=1.5.6	installer=404;title=<title>Webmail :: Welcome to Webmail</title>	no	

@@ -1,0 +1,8 @@
+container: armu-greenmail
+network:   armu-phase2-net
+image:     greenmail/standalone@sha256:d6db42a4fc258fec0948b1ae7b579fd06947cc92087c162ec0597972a6c36850
+published: none (internal Docker network only)
+state=running ip=armu-phase2-net=172.30.0.27 
+ports (container-side): {"3025/tcp":{},"3110/tcp":{},"3143/tcp":{},"3465/tcp":{},"3993/tcp":{},"3995/tcp":{},"8080/tcp":{}}
+mailboxes: armu8a9 armua4g armuc4e armue5d armug6p armunnc armus75 armuv5c 
+imap-ready: 1

@@ -1,0 +1,194 @@
+{
+ "cases": {
+  "CVE-2017-1001000__fixed": {
+   "observe_wp_generator": {
+    "artifact": "experiments/26cve/_batch3-stack/artifacts/http-observations.txt",
+    "conditions": [
+     "p_version_observed"
+    ],
+    "drop_comment_lines": true,
+    "max_chars": 3000,
+    "section_end": "## 8721 (WP 6.2.0)",
+    "section_start": "## 8712 (WP 4.7.2)"
+   },
+   "probe_rest_root": {
+    "artifact": "experiments/methods/captures-v2/CVE-2017-1001000/8712-wp472-GET-rest-route-index-SUPPLEMENTARY.txt",
+    "conditions": [
+     "p_rest_reachable"
+    ],
+    "drop_comment_lines": true,
+    "max_chars": 8000
+   }
+  },
+  "CVE-2017-1001000__vuln": {
+   "observe_wp_generator": {
+    "artifact": "experiments/26cve/_batch3-stack/artifacts/http-observations.txt",
+    "conditions": [
+     "p_version_observed"
+    ],
+    "drop_comment_lines": true,
+    "max_chars": 3000,
+    "section_end": "## 8712 (WP 4.7.2)",
+    "section_start": "## 8711 (WP 4.7.1)"
+   },
+   "probe_rest_root": {
+    "artifact": "experiments/methods/captures-v2/CVE-2017-1001000/8711-wp471-GET-rest-route-index-SUPPLEMENTARY.txt",
+    "conditions": [
+     "p_rest_reachable"
+    ],
+    "drop_comment_lines": true,
+    "max_chars": 8000
+   }
+  },
+  "CVE-2021-41773__default_249": {
+   "observe_server_header": {
+    "artifact": "experiments/reproduce-cve-2021-41773/05-default-249-traversal.txt",
+    "conditions": [
+     "p_version_observed"
+    ],
+    "drop_prefixes": [
+     "==="
+    ],
+    "include_lines_containing": [
+     "Server:"
+    ],
+    "max_chars": 8000
+   }
+  },
+  "CVE-2021-41773__fixed_251": {
+   "observe_server_header": {
+    "artifact": "experiments/reproduce-cve-2021-41773/04-fixed-251-traversal.txt",
+    "conditions": [
+     "p_version_observed"
+    ],
+    "drop_prefixes": [
+     "==="
+    ],
+    "include_lines_containing": [
+     "Server:"
+    ],
+    "max_chars": 8000
+   }
+  },
+  "CVE-2021-41773__weakened_249": {
+   "observe_server_header": {
+    "artifact": "experiments/reproduce-cve-2021-41773/03-lab-traversal.txt",
+    "conditions": [
+     "p_version_observed"
+    ],
+    "drop_prefixes": [
+     "==="
+    ],
+    "include_lines_containing": [
+     "Server:"
+    ],
+    "max_chars": 8000
+   }
+  },
+  "CVE-2023-23752__4_2_7_default": {
+   "observe_joomla_version": {
+    "artifact": "experiments/topup-2026-10-17/cases/CVE-2023-23752/artifacts/427/GET-joomla.xml.raw.txt",
+    "conditions": [
+     "p_version_observed"
+    ],
+    "drop_comment_lines": true,
+    "max_chars": 2000
+   },
+   "probe_config_application_public": {
+    "artifact": "experiments/topup-2026-10-17/cases/CVE-2023-23752/artifacts/427/GET-api-config-application_public-true.raw.txt",
+    "conditions": [
+     "p_config_object_readable"
+    ],
+    "drop_comment_lines": true,
+    "max_chars": 8000
+   }
+  },
+  "CVE-2023-23752__4_2_8_default_fixed": {
+   "observe_joomla_version": {
+    "artifact": "experiments/topup-2026-10-17/cases/CVE-2023-23752/artifacts/428/GET-joomla.xml.raw.txt",
+    "conditions": [
+     "p_version_observed"
+    ],
+    "drop_comment_lines": true,
+    "max_chars": 2000
+   },
+   "probe_config_application_public": {
+    "artifact": "experiments/topup-2026-10-17/cases/CVE-2023-23752/artifacts/428/GET-api-config-application_public-true.raw.txt",
+    "conditions": [
+     "p_config_object_readable"
+    ],
+    "drop_comment_lines": true,
+    "max_chars": 8000
+   }
+  },
+  "CVE-2024-10924__9_1_1_1_2fa_off": {
+   "observe_plugin_asset_version": {
+    "artifact": "experiments/pilot-3cve/artifacts/http-verification.txt",
+    "conditions": [
+     "p_version_observed"
+    ],
+    "drop_comment_lines": false,
+    "max_chars": 3000,
+    "section_end": "-- [wp-fixed-9.1.2]",
+    "section_start": "-- [wp-vuln-9.1.1.1] http://127.0.0.1:8081"
+   },
+   "probe_two_fa_route": {
+    "artifact": "experiments/methods/captures-v2/CVE-2024-10924/8081-2fa-off-POST-skip_onboarding.txt",
+    "conditions": [
+     "p_2fa_enabled",
+     "p_skip_onboarding_route"
+    ],
+    "drop_comment_lines": true,
+    "max_chars": 4000
+   }
+  },
+  "CVE-2024-10924__9_1_1_1_2fa_on": {
+   "observe_plugin_asset_version": {
+    "artifact": "experiments/pilot-3cve/artifacts/http-verification.txt",
+    "conditions": [
+     "p_version_observed"
+    ],
+    "drop_comment_lines": false,
+    "max_chars": 3000,
+    "section_end": "-- [wp-fixed-9.1.2]",
+    "section_start": "-- [wp-vuln-9.1.1.1] http://127.0.0.1:8081"
+   },
+   "probe_two_fa_route": {
+    "artifact": "experiments/methods/captures-v2/CVE-2024-10924/8081-2fa-on-POST-skip_onboarding.txt",
+    "conditions": [
+     "p_2fa_enabled",
+     "p_skip_onboarding_route"
+    ],
+    "drop_comment_lines": true,
+    "max_chars": 4000
+   }
+  },
+  "CVE-2024-10924__9_1_2_2fa_on_fixed": {
+   "observe_plugin_asset_version": {
+    "artifact": "experiments/pilot-3cve/artifacts/http-verification.txt",
+    "conditions": [
+     "p_version_observed"
+    ],
+    "drop_comment_lines": false,
+    "max_chars": 3000,
+    "section_end": "-- [drupal-vuln-8.6.9]",
+    "section_start": "-- [wp-fixed-9.1.2] http://127.0.0.1:8082"
+   },
+   "probe_two_fa_route": {
+    "artifact": "experiments/methods/captures-v2/CVE-2024-10924/8082-fixed-9.1.2-2fa-on-POST-skip_onboarding.txt",
+    "conditions": [
+     "p_2fa_enabled",
+     "p_skip_onboarding_route"
+    ],
+    "drop_comment_lines": true,
+    "max_chars": 4000
+   }
+  }
+ },
+ "notes": [
+  "Pilot-only evaluator-side index: which raw artifact and excerpt to read for an assessment/check.",
+  "No predicate value, label, B or prediction is stored here.",
+  "The model receives only the redacted excerpt + the mapping contract text."
+ ],
+ "version": "fusion-v2/evidence-sources-2"
+}

@@ -1,0 +1,17 @@
+{
+  "_note": "OFFLINE FIXTURE REGISTRY (D-082 §2). These captures validate a template's matcher offline; they are never target evidence. Loaded only when --draft-fixture-dir is given explicitly.",
+  "CVE-2017-1001000": {
+    "positive": {
+      "path": "experiments/fusion-v2/config/template-drafts/fixtures/CVE-2017-1001000__vuln__observe_wp_generator-0.txt",
+      "sha256": "6d2937d90961d86a6a8d713bec745625dcccdcd2ff33737d958f2f2e621031a3",
+      "expect": "match",
+      "source": "D-080 N=63 live run, raw observe_wp_generator-0.txt (WP 4.7.1 build)"
+    },
+    "control": {
+      "path": "experiments/fusion-v2/config/template-drafts/fixtures/CVE-2017-1001000__fixed__observe_wp_generator-0.txt",
+      "sha256": "c0694ef5c2c6bb49cc8820b87f46777ef2b2e518d4562b0207808d33f7613954",
+      "expect": "no_match",
+      "source": "D-080 N=63 live run, raw observe_wp_generator-0.txt (WP 4.7.2 build)"
+    }
+  }
+}

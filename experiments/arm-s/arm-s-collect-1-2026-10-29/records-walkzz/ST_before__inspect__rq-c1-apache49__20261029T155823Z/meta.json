@@ -1,0 +1,35 @@
+{
+ "case_id": null,
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "deployment-definition",
+ "executed_on": "walkzz@192.168.153.136",
+ "fact_ids": [],
+ "instance": {
+  "container": "rq-c1-apache49",
+  "container_id": "0e39a5b5d56fbd23d1a6ee2ccee8a389f009a3866610d35037dccbb4a9540ba5",
+  "docroot_served": "/var/www/html",
+  "image_digest": "sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc",
+  "mounts": [],
+  "ports": {},
+  "realpath": null,
+  "status_at_read": "exited",
+  "tree_record": "ST_before__inspect__rq-c1-apache49__20261029T155823Z"
+ },
+ "limitations": [],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "standalone",
+ "record_id": "ST_before__inspect__rq-c1-apache49__20261029T155823Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "value",
+ "status_reason": null,
+ "supports": "instance identity before start (ST gate)",
+ "tool": {
+  "name": "inspect"
+ },
+ "utc_end": "2026-10-29T15:58:23Z",
+ "utc_start": "2026-10-29T15:58:23Z",
+ "value": {
+  "raw": "0e39a5b5d56fbd23d1a6ee2ccee8a389f009a3866610d35037dccbb4a9540ba5|sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc|exited|[]|{}"
+ }
+}

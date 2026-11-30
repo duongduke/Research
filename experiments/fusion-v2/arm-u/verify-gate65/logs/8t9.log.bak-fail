@@ -1,0 +1,13 @@
+== CVE-2023-23752__4_2_8_default_fixed (case-8t9.lab.test) via ingress 127.0.0.1:80 (mode=host, Host: case-8t9.lab.test:18080) ==
+  cve=CVE-2023-23752 scored=yes status=ready blocker=<none>
+PASS  container armu-8t9 is running
+PASS  version[joomla_xml] joomla.xml <version> = 4.2.8
+      note: observed <version> in verify-phase2 joomla.xml
+FAIL  config_probe[GET /api/index.php/v1/config/application?public=true] -> 200 (expected 401)
+      note: CVE-2023-23752 README probe 1: 4.2.8 ?public=true -> 401
+PASS  label_scan clean (scan-labels.sh exit 0)
+      route identity /administrator/manifests/files/joomla.xml: ingress == direct (status 200, body 683047f35d87)
+PASS  ingress_route case-8t9.lab.test -> 127.0.0.1:19042 (status 200)
+PASS  port_leak: no backend port (190xx/1883x/1330x-1334x) in ingress responses
+== gate summary: PASS=5 FAIL=1 MANUAL=0 ==
+== GATE FAILED: do not run the measurement for 8t9 ==

@@ -1,0 +1,40 @@
+# D-086 §4 scanner verification (walkzz) — 2026-11-12T04:02:38Z
+## tunnel
+LISTEN 0      128        127.0.0.1:18080      0.0.0.0:*    users:(("ssh",pid=5280,fd=4))
+## temporary /etc/hosts entries DURING the run (removed afterwards, see cleanup)
+11:127.0.0.1 case-q7r.lab.test
+12:127.0.0.1 case-vrs.lab.test
+## nuclei binary pin
+c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251  /home/walkzz/nuclei-pinned/nuclei
+[[34mINF[0m] Nuclei Engine Version: v3.11.1
+[[34mINF[0m] Nuclei Config Directory: /home/walkzz/.config/nuclei
+## target probe from the scanner (via ingress tunnel)
+case-q7r 200 content="WordPress 4.7.1"
+case-vrs 200 content="WordPress 4.7.2"
+bogus host: 421
+## code sync (D-086 files, walkzz side)
+cabc5f447068ef58c650aaafc4336aa8037b9791c9e9abb6588652c6a4193eb0  runtime/yaml_safe.py
+4fa7718b4f33b4b5fa290d2fcdea44dd54fa4c244f0a2e84c20f22b97b04e23a  runtime/template_research.py
+abee05ebc3dc0357c7e9aadc315015df0f75c19a2145285adfac84bcc2e1ed62  runtime/template_draft.py
+d813f0bdfe9ed053ae147d6e54671d99e8310c827abf805d591b272bb92df08b  runtime/nuclei_matchers.py
+403ec54aa5573e9b5f302157661895134a7f05e8196b779c28d13923fc15996c  runtime/nuclei_admission.py
+203653ac242ab95237866865ccaae5a3325ee901fc50ba77fec56c6666213c9b  runtime/nuclei_execution.py
+590f1d96d1ceb22423120fca0a7f567d314b878f20e006d12e9e3e6c63fe7655  runtime/nuclei_runner.py
+b51fda484d783d81130b146609291732d7fceb74e20bb23d2a84e72575b4887a  runtime/nuclei_catalog.py
+2c4c40fdce4e508c1a9d25848cd5db965a200a90dff6def914746cd669c15771  runtime/policy.py
+ec222baf5598a8fff6e0e9b18540c2887e11f4e0fab9a77e6b7eab6d3f8941aa  runtime/coordinator.py
+a52c4dbc828d1d34c62803140192622a68d1a24e197c6adb7ee70f15125198fd  runtime/assess.py
+089102041a7b71e5d68b0280b1bbc2070b0de7ccbfa24fb3cb8073cef61906df  rules/conclusion.py
+58981ab6a341647e343f7ab5813b0f4a29fc18181762018968ff8eb3c952758f  rules/verifier.py
+0b373365c2016fb8014ac59c6837dfd474ea84c6c060390cf1c778af2b859210  rules/claims.py
+11e1f382257a5659cf3a2899272d6cc44aaf69208e9d5e633c2efbd51dfdb01b  cli.py
+e4c7df540af6f236b7459e856ee2c78dbb013a3ed241db48838e09a02a8bfa7a  provider/deepseek.py
+82554110aa7e1b54d82aa5236d9bcd674356d1610425de5e89bc7d6dd19edbb6  arm-u/benchmark-n63/offline-review/D086-native-gen7/harness/d086_native_diagnostic_2026-11-12.py
+d4534b26721db9c9e6e01b8828541e5187f4c94c1fc52f8c8ee4366981900bee  arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/draft-CVE-2017-1001000.yaml
+9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8  arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/template-CVE-2017-1001000.yaml
+
+## cleanup (after the two runs)
+/etc/hosts: restored from /tmp/d086-hosts-backup → `grep -c lab.test /etc/hosts` = 0
+SSH tunnel 127.0.0.1:18080: `ss -ltnp | grep 18080` empty → no listener; no ssh forward process
+temp files (/tmp/d086-hosts-backup, /tmp/d086-tunnel.log, /tmp/d086-askpass.sh): removed
+lab containers: untouched (all still Up; loopback-only published ports; no restart)

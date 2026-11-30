@@ -1,0 +1,32 @@
+{
+  "record_id": "_shared__prep_net_create__standalone__20261029T152347Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T15:23:47Z",
+  "utc_end": "2026-10-29T15:23:47Z",
+  "tool": {},
+  "component": {},
+  "state_note": "creates the run-owned bridge network used by both app containers and nothing else",
+  "status": "value",
+  "status_reason": "rc=0; run bridge created (id 709cd746..., subnet 172.28.0.0/16, label rc12640.run) and initially empty",
+  "state_effect": "changed",
+  "supports": "private bridge per run; no original network (b4-net/pilot-net/...) is joined",
+  "limitations": [],
+  "raw": {
+    "stdout_bytes": 300,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  },
+  "run_id": "arm-s-c05v2-12640-2026-10-29",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "spec_d055_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540"
+}

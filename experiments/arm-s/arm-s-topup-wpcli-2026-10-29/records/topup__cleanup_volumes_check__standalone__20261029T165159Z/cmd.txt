@@ -1,0 +1,3 @@
+target=HOST
+argv=["sh", "-c", "echo -n \"dangling_volumes=\"; docker volume ls -qf dangling=true | wc -l; echo \"named volumes (unchanged, not pruned):\"; docker volume ls --format \"{{.Name}}\" | grep -c mariadb-data"]
+note=image-declared anonymous volumes check: the app images declare VOLUME /var/www/html, which the helpers bind-mounted; no anonymous volume may be left behind

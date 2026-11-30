@@ -1,0 +1,36 @@
+# record_id: _shared__g1_7_ref_installer_tree__standalone__20261029T152022Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+for pair in '"'"'1.4.3 ref143'"'"' '"'"'1.4.4 ref144'"'"'; do
+  set -- $pair; v=$1; d=$2
+  echo "=== $v ($d)"
+  echo '"'"'--- installer per-file sha256'"'"'
+  ( cd "$d/installer" && find . -type f -print0 | sort -z | xargs -0 sha256sum )
+  echo '"'"'--- installer tree-hash'"'"'
+  ( cd "$d/installer" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum )
+  echo -n '"'"'--- installer file count / bytes: '"'"'; ( cd "$d/installer" && find . -type f | wc -l | tr -d '"'"'\n'"'"'; echo -n '"'"' / '"'"'; find . -type f -print0 | xargs -0 stat -c %s | awk '"'"'{s+=$1} END{print s}'"'"' )
+  echo '"'"'--- RCMAIL_VERSION in ref tree'"'"'
+  grep -rn "define('"'"'RCMAIL_VERSION'"'"'" "$d/program/" | head -3
+  echo '"'"'--- CHANGELOG head'"'"'
+  head -4 "$d/CHANGELOG"
+done'
+
+# executed command string:
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+for pair in '1.4.3 ref143' '1.4.4 ref144'; do
+  set -- $pair; v=$1; d=$2
+  echo "=== $v ($d)"
+  echo '--- installer per-file sha256'
+  ( cd "$d/installer" && find . -type f -print0 | sort -z | xargs -0 sha256sum )
+  echo '--- installer tree-hash'
+  ( cd "$d/installer" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum )
+  echo -n '--- installer file count / bytes: '; ( cd "$d/installer" && find . -type f | wc -l | tr -d '\n'; echo -n ' / '; find . -type f -print0 | xargs -0 stat -c %s | awk '{s+=$1} END{print s}' )
+  echo '--- RCMAIL_VERSION in ref tree'
+  grep -rn "define('RCMAIL_VERSION'" "$d/program/" | head -3
+  echo '--- CHANGELOG head'
+  head -4 "$d/CHANGELOG"
+done

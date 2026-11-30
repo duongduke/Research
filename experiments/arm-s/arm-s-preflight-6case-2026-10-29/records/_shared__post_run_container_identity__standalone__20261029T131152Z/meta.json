@@ -1,0 +1,32 @@
+{
+  "record_id": "_shared__post_run_container_identity__standalone__20261029T131152Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T13:11:52Z",
+  "utc_end": "2026-10-29T13:11:52Z",
+  "tool": {
+    "name": "docker",
+    "version": "29.8.2-server",
+    "sha256": ""
+  },
+  "component": {},
+  "state_note": "post-run identity of the six case containers (Id/StartedAt) to show the run did not recreate or restart them, plus a full container list to compare against B0-0",
+  "status": "value",
+  "status_reason": "rc=0; all six containers keep their pre-run Id and StartedAt (12:56:59Z, VM boot) and are still running; no container was recreated",
+  "state_effect": "observed",
+  "supports": "no origin instance was replaced, restarted or added by this run",
+  "limitations": [],
+  "raw": {
+    "stdout_bytes": 3398,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  }
+}

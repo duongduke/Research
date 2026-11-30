@@ -1,0 +1,5 @@
+== nodes after cleanup ==
+1	article	Pilot article
+NODE_ROWS_RESTORED: YES
+marker-like titles left: 0
+marker file left: ABSENT

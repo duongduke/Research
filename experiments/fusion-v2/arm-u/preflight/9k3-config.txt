@@ -1,0 +1,11 @@
+item: 9k3::config
+check_type: drupal_field_config
+command: docker exec armu-db mariadb -uroot -p"$ARMU_DB_ROOT_PASS" -N -B armu_9k3 -e "SELECT CONCAT('register=', IF(data LIKE '%visitors%','open','closed'), ' user_picture=', (SELECT COUNT(*) FROM config WHERE name='field.storage.user.user_picture')) FROM config WHERE name='user.settings';"
+rc: 1
+
+--- stdout ---
+
+--- stderr ---
+ERROR 1049 (42000): Unknown database 'armu_9k3'
+
+--- end ---

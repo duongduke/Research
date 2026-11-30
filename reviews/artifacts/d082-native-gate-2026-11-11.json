@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-11",
+  "offline_only": true,
+  "gate": {
+    "original": {
+      "verdict": "passed",
+      "failures": []
+    },
+    "extra_post": {
+      "verdict": "passed",
+      "failures": []
+    },
+    "raw_post_added": {
+      "verdict": "passed",
+      "failures": []
+    },
+    "native_matcher_disagrees": {
+      "verdict": "passed",
+      "failures": []
+    },
+    "extra_post_execution_gate": {
+      "verdict": "approved",
+      "live_authorized": true,
+      "blockers": [],
+      "http_blocks": 2,
+      "binary_executed": false
+    }
+  },
+  "runner": {
+    "template_id": "CVE-2017-1001000-version-draft",
+    "matcher_status": true,
+    "matcher_branch": "dsl:pass,word:fail",
+    "evidence_inconsistent": true,
+    "evidence_inconsistency_reason": "nuclei.jsonl matcher_status=True but the raw response evaluates to False (dsl:pass,word:fail); the two evidence channels disagree, so no decisive claim may rest on this observation",
+    "excerpt": "HTTP/1.1 200 OK\nContent-Length: 49",
+    "response_complete": true,
+    "received_bytes": 49,
+    "body_token_in_excerpt": false,
+    "real_binary_executed": false
+  }
+}

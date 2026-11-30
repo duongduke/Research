@@ -1,0 +1,22 @@
+# dnw JSON:API state fix — CHANGE log (evaluator-side, clone armu-dnw only)
+# captured: 2026-11-09T11:34:35Z
+
+== before: module status ==
+basic_auth,hal,rest,serialization
+
+== enable contrib jsonapi 8.x-1.24 (+ serialization already on) ==
+ [success] Successfully enabled: jsonapi
+
+== uninstall rest ==
+ [success] Successfully uninstalled: rest
+
+== rebuild caches ==
+ [success] Cache rebuild complete.
+
+== after: module status ==
+basic_auth,hal,serialization,jsonapi
+
+== after: core.extension (parsed) ==
+jsonapi=ON(0) rest=OFF serialization=ON(0) hal=ON(0)
+
+== jsonapi module info (ground truth) ==

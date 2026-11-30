@@ -1,0 +1,109 @@
+{
+ "excerpts": [
+  {
+   "artifact_sha256": "cad694c44cde92957a0e6498acec5f5eb7cdde33cc632ae04aaefe3122006db1",
+   "assertion_id": null,
+   "bytes": 52044,
+   "check_id": null,
+   "coverage_gaps": [],
+   "coverage_incomplete": false,
+   "excerpt_bytes": 52044,
+   "excerpt_offset": 400,
+   "excerpt_sha256": "28ba44ca2962d797befe624fd5786b3b122d86b55d253ea6f3f5fd9a4fde83cd",
+   "kind": "excerpt",
+   "path": "/home/walkzz/d086-out/vrs/tools/nuclei-d086-vrs-gen7-2026-11-12/assessment-asm-3e839e73bb8b2dd760a72f9a/attempt-01/rr/http/case_vrs_lab_test:18080_draft_cve_2017_1001000_wp_rest_id_version.txt",
+   "raw_sha256": "cad694c44cde92957a0e6498acec5f5eb7cdde33cc632ae04aaefe3122006db1",
+   "read_at_utc": "2026-11-12T03:59:25Z",
+   "sha256": "28ba44ca2962d797befe624fd5786b3b122d86b55d253ea6f3f5fd9a4fde83cd",
+   "source": "nuclei-live:http://case-vrs.lab.test:18080:excerpt",
+   "truncated": false,
+   "windows": []
+  },
+  {
+   "artifact_sha256": "f8cbfae49cb735fc1b5c2eca8b10dc95636cacd58ee8bfd292b6dd5e079d6e1f",
+   "assertion_id": "p_rest_reachable",
+   "bytes": 7972,
+   "check_id": "probe_rest_root",
+   "coverage_gaps": [],
+   "coverage_incomplete": false,
+   "excerpt_bytes": 7972,
+   "excerpt_length": 8000,
+   "excerpt_offset": 76,
+   "excerpt_sha256": "442ed20e0b234f7f4e2874f6d790a52c0fccaae2c5213d68c10106aad37bc1d1",
+   "kind": "excerpt",
+   "path": "/home/walkzz/d086-out/vrs/raw/asm-3e839e73bb8b2dd760a72f9a/probe_rest_root-0.txt",
+   "raw_sha256": "f8cbfae49cb735fc1b5c2eca8b10dc95636cacd58ee8bfd292b6dd5e079d6e1f",
+   "read_at_utc": "2026-11-12T03:59:25Z",
+   "sha256": "442ed20e0b234f7f4e2874f6d790a52c0fccaae2c5213d68c10106aad37bc1d1",
+   "source": "live:asm-3e839e73bb8b2dd760a72f9a:probe_rest_root",
+   "truncated": true,
+   "truncated_at": 8076,
+   "windows": []
+  },
+  {
+   "artifact_sha256": "0c958c8c576e057606e62d273d2e430dde86522033896bf707da46680b59fbc5",
+   "assertion_id": "p_version_observed",
+   "bytes": 8656,
+   "check_id": "observe_wp_generator",
+   "coverage_gaps": [],
+   "coverage_incomplete": false,
+   "excerpt_bytes": 8656,
+   "excerpt_length": 8000,
+   "excerpt_offset": 81,
+   "excerpt_sha256": "00fdcef08863c79b931c81be1a2e0eb97d8ffc6d979362cb02833b7416264b1b",
+   "kind": "excerpt",
+   "path": "/home/walkzz/d086-out/vrs/raw/asm-3e839e73bb8b2dd760a72f9a/observe_wp_generator-0.txt",
+   "raw_sha256": "0c958c8c576e057606e62d273d2e430dde86522033896bf707da46680b59fbc5",
+   "read_at_utc": "2026-11-12T03:59:25Z",
+   "sha256": "00fdcef08863c79b931c81be1a2e0eb97d8ffc6d979362cb02833b7416264b1b",
+   "source": "live:asm-3e839e73bb8b2dd760a72f9a:observe_wp_generator",
+   "truncated": true,
+   "truncated_at": 8081,
+   "windows": [
+    {
+     "kind": "match",
+     "length": 1022,
+     "raw_offset": 8144
+    }
+   ]
+  }
+ ],
+ "files": [
+  {
+   "bytes": 0,
+   "kind": "file",
+   "path": "/home/walkzz/d086-out/vrs/tools/nuclei-d086-vrs-gen7-2026-11-12/assessment-asm-3e839e73bb8b2dd760a72f9a/attempt-01/nuclei.jsonl",
+   "read_at_utc": "2026-11-12T03:59:25Z",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source": "nuclei-live:http://case-vrs.lab.test:18080:jsonl"
+  },
+  {
+   "bytes": 52454,
+   "kind": "file",
+   "path": "/home/walkzz/d086-out/vrs/tools/nuclei-d086-vrs-gen7-2026-11-12/assessment-asm-3e839e73bb8b2dd760a72f9a/attempt-01/rr/http/case_vrs_lab_test:18080_draft_cve_2017_1001000_wp_rest_id_version.txt",
+   "read_at_utc": "2026-11-12T03:59:25Z",
+   "sha256": "cad694c44cde92957a0e6498acec5f5eb7cdde33cc632ae04aaefe3122006db1",
+   "source": "nuclei-live:http://case-vrs.lab.test:18080:rr"
+  },
+  {
+   "bytes": 52186,
+   "kind": "file",
+   "path": "/home/walkzz/d086-out/vrs/raw/asm-3e839e73bb8b2dd760a72f9a/probe_rest_root-0.txt",
+   "read_at_utc": "2026-11-12T03:59:25Z",
+   "sha256": "f8cbfae49cb735fc1b5c2eca8b10dc95636cacd58ee8bfd292b6dd5e079d6e1f",
+   "source": "live:asm-3e839e73bb8b2dd760a72f9a:probe_rest_root"
+  },
+  {
+   "bytes": 52147,
+   "kind": "file",
+   "path": "/home/walkzz/d086-out/vrs/raw/asm-3e839e73bb8b2dd760a72f9a/observe_wp_generator-0.txt",
+   "read_at_utc": "2026-11-12T03:59:25Z",
+   "sha256": "0c958c8c576e057606e62d273d2e430dde86522033896bf707da46680b59fbc5",
+   "source": "live:asm-3e839e73bb8b2dd760a72f9a:observe_wp_generator"
+  }
+ ],
+ "n_excerpts": 3,
+ "n_files": 4,
+ "run_id": "d086-vrs-gen7-2026-11-12",
+ "version": "fusion-v2/raw-manifest-1"
+}

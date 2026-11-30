@@ -1,0 +1,35 @@
+{
+ "case_id": null,
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "server-read",
+ "executed_on": "labtest@192.168.153.141",
+ "fact_ids": [],
+ "instance": {
+  "container": "b0-wp-8942-vuln",
+  "container_id": null,
+  "docroot_served": null,
+  "image_digest": null,
+  "mounts": null,
+  "ports": null,
+  "realpath": null,
+  "status_at_read": null,
+  "tree_record": null
+ },
+ "limitations": [],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "stopped/filesystem_snapshot",
+ "record_id": "b0-wp-8942-vuln__tree_realpath__standalone__20261029T155344Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "value",
+ "status_reason": null,
+ "supports": "bind tree realpath of the stopped container (C-01a (a)(b)); state_phase=stopped",
+ "tool": {
+  "name": "realpath"
+ },
+ "utc_end": "2026-10-29T15:53:44Z",
+ "utc_start": "2026-10-29T15:53:44Z",
+ "value": {
+  "realpath": "/home/labtest/batch0-lab/wordpress/8942-vuln"
+ }
+}

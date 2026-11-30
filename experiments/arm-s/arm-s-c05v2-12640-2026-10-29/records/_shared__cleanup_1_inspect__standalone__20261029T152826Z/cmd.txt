@@ -1,0 +1,48 @@
+# record_id: _shared__cleanup_1_inspect__standalone__20261029T152826Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+echo '"'"'--- recorded run container ids'"'"'
+cat app143.cid; cat app144.cid
+echo '"'"'--- containers carrying the run label'"'"'
+docker ps -a --filter label=rc12640.run=arm-s-c05v2-12640-2026-10-29 --format '"'"'{{.ID}} {{.Names}} {{.Status}}'"'"'
+echo '"'"'--- identity + labels of the two app containers (id must match the recorded cidfiles)'"'"'
+docker inspect $(cat app143.cid) $(cat app144.cid) --format '"'"'{{.Name}} {{.Id}} run={{index .Config.Labels "rc12640.run"}} state={{index .Config.Labels "rc12640.state"}}'"'"'
+echo '"'"'--- mounts per app container (bind source must be this RUN_ROOT; volume entries are anonymous and run-created)'"'"'
+docker inspect $(cat app143.cid) --format '"'"'{{json .Mounts}}'"'"'
+docker inspect $(cat app144.cid) --format '"'"'{{json .Mounts}}'"'"'
+echo '"'"'--- run network identity/labels/containers'"'"'
+docker network inspect rc12640-v2-arm-s-c05v2-12640-2026-10-29-app --format '"'"'Id={{.Id}} run={{index .Labels "rc12640.run"}} containers={{range .Containers}}{{.Name}} {{end}}'"'"'
+echo '"'"'--- helper containers from this run must already be gone (--rm)'"'"'
+docker ps -a --filter name=rc12640-v2-arm-s-c05v2-12640-2026-10-29-helper --format '"'"'{{.ID}} {{.Names}}'"'"'; echo "helper_lookup_rc=$?"
+echo '"'"'--- any other resource whose name starts with the run prefix (must be the two apps + maint/helper if still present)'"'"'
+docker ps -a --filter name=rc12640 --format '"'"'{{.ID}} {{.Names}}'"'"'
+echo '"'"'--- volume count before removal'"'"'
+docker volume ls -q | wc -l
+echo '"'"'--- original lab DB/containers untouched (spot check of the six 12640-related originals)'"'"'
+docker inspect b4-rc-1443 b4-rc-1444 b4-db --format '"'"'{{.Name}} {{.Id}} {{.State.StartedAt}}'"'"''
+
+# executed command string:
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+echo '--- recorded run container ids'
+cat app143.cid; cat app144.cid
+echo '--- containers carrying the run label'
+docker ps -a --filter label=rc12640.run=arm-s-c05v2-12640-2026-10-29 --format '{{.ID}} {{.Names}} {{.Status}}'
+echo '--- identity + labels of the two app containers (id must match the recorded cidfiles)'
+docker inspect $(cat app143.cid) $(cat app144.cid) --format '{{.Name}} {{.Id}} run={{index .Config.Labels "rc12640.run"}} state={{index .Config.Labels "rc12640.state"}}'
+echo '--- mounts per app container (bind source must be this RUN_ROOT; volume entries are anonymous and run-created)'
+docker inspect $(cat app143.cid) --format '{{json .Mounts}}'
+docker inspect $(cat app144.cid) --format '{{json .Mounts}}'
+echo '--- run network identity/labels/containers'
+docker network inspect rc12640-v2-arm-s-c05v2-12640-2026-10-29-app --format 'Id={{.Id}} run={{index .Labels "rc12640.run"}} containers={{range .Containers}}{{.Name}} {{end}}'
+echo '--- helper containers from this run must already be gone (--rm)'
+docker ps -a --filter name=rc12640-v2-arm-s-c05v2-12640-2026-10-29-helper --format '{{.ID}} {{.Names}}'; echo "helper_lookup_rc=$?"
+echo '--- any other resource whose name starts with the run prefix (must be the two apps + maint/helper if still present)'
+docker ps -a --filter name=rc12640 --format '{{.ID}} {{.Names}}'
+echo '--- volume count before removal'
+docker volume ls -q | wc -l
+echo '--- original lab DB/containers untouched (spot check of the six 12640-related originals)'
+docker inspect b4-rc-1443 b4-rc-1444 b4-db --format '{{.Name}} {{.Id}} {{.State.StartedAt}}'

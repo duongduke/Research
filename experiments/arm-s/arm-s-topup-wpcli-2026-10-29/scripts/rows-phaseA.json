@@ -1,0 +1,296 @@
+[
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "for c in b2-wp-v b2-wp-f b2-db; do echo \"## $c\"; docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.Created}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}|{{json .NetworkSettings.Networks}}' $c; echo; done"
+  ],
+  "timeout": 300,
+  "note": "inspect app pair + DB for C1/C2 (app instances running; plugin state read separately)",
+  "state_effect": null,
+  "record_id": "CVE-2019-10692__state_gate__standalone__20261029T1630Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "for c in b0-wp-8942-vuln b0-wp-8942-fixed b0-db; do echo \"## $c\"; docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.Created}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}|{{json .NetworkSettings.Networks}}' $c; echo; done"
+  ],
+  "timeout": 300,
+  "note": "inspect app pair + DB for C20/C21 (both app containers exited at read time)",
+  "state_effect": null,
+  "record_id": "CVE-2019-8942__state_gate__standalone__20261029T1630Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "for c in b0-wp-29447-vuln b0-wp-29447-fixed b0-db; do echo \"## $c\"; docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.Created}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}|{{json .NetworkSettings.Networks}}' $c; echo; done"
+  ],
+  "timeout": 300,
+  "note": "inspect app pair + DB for C22/C23 (both app containers exited at read time)",
+  "state_effect": null,
+  "record_id": "CVE-2021-29447__state_gate__standalone__20261029T1630Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "for c in brepl-wp-vuln brepl-wp-fixed brepl-db; do echo \"## $c\"; docker inspect -f '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.Created}}|{{json .Mounts}}|{{json .NetworkSettings.Ports}}|{{json .NetworkSettings.Networks}}' $c; echo; done"
+  ],
+  "timeout": 300,
+  "note": "inspect app pair + DB for C24/C25 (both app containers exited at read time)",
+  "state_effect": null,
+  "record_id": "CVE-2023-5798__state_gate__standalone__20261029T1630Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "\nfor d in /home/labtest/batch0-lab/wordpress/8942-vuln /home/labtest/batch0-lab/wordpress/8942-fixed \\\n         /home/labtest/batch0-lab/wordpress/29447-vuln /home/labtest/batch0-lab/wordpress/29447-fixed \\\n         /home/labtest/brepl-lab/wordpress/vuln /home/labtest/brepl-lab/wordpress/fixed \\\n         /home/labtest/batch2-lab/wordpress/v /home/labtest/batch2-lab/wordpress/f; do\n  echo \"## $d\"\n  echo -n \"realpath: \"; readlink -f \"$d\"\n  echo -n \"core: \"; grep -m1 \"\\$wp_version =\" \"$d/wp-includes/version.php\"\n  echo -n \"db_name: \"; grep -m1 \"DB_NAME\" \"$d/wp-config.php\" | sed -E \"s/.*DB_NAME.,[[:space:]]*//\"\n  echo -n \"prefix: \"; grep -m1 \"table_prefix\" \"$d/wp-config.php\" | sed -E \"s/.*=[[:space:]]*//\"\n  echo -n \"db_host: \"; grep -m1 \"DB_HOST\" \"$d/wp-config.php\" | sed -E \"s/.*DB_HOST.,[[:space:]]*//\"\n  for p in \"$d\"/wp-content/plugins/*/; do\n    slug=$(basename \"$p\")\n    main=$(grep -rl -m1 \"^[[:space:]]*\\*[[:space:]]*Plugin Name:\" \"$p\" 2>/dev/null | head -1)\n    if [ -n \"$main\" ]; then\n      ver=$(head -40 \"$main\" | grep -m1 -E \"^[[:space:]]*\\*[[:space:]]*Version:\" | sed -E \"s/.*Version:[[:space:]]*//\")\n      echo \"plugin: $slug main=$(realpath --relative-to=\"$d\" \"$main\") version=$ver\"\n    else\n      echo \"plugin: $slug main=NOT_FOUND\"\n    fi\n  done\n  ls -la \"$d/wp-content/plugins/wp-google-maps\" >/dev/null 2>&1 && echo \"note: wp-google-maps dir present\"\ndone\n"
+  ],
+  "timeout": 300,
+  "note": "C-01a component identity read from the bind-mounted trees on the host; db password not printed",
+  "state_effect": null,
+  "record_id": "topup__tree_identity__standalone__20261029T1630Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "cd /tmp/opencode/topup-wpcli && ls -l wp-cli-2.7.1.phar wp-cli-2.10.0.phar && sha256sum wp-cli-2.7.1.phar wp-cli-2.10.0.phar && sha512sum wp-cli-2.7.1.phar wp-cli-2.10.0.phar"
+  ],
+  "timeout": 300,
+  "note": "PHAR bytes on the VM (identical files copied from the workspace store after official sha512 check)",
+  "state_effect": null,
+  "record_id": "topup__tool_pin__standalone__20261029T1630Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "docker",
+   "run",
+   "--rm",
+   "--entrypoint",
+   "php",
+   "871ae0ebe72e",
+   "-v"
+  ],
+  "timeout": 300,
+  "note": "php -v and extension list from the exact app image digest (no mount, no network)",
+  "state_effect": null,
+  "record_id": "CVE-2019-8942__vuln__runtime_phpv__standalone__20261029T1630Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "docker",
+   "run",
+   "--rm",
+   "--entrypoint",
+   "php",
+   "33da10a3c3fb",
+   "-v"
+  ],
+  "timeout": 300,
+  "note": "php -v and extension list from the exact app image digest (no mount, no network)",
+  "state_effect": null,
+  "record_id": "CVE-2019-8942__fixed__runtime_phpv__standalone__20261029T1630Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "docker",
+   "run",
+   "--rm",
+   "--entrypoint",
+   "php",
+   "0632e5687c13",
+   "-v"
+  ],
+  "timeout": 300,
+  "note": "php -v and extension list from the exact app image digest (no mount, no network)",
+  "state_effect": null,
+  "record_id": "CVE-2021-29447__vuln__runtime_phpv__standalone__20261029T1630Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "docker",
+   "run",
+   "--rm",
+   "--entrypoint",
+   "php",
+   "fb3de10a2019",
+   "-v"
+  ],
+  "timeout": 300,
+  "note": "php -v and extension list from the exact app image digest (no mount, no network)",
+  "state_effect": null,
+  "record_id": "CVE-2021-29447__fixed__runtime_phpv__standalone__20261029T1630Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "docker",
+   "run",
+   "--rm",
+   "--entrypoint",
+   "php",
+   "43693c77589b",
+   "-v"
+  ],
+  "timeout": 300,
+  "note": "php -v and extension list from the exact app image digest (no mount, no network)",
+  "state_effect": null,
+  "record_id": "CVE-2023-5798__vuln__runtime_phpv__standalone__20261029T1630Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "docker",
+   "run",
+   "--rm",
+   "--entrypoint",
+   "php",
+   "7e46cf337375",
+   "-v"
+  ],
+  "timeout": 300,
+  "note": "php -v and extension list from the exact app image digest (no mount, no network)",
+  "state_effect": null,
+  "record_id": "CVE-2019-10692__vuln__runtime_phpv__standalone__20261029T1630Z"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-8942__vuln__tool_runtime__standalone__20261029T1630Z",
+  "helper": {
+   "image": "871ae0ebe72e",
+   "name": "rq-topup-c20-wpinfo",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/8942-vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "--info",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "wp --info before any bootstrap"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-8942__fixed__tool_runtime__standalone__20261029T1630Z",
+  "helper": {
+   "image": "33da10a3c3fb",
+   "name": "rq-topup-c21-wpinfo",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/8942-fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "--info",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "wp --info before any bootstrap"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2021-29447__vuln__tool_runtime__standalone__20261029T1630Z",
+  "helper": {
+   "image": "0632e5687c13",
+   "name": "rq-topup-c22-wpinfo",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/29447-vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "--info",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "wp --info before any bootstrap"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2021-29447__fixed__tool_runtime__standalone__20261029T1630Z",
+  "helper": {
+   "image": "fb3de10a2019",
+   "name": "rq-topup-c23-wpinfo",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/29447-fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "--info",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "wp --info before any bootstrap"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2023-5798__vuln__tool_runtime__standalone__20261029T1630Z",
+  "helper": {
+   "image": "43693c77589b",
+   "name": "rq-topup-c24-wpinfo",
+   "network": "brepl-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/brepl-lab/wordpress/vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "--info",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "wp --info before any bootstrap"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-10692__vuln__tool_runtime__standalone__20261029T1630Z",
+  "helper": {
+   "image": "7e46cf337375",
+   "name": "rq-topup-c1-wpinfo",
+   "network": "b2-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch2-lab/wordpress/v:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "--info",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "wp --info before any bootstrap"
+ }
+]

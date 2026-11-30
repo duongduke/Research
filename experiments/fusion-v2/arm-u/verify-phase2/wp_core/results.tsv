@@ -1,0 +1,5 @@
+83x	wp_core	PASS	http=200	scan=0	ver=5.7.1	exp=5.7.1	readme=	no	
+qv8	wp_core	PASS	http=200	scan=0	ver=5.7	exp=5.7.0	readme=	no	
+ctq	wp_core	PASS	http=200	scan=0	ver=5.8.3	exp=5.8.3	readme=	no	
+w44	wp_core	PASS	http=200	scan=0	ver=5.8.2	exp=5.8.2	readme=	no	
+dkg	wp_core	PASS	http=200	scan=0	ver=4.2	exp=4.2	readme=4.2;ver-from-readme	no	

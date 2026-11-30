@@ -1,0 +1,11 @@
+item: 9k3::version
+check_type: docker_exec_version
+command: set -o pipefail; docker exec armu-9k3 sh -c 'grep -m1 "const VERSION" /var/www/html/core/lib/Drupal.php | grep -oE "[0-9]+\.[0-9]+\.[0-9]+"'
+rc: 1
+
+--- stdout ---
+
+--- stderr ---
+Error response from daemon: No such container: armu-9k3
+
+--- end ---

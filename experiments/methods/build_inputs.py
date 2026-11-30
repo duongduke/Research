@@ -30,6 +30,7 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
@@ -45,22 +46,47 @@ MAPPING_PATH = REPO / "notes" / "collector-mapping-30cve.md"
 SNAPSHOT_DIR = REPO / "data" / "public-snapshot"
 SNAPSHOT_COHORT_2026_10_17 = REPO / "data" / "public-snapshot-2026-10-17"
 SNAPSHOT_DIRS = (SNAPSHOT_DIR, SNAPSHOT_COHORT_2026_10_17)
-#: Mapping hash: D-030 as amended by D-032/D-033/D-034 and the 2026-10-17 top-up
-#: (D-035/D-036 + `reviews/Review_mapping_topup_phanquyet_2026-10-17.md`) => 32 blocks.
-#: Freeze of this 32-CVE version = D-037 (pending).
-MAPPING_SHA256 = "c186250ea27797c7203161aa113e6484cbab3bd877cdfe979ba0174d2500e42c"
+#: Mapping hash: D-030 as amended by D-032/D-033/D-034, by the 2026-10-17 top-up
+#: (D-035/D-036 + `reviews/Review_mapping_topup_phanquyet_2026-10-17.md`), by **D-042**
+#: (2026-10-25: 3 probes `pending` -> `verified` from `captures-v4/`, 24917 redirect literal
+#: 302 -> "3xx (301/302)") and by **D-047/D-058 §4** (2026-10-29: the six group-A
+#: exploitation-side predicates removed from `paths[].all_of` only; condition definitions,
+#: probes and ranges untouched) => 32 blocks, 28 verified / 28 pending / 4 needs_control,
+#: 33 paths, 48 (CVE, condition) path pairs.
+#: D-037 froze the 32-CVE version at `c186250e…`; D-042 superseded it with `fb1d78ea…`
+#: (preserved byte-identical in
+#: `notes/archive/collector-mapping-30cve-D042-fb1d78ea-superseded-2026-10-29.md`);
+#: D-047 supersedes `fb1d78ea…` with the hash below.
+#: **D-105 (2026-11-23)** supersedes that `02eede51…` with the hash below: exactly two
+#: recon probes (`CVE-2015-3440 probe_comment_form`, `CVE-2020-12625 probe_login_page`)
+#: `pending` -> `verified` on the collected control pairs; `request`/`interpret`/paths/
+#: ranges/labels untouched, so the derived observation VALUES cannot change (neither
+#: probe has an entry in `VERIFIED_EXTRACTORS`).  The derived files under `data/` were
+#: **not** regenerated in that step; regenerate them explicitly before re-deriving the
+#: Arm S/U baselines.
+#: **GĐ4 P3 (2026-11-25)** supersedes `5c611094…` with the hash below: four probes added
+#: (29447 `probe_author_upload`, 8942 `probe_upload_capable_author`, 7602
+#: `probe_authenticated_session` + `observe_changelog_version`), three older probes
+#: deleted (`probe_login_page` in 29447/8942, `probe_login_form` in 7602) and three
+#: conditions flipped to `observable: true`; **no** `paths.all_of`, range or
+#: `interpret` of an existing probe changed.  The derived inputs under `data/` are
+#: deliberately **NOT** regenerated here: the new probes have no `VERIFIED_EXTRACTORS`
+#: entry, so `observations.json` would only gain G7/`unobserved` text; the authenticated
+#: arm is re-measured in P4/P5, not by rewriting the V3 inputs.
+MAPPING_SHA256 = "a6b75495b2d4807f8e6056d5892d76c2a35320cbba90bbf84345707c1a36d73d"
 
 #: sha256 of the derived inputs **before** this build. Recorded so the changes of
-#: this build are traceable. Directly preceding build = the V2 (D-033/D-034) build
-#: that produced the V2 benchmark in `experiments/methods/output/benchmark-v2/`
-#: (`experiments/methods/NOTE-v2-captures-benchmark-2026-10-16.md`); the content of
-#: cases.json / advisory_ranges.json was proven unchanged vs the V1 build there.
-#: The earlier 2026-10-15 fix-round / 2026-10-14 step-3 delivery hashes are kept in
-#: `experiments/methods/NOTE-fix-round-2026-10-15.md` §2.
+#: this build are traceable. Directly preceding build = the **V5/D-042** state (2026-10-25,
+#: 70 cases: 32 Applicable / 37 Not Applicable / 1 Unresolved) whose hashes are unchanged
+#: from V6…V12 (`experiments/methods/NOTE-v5-d042-promotions-2026-10-25.md`).
+#: Earlier build hashes (V2/V3/V4, the 2026-10-15 fix-round and the 2026-10-14 step-3
+#: delivery) are kept in `NOTE-v2-captures-benchmark-2026-10-16.md`,
+#: `NOTE-fix-round-2026-10-15.md`, `NOTE-v4-5631-split-2026-10-25.md` and in the
+#: D-030/D-032 records.
 PREVIOUS_BUILD_SHA256 = {
-    "experiments/methods/data/cases.json": "98dd5f6a1aa0709c952cf298a10c574da5eada7452dac01d4f33ca1e64829c1f",
-    "experiments/methods/data/observations.json": "ba72d8071ddaa4a1fe990647793295f328e8de541bd66907108d65d9cad1a0a8",
-    "experiments/methods/data/advisory_ranges.json": "32a51c8a8e4a2f0f22b6351f62f3554650a871e238c151de1464bbf3904c9f22",
+    "experiments/methods/data/cases.json": "758324e7f4719af7e318bf29edab41f58b09f222f620fa87853f507a5c6bd50a",
+    "experiments/methods/data/observations.json": "a1cca6d316e7d2110db783340a70cf9a31304b37a7af33aae2e16c4034aadf60",
+    "experiments/methods/data/advisory_ranges.json": "4a8ecfc0eb943ffb1003a805e407dd3244c9cb427a17b9109e6313434bfbe271",
 }
 
 REG = "experiments/26cve/registry.md"
@@ -90,6 +116,16 @@ ARTIFACTS = {
     "v2_3460_readme_fixed": "experiments/methods/captures-v2/CVE-2023-3460/8831-um267-GET-readme.txt",
     "v2_3460_reg_vuln": "experiments/methods/captures-v2/CVE-2023-3460/8830-um266-GET-register-page.txt",
     "v2_3460_reg_fixed": "experiments/methods/captures-v2/CVE-2023-3460/8831-um267-GET-page_id6-AS-SPECIFIED.txt",
+    # ---- V4 phase-1 (2026-10-25) captures — `experiments/methods/captures-v4/` (D-042) ----
+    "v4_21661_route_vuln": "experiments/methods/captures-v4/CVE-2022-21661-vuln-582-POST-admin-ajax-ecsload.txt",
+    "v4_21661_route_fixed": "experiments/methods/captures-v4/CVE-2022-21661-fixed-583-POST-admin-ajax-ecsload.txt",
+    "v4_24917_readme_vuln": "experiments/methods/captures-v4/CVE-2021-24917-vuln-19-GET-readme.txt",
+    "v4_24917_readme_fixed": "experiments/methods/captures-v4/CVE-2021-24917-fixed-191-GET-readme.txt",
+    "v4_24917_redirect_vuln": "experiments/methods/captures-v4/CVE-2021-24917-vuln-19-GET-wp-login-no-referer.txt",
+    "v4_24917_redirect_fixed": "experiments/methods/captures-v4/CVE-2021-24917-fixed-191-GET-wp-login-no-referer.txt",
+    # `captures-v4/CVE-2019-10692-*` is deliberately NOT listed: the readme probe is
+    # `Stable tag: trunk` on both states (version unobservable) and its markers route
+    # is not promoted -> CVE-2019-10692 is deferred (D-042 §4).
     # ---- top-up 2026-10-17 captures (`experiments/topup-2026-10-17/cases/`) ----
     "topup_23752_joomla_xml_427": "experiments/topup-2026-10-17/cases/CVE-2023-23752/artifacts/427/GET-joomla.xml.raw.txt",
     "topup_23752_joomla_xml_428": "experiments/topup-2026-10-17/cases/CVE-2023-23752/artifacts/428/GET-joomla.xml.raw.txt",
@@ -466,15 +502,18 @@ CVE_SPECS = [
          ]),
     dict(cve="CVE-2023-5631", product="Roundcube Webmail 1.4.x", keys=["roundcube:webmail"], vuln_build="1.4.11",
          fixed_build="1.5.5 (same commit as 1.4.15)", access="auth(victim reads message; attacker delivers mail via SMTP)",
-         label_source="experiments/26cve/CVE-2023-5631/README.md §Ground-truth label + D-024",
+         label_source="experiments/26cve/CVE-2023-5631/README.md §Ground-truth label + D-041",
          identity_tokens=["roundcube"], identity_family=None, tags=[HIDDEN_VERSION, CPE_WRONG],
          tags_provenance={HIDDEN_VERSION: "mapping decision_inputs E5→Unknown",
                           CPE_WRONG: f"{MAPPING_REVIEW} B6 (NVD 1.6.3 vs CPE 1.6.4 range statements differ)"},
          cases=[
-             dict(id="unresolved", build="1.4.11", config="default_auth_mail", label="Unresolved", branch="",
+             dict(id="vuln", build="1.4.11", config="default_auth_mail", label="Applicable", branch="",
                   state_key="rc1411",
-                  note="server-side injection difference confirmed (affected keeps the unsanitised SVG data-URI, fixed washes it) "
-                       "but chromium-1208 blocks <use href=\"data:\"> -> no execution -> no label (D-024)"),
+                  note="sanitizer bypass keeps the attacker SVG verbatim; Firefox 91.11.0esr executes window.__rq=1 "
+                       "(D-041; impact is client-capability dependent, caveat recorded)"),
+             dict(id="fixed", build="1.5.5", config="default_auth_mail", label="Not Applicable", branch="a",
+                  state_key="rc155",
+                  note="whitespace-strip + re-sanitise neutralises the SVG (<image/>, no onerror) -> no handler (D-041)"),
          ]),
     dict(cve="CVE-2023-5798", product="WP plugin Assistant", keys=["fastlinemedia:assistant"], vuln_build="1.4.3",
          fixed_build="1.4.4", access="auth(Editor+)",
@@ -585,9 +624,11 @@ def build_cases(mapping: dict) -> dict:
                         "decision": "D-030 (freeze); amended by D-032 "
                                     "(probe_rest_root verified -> pending), D-033 (two probe request paths corrected), "
                                     "D-034 (4 V2 captures -> probe_rest_root / probe_two_fa_route / "
-                                    "observe_plugin_readme_version / probe_um_register_form verified) and the "
+                                    "observe_plugin_readme_version / probe_um_register_form verified), the "
                                     "2026-10-17 top-up (D-035/D-036 + Review_mapping_topup_phanquyet_2026-10-17.md: "
-                                    "2 CVE blocks merged, 4 probes verified) -> 32 blocks; freeze of the 32-CVE "
+                                    "2 CVE blocks merged, 4 probes verified) and D-047/D-058 §4 (2026-10-29: six "
+                                    "group-A exploitation-side predicates removed from paths[].all_of; labels, "
+                                    "probes and ranges unchanged) -> 32 blocks; freeze of the 32-CVE "
                                     "version = D-037 (pending)"},
             "snapshot": {"path": "data/public-snapshot", "decision": "D-026",
                          "cohorts": [{"path": "data/public-snapshot", "snapshot_date": "2026-10-11", "decision": "D-026"},
@@ -603,8 +644,10 @@ def build_cases(mapping: dict) -> dict:
             "unit": "case = (product, build, config, CVE, access model)",
             "config_gated_cves": ["CVE-2020-13671", "CVE-2020-12640", "CVE-2020-12641"],
             "note": "config-gated CVEs carry 3 cases each (config-off NA-b, config-on vuln Applicable, config-on fixed NA-a); "
-                    "CVE-2021-23017 is a single Not-Applicable(a) backport case; the 2 Unresolved CVEs carry 1 case each "
-                    "(single registry row, label Unresolved, excluded from the metric denominator); the top-up adds "
+                    "CVE-2021-23017 is a single Not-Applicable(a) backport case; the 1 remaining Unresolved CVE "
+                    "(CVE-2019-6341) carries 1 case (single registry row, label Unresolved, excluded from the metric "
+                    "denominator); CVE-2023-5631 was resolved by D-041 into a vuln (1.4.11, Applicable) and a fixed "
+                    "(1.5.5, NotApplicable-a) case; the top-up adds "
                     "2 Joomla cases (4.2.7 / 4.2.8) and 3 Backup Migration cases (1.3.7 active / 1.3.7 inactive / 1.3.8) "
                     "per `experiments/26cve/registry.md` Appendix F (D-036).",
             "n_unique_cves_vs_cases": f"{len({c['cve_id'] for c in cases}) - len(unresolved)} resolved CVE IDs, "
@@ -625,8 +668,9 @@ def build_cases(mapping: dict) -> dict:
 # --------------------------------------------------------------------------- #
 # 2. OBSERVATIONS — only from validation.status == "verified" probes
 # --------------------------------------------------------------------------- #
-# Extraction specs for the 18 verified probes (D-030).  Each spec: artifact file
-# key, marker per artifact_state_key, regex, value kind, product label.
+# Extraction specs for the verified probes (D-030; extended by D-034 and D-042).
+# Each spec: artifact file key, marker per artifact_state_key, regex, value kind,
+# product label.
 VERIFIED_EXTRACTORS = {
     ("CVE-2014-3704", "observe_xgenerator_drupal"): dict(
         file="batch1", markers={"drupal7_731": "## drupal 7.31 (8901)", "drupal7_732": "## drupal 7.32 (8902)"},
@@ -760,6 +804,28 @@ VERIFIED_EXTRACTORS = {
                           "bb138_active": "topup_6553_benign_138_control"},
         markers={}, regex=r"###\s+RESPONSE\s+(\d{3})\s+\((\d+) bytes?\)", kind="empty_body_200",
         product="backup-backup"),
+    # ---- V4 phase-1 2026-10-25 captures (mapping amendment D-042) ------------ #
+    ("CVE-2022-21661", "probe_fixture_route"): dict(
+        # D-042: POST benign (`action=ecsload`, no SLEEP/injection) -> HTTP 500 on BOTH
+        # 5.8.2 and 5.8.3 (byte-identical WordPress critical-error page, 178 B).  The
+        # Elementor fatal itself is only in the container log (ground truth, NOT method
+        # input); the mapping's true_when accepts a 500 ("the fixture may 500 by calling
+        # Elementor") and excludes only the 400 `action not found` / bare-403 ambiguity.
+        file=None, files={"wp582": "v4_21661_route_vuln", "wp583": "v4_21661_route_fixed"},
+        markers={}, regex=r"HTTP/1\.[01]\s+(\d{3})", kind="fixture_route_exists",
+        product="ele-custom-skin"),
+    ("CVE-2021-24917", "observe_plugin_readme_version"): dict(
+        # D-042: `Stable tag: 1.9` (8830) vs `Stable tag: 1.9.1` (8831) — the same readme
+        # extractor as CVE-2023-3460 / CVE-2023-6553.  `product` is the plugin slug that
+        # the case's `identity_tokens` carry (`wps-hide-login`).
+        file=None, files={"whl_19": "v4_24917_readme_vuln", "whl_191": "v4_24917_readme_fixed"},
+        markers={}, regex=r"Stable tag:\s*([0-9][0-9A-Za-z.\-]*)", kind="version", product="wps-hide-login"),
+    ("CVE-2021-24917", "probe_secret_login_redirect"): dict(
+        # D-042: `GET /wp-login.php` (no Referer) -> 301 + `Location: …/-/-/…/-/` (the
+        # plugin's own decoy URI `str_repeat('-/', 10)`) on both states.  The mapping's
+        # true_when was amended 302 -> "redirect 3xx (301/302)"; the intent is unchanged.
+        file=None, files={"whl_19": "v4_24917_redirect_vuln", "whl_191": "v4_24917_redirect_fixed"},
+        markers={}, regex=r"HTTP/1\.[01]\s+(\d{3})", kind="redirect_off_login", product="wps-hide-login"),
 }
 
 _STATE_ALIAS = {
@@ -1017,6 +1083,41 @@ def _observation(case, probe, cond, cond_kind, spec, value, line, file_key, mark
         predicate_reason = ("negative-observability probe: the capture confirms the plugin version asset is absent; "
                             "the mapping's true_when cannot fire, so p_version_observed stays undecided and E5 remains unknown")
         rec["negative_observability"] = {"version_observable": False, "evidence": line}
+    elif kind == "fixture_route_exists":
+        # CVE-2022-21661.probe_fixture_route (D-042).  true_when: the admin-ajax route
+        # is registered ("route tồn tại"), and a 500 caused by the fixture calling
+        # Elementor is explicitly acceptable.  The mapping defines NO safe false_when
+        # (a 500 is identical in both builds, so it cannot rule the route out), hence
+        # the 400 `action not found` / bare-403 / 404 cases are ambiguity_when -> Unknown.
+        if value in ("200", "500"):
+            predicate = True
+            predicate_reason = (f"HTTP {value} from admin-ajax (not the 400 'action not found' / bare-403 "
+                                f"ambiguity) -> the ecsload fixture route is registered ({ARTIFACTS[file_key]})")
+        else:
+            predicate = None
+            predicate_reason = (f"HTTP {value}: mapping ambiguity_when (route not registered OR admin-ajax "
+                                "blocked / WAF) -> Unknown; the mapping defines no safe false_when")
+    elif kind == "redirect_off_login":
+        # CVE-2021-24917.probe_secret_login_redirect (D-042; literal amended 302 -> 3xx).
+        # true_when: a 301/302 redirect whose Location does NOT point at /wp-login.php
+        # itself (the default login is hidden).  The mapping still defines NO safe
+        # false_when -> every other response is the ambiguity_when -> Unknown.
+        loc = re.search(r"(?im)^Location:[ \t]*(\S+)", body)
+        location = loc.group(1).rstrip() if loc else None
+        loc_path = urlparse(location).path if location else None
+        rec["location"] = location
+        if value in ("301", "302") and loc_path is not None and "/wp-login.php" not in loc_path:
+            predicate = True
+            predicate_reason = (f"HTTP {value} redirect to {location!r}, which is not /wp-login.php "
+                                f"-> the default login is hidden ({ARTIFACTS[file_key]})")
+        elif value in ("301", "302"):
+            predicate = None
+            predicate_reason = (f"HTTP {value} redirect to {location!r} (the login itself / no Location): "
+                                "the mapping defines no safe false_when -> Unknown")
+        else:
+            predicate = None
+            predicate_reason = (f"HTTP {value}: mapping ambiguity_when (default login form 200 / 403 / 404 / "
+                                "non-3xx) -> Unknown")
     elif kind == "config_disclosure":
         # CVE-2023-23752.probe_config_application_public (mapping top-up, ruling #2/#3).
         # true_when: 200 + JSON:API envelope + data[] attributes carrying the global
@@ -1478,19 +1579,24 @@ def artifact_hash_block() -> str:
     lines = ["\n## Artifact hashes (sha256 of the files as written)\n", "| artifact | sha256 |", "|---|---|"]
     for name in ("cases.json", "observations.json", "advisory_ranges.json"):
         lines.append(f"| `experiments/methods/data/{name}` | `{sha256_file(DATA_DIR / name)}` |")
-    lines.append(f"| `notes/collector-mapping-30cve.md` (D-030, amended D-032/D-033/D-034 + 2026-10-17 top-up = 32 CVE; freeze D-037 pending) | `{sha256_file(MAPPING_PATH)}` |")
+    lines.append(f"| `notes/collector-mapping-30cve.md` (D-030, amended D-032/D-033/D-034 + 2026-10-17 top-up = 32 CVE; **D-042** 3 probes verified, 28/28/4; **D-047/D-058 §4** 6 group-A predicates removed from `paths.all_of`) | `{sha256_file(MAPPING_PATH)}` |")
     lines.append(f"| `data/public-snapshot/manifest.json` (frozen D-026, 2026-10-11 cohort) | `{sha256_file(SNAPSHOT_DIR / 'manifest.json')}` |")
     lines.append(f"| `data/public-snapshot-2026-10-17/manifest.json` (D-035 top-up cohort) | `{sha256_file(SNAPSHOT_COHORT_2026_10_17 / 'manifest.json')}` |")
     lines.append("\n`generated_at_utc` is embedded in each JSON document, so re-running this script yields a different "
                  "byte hash even when nothing else changes; the documents were compared with `generated_at_utc` "
                  "stripped to establish semantic equality.\n")
-    lines.append("This build carries the **2026-10-17 top-up**: 2 mapping blocks merged (CVE-2023-23752, CVE-2023-6553) "
-                 "per `reviews/Review_mapping_topup_phanquyet_2026-10-17.md`, the 4 new probes `pending` -> `verified` "
-                 "from `experiments/topup-2026-10-17/cases/`, the 2 new advisory ranges (one of them parsed from the "
-                 "CVE.org CNA **JSON** record), and 5 new cases (2 Joomla + 3 Backup Migration, D-036). "
-                 "`cases.json` gains the 5 cases + counts; `observations.json` gains the new accepted observations; "
-                 "`advisory_ranges.json` gains the 2 entries. Nothing from the 30-CVE cohort/V1/V2 outputs changed.\n")
-    lines.append("\n### Previous build (V2, 2026-10-16), for traceability\n")
+    lines.append("This build carries the **D-047 / D-058 §4 (2026-10-29)** mapping amendment: the six group-A "
+                 "exploitation-side predicates (`p_browser_executes`, `p_browser_executes_stored_file`, "
+                 "`p_browser_renders_use_data_uri`, `p_victim_click`, `p_attacker_writes_local_php`, "
+                 "`p_oob_attacker_reachable`) were removed from `paths[].all_of` only; the condition definitions "
+                 "stay as documentation, and no probe, `observable`, `false_when`, version range, build/sink "
+                 "condition or label changed. Derived-input expectation: **all three artifacts are semantically "
+                 "unchanged** — `cases.json` differs only in `generated_at_utc` + the `sources.mapping` provenance "
+                 "block, `observations.json`/`advisory_ranges.json` only in `generated_at_utc` (their bytes apart "
+                 "from that field were compared against the V5/D-042 build). The amendment is exercised at runtime "
+                 "from the mapping itself (`methods.Context.paths`), so predictions are expected to be "
+                 "prediction-neutral in Arm U — measured, not assumed, by the V13 regression.")
+    lines.append("\n### Previous build (V5/D-042 state, 2026-10-25), for traceability\n")
     lines.append("| artifact | sha256 (previous) |")
     lines.append("|---|---|")
     for name, digest in PREVIOUS_BUILD_SHA256.items():

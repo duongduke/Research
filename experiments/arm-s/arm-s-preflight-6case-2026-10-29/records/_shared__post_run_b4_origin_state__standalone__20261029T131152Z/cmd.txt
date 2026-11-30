@@ -1,0 +1,10 @@
+# record_id: _shared__post_run_b4_origin_state__standalone__20261029T131152Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'for c in b4-rc-1443 b4-rc-1444 pilot-roundcube-vuln pilot-roundcube-fixed; do echo "### $c"; docker exec $c sh -c '"'"'test -d /var/www/html/installer && echo installer_dir=PRESENT || echo installer_dir=ABSENT'"'"'; docker exec $c sha256sum /var/www/html/config/config.inc.php; done'
+
+# executed command string:
+for c in b4-rc-1443 b4-rc-1444 pilot-roundcube-vuln pilot-roundcube-fixed; do echo "### $c"; docker exec $c sh -c 'test -d /var/www/html/installer && echo installer_dir=PRESENT || echo installer_dir=ABSENT'; docker exec $c sha256sum /var/www/html/config/config.inc.php; done

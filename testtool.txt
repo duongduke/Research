@@ -1,0 +1,35 @@
+1. Tái lập v1 (6 phương pháp cơ sở) — chạy offline, không cần gì
+cd experiments/methods
+python3 harness.py load          # kiểm hash mapping + snapshot + cases (không benchmark)
+python3 harness.py check         # load + kiểm label-isolation (rc 0)
+python3 harness.py fixture       # chạy fixture tổng hợp qua đúng code path (322 case)
+python3 harness.py benchmark --run-benchmark --scan-version v12   # CHẠY LẠI benchmark 6 method → predictions/metrics
+→ Tái lập được bảng benchmark N=65 (cpe/advisory/patch/advisory_observed/fusion/nuclei_only). Frozen inputs đều hash-pinned → lệch hash là fail cứng.
+2. Fusion v2 — offline (không network/DeepSeek)
+cd experiments/fusion-v2
+python3 cli.py validate-config                     # kiểm config/schema/mapping (không gọi mạng)
+python3 cli.py offline-replay                      # coordinator loop với MockProvider trên replay corpus
+python3 cli.py evidence-replay                     # excerpt + contract → claim → decision
+python3 cli.py smoke --provider mock               # 10 ca pilot qua mock
+python3 -m pytest tests/ -q                        # 322 test
+python3 score_benchmark.py --manifest runs/manifest.json --cases ../methods/data/cases.json --out r.json --final
+3. Fusion v2 — live (cần DeepSeek key + lab VM)
+cd experiments/fusion-v2
+# chạy trên VM labtest (loopback), key trong .env
+python3 cli.py live --transport http --provider deepseek \
+  --target-config config/live-targets.labtest.json \
+  --cases CVE-2024-10924__9_1_1_1_2fa_on --run-id demo-r1
+4. Các script dữ liệu/artifact — offline
+python3 experiments/fusion-v2/build_baseline_n65.py      # lọc baseline N=65 từ V13
+python3 experiments/fusion-v2/build_eligibility.py       # manifest 65 scored/5 excluded
+python3 experiments/fusion-v2/build_freeze_manifest.py --out <path> ...   # manifest freeze (guard không ghi đè D-069)
+python3 experiments/fusion-v2/build_attribution_7delta.py --check          # bảng 7 delta
+python3 experiments/fusion-v2/readiness/build_readiness.py                 # readiness.json
+python3 experiments/public-snapshot/verify_snapshot.py   # re-hash 92+7 snapshot artifacts
+5. Nuclei (cần lab VM + binary nuclei v3.11.1 + templates pin)
+# rebuild input từ raw scan đã lưu (offline, không quét lại):
+python3 experiments/methods/nuclei/build_nuclei_scan_v12.py --check
+# quét thật (trên VM, loopback): experiments/methods/nuclei/run_nuclei_scans*.sh
+6. Lab prep/restore (cần SSH password)
+- Re-verify state: experiments/fusion-v2/readiness/reverify-2026-11-03/scripts/
+- Toggle/restore cho benchmark: experiments/fusion-v2/campaign-2026-11-03/{toggle.sh, run_labtest_replicate.sh, run_walkzz_b0.sh, verify_labtest_state.sh}

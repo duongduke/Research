@@ -1,0 +1,1 @@
+d65b27bd1ef651a0031e9e504752f5913fc0c4a6a5927eadab3c45c908aeeffe|sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009|running|2026-10-29T14:19:26.982088147Z|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"/home/labtest/batch2-lab/wordpress/f","Type":"bind"}]|{"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8831"}]}

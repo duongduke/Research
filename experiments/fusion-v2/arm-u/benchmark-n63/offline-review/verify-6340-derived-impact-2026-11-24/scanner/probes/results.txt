@@ -1,0 +1,6 @@
+A) POST /node/1?_format=hal_json (hal+json headers, {}) -> 406
+   body: {"message":"Not acceptable format: hal_json"}
+B) POST /node/1?_format=json (json headers, {}) -> 406
+   body: {"message":"Not acceptable format: json"}
+C) POST /node?_format=hal_json (hal+json headers, {}) -> 422
+   body: {"message":"The type link relation must be specified."}

@@ -1,0 +1,43 @@
+### D-107 capture -> frozen runtime verdict (offline, exact workspace code)
+capture_dir = experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d107-3440/captures
+wire_body_file_sha256 = 2d8b0246ea2c6b14ae7791dfa47f416797f74bbb38e1d03bbcf8e0a56c346024
+WIRE_BODY_SHA256      = 2d8b0246ea2c6b14ae7791dfa47f416797f74bbb38e1d03bbcf8e0a56c346024
+wire_body_matches_module = True
+body_file == module BODY bytes = True
+PAYLOAD_LENGTH = 312
+
+-- admission (D-107 allowance, exactly the captured request) --
+authorized = True | reason = ok
+
+-- scanner-side read (HTTP 302 + Location #comment-3) --
+  value = True | comment_id = 3 | basis = acceptance
+  reason = HTTP 302 redirects to the new comment (#comment-3): a 312-char payload was inserted without a data-too-long error (not a 255-byte VARCHAR under a strict-mode DB)
+
+-- evaluator-side read (DB LENGTH=312, tail=TAILEND) --
+  stored_in_full(312, 'TAILEND') -> value=True (stored length 312 = payload length and the tail marker survived: the column stored the >255-char payload in full (TEXT-consistent))
+  stored_in_full(255, 'AAAAAAA') -> value=False (stored length 255 < payload length 312 (a 255-byte cut): the column truncated the payload)
+  stored_in_full(312, 'AAAAAAA') -> value=False (stored tail 'AAAAAAA' does not match the payload tail)
+
+-- live contract v6 checks.probe_comment_content_full via rules.verifier._contract_verdict --
+{
+  "extracted": null,
+  "extracted_version": null,
+  "extracted_version_info": {
+    "product": null,
+    "version": null,
+    "raw": null
+  },
+  "true_match": true,
+  "false_match": false,
+  "ambiguity_match": false
+}
+CONTRACT VERDICT: True (true_when only) -> p_content_column_is_text_64k = True
+
+-- restore descriptor the run satisfied --
+  marker = 'D107COLUMNPROBE'
+  tail = 'TAILEND'
+  payload_length = 312
+  table = 'wp_comments'
+  delete_sql = "DELETE FROM wp_comments WHERE comment_content LIKE 'D107COLUMNPROBE%'"
+  verify_sql = "SELECT COUNT(*) FROM wp_comments WHERE comment_content LIKE 'D107COLUMNPROBE%'"
+  expected_after = 0

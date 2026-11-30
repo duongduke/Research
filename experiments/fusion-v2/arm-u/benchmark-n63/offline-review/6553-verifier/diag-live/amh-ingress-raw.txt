@@ -1,0 +1,56 @@
+### D-081 diagnostic capture — CVE-2023-6553 (D-080 benign recon request replay)
+### label: amh-ingress
+### note: nginx ingress on the VM loopback; Host kept literally as D-080 sent it (port 18080)
+### captured_utc: 2026-11-10T14:04:21Z
+### connect (TCP): 127.0.0.1:80
+### Host header: case-amh.lab.test:18080
+### path: /wp-content/plugins/backup-backup/includes/backup-heart.php   method: POST   body: 0 bytes
+### Accept-Encoding: identity
+###
+### === request wire (reproduced from runtime/transport.py::HttpTransport) ===
+POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1
+Content-Dir: /var/www/html/wp-content/plugins/backup-backup/
+Content-Abs: /var/www/html
+Content-Content: /var/www/html/wp-content/
+Content-Configdir: /var/www/html/wp-content/backup-backup-config
+Content-Backups: /var/www/html/wp-content/backup-backup-backups
+Content-Url: http://<target>
+Content-Identy: rq-c1
+Content-Manifest: 
+Content-Safelimit: 128
+Content-Rev: 1
+Content-Name: rq-c1
+Content-Start: 0
+Content-Filessofar: 0
+Content-Total: 0
+Content-Bmitmp: /tmp
+Content-It: 0
+Content-Dbit: 0
+Content-Dblast: 0
+User-Agent: fusion-v2-live/1 (read-only observation)
+Connection: close
+###
+### === response ===
+HTTP/1.1 200 OK
+Date: Tue, 10 Nov 2026 14:04:21 GMT
+Content-Type: text/html; charset=UTF-8
+Content-Length: 63
+Connection: close
+Server: Apache/2.4.62 (Debian)
+X-Powered-By: PHP/8.2.27
+Vary: Accept-Encoding
+###
+### === body read (full, never truncated) ===
+### status: 200 OK
+### content_length_declared: 63
+### transfer_encoding: None
+### content_encoding: None
+### received_bytes: 0
+### complete_body_read: False
+### read_exception: IncompleteRead: IncompleteRead(0 bytes read, 63 more expected)
+### transport_error: False
+### elapsed_ms: 8.85
+### body_repr: b''
+### body_hex: 
+### body_text: ''
+###

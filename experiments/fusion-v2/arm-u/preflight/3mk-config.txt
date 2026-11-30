@@ -1,0 +1,11 @@
+item: 3mk::config
+check_type: wpcli_user_role
+command: docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_3mk -e WORDPRESS_DB_PASSWORD="$ARMU_CLONE_DB_PASS" -e WORDPRESS_DB_NAME=armu_3mk -e WORDPRESS_TABLE_PREFIX=wp_ -v "$ARMU_CLONE_ROOT/cases/3mk/html:/var/www/html" wordpress:cli-php7.4 wp --allow-root eval '$u=get_user_by("login","author"); echo "role=".implode(",",(array)$u->roles)." upload_files=".(int)user_can($u,"upload_files")." edit_posts=".(int)user_can($u,"edit_posts")."\n";'
+rc: 0
+
+--- stdout ---
+role=author upload_files=1 edit_posts=1
+
+--- stderr ---
+
+--- end ---

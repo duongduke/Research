@@ -1,0 +1,6 @@
+== WP 5.0 subscriber wp_rest nonce sources (measured) ==
+admin-ajax.php?action=rest-nonce: [0]
+post-new.php HTTP: 403
+profile.php nonces: "nonce":"<redacted>" 
+index.php nonces:   "nonce":"<redacted>" "nonce":"<redacted>" 
+(none of the nonces above is a wp_rest nonce: each returns 403 rest_cookie_invalid_nonce)

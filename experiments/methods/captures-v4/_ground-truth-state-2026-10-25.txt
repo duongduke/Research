@@ -1,0 +1,66 @@
+# Ground-truth side-record for the V4 Phase-1 capture set (2026-10-25)
+
+Raw HTTP captures live next to this file; this note records **lab ground truth only**
+(privileged inspection, not scanner input, per D-003). No passwords are recorded.
+
+## 1. Batch-2 pair (CVE-2019-10692, CVE-2021-24917)
+
+Host loopback only. Containers `b2-wp-v` / `b2-wp-f`, both `wordpress@sha256:7e46cf33…`
+(core `$wp_version = '6.1.1'`, PHP 7.4.33), DB `b2-db` (mariadb, `127.0.0.1:13310`).
+
+Plugin files present on **both** containers (versions differ per design):
+
+| container | port | wp-google-maps | wps-hide-login |
+|---|---|---|---|
+| b2-wp-v (vuln)  | 8830 | header `Version: 7.11.17` (readme `Stable tag: trunk`) | header `Version: 1.9`, readme `Stable tag: 1.9` |
+| b2-wp-f (fixed) | 8831 | header `Version: 7.11.18` (readme `Stable tag: trunk`) | header `Version: 1.9.1`, readme `Stable tag: 1.9.1` |
+
+State before the run — the two target plugins were **installed but inactive**; the
+active set was left over from a later case:
+
+```
+b2-wp-v: a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+b2-wp-f: a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+```
+
+With both targets inactive the raw responses were:
+`/index.php?rest_route=/wpgmza/v1/markers` → **404** `application/json` 114 B (rest_no_route)
+on 8830 and 8831; `/wp-login.php` → **200** on both. Those responses were **not** kept
+as captures (superseded by the labeled states below; recorded here as fact only).
+
+User-approved temporary change (restored): activated `wp-google-maps/wpGoogleMaps.php`
+on both, captured, deactivated; activated `wps-hide-login/wps-hide-login.php` on both,
+captured, deactivated. Final `active_plugins` string is **byte-identical** to the
+pre-run string above (verified by SQL read on both DBs). Option `whl_page = rqsecret`
+was already present on both (not modified).
+
+## 2. Batch-0 pair (CVE-2022-21661)
+
+`b0-db`, `b0-wp-21661-vuln`, `b0-wp-21661-fixed` were **Exited (0) 2 weeks** before this
+run (`docker ps -a`); started for the capture, then stopped back to Exited (verified).
+
+| container | port | image (pinned) | core | fixture |
+|---|---|---|---|---|
+| b0-wp-21661-vuln  | 8131 | `wordpress@sha256:fc33b796b04162a0db2e9ea9b4c361a07058b21597b1317ad9ab3ea4593de241` | `$wp_version = '5.8.2'` | Ele Custom Skin `Version: 3.1.3` |
+| b0-wp-21661-fixed | 8132 | `wordpress@sha256:70246a8dc8282bbe4f9d53d3e88f4b0a2287cdb84b8da356d8bf44542ae14f2d` | `$wp_version = '5.8.3'` | Ele Custom Skin `Version: 3.1.3` |
+
+Route handler reached on both states — Apache/PHP log after the POST (verbatim excerpt):
+
+```
+PHP Fatal error:  Uncaught Error: Class 'Elementor\Plugin' not found in
+/var/www/html/wp-content/plugins/ele-custom-skin/includes/ajax-pagination.php:448
+Stack trace:
+#0 /var/www/html/wp-includes/class-wp-hook.php(303): ECS_Ajax_Load->get_document_data('')
+#2 /var/www/html/wp-includes/plugin.php(470): WP_Hook->do_action(Array)
+#3 /var/www/html/wp-admin/admin-ajax.php(202): do_action('wp_ajax_nopriv_...')
+```
+
+i.e. `wp_ajax_nopriv_ecsload` is registered on both states; the 500 is the fixture's
+Elementor fatal **after** the handler is entered (not a 400 `action not found`).
+No `SLEEP()`/injection payload was sent — the POST body used a plain
+`term_taxonomy_id = 1` query.
+
+## 3. Port exposure check
+
+All ports used are `127.0.0.1:*` on the VM (as shown by `docker ps`); nothing was
+published on a NIC or `0.0.0.0`. No CGI was involved; no container was restarted.

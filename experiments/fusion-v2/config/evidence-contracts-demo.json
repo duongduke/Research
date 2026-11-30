@@ -1,0 +1,101 @@
+{
+ "version": "fusion-v2/evidence-contracts-demo-1",
+ "notes": [
+  "DEMO-ONLY contract overlay for CVE-2021-24917 (methodology/fusion-v2-demo-24917-spec-2026-11-06.md §4).",
+  "It is a SEPARATE document on purpose: config/evidence-contracts.json (replay, d4f691c4…), config/evidence-contracts-live.json (v5, bf2ddee0…) and config/evidence-contracts-nuclei.json (D-073) are NOT amended. The runtime merges this overlay only when FUSION_V2_ENABLE_DEMO (or an explicit enabled=True from cli.py demo) is on; flag off -> nothing from this file is loaded.",
+  "One check: wpscan_24917_version. It maps the WPScan-detected plugin version (plugins['wps-hide-login'].version.number) to p_version_observed, i.e. the same assertion as the frozen mapping probe observe_plugin_readme_version. WPScan reads the plugin readme Stable tag, so the two claims are the SAME source (config/source-dependencies.json -> same-readme:plugin_readme) and are never counted as independent.",
+  "G7 label: validation_status='verified' is a DEMO-scope validation of the INTERPRETATION, not of a captured WPScan run. The extract/true_when/ambiguity_when rules are checked against the D-042 captures-v4 readme pair (Stable tag: 1.9 / 1.9.1) and the WPScan JSON under experiments/fusion-v2/fixtures/wpscan-24917/ is SIMULATED and labelled as such (it is not a measurement). A live WPScan capture is still required before 'demo live' may be called ready (DEMO-24917.md preflight).",
+  "false_when is null: a WPScan run that reports no plugin version is NOT evidence that the plugin is unaffected (passive detection may simply not have found it). Missing version -> Unknown.",
+  "body_required=false: the decisive signal is the tool's JSON field, not an HTTP response body; the JSON document is read in full and hashed.",
+  "No predicate_value, label, B or prediction appears here."
+ ],
+ "checks": {
+  "wpscan_24917_version": {
+   "assertion": "p_version_observed",
+   "extract": {
+    "patterns": [
+     "^plugin_version:\\s*([0-9][0-9A-Za-z.\\-]*)\\s*$"
+    ],
+    "group": 1
+   },
+   "true_when": {
+    "pattern": "^[0-9][0-9A-Za-z.\\-]*$",
+    "on": "extracted"
+   },
+   "false_when": null,
+   "ambiguity_when": {
+    "pattern": "^(?:plugin_version:\\s*(?:unknown|null|none)?\\s*$|plugin_presence:\\s*absent\\s*$)",
+    "on": "excerpt"
+   },
+   "version_from": "extracted",
+   "otherwise": "Unknown",
+   "contract_ref": "DEMO-24917 (methodology/fusion-v2-demo-24917-spec-2026-11-06.md §2/§4) + notes/collector-mapping-30cve.md#CVE-2021-24917 (p_version_observed, E5) + D-042 captures-v4 readme pair",
+   "tool": {
+    "name": "wpscan",
+    "wpscan_version": "3.8.28",
+    "argv_pin": [
+     "wpscan",
+     "--url", "<loopback>",
+     "--no-banner",
+     "--no-update",
+     "--stealthy",
+     "--plugins-detection", "passive",
+     "--disable-tls-checks",
+     "--format", "json",
+     "--output", "<json>"
+    ]
+   }
+  }
+ },
+ "probe_additions": {
+  "CVE-2021-24917": {
+   "wpscan_24917_version": {
+    "request": {
+     "method": "GET",
+     "path": "/"
+    },
+    "maps_to": "p_version_observed",
+    "tool": {
+     "name": "wpscan",
+     "wpscan_version": "3.8.28",
+     "plugin_slug": "wps-hide-login",
+     "argv_pin": [
+      "wpscan",
+      "--url", "<loopback>",
+      "--no-banner",
+      "--no-update",
+      "--stealthy",
+      "--plugins-detection", "passive",
+      "--disable-tls-checks",
+      "--format", "json",
+      "--output", "<json>"
+     ]
+    },
+    "extract": {
+     "patterns": [
+      "^plugin_version:\\s*([0-9][0-9A-Za-z.\\-]*)\\s*$"
+     ],
+     "group": 1
+    },
+    "true_when": {
+     "pattern": "^[0-9][0-9A-Za-z.\\-]*$",
+     "on": "extracted"
+    },
+    "false_when": null,
+    "ambiguity_when": {
+     "pattern": "^(?:plugin_version:\\s*(?:unknown|null|none)?\\s*$|plugin_presence:\\s*absent\\s*$)",
+     "on": "excerpt"
+    },
+    "otherwise": "Unknown",
+    "version_from": "extracted",
+    "validation_status": "verified",
+    "validation_basis": "interpretation-only: D-042 captures-v4 readme pair (Stable tag 1.9 / 1.9.1); the WPScan JSON is a SIMULATED fixture, a live capture is pending",
+    "validation_note": "Demo scope only. The check never re-derives a version from a probe: the version comes from the WPScan output document itself (plugins['wps-hide-login'].version.number). The simulated fixture pair (1.9 -> B=True, 1.9.1 -> B=False/NA-a) is labelled SIMULATED in the finding and the excerpt; it is not a captured WPScan run and not a measurement.",
+    "contract_ref": "methodology/fusion-v2-demo-24917-spec-2026-11-06.md §2/§4 + config/source-dependencies.json (same-readme:plugin_readme)"
+   }
+  }
+ },
+ "body_required": {
+  "wpscan_24917_version": false
+ }
+}

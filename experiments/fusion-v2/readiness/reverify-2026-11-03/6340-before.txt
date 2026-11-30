@@ -1,0 +1,6 @@
+== snapshot 2026-11-03T00:29:23Z ==
+drupal_version=8.6.9
+modules=basic_auth,hal,rest,serialization
+rest_config_json={     "langcode": "en",     "status": true,     "dependencies": {         "module": [             "basic_auth",             "hal",             "node"         ]     },     "id": "entity.node",     "plugin_id": "entity:node",     "granularity": "resource",     "configuration": {         "methods": [             "GET",             "POST",             "PATCH",             "DELETE"         ],         "formats": [             "hal_json"         ],         "authentication": [             "basic_auth"         ]     } } 
+field_link=exists
+node1=exists

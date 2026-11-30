@@ -1,0 +1,30 @@
+########## case-s7h.lab.test ##########
+--- GET http://case-s7h.lab.test:18080/  (home) ---
+status=200 bytes=65971
+home <title> : <title>WordPress</title>
+B2 v|B2 f in home body? : 
+--- GET http://case-s7h.lab.test:18080/feed/  (RSS) ---
+status=200 bytes=65971
+HTTP/1.1 200 OK
+feed/ <title> : <title>WordPress</title>
+
+--- GET http://case-s7h.lab.test:18080/?feed=rss2  (RSS, plain-permalink fallback) ---
+status=200 bytes=1639
+rss2 <title> : <title>WordPress</title>
+<title>Hello world!</title>
+B2 v|B2 f in rss body? : 
+########## case-scm.lab.test ##########
+--- GET http://case-scm.lab.test:18080/  (home) ---
+status=200 bytes=65971
+home <title> : <title>WordPress</title>
+B2 v|B2 f in home body? : 
+--- GET http://case-scm.lab.test:18080/feed/  (RSS) ---
+status=200 bytes=65971
+HTTP/1.1 200 OK
+feed/ <title> : <title>WordPress</title>
+
+--- GET http://case-scm.lab.test:18080/?feed=rss2  (RSS, plain-permalink fallback) ---
+status=200 bytes=1639
+rss2 <title> : <title>WordPress</title>
+<title>Hello world!</title>
+B2 v|B2 f in rss body? : 

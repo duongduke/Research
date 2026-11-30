@@ -1,0 +1,767 @@
+[
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f \"name={{.Name}} state={{.State.Status}} started={{.State.StartedAt}} restart={{json .HostConfig.RestartPolicy}} ports={{json .NetworkSettings.Ports}}\" b0-db; docker ps -a --format \"{{.Names}}|{{.Status}}\" | grep -E \"^(b0-|brepl-|b2-)\""
+  ],
+  "timeout": 600,
+  "note": "container state before the minimal DB start; app containers are NOT started",
+  "state_effect": null,
+  "record_id": "CVE-2019-8942__vuln__db_state_before__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "docker",
+   "start",
+   "b0-db"
+  ],
+  "timeout": 600,
+  "note": "minimal start of the existing DB container only (D-062 rule 5); no new DB, no recreate",
+  "state_effect": "started b0-db (was exited); restore = docker stop b0-db",
+  "record_id": "CVE-2019-8942__vuln__db_start__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "for i in $(seq 1 60); do s=$(docker inspect -f \"{{.State.Health.Status}}\" b0-db); echo \"try=$i health=$s\"; [ \"$s\" = healthy ] && exit 0; sleep 2; done; exit 3"
+  ],
+  "timeout": 600,
+  "note": "wait for the existing healthcheck only; no manual readiness poke",
+  "state_effect": null,
+  "record_id": "CVE-2019-8942__vuln__db_health__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "docker",
+   "exec",
+   "b0-db",
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e 'show databases'"
+  ],
+  "timeout": 600,
+  "note": "databases present (no database created by this run)",
+  "state_effect": null,
+  "record_id": "CVE-2019-8942__vuln__db_inventory__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "mkdir -p /home/labtest/rq-topup-wpcli/prep/db ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --routines --triggers --databases wp_8942_vuln' > /home/labtest/rq-topup-wpcli/prep/db/wp_8942_vuln.sql ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --routines --triggers --databases wp_8942_fixed' > /home/labtest/rq-topup-wpcli/prep/db/wp_8942_fixed.sql ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --routines --triggers --databases wp_29447_vuln' > /home/labtest/rq-topup-wpcli/prep/db/wp_29447_vuln.sql ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --routines --triggers --databases wp_29447_fixed' > /home/labtest/rq-topup-wpcli/prep/db/wp_29447_fixed.sql ; echo -n \"wp_8942_vuln \"; wc -c < /home/labtest/rq-topup-wpcli/prep/db/wp_8942_vuln.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_8942_vuln.sql ; echo -n \"wp_8942_fixed \"; wc -c < /home/labtest/rq-topup-wpcli/prep/db/wp_8942_fixed.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_8942_fixed.sql ; echo -n \"wp_29447_vuln \"; wc -c < /home/labtest/rq-topup-wpcli/prep/db/wp_29447_vuln.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_29447_vuln.sql ; echo -n \"wp_29447_fixed \"; wc -c < /home/labtest/rq-topup-wpcli/prep/db/wp_29447_fixed.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_29447_fixed.sql"
+  ],
+  "timeout": 900,
+  "note": "recovery dumps taken BEFORE any WP bootstrap read; DB password expanded inside the container, never in argv",
+  "state_effect": null,
+  "record_id": "CVE-2019-8942__vuln__db_dump_pre__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "echo \"-- wp_8942_vuln\" ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_8942_vuln.wp_options; checksum table wp_8942_vuln.wp_options; select count(*) from wp_8942_vuln.wp_users; checksum table wp_8942_vuln.wp_users\"' ; echo \"-- wp_8942_fixed\" ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_8942_fixed.wp_options; checksum table wp_8942_fixed.wp_options; select count(*) from wp_8942_fixed.wp_users; checksum table wp_8942_fixed.wp_users\"' ; echo \"-- wp_29447_vuln\" ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_29447_vuln.wp_options; checksum table wp_29447_vuln.wp_options; select count(*) from wp_29447_vuln.wp_users; checksum table wp_29447_vuln.wp_users\"' ; echo \"-- wp_29447_fixed\" ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_29447_fixed.wp_options; checksum table wp_29447_fixed.wp_options; select count(*) from wp_29447_fixed.wp_users; checksum table wp_29447_fixed.wp_users\"'"
+  ],
+  "timeout": 600,
+  "note": "option/user table row counts + CHECKSUM TABLE before the bootstrap reads",
+  "state_effect": null,
+  "record_id": "CVE-2019-8942__vuln__db_option_checksum_pre__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-8942__vuln__wp_core_version__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:871ae0ebe72e7eef309bf2b2b9a33ddaba19410a0b3b487b83a7b0252681659a",
+   "name": "rq-topup-c20-wp-core-version",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/8942-vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "core",
+    "version",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "core version through the same runtime (state cross-check)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-8942__vuln__user_id__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:871ae0ebe72e7eef309bf2b2b9a33ddaba19410a0b3b487b83a7b0252681659a",
+   "name": "rq-topup-c20-user-id",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/8942-vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "user",
+    "get",
+    "author",
+    "--field=ID",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "actor uid (allowlisted field)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-8942__vuln__user_roles__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:871ae0ebe72e7eef309bf2b2b9a33ddaba19410a0b3b487b83a7b0252681659a",
+   "name": "rq-topup-c20-user-roles",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/8942-vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "user",
+    "get",
+    "author",
+    "--field=roles",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "actor roles (allowlisted field)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-8942__vuln__cap_list__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:871ae0ebe72e7eef309bf2b2b9a33ddaba19410a0b3b487b83a7b0252681659a",
+   "name": "rq-topup-c20-cap-list",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/8942-vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "cap",
+    "list",
+    "author",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "role capability configuration (config, not an effective grant for the actor)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-8942__vuln__user_can_eval__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:871ae0ebe72e7eef309bf2b2b9a33ddaba19410a0b3b487b83a7b0252681659a",
+   "name": "rq-topup-c20-user-can-eval",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/8942-vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "eval",
+    "$u=get_user_by('login','author');if(!$u){echo \"ACTOR_NOT_FOUND\\n\";return;}echo 'uid='.$u->ID.\"\\n\";echo 'roles='.implode(',',(array)$u->roles).\"\\n\";echo 'cap=upload_files granted='.var_export(user_can($u->ID,'upload_files'),true).\"\\n\";echo 'cap=edit_posts granted='.var_export(user_can($u->ID,'edit_posts'),true).\"\\n\";",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "effective grant for the actor uid via user_can; collector reads ACL, does not act as the actor"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-8942__fixed__wp_core_version__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:33da10a3c3fbf52a815612c9a3688d020b4c3ebcd5c6dff4dbe9ae55bed6cd5b",
+   "name": "rq-topup-c21-wp-core-version",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/8942-fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "core",
+    "version",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "core version through the same runtime (state cross-check)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-8942__fixed__user_id__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:33da10a3c3fbf52a815612c9a3688d020b4c3ebcd5c6dff4dbe9ae55bed6cd5b",
+   "name": "rq-topup-c21-user-id",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/8942-fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "user",
+    "get",
+    "author",
+    "--field=ID",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "actor uid (allowlisted field)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-8942__fixed__user_roles__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:33da10a3c3fbf52a815612c9a3688d020b4c3ebcd5c6dff4dbe9ae55bed6cd5b",
+   "name": "rq-topup-c21-user-roles",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/8942-fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "user",
+    "get",
+    "author",
+    "--field=roles",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "actor roles (allowlisted field)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-8942__fixed__cap_list__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:33da10a3c3fbf52a815612c9a3688d020b4c3ebcd5c6dff4dbe9ae55bed6cd5b",
+   "name": "rq-topup-c21-cap-list",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/8942-fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "cap",
+    "list",
+    "author",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "role capability configuration (config, not an effective grant for the actor)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-8942__fixed__user_can_eval__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:33da10a3c3fbf52a815612c9a3688d020b4c3ebcd5c6dff4dbe9ae55bed6cd5b",
+   "name": "rq-topup-c21-user-can-eval",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/8942-fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": null,
+   "args": [
+    "eval",
+    "$u=get_user_by('login','author');if(!$u){echo \"ACTOR_NOT_FOUND\\n\";return;}echo 'uid='.$u->ID.\"\\n\";echo 'roles='.implode(',',(array)$u->roles).\"\\n\";echo 'cap=upload_files granted='.var_export(user_can($u->ID,'upload_files'),true).\"\\n\";echo 'cap=edit_posts granted='.var_export(user_can($u->ID,'edit_posts'),true).\"\\n\";",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "effective grant for the actor uid via user_can; collector reads ACL, does not act as the actor"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2021-29447__vuln__wp_core_version__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:0632e5687c1365d635e38a850456349972b3f8e8f039a98f6453e3115340b131",
+   "name": "rq-topup-c22-wp-core-version",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/29447-vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-29447-vuln.env",
+   "args": [
+    "core",
+    "version",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "core version through the same runtime (state cross-check)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2021-29447__vuln__user_id__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:0632e5687c1365d635e38a850456349972b3f8e8f039a98f6453e3115340b131",
+   "name": "rq-topup-c22-user-id",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/29447-vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-29447-vuln.env",
+   "args": [
+    "user",
+    "get",
+    "author",
+    "--field=ID",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "actor uid (allowlisted field)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2021-29447__vuln__user_roles__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:0632e5687c1365d635e38a850456349972b3f8e8f039a98f6453e3115340b131",
+   "name": "rq-topup-c22-user-roles",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/29447-vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-29447-vuln.env",
+   "args": [
+    "user",
+    "get",
+    "author",
+    "--field=roles",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "actor roles (allowlisted field)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2021-29447__vuln__cap_list__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:0632e5687c1365d635e38a850456349972b3f8e8f039a98f6453e3115340b131",
+   "name": "rq-topup-c22-cap-list",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/29447-vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-29447-vuln.env",
+   "args": [
+    "cap",
+    "list",
+    "author",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "role capability configuration (config, not an effective grant for the actor)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2021-29447__vuln__user_can_eval__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:0632e5687c1365d635e38a850456349972b3f8e8f039a98f6453e3115340b131",
+   "name": "rq-topup-c22-user-can-eval",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/29447-vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-29447-vuln.env",
+   "args": [
+    "eval",
+    "$u=get_user_by('login','author');if(!$u){echo \"ACTOR_NOT_FOUND\\n\";return;}echo 'uid='.$u->ID.\"\\n\";echo 'roles='.implode(',',(array)$u->roles).\"\\n\";echo 'cap=upload_files granted='.var_export(user_can($u->ID,'upload_files'),true).\"\\n\";",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "effective grant for the actor uid via user_can; collector reads ACL, does not act as the actor"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2021-29447__fixed__wp_core_version__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:fb3de10a201997be88ef562fe470552334acef18ca92a01873cdd0ee821aa014",
+   "name": "rq-topup-c23-wp-core-version",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/29447-fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-29447-fixed.env",
+   "args": [
+    "core",
+    "version",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "core version through the same runtime (state cross-check)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2021-29447__fixed__user_id__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:fb3de10a201997be88ef562fe470552334acef18ca92a01873cdd0ee821aa014",
+   "name": "rq-topup-c23-user-id",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/29447-fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-29447-fixed.env",
+   "args": [
+    "user",
+    "get",
+    "author",
+    "--field=ID",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "actor uid (allowlisted field)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2021-29447__fixed__user_roles__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:fb3de10a201997be88ef562fe470552334acef18ca92a01873cdd0ee821aa014",
+   "name": "rq-topup-c23-user-roles",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/29447-fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-29447-fixed.env",
+   "args": [
+    "user",
+    "get",
+    "author",
+    "--field=roles",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "actor roles (allowlisted field)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2021-29447__fixed__cap_list__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:fb3de10a201997be88ef562fe470552334acef18ca92a01873cdd0ee821aa014",
+   "name": "rq-topup-c23-cap-list",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/29447-fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-29447-fixed.env",
+   "args": [
+    "cap",
+    "list",
+    "author",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "role capability configuration (config, not an effective grant for the actor)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2021-29447__fixed__user_can_eval__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:fb3de10a201997be88ef562fe470552334acef18ca92a01873cdd0ee821aa014",
+   "name": "rq-topup-c23-user-can-eval",
+   "network": "batch0-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch0-lab/wordpress/29447-fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-29447-fixed.env",
+   "args": [
+    "eval",
+    "$u=get_user_by('login','author');if(!$u){echo \"ACTOR_NOT_FOUND\\n\";return;}echo 'uid='.$u->ID.\"\\n\";echo 'roles='.implode(',',(array)$u->roles).\"\\n\";echo 'cap=upload_files granted='.var_export(user_can($u->ID,'upload_files'),true).\"\\n\";",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "effective grant for the actor uid via user_can; collector reads ACL, does not act as the actor"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2023-5798__vuln__wp_core_version__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b",
+   "name": "rq-topup-c24-wp-core-version",
+   "network": "brepl-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/brepl-lab/wordpress/vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-brepl-vuln.env",
+   "args": [
+    "core",
+    "version",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "core version through the same runtime (state cross-check)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2023-5798__vuln__user_id__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b",
+   "name": "rq-topup-c24-user-id",
+   "network": "brepl-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/brepl-lab/wordpress/vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-brepl-vuln.env",
+   "args": [
+    "user",
+    "get",
+    "editor",
+    "--field=ID",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "actor uid (allowlisted field)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2023-5798__vuln__user_roles__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b",
+   "name": "rq-topup-c24-user-roles",
+   "network": "brepl-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/brepl-lab/wordpress/vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-brepl-vuln.env",
+   "args": [
+    "user",
+    "get",
+    "editor",
+    "--field=roles",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "actor roles (allowlisted field)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2023-5798__vuln__cap_list__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b",
+   "name": "rq-topup-c24-cap-list",
+   "network": "brepl-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/brepl-lab/wordpress/vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-brepl-vuln.env",
+   "args": [
+    "cap",
+    "list",
+    "editor",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "role capability configuration (config, not an effective grant for the actor)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2023-5798__vuln__user_can_eval__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b",
+   "name": "rq-topup-c24-user-can-eval",
+   "network": "brepl-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/brepl-lab/wordpress/vuln:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-brepl-vuln.env",
+   "args": [
+    "eval",
+    "$u=get_user_by('login','editor');if(!$u){echo \"ACTOR_NOT_FOUND\\n\";return;}echo 'uid='.$u->ID.\"\\n\";echo 'roles='.implode(',',(array)$u->roles).\"\\n\";echo 'cap=edit_others_posts granted='.var_export(user_can($u->ID,'edit_others_posts'),true).\"\\n\";",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "effective grant for the actor uid via user_can; collector reads ACL, does not act as the actor"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2023-5798__fixed__wp_core_version__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b",
+   "name": "rq-topup-c25-wp-core-version",
+   "network": "brepl-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/brepl-lab/wordpress/fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-brepl-fixed.env",
+   "args": [
+    "core",
+    "version",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "core version through the same runtime (state cross-check)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2023-5798__fixed__user_id__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b",
+   "name": "rq-topup-c25-user-id",
+   "network": "brepl-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/brepl-lab/wordpress/fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-brepl-fixed.env",
+   "args": [
+    "user",
+    "get",
+    "editor",
+    "--field=ID",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "actor uid (allowlisted field)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2023-5798__fixed__user_roles__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b",
+   "name": "rq-topup-c25-user-roles",
+   "network": "brepl-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/brepl-lab/wordpress/fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-brepl-fixed.env",
+   "args": [
+    "user",
+    "get",
+    "editor",
+    "--field=roles",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "actor roles (allowlisted field)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2023-5798__fixed__cap_list__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b",
+   "name": "rq-topup-c25-cap-list",
+   "network": "brepl-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/brepl-lab/wordpress/fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-brepl-fixed.env",
+   "args": [
+    "cap",
+    "list",
+    "editor",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "role capability configuration (config, not an effective grant for the actor)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2023-5798__fixed__user_can_eval__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b",
+   "name": "rq-topup-c25-user-can-eval",
+   "network": "brepl-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/brepl-lab/wordpress/fixed:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-brepl-fixed.env",
+   "args": [
+    "eval",
+    "$u=get_user_by('login','editor');if(!$u){echo \"ACTOR_NOT_FOUND\\n\";return;}echo 'uid='.$u->ID.\"\\n\";echo 'roles='.implode(',',(array)$u->roles).\"\\n\";echo 'cap=edit_others_posts granted='.var_export(user_can($u->ID,'edit_others_posts'),true).\"\\n\";",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "effective grant for the actor uid via user_can; collector reads ACL, does not act as the actor"
+ }
+]

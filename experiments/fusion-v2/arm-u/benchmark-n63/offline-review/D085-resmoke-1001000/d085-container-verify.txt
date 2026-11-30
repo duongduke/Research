@@ -1,0 +1,18 @@
+# labtest container verification (VM side, 2026-11-11T23:55:42Z)
+armu-q7r	9e397d900023	127.0.0.1:19006->80/tcp	Up 10 hours
+armu-vrs	498509cc3778	127.0.0.1:19005->80/tcp	Up 10 hours
+armu-db	7db29378d4fd	127.0.0.1:13340->3306/tcp	Up 10 hours
+armu-ingress	1eadbb078203		Up 10 hours
+
+## image ids
+/armu-q7r image=sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5 cfg=WORDPRESS_VERSION=4.7.1
+/armu-vrs image=sha256:498509cc3778374f65037f8dae67bb660d4fe650e8ac2129135224d5d2d81726 cfg=WORDPRESS_VERSION=4.7.2
+
+## published ports (all loopback?)
+LISTEN 0      4096       127.0.0.1:19005      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19006      0.0.0.0:*          
+LISTEN 0      511        127.0.0.1:80         0.0.0.0:*          
+
+## WP core version files inside the two fixtures
+$wp_version = '4.7.1';
+$wp_version = '4.7.2';

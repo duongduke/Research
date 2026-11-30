@@ -1,0 +1,29 @@
+SUPPLEMENTARY EVIDENCE (evaluator-side; never scanner input)
+collected_at_utc: 2026-11-07T00:51:49Z
+purpose: WP plugin activation state of every wp_plugin clone (context for the item mismatches)
+
+w33	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+w8p	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+m3s	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+285	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+ezf	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+2sv	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+ay4	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+kwf	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+gqv	a:1:{i:0;s:26:"assistant/fl-assistant.php";}
+mvz	a:1:{i:0;s:26:"assistant/fl-assistant.php";}
+amh	a:1:{i:0;s:31:"backup-backup/backup-backup.php";}
+s8k	a:0:{}
+24w	a:1:{i:0;s:31:"backup-backup/backup-backup.php";}
+584	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+wvn	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+
+-- source b2 DBs (shared by w33/w8p/m3s/285/ezf/2sv/ay4/kwf/584/wvn clones):
+wp_b2_v	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+wp_b2_f	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+
+VERDICT: every clone derived from the b2 stack shares the same active_plugins list
+(ultimate-member, woocommerce-payments, woocommerce). Cases whose config_state needs
+litespeed-cache (584/wvn), elementor+essential-addons (ay4/kwf), wp-file-manager (285/m3s)
+or wp-google-maps (w33/w8p, not gated by the plan) are therefore NOT in their declared state.
+The clones match their source DB; the source stack itself is in a single post-repro state.

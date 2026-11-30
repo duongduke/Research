@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """harness.py — evaluation harness for RQ-C1 step 3 (D-026 / D-030).
 
-Loads the frozen inputs with **hash verification**, runs the five methods per case,
+Loads the frozen inputs with **hash verification**, runs the method set from
+``methods.METHODS`` (6 methods since D-044 step 3: the five B/P_i methods plus the
+``nuclei_only`` scanner baseline) per case,
 attaches the ground-truth labels only *after* prediction, and emits
 ``predictions.json`` / ``metrics.json`` / ``run-metadata.json``.
 
@@ -13,14 +15,22 @@ Usage
 
 Inputs (frozen, never edited by this tool):
 
-* ``notes/collector-mapping-30cve.md``            — D-030 freeze, **amended by D-032/D-033/D-034** and by the
-  2026-10-17 top-up (D-035/D-036 + `reviews/Review_mapping_topup_phanquyet_2026-10-17.md`; 32 CVE blocks,
-  freeze of the 32-CVE version = D-037 pending), sha256 c186250ea27797c7203161aa113e6484cbab3bd877cdfe979ba0174d2500e42c
+* ``notes/collector-mapping-30cve.md``            — D-030 freeze, **amended by D-032/D-033/D-034**, by the
+  2026-10-17 top-up (D-035/D-036 + `reviews/Review_mapping_topup_phanquyet_2026-10-17.md`; 32 CVE blocks), by
+  **D-042** (2026-10-25: 3 probes `pending` -> `verified` from `experiments/methods/captures-v4/`; 24917 redirect
+  literal 302 -> "3xx (301/302)") and by **D-047 / D-058 §4** (2026-10-29: six group-A exploitation-side
+  predicates removed from `paths[].all_of` only), by D-105/D-107/D-109 and by **GĐ4 P3** (2026-11-25: four probes
+  + three `observable: false -> true` for the authenticated arm; no `paths.all_of` change),
+  sha256 a6b75495b2d4807f8e6056d5892d76c2a35320cbba90bbf84345707c1a36d73d
 * ``data/public-snapshot/``                       — D-026 cohort, verified against ``manifest.json``
 * ``data/public-snapshot-2026-10-17/``            — D-035 top-up cohort, verified against its own ``manifest.json``
 * ``experiments/methods/data/cases.json``         — case list + ground-truth labels (M2)
 * ``experiments/methods/data/observations.json``  — accepted E5/E6 observations (M1)
 * ``experiments/methods/data/advisory_ranges.json``— normalised advisory ranges (M3)
+* ``experiments/methods/data/patch_ranges.json``   — fix-commit → release traces (M4, D-044 step 2),
+  hash-pinned by :data:`PATCH_RANGES_SHA256`
+* ``experiments/methods/data/nuclei_scan.json``    — real-scanner results per case (D-044 step 3),
+  hash-pinned by :data:`NUCLEI_SCAN_SHA256`; ``nuclei_only`` reads nothing else
 
 Guarantees enforced here
 ------------------------
@@ -61,12 +71,58 @@ DATA_DIR = HERE / "data"
 DEFAULT_OUT = HERE / "output"
 
 #: Mapping freeze hash: D-030 as amended by D-032 (route probe verified -> pending),
-#: D-033 (two probe request paths corrected), D-034 (4 V2 captures -> verified) and the
+#: D-033 (two probe request paths corrected), D-034 (4 V2 captures -> verified), the
 #: 2026-10-17 top-up (D-035/D-036 + `reviews/Review_mapping_topup_phanquyet_2026-10-17.md`:
 #: 2 CVE blocks merged into the same file => 32 blocks, 4 probes verified, the 23752 path
-#: reduced to `[p_config_object_readable]` and the 6553 path to `[p_plugin_files_present]`).
-#: Freeze of this 32-CVE version = D-037 (pending).
-MAPPING_SHA256 = "c186250ea27797c7203161aa113e6484cbab3bd877cdfe979ba0174d2500e42c"
+#: reduced to `[p_config_object_readable]` and the 6553 path to `[p_plugin_files_present]`),
+#: **D-042** (2026-10-25: `captures-v4/` promotes CVE-2022-21661 `probe_fixture_route` +
+#: CVE-2021-24917 `observe_plugin_readme_version` + `probe_secret_login_redirect`, whose
+#: `true_when` literal 302 was widened to "3xx (301/302)" => 28 verified / 28 pending /
+#: 4 needs_control) and **D-047 / D-058 §4** (2026-10-29: the six group-A exploitation-side
+#: predicates removed from `paths[].all_of` only => 33 paths, 48 (CVE, condition) pairs;
+#: condition definitions/probes/ranges untouched).  D-037 froze `c186250e…`, D-042
+#: `fb1d78ea…` (preserved in `notes/archive/`), and D-047 supersedes it with the hash below.
+#: **D-105 (2026-11-23)** supersedes `02eede51…` with the hash below (two recon probes
+#: `pending` -> `verified` on collected controls; no `interpret`/request/path change).
+#: The frozen derived inputs under `experiments/methods/data/` still belong to the
+#: `02eede51…` generation and must be regenerated as a separate, recorded step.
+MAPPING_SHA256 = "a6b75495b2d4807f8e6056d5892d76c2a35320cbba90bbf84345707c1a36d73d"
+
+#: ``patch_only`` input (D-044 step 2): the fix-commit → release traces, built once
+#: from public advisory/NVD references + official public code history and frozen by
+#: hash here.  ``experiments/patch/build_patch_ranges.py --check`` re-derives it from
+#: ``experiments/patch/patch_traces.json``.  **D-048** (2026-10-27) expanded the
+#: traces from 18/32 to 32/32 resolved (14 CVEs located by diffing the fixed release
+#: against the immediately-prior release in the official public repository; those
+#: entries carry `provenance_kind: release_diff_located`).
+PATCH_RANGES_PATH = HERE / "data" / "patch_ranges.json"
+PATCH_RANGES_SHA256 = "195c172042802444ca54239f394b7bf3ec0f7b948adeded43d1e0cf75c642454"
+
+#: ``nuclei_only`` input (D-044 step 3): one real ProjectDiscovery nuclei run per case
+#: with that CVE's public detection template, loopback only, no exploitation.  Frozen
+#: by hash here; rebuilt by ``experiments/methods/nuclei/build_nuclei_scan.py`` (whose
+#: ``--check`` re-derives it byte-identically).  Scanner pins live inside the file
+#: (``scanner``: nuclei v3.11.1, binary sha256 c4958814…, templates commit ecfecad2…).
+NUCLEI_SCAN_PATH = HERE / "data" / "nuclei_scan.json"
+NUCLEI_SCAN_SHA256 = "ced9f8f113f59406366b2b5cb2959e3c60159bf39cfeac1bd52674e7bcc18cd8"
+
+#: ``nuclei_only`` input **V11** (D-049, 2026-10-28): V10 extended with the 12 exploit-shaped
+#: public templates run against the project's own disposable loopback lab (level 3 /
+#: max-capability measurement).  Built by ``nuclei/build_nuclei_scan_v11.py``; it reads the
+#: V10 file and never writes it, so ``output/benchmark-v10`` stays reproducible.
+NUCLEI_SCAN_V11_PATH = HERE / "data" / "nuclei_scan_v11.json"
+NUCLEI_SCAN_V11_SHA256 = "75f2d4a5a3dffe6637e7014480122bcefae946e2c6a424492c21476c638b3b61"
+
+#: ``nuclei_only`` input **V12** (D-050, 2026-10-28): V11 with exactly 11 records re-scanned
+#: after restoring/validating the case's declared deployment state (10692 ×2, 24917 ×2,
+#: 6553 ×3, 6340 ×4).  Built by ``nuclei/build_nuclei_scan_v12.py``; it reads V11 and never
+#: writes it, so V10/V11 stay reproducible.  Same rule, pins and templates as V10/V11.
+NUCLEI_SCAN_V12_PATH = HERE / "data" / "nuclei_scan_v12.json"
+NUCLEI_SCAN_V12_SHA256 = "3d14edfd538cb5e5601d81c1009fa3da3becbf9cb478262f45d1c0f32ee0bbd4"
+
+NUCLEI_SCAN_INPUTS = {"v10": (NUCLEI_SCAN_PATH, NUCLEI_SCAN_SHA256),
+                      "v11": (NUCLEI_SCAN_V11_PATH, NUCLEI_SCAN_V11_SHA256),
+                      "v12": (NUCLEI_SCAN_V12_PATH, NUCLEI_SCAN_V12_SHA256)}
 
 #: method-visible case fields (allowlist) — no label, no build, no config internals.
 CASE_VIEW_KEYS = ("case_id", "cve_id", "product_key", "cpe_vendor_product", "identity_tokens", "identity_family")
@@ -201,9 +257,98 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_patch_ranges(path: Path = PATCH_RANGES_PATH, expected_sha: str = PATCH_RANGES_SHA256) -> dict:
+    """Load + hash-verify the frozen ``patch_only`` input (D-044 step 2).
+
+    A mismatch is a hard failure (:class:`HashMismatch`): the patch range a method
+    reads must be the reviewed, checked-in trace, never a live re-derivation.
+    """
+    path = Path(path)
+    if not path.exists():
+        raise HashMismatch(f"patch ranges not found: {path}")
+    actual = sha256_file(path)
+    if expected_sha and actual != expected_sha:
+        raise HashMismatch(f"patch_ranges sha256 mismatch: expected {expected_sha}, actual {actual} ({path})")
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    if "cves" not in doc:
+        raise HashMismatch(f"patch_ranges file has no 'cves' map: {path}")
+    rel = str(path.relative_to(REPO)) if REPO in path.resolve().parents else str(path)
+    return {
+        "path": rel,
+        "sha256": actual,
+        "expected_sha256": expected_sha,
+        "coverage": doc.get("coverage"),
+        "cves": doc["cves"],
+    }
+
+
 # --------------------------------------------------------------------------- #
 # dataset + run
 # --------------------------------------------------------------------------- #
+def load_nuclei_scan(path: Path = NUCLEI_SCAN_PATH, expected_sha: str = NUCLEI_SCAN_SHA256) -> dict:
+    """Load + hash-verify the frozen ``nuclei_only`` input (D-044 step 3 / D-049).
+
+    A mismatch is a hard failure (:class:`HashMismatch`): the scanner verdict a method
+    reads must be the reviewed, checked-in run, never a live re-scan.  Which frozen
+    input is loaded (V10 detection-only or V11 detection+exploit) is decided by
+    :func:`nuclei_scan_input`.
+    """
+    path = Path(path)
+    if not path.exists():
+        raise HashMismatch(f"nuclei scan input not found: {path}")
+    actual = sha256_file(path)
+    if expected_sha and actual != expected_sha:
+        raise HashMismatch(f"nuclei_scan sha256 mismatch: expected {expected_sha}, actual {actual} ({path})")
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    if "cases" not in doc or not isinstance(doc["cases"], dict):
+        raise HashMismatch(f"nuclei_scan file has no 'cases' map: {path}")
+    for cid, rec in doc["cases"].items():
+        for key in ("cve_id", "template_ids", "template_type", "matched", "note"):
+            if key not in rec:
+                raise HashMismatch(f"nuclei_scan case {cid} missing required field {key!r}")
+        if not isinstance(rec["matched"], bool):
+            raise HashMismatch(f"nuclei_scan case {cid}: 'matched' must be a boolean")
+        if rec["matched"] and not rec["template_ids"]:
+            raise HashMismatch(f"nuclei_scan case {cid}: matched=true without a template id")
+    rel = str(path.relative_to(REPO)) if REPO in path.resolve().parents else str(path)
+    return {
+        "path": rel,
+        "sha256": actual,
+        "expected_sha256": expected_sha,
+        "scanner": doc.get("scanner") or {},
+        "coverage": doc.get("coverage") or {},
+        "run": doc.get("run") or {},
+        "cases": doc["cases"],
+    }
+
+
+def nuclei_scan_input(version: str = None):
+    """Resolve the ``nuclei_only`` input for ``version`` -> ``(path, expected_sha256, version)``.
+
+    ``v10`` (default) = detection-only, D-044 step 3.  ``v11`` = the same records extended
+    with the 12 exploit-shaped templates run on the disposable lab under **D-049**.
+    ``v12`` = V11 with 11 records re-scanned after restoring the declared deployment state
+    under **D-050**.  The default is ``v10`` so an unchanged command reproduces
+    ``output/benchmark-v10``; V11/V12 are opt-in via ``--scan-version v11|v12`` or
+    ``RQ_C1_NUCLEI_SCAN_VERSION=v11|v12``.
+    """
+    resolved = methods_mod.nuclei_scan_version(version)
+    path, sha = NUCLEI_SCAN_INPUTS[resolved]
+    return path, sha, resolved
+
+
+def check_nuclei_coverage(cases: list, nuclei_cases: dict) -> dict:
+    """Every benchmark case must have exactly one scan record (no silent gaps)."""
+    case_ids = {c["case_id"] for c in cases}
+    have = set(nuclei_cases)
+    return {
+        "n_cases": len(case_ids),
+        "n_scan_records": len(have),
+        "missing": sorted(case_ids - have),
+        "extra": sorted(have - case_ids),
+    }
+
+
 def case_view(case: dict) -> dict:
     """Return the method-visible projection of a case (no label, build, config)."""
     view = {k: case[k] for k in CASE_VIEW_KEYS if k in case}
@@ -212,9 +357,12 @@ def case_view(case: dict) -> dict:
     return view
 
 
-def build_context(mapping: dict, snapshot: dict, advisory_ranges: dict, observations: dict, cases: list) -> methods_mod.Context:
+def build_context(mapping: dict, snapshot: dict, advisory_ranges: dict, observations: dict, cases: list,
+                  patch_ranges: dict = None, nuclei_scan: dict = None,
+                  nuclei_scan_version: str = "v10") -> methods_mod.Context:
     cases_meta = {c["case_id"]: {k: v for k, v in c.items() if k not in methods_mod.FORBIDDEN_CASE_KEYS} for c in cases}
-    return methods_mod.Context(mapping, snapshot, advisory_ranges, observations, cases_meta)
+    return methods_mod.Context(mapping, snapshot, advisory_ranges, observations, cases_meta, patch_ranges, nuclei_scan,
+                               nuclei_scan_version=nuclei_scan_version)
 
 
 def predict_all(ctx: methods_mod.Context, cases: list, methods=None) -> dict:
@@ -257,8 +405,11 @@ def scenario_groups(cases: list) -> dict:
     return groups
 
 
-def evaluate(mapping: dict, snapshot: dict, advisory_ranges: dict, observations: dict, cases: list) -> dict:
-    ctx = build_context(mapping, snapshot, advisory_ranges, observations, cases)
+def evaluate(mapping: dict, snapshot: dict, advisory_ranges: dict, observations: dict, cases: list,
+             patch_ranges: dict = None, nuclei_scan: dict = None,
+             nuclei_scan_version: str = "v10") -> dict:
+    ctx = build_context(mapping, snapshot, advisory_ranges, observations, cases, patch_ranges, nuclei_scan,
+                        nuclei_scan_version=nuclei_scan_version)
     per_method, records = predict_all(ctx, cases)
     groups = development_groups(cases, mapping)
     groups.update(scenario_groups(cases))
@@ -285,14 +436,21 @@ def now_utc() -> str:
 # --------------------------------------------------------------------------- #
 # modes
 # --------------------------------------------------------------------------- #
-def mode_load(out_dir: Path = DEFAULT_OUT) -> dict:
+def mode_load(out_dir: Path = DEFAULT_OUT, scan_version: str = None) -> dict:
     """Hash checks + case enumeration only.  Produces run metadata, no predictions."""
     mapping_info = load_mapping()
     snapshot_info = load_snapshot()
     cases_doc = load_json(DATA_DIR / "cases.json")
     observations = load_json(DATA_DIR / "observations.json")
     advisory = load_json(DATA_DIR / "advisory_ranges.json")
+    patch_info = load_patch_ranges()
+    n_path, n_sha, n_version = nuclei_scan_input(scan_version)
+    nuclei_info = load_nuclei_scan(n_path, n_sha)
+    nuclei_info["scan_version"] = n_version
     cases = cases_doc["cases"]
+    nuclei_cov = check_nuclei_coverage(cases, nuclei_info["cases"])
+    if nuclei_cov["missing"] or nuclei_cov["extra"]:
+        raise HashMismatch(f"nuclei_scan coverage mismatch: {nuclei_cov}")
     run_metadata = {
         "mode": "load-check (no benchmark run)",
         "generated_at_utc": now_utc(),
@@ -311,6 +469,12 @@ def mode_load(out_dir: Path = DEFAULT_OUT) -> dict:
             "cases": {"path": "experiments/methods/data/cases.json", "sha256": sha256_file(DATA_DIR / "cases.json")},
             "observations": {"path": "experiments/methods/data/observations.json", "sha256": sha256_file(DATA_DIR / "observations.json")},
             "advisory_ranges": {"path": "experiments/methods/data/advisory_ranges.json", "sha256": sha256_file(DATA_DIR / "advisory_ranges.json")},
+            "patch_ranges": {"path": patch_info["path"], "sha256": patch_info["sha256"],
+                             "expected_sha256": patch_info["expected_sha256"], "coverage": patch_info["coverage"]},
+            "nuclei_scan": {"scan_version": n_version, "path": nuclei_info["path"], "sha256": nuclei_info["sha256"],
+                            "expected_sha256": nuclei_info["expected_sha256"],
+                            "scanner": nuclei_info["scanner"], "coverage": nuclei_info["coverage"],
+                            "run": nuclei_info["run"], "case_coverage": nuclei_cov},
         },
         "counts": {**cases_doc["counts"], "n_observation_cases": len(observations["cases"])},
         "methods": METHODS_LIST(),
@@ -326,14 +490,22 @@ def mode_load(out_dir: Path = DEFAULT_OUT) -> dict:
     return run_metadata
 
 
-def mode_benchmark(out_dir: Path = DEFAULT_OUT) -> dict:
+def mode_benchmark(out_dir: Path = DEFAULT_OUT, scan_version: str = None) -> dict:
     mapping_info = load_mapping()
     snapshot_info = load_snapshot()
     cases_doc = load_json(DATA_DIR / "cases.json")
     observations = load_json(DATA_DIR / "observations.json")["cases"]
     advisory = load_json(DATA_DIR / "advisory_ranges.json")["cves"]
+    patch_info = load_patch_ranges()
+    n_path, n_sha, n_version = nuclei_scan_input(scan_version)
+    nuclei_info = load_nuclei_scan(n_path, n_sha)
+    nuclei_info["scan_version"] = n_version
     cases = cases_doc["cases"]
-    result = evaluate(mapping_info["mapping"], snapshot_info["snapshot"], advisory, observations, cases)
+    nuclei_cov = check_nuclei_coverage(cases, nuclei_info["cases"])
+    if nuclei_cov["missing"] or nuclei_cov["extra"]:
+        raise HashMismatch(f"nuclei_scan coverage mismatch: {nuclei_cov}")
+    result = evaluate(mapping_info["mapping"], snapshot_info["snapshot"], advisory, observations, cases,
+                      patch_info["cves"], nuclei_info, nuclei_scan_version=n_version)
     run_metadata = {
         "mode": "benchmark",
         "generated_at_utc": now_utc(),
@@ -344,6 +516,12 @@ def mode_benchmark(out_dir: Path = DEFAULT_OUT) -> dict:
             "cases": {"path": "experiments/methods/data/cases.json", "sha256": sha256_file(DATA_DIR / "cases.json")},
             "observations": {"path": "experiments/methods/data/observations.json", "sha256": sha256_file(DATA_DIR / "observations.json")},
             "advisory_ranges": {"path": "experiments/methods/data/advisory_ranges.json", "sha256": sha256_file(DATA_DIR / "advisory_ranges.json")},
+            "patch_ranges": {"path": patch_info["path"], "sha256": patch_info["sha256"],
+                             "expected_sha256": patch_info["expected_sha256"], "coverage": patch_info["coverage"]},
+            "nuclei_scan": {"scan_version": n_version, "path": nuclei_info["path"], "sha256": nuclei_info["sha256"],
+                            "expected_sha256": nuclei_info["expected_sha256"],
+                            "scanner": nuclei_info["scanner"], "coverage": nuclei_info["coverage"],
+                            "run": nuclei_info["run"], "case_coverage": nuclei_cov},
         },
         "counts": cases_doc["counts"],
         "labels_visible_to_methods": False,
@@ -352,7 +530,7 @@ def mode_benchmark(out_dir: Path = DEFAULT_OUT) -> dict:
     return {"metrics": result["metrics"], "files": files, "run_metadata": run_metadata}
 
 
-def mode_check(out_dir: Path = DEFAULT_OUT) -> dict:
+def mode_check(out_dir: Path = DEFAULT_OUT, scan_version: str = None) -> dict:
     """Structural check: run the methods on the real inputs, assert invariants, emit no result.
 
     This is the pre-step-4 gate.  It deliberately does **not** write predictions or
@@ -373,9 +551,17 @@ def mode_check(out_dir: Path = DEFAULT_OUT) -> dict:
     cases_doc = load_json(DATA_DIR / "cases.json")
     observations = load_json(DATA_DIR / "observations.json")["cases"]
     advisory = load_json(DATA_DIR / "advisory_ranges.json")["cves"]
+    patch_info = load_patch_ranges()
+    n_path, n_sha, n_version = nuclei_scan_input(scan_version)
+    nuclei_info = load_nuclei_scan(n_path, n_sha)
+    nuclei_info["scan_version"] = n_version
     cases = cases_doc["cases"]
+    nuclei_cov = check_nuclei_coverage(cases, nuclei_info["cases"])
+    if nuclei_cov["missing"] or nuclei_cov["extra"]:
+        raise HashMismatch(f"nuclei_scan coverage mismatch: {nuclei_cov}")
 
-    ctx = build_context(mapping_info["mapping"], snapshot_info["snapshot"], advisory, observations, cases)
+    ctx = build_context(mapping_info["mapping"], snapshot_info["snapshot"], advisory, observations, cases,
+                        patch_info["cves"], nuclei_info, nuclei_scan_version=n_version)
     per_method, records = predict_all(ctx, cases)
 
     allowed = set(metrics_mod.PREDICTIONS)
@@ -387,7 +573,8 @@ def mode_check(out_dir: Path = DEFAULT_OUT) -> dict:
         c = dict(case)
         c["ground_truth_label"] = "Applicable" if case["ground_truth_label"] == "Not Applicable" else "Not Applicable"
         swapped.append(c)
-    swapped_ctx = build_context(mapping_info["mapping"], snapshot_info["snapshot"], advisory, observations, swapped)
+    swapped_ctx = build_context(mapping_info["mapping"], snapshot_info["snapshot"], advisory, observations, swapped,
+                                patch_info["cves"], nuclei_info, nuclei_scan_version=n_version)
     swapped_per_method, _swapped_records = predict_all(swapped_ctx, swapped)
     label_isolation = swapped_per_method == per_method
 
@@ -396,6 +583,10 @@ def mode_check(out_dir: Path = DEFAULT_OUT) -> dict:
         "generated_at_utc": now_utc(),
         "mapping_sha256": mapping_info["sha256"],
         "snapshot_manifest_sha256": snapshot_info["manifest_sha256"],
+        "patch_ranges_sha256": patch_info["sha256"],
+        "nuclei_scan_version": n_version,
+        "nuclei_scan_sha256": nuclei_info["sha256"],
+        "nuclei_case_coverage": nuclei_cov,
         "snapshot_cohorts": [{"dir": c["dir"], "manifest_sha256": c["manifest_sha256"],
                               "snapshot_date": c["snapshot_date"], "n_cves_loaded": c["n_cves_loaded"]}
                              for c in snapshot_info["cohorts"]],
@@ -421,15 +612,20 @@ def main(argv=None) -> int:
     ap.add_argument("mode", choices=["load", "check", "benchmark", "fixture"])
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--run-benchmark", action="store_true", help="required for the real comparison run (step 4)")
+    ap.add_argument("--scan-version", choices=list(methods_mod.NUCLEI_SCAN_VERSIONS), default=None,
+                    help="frozen `nuclei_only` input: v10 = detection-only (default), "
+                         "v11 = detection + exploit templates (D-049), "
+                         "v12 = declared-state-corrected rescan of 11 cases (D-050). "
+                         f"Also settable with {methods_mod.NUCLEI_SCAN_VERSION_ENV}.")
     args = ap.parse_args(argv)
 
     if args.mode == "load":
-        meta = mode_load(args.out or DEFAULT_OUT)
+        meta = mode_load(args.out or DEFAULT_OUT, scan_version=args.scan_version)
         print(json.dumps({k: meta[k] for k in ("mode", "mapping", "snapshot", "counts")}, indent=1, ensure_ascii=False))
         print("\nOK — frozen inputs verified; no predictions produced (step 4 owns that).")
         return 0
     if args.mode == "check":
-        report = mode_check(args.out or (HERE / "output" / "check"))
+        report = mode_check(args.out or (HERE / "output" / "check"), scan_version=args.scan_version)
         print(json.dumps(report, indent=1, ensure_ascii=False))
         return 0 if (report["all_predictions_in_allowed_set"] and report["label_isolation_preserved"]
                      and not report["records_missing_reasons_or_provenance"]) else 1
@@ -437,14 +633,14 @@ def main(argv=None) -> int:
         if not args.run_benchmark:
             print("refusing to run the real benchmark without --run-benchmark (step 4 gate)", file=sys.stderr)
             return 2
-        out = mode_benchmark(args.out or (HERE / "output" / "benchmark"))
+        out = mode_benchmark(args.out or (HERE / "output" / "benchmark"), scan_version=args.scan_version)
         print(json.dumps(out["metrics"]["methods"], indent=1, ensure_ascii=False)[:4000])
         return 0
     if args.mode == "fixture":
         sys.path.insert(0, str(HERE / "fixture"))
         import run_fixture  # noqa: E402
 
-        return run_fixture.main(args.out or (HERE / "fixture" / "output"))
+        return run_fixture.main(args.out or (HERE / "fixture" / "output"), scan_version=args.scan_version)
     return 1
 
 

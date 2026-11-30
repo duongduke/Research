@@ -1,0 +1,42 @@
+{
+ "q7r": {
+  "id": "cve-2017-1001000-wordpress-version-observed",
+  "matchers_condition": "and",
+  "fixtures": {
+   "q7r_positive": {
+    "sha256": "6d2937d90961d86a6a8d713bec745625dcccdcd2ff33737d958f2f2e621031a3",
+    "status": 200,
+    "native_matched": true,
+    "branch": "status:pass,dsl:pass",
+    "condition": "and"
+   },
+   "vrs_control": {
+    "sha256": "c0694ef5c2c6bb49cc8820b87f46777ef2b2e518d4562b0207808d33f7613954",
+    "status": 200,
+    "native_matched": false,
+    "branch": "status:pass,dsl:fail",
+    "condition": "and"
+   }
+  }
+ },
+ "vrs": {
+  "id": "cve-2017-1001000-wp-core-version",
+  "matchers_condition": "and",
+  "fixtures": {
+   "q7r_positive": {
+    "sha256": "6d2937d90961d86a6a8d713bec745625dcccdcd2ff33737d958f2f2e621031a3",
+    "status": 200,
+    "native_matched": true,
+    "branch": "status:pass,regex:pass",
+    "condition": "and"
+   },
+   "vrs_control": {
+    "sha256": "c0694ef5c2c6bb49cc8820b87f46777ef2b2e518d4562b0207808d33f7613954",
+    "status": 200,
+    "native_matched": false,
+    "branch": "status:pass,regex:fail",
+    "condition": "and"
+   }
+  }
+ }
+}

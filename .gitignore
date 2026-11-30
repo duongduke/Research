@@ -1,6 +1,11 @@
 # BẮT BUỘC — bảo mật
 ssh_vm.txt
 
+# Store credential cho arm authenticated (GĐ4 / D-110 §3) — giá trị secret,
+# không bao giờ commit. Registry tham chiếu nằm ở
+# experiments/fusion-v2/config/auth-secrets.json (cũng gitignored).
+secrets/
+
 # Nội bộ / tool
 .opencode/
 context/
@@ -14,6 +19,7 @@ paper/
 *.zip
 *.tar.gz
 *.tar.bz2
+*.phar
 
 # Artifact build LaTeX
 *.aux
@@ -34,3 +40,42 @@ images/Untitled.png
 
 # Fixture review scratch
 experiments/methods/fixture/review-tmp-*/
+
+# Arm S guard dumps (lab DB backups; hashes recorded in the run manifest)
+experiments/arm-s/*/prep/db/*.sql
+
+# Evaluator-side live target map (real loopback ports; correlates case -> state)
+experiments/fusion-v2/config/live-targets*.json
+!experiments/fusion-v2/config/live-targets.example.json
+
+# Node toolchain cho slide-maker
+node_modules/
+
+# ===== 2026-11-30 — raw run output + secret-bearing artifacts (KHÔNG commit) =====
+
+# Raw benchmark run outputs (lớn; chứa WP password hash $P$ + echo secret auth)
+experiments/fusion-v2/arm-u/benchmark-n63/n63-final-*/
+experiments/fusion-v2/arm-u/benchmark-n63/campaign-2026-11-12/
+experiments/fusion-v2/arm-u/benchmark-n63/re-measure-d091-*/
+experiments/fusion-v2/arm-u/benchmark-n63/fusion-v2-live/
+experiments/fusion-v2/arm-u/benchmark-n63/targeted-*/
+experiments/fusion-v2/arm-u/benchmark-n63/native-smoke-*/
+experiments/fusion-v2/arm-u/benchmark-n63/preflight-*/
+
+# Raw nuclei scan captures (CVE-2019-10692 password hash)
+experiments/methods/nuclei/scans/
+experiments/methods/nuclei/scans-v11/
+experiments/methods/nuclei/scans-v12/
+
+# Regenerable benchmark output JSON (predictions embed WP password hash)
+experiments/methods/output/benchmark-*/
+
+# Derived scan data (hash-bearing)
+experiments/methods/data/nuclei_scan_v11.json
+experiments/methods/data/nuclei_scan_v12.json
+
+# arm-s DB guard dumps (hash-bearing)
+experiments/arm-s/*/derived/
+
+# Early raw campaign output
+experiments/fusion-v2/campaign-2026-11-03/

@@ -1,0 +1,39 @@
+{
+ "case_id": "CVE-2019-10692__vuln",
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "server-read",
+ "executed_on": "labtest@192.168.153.141",
+ "fact_ids": [
+  "CVE-2019-10692__vuln.p_markers_route_registered"
+ ],
+ "instance": {
+  "container": "b2-wp-v",
+  "container_id": null,
+  "docroot_served": null,
+  "image_digest": null,
+  "mounts": null,
+  "ports": null,
+  "realpath": null,
+  "status_at_read": null,
+  "tree_record": null
+ },
+ "limitations": [
+  "wp-cli absent in the app image; no package was installed (spec 2.1 tool-presence gate)"
+ ],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "standalone",
+ "record_id": "b2-wp-v__p_markers_route_registered__standalone__20261029T155345Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "unavailable",
+ "status_reason": "tool_missing: wp",
+ "supports": "tool gate for the WP route-table read (wp-cli required by C-02); WP-CLI absent in the app image",
+ "tool": {
+  "name": "tool_gate"
+ },
+ "utc_end": "2026-10-29T15:53:45Z",
+ "utc_start": "2026-10-29T15:53:45Z",
+ "value": {
+  "raw": "TOOL_MISSING_wp\n/usr/local/bin/php"
+ }
+}

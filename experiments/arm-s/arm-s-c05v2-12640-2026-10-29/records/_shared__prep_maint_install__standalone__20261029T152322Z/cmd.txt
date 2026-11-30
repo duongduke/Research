@@ -1,0 +1,32 @@
+# record_id: _shared__prep_maint_install__standalone__20261029T152322Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+docker run --rm --network none   --name rc12640-v2-arm-s-c05v2-12640-2026-10-29-maint   --cidfile /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/maint.cid   --label rc12640.run=arm-s-c05v2-12640-2026-10-29   --entrypoint /bin/sh   -v /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29:/mnt   roundcube/roundcubemail:1.4.3-apache   -c '"'"'cp -a /mnt/ref143/installer /mnt/tree143/installer; echo "cp_installer143=$?";
+      cp -a /mnt/ref144/installer /mnt/tree144/installer; echo "cp_installer144=$?";
+      chown -R 1000:1000 /mnt/tree143 /mnt/tree144; echo "chown_tree=$?";
+      cp /mnt/stage/config143.inc.php /mnt/tree143/config/config.inc.php; echo "cp_config143=$?";
+      cp /mnt/stage/config144.inc.php /mnt/tree144/config/config.inc.php; echo "cp_config144=$?";
+      chown 33:33 /mnt/tree143/config/config.inc.php /mnt/tree144/config/config.inc.php; echo "chown_config=$?";
+      chmod 640 /mnt/tree143/config/config.inc.php /mnt/tree144/config/config.inc.php; echo "chmod_config=$?";
+      echo ---; stat -c "%u:%g %a %n" /mnt/tree143 /mnt/tree143/config/config.inc.php /mnt/tree144 /mnt/tree144/config/config.inc.php;
+      echo ---; sha256sum /mnt/tree143/config/config.inc.php /mnt/tree144/config/config.inc.php /mnt/tree143/installer/index.php /mnt/tree144/installer/index.php'"'"'
+echo "docker_run_rc=$?"
+echo -n '"'"'maintenance container id: '"'"'; cat /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/maint.cid; echo'
+
+# executed command string:
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+docker run --rm --network none   --name rc12640-v2-arm-s-c05v2-12640-2026-10-29-maint   --cidfile /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/maint.cid   --label rc12640.run=arm-s-c05v2-12640-2026-10-29   --entrypoint /bin/sh   -v /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29:/mnt   roundcube/roundcubemail:1.4.3-apache   -c 'cp -a /mnt/ref143/installer /mnt/tree143/installer; echo "cp_installer143=$?";
+      cp -a /mnt/ref144/installer /mnt/tree144/installer; echo "cp_installer144=$?";
+      chown -R 1000:1000 /mnt/tree143 /mnt/tree144; echo "chown_tree=$?";
+      cp /mnt/stage/config143.inc.php /mnt/tree143/config/config.inc.php; echo "cp_config143=$?";
+      cp /mnt/stage/config144.inc.php /mnt/tree144/config/config.inc.php; echo "cp_config144=$?";
+      chown 33:33 /mnt/tree143/config/config.inc.php /mnt/tree144/config/config.inc.php; echo "chown_config=$?";
+      chmod 640 /mnt/tree143/config/config.inc.php /mnt/tree144/config/config.inc.php; echo "chmod_config=$?";
+      echo ---; stat -c "%u:%g %a %n" /mnt/tree143 /mnt/tree143/config/config.inc.php /mnt/tree144 /mnt/tree144/config/config.inc.php;
+      echo ---; sha256sum /mnt/tree143/config/config.inc.php /mnt/tree144/config/config.inc.php /mnt/tree143/installer/index.php /mnt/tree144/installer/index.php'
+echo "docker_run_rc=$?"
+echo -n 'maintenance container id: '; cat /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/maint.cid; echo

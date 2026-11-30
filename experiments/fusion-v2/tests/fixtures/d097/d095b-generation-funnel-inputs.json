@@ -1,0 +1,909 @@
+{
+ "artifact": "d095b generation-funnel inputs (D-097 \u00a71 re-verification)",
+ "n_rows": 23,
+ "note": "extracted read-only from the saved d095b assess reports; model prose, prompt text, capture bytes and labels are excluded",
+ "raw_runs": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs",
+ "rows": [
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2020-13671",
+   "d095b_terminal_state": "output_valid",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "pending",
+      "schema_errors": [],
+      "state": "pending"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "CVE-2020-13671 is an authenticated upload/filename-sanitization issue. The only condition marked observable is p_product_drupal8 (Drupal 8 detection), which remains true on patched Drupal 8.9.9 and therefore cannot be narrow enough to stay false on a patched build. The vulnerability-specific conditions p_core_version_lt_899, p_name_not_munged, p_unsafe_ext_file_field, and p_upload_permission are all observable:false and require upload permissions or an authenticated file-field configuration; no unauthenticated read-only response exposes filename munging. There is also no p_version_observed condition id, so a version-only assertion cannot be claimed under the provided condition set."
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 1
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/38d/assess-report.json",
+   "source_report_sha256": "1c120ffc5af1b8c06c174d366412a4d2fd68cc0cdd05846897d544ffc464df18",
+   "token": "38d"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2019-8942",
+   "d095b_terminal_state": "gate_rejected",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "output_error": "drafter output is neither a JSON envelope nor a YAML document",
+      "parse_state": "unparsable",
+      "schema_errors": [
+       "the output could not be parsed as the required JSON/YAML shape: drafter output is neither a JSON envelope nor a YAML document"
+      ],
+      "state": "schema_error"
+     },
+     {
+      "attempt": 2,
+      "kind": "schema_repair",
+      "parse_state": "drafted",
+      "schema_errors": [],
+      "state": "drafted"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "gate: fixture_positive: no match fixture declared (offline gate needs one)",
+     "gate: fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "schema_repairs": 1,
+    "source_sufficient": true,
+    "state": "drafted",
+    "transport_retries": 0
+   },
+   "gate": {
+    "reasons": [
+     "fixture_positive: no match fixture declared (offline gate needs one)",
+     "fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/3mk/assess-report.json",
+   "source_report_sha256": "531cb892ec9e1a6ad0b2b843fbd96f44317b24fe4f1cfd6bb3052682555de935",
+   "token": "3mk"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2021-29447",
+   "d095b_terminal_state": "provider_error",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "provider_error": "DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out",
+      "state": "error"
+     }
+    ],
+    "provider_error": "DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out",
+    "reasons": [
+     "drafter provider error: DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out"
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 1
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/83x/assess-report.json",
+   "source_report_sha256": "15c06d24fa41142256533e1f2218bb59586dcb7b912c2caa18de5fc9442108dd",
+   "token": "83x"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2020-12625",
+   "d095b_terminal_state": "output_valid",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "pending",
+      "schema_errors": [],
+      "state": "pending"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "CVE-2020-12625 requires an authenticated mailbox view (p_message_view_auth) to render a crafted HTML message and exercise the rcube_washtml CDATA sanitizer flaw (p_cdata_unescaped), followed by browser script execution (p_browser_executes); all three are marked observable:false. The only observable condition is p_product_roundcube, a generic Roundcube Webmail fingerprint that remains true on fixed 1.4.4 and therefore cannot satisfy the mandatory requirement that the matcher stay false on a patched build. No stored source provides an unauthenticated read-only endpoint or response token that exposes the CDATA escaping behavior or the affected build version (p_version_lt_144 is observable:false and no p_version_observed condition was supplied)."
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 0
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/8a9/assess-report.json",
+   "source_report_sha256": "26652df9cf3966e389b4f218edfda3ed6c8766b0eae2b78d13b40d4b8894be8b",
+   "token": "8a9"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2015-3440",
+   "d095b_terminal_state": "gate_rejected",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "drafted",
+      "schema_errors": [
+       "rq_c1.check_id must look like draft_<lowercase>, got 'draft_cve-2015-3440'"
+      ],
+      "state": "schema_error"
+     },
+     {
+      "attempt": 2,
+      "kind": "schema_repair",
+      "parse_state": "drafted",
+      "schema_errors": [],
+      "state": "drafted"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "gate: fixture_positive: no match fixture declared (offline gate needs one)",
+     "gate: fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "schema_repairs": 1,
+    "source_sufficient": true,
+    "state": "drafted",
+    "transport_retries": 1
+   },
+   "gate": {
+    "reasons": [
+     "fixture_positive: no match fixture declared (offline gate needs one)",
+     "fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/8r5/assess-report.json",
+   "source_report_sha256": "326ae5db2892fc903cf450c3efec6f183b70e783638d1b130ff4cbbadf18c3ae",
+   "token": "8r5"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2021-44026",
+   "d095b_terminal_state": "output_valid",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "pending",
+      "schema_errors": [],
+      "state": "pending"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "CVE-2021-44026 is only reachable through an authenticated flow: the mapping's own conditions mark p_auth_session (Roundcube login session) and p_contacts_fixture (>=1 row in the user's contacts) as unobservable preconditions of path_export_sqli, and the actual defect (unfiltered _sort reaching the addressbook search/export SQL) is p_sort_reaches_session, explicitly observable=false in the stored sources. The only observable condition is p_product_roundcube (a generic Roundcube Webmail product fingerprint), which stays true on patched builds and therefore cannot satisfy the 'narrow enough to stay false on a patched build' requirement, and no p_version_observed condition exists in the mapping (a version matcher may only claim p_version_observed), so the 1.3.x < 1.3.17 / 1.4.x < 1.4.12 range from NVD cannot be asserted either. The stored sources (GitHub commit diff c8947ec plus the NVD versionEndExcluding ranges) describe no unauthenticated read-only endpoint that reveals the Roundcube version or the post-fix state of the _sort sink, so no read-only unauth template can be drafted without inventing fixtures or an authenticated payload."
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 0
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/a4g/assess-report.json",
+   "source_report_sha256": "18cf78910060f869a72990c1f6e3ac58971bd81ffc5fe415922854b265bcbc57",
+   "token": "a4g"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2024-37383",
+   "d095b_terminal_state": "output_valid",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "pending",
+      "schema_errors": [],
+      "state": "pending"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "No usable unauthenticated read-only check exists in the supplied mapping: the only observable condition is p_product_roundcube, which is true on patched Roundcube builds and therefore cannot establish CVE applicability. A version-based matcher would need an observable p_version_observed condition, but the mapping provides only p_version_lt_157 (observable=false); the XSS impact condition p_crafted_html_mail is out of scope because it requires an authenticated message view (p_message_view_auth) and a victim click (p_victim_click), neither of which is observable via an unauthenticated read-only HTTP request."
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 0
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/c4e/assess-report.json",
+   "source_report_sha256": "e3577ccfba5e9e469afa91ffba215aede4bd4b8196b0e4af917144e9dd9a8eca",
+   "token": "c4e"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2015-3440",
+   "d095b_terminal_state": "gate_rejected",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "output_error": "drafter YAML is not parsable: while parsing a block collection\n  in \"<unicode string>\", line 22, column 11:\n              - \"status == 200 && (regex(body, ... \n              ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string>\", line 22, column 61:\n     ... & (regex(body, '(?i)<meta name=\"\"generator\"\" content=\"\"WordPress ... \n                                         ^",
+      "parse_state": "unparsable",
+      "schema_errors": [
+       "the output could not be parsed as the required JSON/YAML shape: drafter YAML is not parsable: while parsing a block collection\n  in \"<unicode string>\", line 22, column 11:\n              - \"status == 200 && (regex(body, ... \n              ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string>\", line 22, column 61:\n     ... & (regex(body, '(?i)<meta name=\"\"generator\"\" content=\"\"WordPress ... \n                                         ^"
+      ],
+      "state": "schema_error"
+     },
+     {
+      "attempt": 2,
+      "kind": "schema_repair",
+      "parse_state": "drafted",
+      "schema_errors": [],
+      "state": "drafted"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "gate: fixture_positive: no match fixture declared (offline gate needs one)",
+     "gate: fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "schema_repairs": 1,
+    "source_sufficient": true,
+    "state": "drafted",
+    "transport_retries": 1
+   },
+   "gate": {
+    "reasons": [
+     "fixture_positive: no match fixture declared (offline gate needs one)",
+     "fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/dkg/assess-report.json",
+   "source_report_sha256": "1c6e1add7e1829f1bb0993da1d99f440e68f4868c0c7fde315012c6fae7ae99a",
+   "token": "dkg"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2020-12625",
+   "d095b_terminal_state": "output_valid",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "pending",
+      "schema_errors": [],
+      "state": "pending"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "Out of scope for a read-only unauthenticated check: CVE-2020-12625 is an authenticated stored/reflected XSS in rcube_washtml.php CDATA escaping (fixed in Roundcube 1.4.4/1.3.11/1.2.10), which is only reachable inside an authenticated message-view session (condition p_message_view_auth, precondition, observable:false). The only observable condition supplied is p_product_roundcube (build/product detection), and a product-only matcher would remain true on patched builds and would not claim any vulnerable-state or version fact; there is no p_version_observed condition id in the mapping, so no version assertion may be made, and p_cdata_unescaped / p_browser_executes are both observable:false with no public source giving a read-only HTTP-visible version token or response signal to distinguish < 1.4.4 from the fixed builds."
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 0
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/e5d/assess-report.json",
+   "source_report_sha256": "a169acf92891cbea9d0688748ff619d3aecd188f453fc40cb7166d0670448be7",
+   "token": "e5d"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2020-13671",
+   "d095b_terminal_state": "output_valid",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "pending",
+      "schema_errors": [],
+      "state": "pending"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "No usable read-only unauthenticated check for CVE-2020-13671 (SA-CORE-2020-012). The CVE-discriminating conditions are all marked observable:false in this mapping: p_name_not_munged (file_munge_filename behaviour, the patch delta in 8.9.9) and p_unsafe_ext_file_field / p_upload_permission require an authenticated file-upload/file-field workflow, and p_core_version_lt_899 (8.9.x < 8.9.9) is not remotely observable from the stored sources \u2014 the advisory and NVD record give only CPE version ranges and state no unauthenticated endpoint, header, or response marker that discloses the core build. The only condition marked observable:true is p_product_drupal8, a generic 'this is Drupal 8' fingerprint; it asserts no version/state fact about the vulnerability and would still be true on patched Drupal 8.9.9 / 8.8.11, so it cannot satisfy the requirement that the matcher stay false on a patched build, and a version-style matcher may only claim a version-observation condition, which the given condition list does not contain. Mounting an authenticated upload to observe filename munging (or a CHANGELOG/version probe not described by the sources) would be guessing/out-of-scope under the read_only+unauth policy."
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 0
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/epb/assess-report.json",
+   "source_report_sha256": "59a48652a6e41f5d2140b86a59b62fd352ad626e15e84b0e1437d1f30b2e385e",
+   "token": "epb"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2020-12640",
+   "d095b_terminal_state": "gate_rejected",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "drafted",
+      "schema_errors": [],
+      "state": "drafted"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "gate: fixture_positive: no match fixture declared (offline gate needs one)",
+     "gate: fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "drafted",
+    "transport_retries": 1
+   },
+   "gate": {
+    "reasons": [
+     "fixture_positive: no match fixture declared (offline gate needs one)",
+     "fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/fpf/assess-report.json",
+   "source_report_sha256": "373d8b7972dc0db25595c61e758dc1f28087b3e16a0988e4620e533636121fc3",
+   "token": "fpf"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2021-44026",
+   "d095b_terminal_state": "output_valid",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "pending",
+      "schema_errors": [],
+      "state": "pending"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "CVE-2021-44026 is an authenticated addressbook SQL injection (search/search_params). Among the supplied conditions, only p_product_roundcube is observable; p_version_lt_1412 (<1.4.12) and p_sort_reaches_session (unfiltered _sort sink) are explicitly observable:false, and the path additionally requires p_auth_session (logged-in Roundcube session) plus p_contacts_fixture (>=1 contacts row) before the AND SLEEP() payload is even evaluated. No unauthenticated read-only HTTP response (login page, headers, static assets) exposes the 1.3.x/1.4.x build number or the session-name rename from commit c8947ec, so any request I could write here would be a bare Roundcube product fingerprint that is equally true on patched 1.3.17/1.4.12+ builds \u2014 it could not be 'narrow enough to stay false on a patched build' as the policy requires. Missing source: an unauthenticated page that discloses the Roundcube version (none described in the advisory/CPE data). Out-of-scope conditions: authentication (p_auth_session), stored contacts data (p_contacts_fixture), and the non-observable sink/version conditions."
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 0
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/g6p/assess-report.json",
+   "source_report_sha256": "2a71ba04bcb10d5067daaa4ad21de2cbfcceb42806ef492a15fa3c7acf53fae9",
+   "token": "g6p"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2023-5798",
+   "d095b_terminal_state": "output_valid",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "pending",
+      "schema_errors": [],
+      "state": "pending"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "CVE-2023-5798 is only described as an authenticated Editor+ SSRF via the dynamic `url` parameter at `index.php?fl_asst_image_proxy&url=...` (condition `p_editor_role` / `p_proxy_unvalidated`). That requires credentials and a dynamic sink parameter, both forbidden by the unauth read-only policy. The stored advisory does not describe any unauthenticated endpoint or response marker that could observe `p_version_observed`, so no valid read-only template can be drafted without guessing."
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 0
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/gqv/assess-report.json",
+   "source_report_sha256": "55652640577109756e06408653fdf04764b2cc26422e66034fc8db3b90a22379",
+   "token": "gqv"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2020-13671",
+   "d095b_terminal_state": "output_valid",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "pending",
+      "schema_errors": [],
+      "state": "pending"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "No read-only unauthenticated observation in the stored sources can support one of the mapped conditions without over-claiming. (1) The behaviour-bearing conditions are all marked observable:false in the public mapping \u2014 p_core_version_lt_899 (core 8.9.x < 8.9.9), p_name_not_munged (file_munge_filename leaves 'poc.php_.png' vs 'poc.php_.png' munging state), p_unsafe_ext_file_field (a file field allowing an unsafe extension list such as 'png php') and p_upload_permission (upload/create-content permission) \u2014 and the last two are additionally gated behind path_config_on, i.e. they only exist on a configured, authenticated path, so they are out of scope for a GET/HEAD anonymous check. (2) The only condition marked observable, p_product_drupal8 ('target is Drupal 8'), is a product-identity fact that stays true on the patched releases named by the advisory (8.9.9, 8.8.11 are still Drupal 8), so any matcher for it would be true on a patched build and violates the requirement that the matcher be false on a patched build. (3) A narrower Drupal 8.9.0-8.9.8 fingerprint (e.g. core/CHANGELOG.txt first line) would be a version-gap claim, but p_core_version_lt_899 is declared observable:false by the mapping, the runtime safe grammar has no compare_versions/any() so the range cannot be expressed generically, and a version assertion may only claim the condition id p_version_observed, which this mapping does not contain. Missing source needed to proceed: a mapping condition for an unauthenticated, patched-false version observation (p_version_observed, or p_core_version_lt_899 re-marked observable:true with a stated public version endpoint), or a public source describing an unauthenticated response-only signal for the filename-sanitisation behaviour."
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 0
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/mcv/assess-report.json",
+   "source_report_sha256": "51df109d3322e2333de8d873cd5273d7158b73f064158d3ce4984a4566a47b14",
+   "token": "mcv"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2023-5798",
+   "d095b_terminal_state": "provider_error",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "provider_error": "DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out",
+      "state": "error"
+     }
+    ],
+    "provider_error": "DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out",
+    "reasons": [
+     "drafter provider error: DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out"
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 1
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/mvz/assess-report.json",
+   "source_report_sha256": "ac23e2f26e8a098c93539beefda1ddf1b50c6375fda738a0cb3320741f5c9b40",
+   "token": "mvz"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2024-37383",
+   "d095b_terminal_state": "gate_rejected",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "drafted",
+      "schema_errors": [],
+      "state": "drafted"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "gate: assertion_mapping: assertion 'p_product_roundcube' is not on any current impact path (paths.all_of)",
+     "gate: fixture_positive: no match fixture declared (offline gate needs one)",
+     "gate: fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "drafted",
+    "transport_retries": 1
+   },
+   "gate": {
+    "reasons": [
+     "assertion_mapping: assertion 'p_product_roundcube' is not on any current impact path (paths.all_of)",
+     "fixture_positive: no match fixture declared (offline gate needs one)",
+     "fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/nnc/assess-report.json",
+   "source_report_sha256": "869336d2367ba0488781255ab27a65d1b427bef85da9cefc7c1441e2c0a5b440",
+   "token": "nnc"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2017-1001000",
+   "d095b_terminal_state": "provider_error",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "provider_error": "DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out",
+      "state": "error"
+     }
+    ],
+    "provider_error": "DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out",
+    "reasons": [
+     "drafter provider error: DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out"
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 1
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/q7r/assess-report.json",
+   "source_report_sha256": "f086e2c4dd811e9dae3308ec2ab6a340f2780fe79916712b49112122e25abae4",
+   "token": "q7r"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2021-29447",
+   "d095b_terminal_state": "gate_rejected",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "drafted",
+      "schema_errors": [],
+      "state": "drafted"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "gate: fixture_positive: no match fixture declared (offline gate needs one)",
+     "gate: fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "drafted",
+    "transport_retries": 1
+   },
+   "gate": {
+    "reasons": [
+     "fixture_positive: no match fixture declared (offline gate needs one)",
+     "fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/qv8/assess-report.json",
+   "source_report_sha256": "015e1570393d70787cded5036d4e3b514c4fd6021c8ad011c8e58e4323409856",
+   "token": "qv8"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2023-5631",
+   "d095b_terminal_state": "output_valid",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "pending",
+      "schema_errors": [],
+      "state": "pending"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "No stored public source describes an unauthenticated read-only HTTP response that exposes the vulnerable Roundcube version or the XSS impact. The applicable conditions require an authenticated message view plus a crafted HTML/SVG message (p_message_view_auth, p_crafted_html_mail, p_browser_renders_use_data_uri, all marked non-observable), and p_version_lt_1415_or_155 is also marked non-observable. A product-only Roundcube fingerprint would also match patched builds and cannot support CVE applicability."
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 0
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/s75/assess-report.json",
+   "source_report_sha256": "e206d09b574c2471623a05b8de48c2e70fab26ce579c8381e8c67ef1b39ac40c",
+   "token": "s75"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2023-5631",
+   "d095b_terminal_state": "output_valid",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "parse_state": "pending",
+      "schema_errors": [],
+      "state": "pending"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "No usable unauthenticated, read-only version observation is available for CVE-2023-5631. The only version condition supplied, `p_version_lt_1415_or_155`, is marked `observable: false`, and the mapping provides no `p_version_observed` assertion id that a version matcher may claim. A product-only Roundcube login-page match (`p_product_roundcube`, e.g. `contains(tolower(body), 'roundcube webmail')`) would also match patched 1.4.15+/1.5.5+/1.6.4 and therefore fails the requirement to stay false on a patched build. The stored advisory/NVD text does not state any unauthenticated endpoint or response header/meta field that discloses the Roundcube version. The actual vulnerability impact is stored XSS in an HTML message with a crafted SVG (`rcube_washtml.php`), requiring an authenticated message-view precondition and a crafted mail sink, which is outside the D-067 unauthenticated read-only HTTP observation scope."
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 1
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/v5c/assess-report.json",
+   "source_report_sha256": "7fb12fc23eac585cae48acdefdf568a20e0be18125ea1e4406daad6be738d6a4",
+   "token": "v5c"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2017-1001000",
+   "d095b_terminal_state": "provider_error",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "provider_error": "DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out",
+      "state": "error"
+     }
+    ],
+    "provider_error": "DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out",
+    "reasons": [
+     "drafter provider error: DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out"
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 1
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/vrs/assess-report.json",
+   "source_report_sha256": "0d67d668a55c8416d5fd0f6ac7751b7310ebb3a30db2ce35aed9ddaa44fcf613",
+   "token": "vrs"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2021-23017",
+   "d095b_terminal_state": "provider_error",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "provider_error": "DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out",
+      "state": "error"
+     }
+    ],
+    "provider_error": "DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out",
+    "reasons": [
+     "drafter provider error: DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out"
+    ],
+    "schema_repairs": 0,
+    "source_sufficient": true,
+    "state": "pending",
+    "transport_retries": 1
+   },
+   "gate": {
+    "reasons": [
+     "no draft artifact supplied (the runtime does not read config/template-drafts)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/xem/assess-report.json",
+   "source_report_sha256": "9f12147cba84ffdab8e929b4898dd06f57aa716398464e677691f1d0eea7ee9c",
+   "token": "xem"
+  },
+  {
+   "admission": null,
+   "called": false,
+   "catalog_status": "missing",
+   "cve_id": "CVE-2019-8942",
+   "d095b_terminal_state": "gate_rejected",
+   "dispatched": false,
+   "draft_research": {
+    "draft_attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "output_error": "drafter output is neither a JSON envelope nor a YAML document",
+      "parse_state": "unparsable",
+      "schema_errors": [
+       "the output could not be parsed as the required JSON/YAML shape: drafter output is neither a JSON envelope nor a YAML document"
+      ],
+      "state": "schema_error"
+     },
+     {
+      "attempt": 2,
+      "kind": "schema_repair",
+      "parse_state": "drafted",
+      "schema_errors": [],
+      "state": "drafted"
+     }
+    ],
+    "provider_error": null,
+    "reasons": [
+     "gate: fixture_positive: no match fixture declared (offline gate needs one)",
+     "gate: fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "schema_repairs": 1,
+    "source_sufficient": true,
+    "state": "drafted",
+    "transport_retries": 0
+   },
+   "gate": {
+    "reasons": [
+     "fixture_positive: no match fixture declared (offline gate needs one)",
+     "fixture_control: no no_match fixture declared (offline gate needs one)"
+    ],
+    "verdict": "pending"
+   },
+   "generation_enabled": true,
+   "source_report": "arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/ycj/assess-report.json",
+   "source_report_sha256": "b00d79ef1f119bf74842772dd81b04314ecbec3788ddcde1e69e0f1c3982082b",
+   "token": "ycj"
+  }
+ ]
+}

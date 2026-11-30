@@ -1,0 +1,32 @@
+{
+  "schema": "fusion-v2/auth-probes-1",
+  "decision": "D-110 / D-111 (ACCEPTED 2026-11-25) — authenticated observation arm (GĐ4)",
+  "note": [
+    "Which probe carries which lab-provisioned credential. This is a SEPARATE layer (the same pattern as the D-089 post pins): the pinned live contract config/evidence-contracts-live.json (v7, sha256 82f7f7e7…) and the frozen mapping (5c611094…) are NOT amended, so their sha256 and the campaign freeze manifest keep their meaning.",
+    "A binding is {cve_id: {check_id: {role: <opaque role id>}}}. The role is the ONLY thing declared here: kind (basic|cookie) and ref_name (the secret file name) live in the gitignored registry config/auth-secrets.json, and the value lives in the gitignored secret directory (default <workspace>/secrets, override FUSION_V2_AUTH_SECRET_DIR). A binding that names kind/ref_name/header here is refused by the loader — the trust boundary is not duplicated.",
+    "Admission (runtime/auth_admission.py) requires, in this order: the CVE is one of the four D-110 CVEs (CVE-2018-7602, CVE-2019-8942, CVE-2021-29447, CVE-2019-6340); the method is the arm's method (GET/HEAD read-only for GĐ4-A, POST only for the 6340 GĐ4-B impact with its exact STATE_CHANGING_PROBE_ALLOWANCE entry); the role resolves in the store; the resolved origin is loopback. Any failure is 'unavailable' — a probe is never downgraded to an unauthenticated request.",
+    "A credential is attached AFTER the request policy accepts the request (the policy forbids authorization/cookie inside a contract, which is how the unauth arm stays unauth). The value is redacted out of the raw capture and out of the excerpt before either is written, and no record/provenance block ever contains the value or a digest of it.",
+    "Fill example (P2, after the lab has prepared the account/role and written config/auth-secrets.json): \"auth\": {\"CVE-2021-29447\": {\"probe_author_upload\": {\"role\": \"wp_author\", \"note\": \"lab: author account prepared per <case>/README §R4\"}}}",
+    "FILLED AT GĐ4 P3 (2026-11-25): the mapping amendment added the four probes from GD4-PROBE-SPEC-2026-11-25.md, so the three authenticated ones are bound here — CVE-2021-29447.probe_author_upload and CVE-2019-8942.probe_upload_capable_author -> role wp_author; CVE-2018-7602.probe_authenticated_session -> role drupal_uid1_cookie. The 7602 observe_changelog_version probe is unauthenticated and therefore not bound. The roles' kind/ref_name live in the gitignored registry; the values live in the directory named by FUSION_V2_AUTH_SECRET_DIR (required)."
+  ],
+  "auth": {
+    "CVE-2021-29447": {
+      "probe_author_upload": {
+        "role": "wp_author",
+        "note": "GĐ4-A: REST capability read-only with the lab-provisioned author session (Cookie + X-WP-Nonce); p_author_upload"
+      }
+    },
+    "CVE-2019-8942": {
+      "probe_upload_capable_author": {
+        "role": "wp_author",
+        "note": "GĐ4-A: the same capability probe on 5.0.0/5.0.1; the false pole of the control is a role toggle on the same author session (WP 5.0 mints no subscriber wp_rest nonce over HTTP)"
+      }
+    },
+    "CVE-2018-7602": {
+      "probe_authenticated_session": {
+        "role": "drupal_uid1_cookie",
+        "note": "GĐ4-A: GET /user/1/cancel with the lab-provisioned uid-1 session; the CHANGELOG version probe stays unauthenticated"
+      }
+    }
+  }
+}

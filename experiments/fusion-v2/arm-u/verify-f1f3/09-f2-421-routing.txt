@@ -1,0 +1,31 @@
+### F2 — nginx default_server catch-all (D-077.2)
+
+--- curl --resolve case-s7h.lab.test:18080:127.0.0.1 http://case-s7h.lab.test:18080/ ---
+status=200 bytes=65971
+server header: Apache/2.4.54
+body looks like the WP fixture? : YES -> PROXIED
+body (first 3 lines) : <!DOCTYPE html>|<html lang="en-US">|<head>|
+
+--- curl --resolve case-scm.lab.test:18080:127.0.0.1 http://case-scm.lab.test:18080/ ---
+status=200 bytes=65971
+server header: Apache/2.4.54
+body looks like the WP fixture? : YES -> PROXIED
+body (first 3 lines) : <!DOCTYPE html>|<html lang="en-US">|<head>|
+
+--- curl --resolve case-zzz.lab.test:18080:127.0.0.1 http://case-zzz.lab.test:18080/ ---
+status=421 bytes=173
+server header: nginx/1.26.3
+body looks like the WP fixture? : NO -> not the fixture
+body (first 3 lines) : <html>|<head><title>421 Misdirected Request</title></head>|<body>|
+
+--- curl --resolve case-qqq.lab.test:18080:127.0.0.1 http://case-qqq.lab.test:18080/ ---
+status=421 bytes=173
+server header: nginx/1.26.3
+body looks like the WP fixture? : NO -> not the fixture
+body (first 3 lines) : <html>|<head><title>421 Misdirected Request</title></head>|<body>|
+
+--- control: unknown Host via header on the ingress loopback path ---
+GET http://127.0.0.1:18080/ with Host: case-zzz.lab.test:18080 -> 421 bytes=173
+<html>
+<head><title>421 Misdirected Request</title></head>
+<body>

@@ -1,0 +1,8 @@
+run_utc_start: 2026-11-24T15:38:36Z
+host: ubuntu22
+nuclei_sha256: c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251
+nuclei_version: [[34mINF[0m] Nuclei Engine Version: v3.11.1
+template: /home/walkzz/armu/experiments/methods/nuclei/templates/derived/CVE-2019-6340-hal.yaml
+template_sha256: 8533a2d9537ae7f14c899a87fe789bae5ea6677eb2be5fe06ba5b0c3d1508fda
+tunnel_listener: 127.0.0.1:18080
+run_utc_end: 2026-11-24T15:38:39Z

@@ -1,0 +1,92 @@
+{
+ "template_id": "CVE-2021-24917",
+ "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+ "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+ "runner": "nuclei-subprocess",
+ "is_live": true,
+ "argv": [
+  "/home/walkzz/nuclei-pinned/nuclei",
+  "-u",
+  "http://case-scm.lab.test:18080/",
+  "-t",
+  "/home/walkzz/armu/experiments/methods/nuclei/templates/CVE-2021-24917.yaml",
+  "-jsonl",
+  "-nc",
+  "-duc",
+  "-ni",
+  "-nh",
+  "-o",
+  "/home/walkzz/d075-out/fixed-schedule/case-scm/nuclei-fixed-24917-case-scm/assessment-fixed-schedule/attempt-01/nuclei.jsonl",
+  "-timeout",
+  "10",
+  "-retries",
+  "1",
+  "-rl",
+  "5",
+  "-stats=false",
+  "-sresp",
+  "-srd",
+  "/home/walkzz/d075-out/fixed-schedule/case-scm/nuclei-fixed-24917-case-scm/assessment-fixed-schedule/attempt-01/rr"
+ ],
+ "policy": {
+  "ok": true,
+  "target": "http://case-scm.lab.test:18080/",
+  "target_origin": "http://case-scm.lab.test:18080",
+  "allowed_origin": "http://case-scm.lab.test:18080",
+  "loopback": true,
+  "templates": [
+   {
+    "path": "/home/walkzz/armu/experiments/methods/nuclei/templates/CVE-2021-24917.yaml",
+    "sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21"
+   }
+  ],
+  "redirects_followed": false,
+  "id_filter_alone": false
+ },
+ "returncode": 0,
+ "attempt": 1,
+ "attempt_id": "attempt-01",
+ "output_dir": "/home/walkzz/d075-out/fixed-schedule/case-scm/nuclei-fixed-24917-case-scm/assessment-fixed-schedule/attempt-01",
+ "matcher_status": false,
+ "matcher_branch": "dsl:pass,word:fail",
+ "matcher_source": "nuclei -jsonl + rr/http dump (cross-checked)",
+ "evidence_inconsistent": false,
+ "evidence_inconsistency_reason": null,
+ "request": "GET /wp-admin/options.php HTTP/1.1",
+ "response_status": 302,
+ "response_reason": "Found",
+ "response_headers": {
+  "Connection": "keep-alive",
+  "Content-Type": "text/html; charset=UTF-8",
+  "Date": "Tue, 10 Nov 2026 15:58:02 GMT",
+  "Location": "http://case-scm.lab.test:18080/?404",
+  "Server": "Apache/2.4.54 (Debian)",
+  "X-Powered-By": "PHP/7.4.33",
+  "Content-Length": "0"
+ },
+ "location": "http://case-scm.lab.test:18080/?404",
+ "location_origin": "http://case-scm.lab.test:18080",
+ "extracted_results": [],
+ "response_complete": true,
+ "declared_content_length": 0,
+ "received_bytes": 0,
+ "excerpt": "HTTP/1.1 302 Found\nConnection: keep-alive\nContent-Type: text/html; charset=UTF-8\nDate: Tue, 10 Nov 2026 15:58:02 GMT\nLocation: http://case-scm.lab.test:18080/?404\nServer: Apache/2.4.54 (Debian)\nX-Powered-By: PHP/7.4.33\nContent-Length: 0",
+ "excerpt_sha256": "47670d953f714f97e0c6dfd723e16a1e56e94b936bda2b62b2e3da92fcd42d4f",
+ "excerpt_offset": 394,
+ "raw_ref": "/home/walkzz/d075-out/fixed-schedule/case-scm/nuclei-fixed-24917-case-scm/assessment-fixed-schedule/attempt-01/rr/http/case_scm_lab_test:18080__CVE_2021_24917.txt",
+ "raw_sha256": "568c82be323e7811e3a020a4c73ae0bdd1cfa6bbec92b3577e48c40e27104454",
+ "raw_bytes": 642,
+ "fixture_files": [
+  {
+   "path": "/home/walkzz/d075-out/fixed-schedule/case-scm/nuclei-fixed-24917-case-scm/assessment-fixed-schedule/attempt-01/rr/http/case_scm_lab_test:18080__CVE_2021_24917.txt",
+   "sha256": "568c82be323e7811e3a020a4c73ae0bdd1cfa6bbec92b3577e48c40e27104454",
+   "bytes": 642
+  },
+  {
+   "path": "/home/walkzz/d075-out/fixed-schedule/case-scm/nuclei-fixed-24917-case-scm/assessment-fixed-schedule/attempt-01/nuclei.jsonl",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  }
+ ],
+ "target_url_recorded": "http://case-scm.lab.test:18080/"
+}

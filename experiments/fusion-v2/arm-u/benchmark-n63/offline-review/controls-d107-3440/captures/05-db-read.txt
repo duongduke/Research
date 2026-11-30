@@ -1,0 +1,9 @@
+### evaluator-side DB read (marker row)
+comment_ID	len	tail	comment_approved
+3	312	TAILEND	0
+### full row audit (post, author, approved, agent)
+comment_ID	comment_post_ID	comment_author	comment_author_email	comment_approved	has_agent	len
+3	1	D107Probe	d107@example.invalid	0	1	312
+### comment count now
+n_now
+3

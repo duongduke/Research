@@ -1,0 +1,14 @@
+### D-107 teardown 2026-11-23T15:41:35Z
+## final marker-row check before stopping
+marker_rows
+0
+n_comments
+2
+## stop the dev clone (it stays a stopped non-scored clone; D-105 assets unchanged)
+d105-wp420-dev
+status=exited started=2026-11-23T14:41:39.190974079Z finished=2026-11-23T15:41:35.414770355Z
+## scored clones untouched (still running, same StartedAt as before the capture)
+armu-dkg: status=running started=2026-11-23T14:34:23.627983237Z
+armu-8r5: status=running started=2026-11-23T14:33:14.299438764Z
+## workspace source of truth: captures were copied to
+experiments/fusion-v2/arm-u/benchmark-n63/offline-review/controls-d107-3440/

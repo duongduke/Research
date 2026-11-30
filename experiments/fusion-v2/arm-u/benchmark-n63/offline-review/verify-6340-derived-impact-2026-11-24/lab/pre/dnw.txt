@@ -1,0 +1,13 @@
+== case dnw  (2026-11-24T15:24:44Z) ==
+changelog: core.extension modules: basic_auth,field,hal,jsonapi,link,node,serialization,taxonomy,text
+nodes (nid type title changed):
+1	article	Pilot article	1791333506
+2	article	rq-benign	1791334450
+tables node__*: node__body,node__comment,node__field_image,node__field_link,node__field_tags,node_access,node_field_data,node_field_revision,node_revision,node_revision__body,node_revision__comment,node_revision__field_image,node_revision__field_link,node_revision__field_tags
+field_link columns:
+bundle,deleted,entity_id,revision_id,langcode,delta,field_link_uri,field_link_title,field_link_options
+field_link rows (entity_id delta uri title options):
+2	0	http://example.com/benign	NULL	a:0:{}
+node 1 revisions: 1
+anon permissions: 
+rest/jsonapi config names: 

@@ -1,0 +1,74 @@
+# D-105 dev-clone provenance (2026-11-22T17:39:45Z)
+
+## container: d105-wp420-dev
+image_ref=wordpress@sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5
+image_id=sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5
+created=2026-11-22T17:23:37.167529419Z
+started=2026-11-22T17:23:37.365117988Z
+running=true
+restart_count=0
+ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"19110"}]}
+networks={"b3-net":{"IPAMConfig":null,"Links":null,"Aliases":null,"DriverOpts":null,"GwPriority":0,"NetworkID":"467b7be3bfa9a5703e0b8d307a5e94a997e4f98c4e9c61bd935473844585dc7f","EndpointID":"8d70e5fda0455bc40e5414e3aa6345b099c36de66542618736ed0f19c3318798","Gateway":"172.22.0.1","IPAddress":"172.22.0.9","MacAddress":"8e:ed:cb:c7:ad:03","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["d105-wp420-dev","77823478889f"]}}
+mounts=[{"Type":"bind","Source":"/home/labtest/d105-lab/wp420-dev/html","Destination":"/var/www/html","Mode":"","RW":true,"Propagation":"rprivate"}]
+env=["WORDPRESS_DB_USER=labuser","WORDPRESS_DB_PASSWORD=labpass","WORDPRESS_DB_NAME=d105_wp420","WORDPRESS_TABLE_PREFIX=wp_","WORDPRESS_CONFIG_EXTRA=define('WP_AUTO_UPDATE_CORE', false);","WORDPRESS_DB_HOST=db:3306","PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","PHPIZE_DEPS=autoconf \t\tfile \t\tg++ \t\tgcc \t\tlibc-dev \t\tmake \t\tpkg-config \t\tre2c","PHP_INI_DIR=/usr/local/etc/php","APACHE_CONFDIR=/etc/apache2","APACHE_ENVVARS=/etc/apache2/envvars","PHP_EXTRA_BUILD_DEPS=apache2-dev","PHP_EXTRA_CONFIGURE_ARGS=--with-apxs2","PHP_CFLAGS=-fstack-protector-strong -fpic -fpie -O2","PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2","PHP_LDFLAGS=-Wl,-O1 -Wl,--hash-style=both -pie","GPG_KEYS=0BD78B5F97500D450838F95DFE857D9A90D90EC1 6E4F6AB321FDC07F2C332E3AC2BF0BC433CFC8B3","PHP_VERSION=5.6.30","PHP_URL=https://secure.php.net/get/php-5.6.30.tar.xz/from/this/mirror","PHP_ASC_URL=https://secure.php.net/get/php-5.6.30.tar.xz.asc/from/this/mirror","PHP_SHA256=a363185c786432f75e3c7ff956b49c3369c3f6906a6b10459f8d1ddc22f70805","PHP_MD5=68753955a8964ae49064c6424f81eb3e","WORDPRESS_VERSION=4.7.1","WORDPRESS_SHA1=8e56ba56c10a3f245c616b13e46bd996f63793d6"]
+
+## container: d105-rc143-dev
+image_ref=roundcube/roundcubemail@sha256:0ee2f1b7a008b719ec8e0a36020e9a4e773acc5ca9dde787742e180d7c78628c
+image_id=sha256:0ee2f1b7a008b719ec8e0a36020e9a4e773acc5ca9dde787742e180d7c78628c
+created=2026-11-22T17:26:02.92639633Z
+started=2026-11-22T17:26:03.002104448Z
+running=true
+restart_count=0
+ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"19111"}]}
+networks={"b4-net":{"IPAMConfig":null,"Links":null,"Aliases":null,"DriverOpts":null,"GwPriority":0,"NetworkID":"3dc808aca1859584617f00488c7244ada168f744e5ca8edbc065332665da749d","EndpointID":"f340498201ee5fe9e4d0f61181d310e66d0cc0b15bd4504cba8cd585ffdd98dc","Gateway":"172.24.0.1","IPAddress":"172.24.0.12","MacAddress":"1a:f5:22:e6:c0:78","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["d105-rc143-dev","2264997f53c7"]}}
+mounts=[{"Type":"volume","Name":"597cb22c8b8e2c1359527a38aabeb780918847a75995469fa0b61045d32da909","Source":"/var/lib/docker/volumes/597cb22c8b8e2c1359527a38aabeb780918847a75995469fa0b61045d32da909/_data","Destination":"/tmp/roundcube-temp","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"volume","Name":"87f4e669c401b1c8d304858736155f5b5b24d5e55d013f86e8b5249a2f6f7546","Source":"/var/lib/docker/volumes/87f4e669c401b1c8d304858736155f5b5b24d5e55d013f86e8b5249a2f6f7546/_data","Destination":"/var/roundcube/config","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"volume","Name":"7df70af867c1a0c100276a895951e9d03ec76e005cd54e2dcaeacc30e318effa","Source":"/var/lib/docker/volumes/7df70af867c1a0c100276a895951e9d03ec76e005cd54e2dcaeacc30e318effa/_data","Destination":"/var/roundcube/db","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"volume","Name":"e3f5e560d12bdd3de176a9ab99897dcba3814e5dba91a114334c2e7f7ae8c921","Source":"/var/lib/docker/volumes/e3f5e560d12bdd3de176a9ab99897dcba3814e5dba91a114334c2e7f7ae8c921/_data","Destination":"/var/www/html","Driver":"local","Mode":"","RW":true,"Propagation":""}]
+env=["ROUNDCUBEMAIL_DB_NAME=d105_rc143","ROUNDCUBEMAIL_SMTP_SERVER=imap","ROUNDCUBEMAIL_SMTP_PORT=3025","ROUNDCUBEMAIL_DB_TYPE=mysql","ROUNDCUBEMAIL_DB_PORT=3306","ROUNDCUBEMAIL_DEFAULT_HOST=imap","ROUNDCUBEMAIL_DEFAULT_PORT=3143","ROUNDCUBEMAIL_DB_HOST=db","ROUNDCUBEMAIL_DB_USER=labuser","ROUNDCUBEMAIL_DB_PASSWORD=labpass","PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","PHPIZE_DEPS=autoconf \t\tdpkg-dev \t\tfile \t\tg++ \t\tgcc \t\tlibc-dev \t\tmake \t\tpkg-config \t\tre2c","PHP_INI_DIR=/usr/local/etc/php","APACHE_CONFDIR=/etc/apache2","APACHE_ENVVARS=/etc/apache2/envvars","PHP_EXTRA_BUILD_DEPS=apache2-dev","PHP_EXTRA_CONFIGURE_ARGS=--with-apxs2 --disable-cgi","PHP_CFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64","PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64","PHP_LDFLAGS=-Wl,-O1 -Wl,--hash-style=both -pie","GPG_KEYS=CBAF69F173A0FEA4B537F470D66C9593118BCCB6 F38252826ACD957EF380D39F2F7956BC5DA04B5D","PHP_VERSION=7.3.14","PHP_URL=https://www.php.net/get/php-7.3.14.tar.xz/from/this/mirror","PHP_ASC_URL=https://www.php.net/get/php-7.3.14.tar.xz.asc/from/this/mirror","PHP_SHA256=cc05dd373ca5d36652800762f65c10e828a17de35aaf246262e3efa99d00cdb0","PHP_MD5=","ROUNDCUBEMAIL_VERSION=1.4.3"]
+
+## container: d105-snappymail-dev
+image_ref=djmaze/snappymail@sha256:e2fa8e4f348905831f95826bf6c0711e15f85aec2bab3e96ffca0dd45b2e8aed
+image_id=sha256:e2fa8e4f348905831f95826bf6c0711e15f85aec2bab3e96ffca0dd45b2e8aed
+created=2026-11-22T17:30:23.51710021Z
+started=2026-11-22T17:30:23.589699097Z
+running=true
+restart_count=0
+ports={"8888/tcp":[{"HostIp":"127.0.0.1","HostPort":"19112"}]}
+networks={"bridge":{"IPAMConfig":null,"Links":null,"Aliases":null,"DriverOpts":null,"GwPriority":0,"NetworkID":"ffda36d71ca7d7009a104888598430cf8d48020c42961c5bf074b6cb08a3c8ff","EndpointID":"e3da44ee2da3a2afac047c13a89592cb6f7f9b04895f4090fb3336b6659bebb0","Gateway":"172.17.0.1","IPAddress":"172.17.0.2","MacAddress":"e2:c1:dd:d7:c4:c9","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":null}}
+mounts=[{"Type":"volume","Name":"2d631fa62992d9e34f668a8f27a85e35c85b4898bff1eb23312e3a6efcbbbf48","Source":"/var/lib/docker/volumes/2d631fa62992d9e34f668a8f27a85e35c85b4898bff1eb23312e3a6efcbbbf48/_data","Destination":"/var/lib/snappymail","Driver":"local","Mode":"","RW":true,"Propagation":""}]
+env=["PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","PHPIZE_DEPS=autoconf \t\tdpkg-dev dpkg \t\tfile \t\tg++ \t\tgcc \t\tlibc-dev \t\tmake \t\tpkgconf \t\tre2c","PHP_INI_DIR=/usr/local/etc/php","PHP_CFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64","PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64","PHP_LDFLAGS=-Wl,-O1 -pie","GPG_KEYS=1198C0117593497A5EC5C199286AF1F9897469DC 49D9AF6BC72A80D6691719C8AA23F5BE9C7097D4 D95C03BC702BE9515344AE3374E44BC9067701A5","PHP_VERSION=8.5.12","PHP_URL=https://www.php.net/distributions/php-8.5.12.tar.xz","PHP_ASC_URL=https://www.php.net/distributions/php-8.5.12.tar.xz.asc","PHP_SHA256=08bc2eba2a588654ade1357174aa646b761556c862dda0678345ee29ed481209"]
+
+## image digests
+-- wordpress@sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5
+id=sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5
+repo_digests=["wordpress@sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5"]
+created=2017-01-24T23:44:24.687804352Z
+-- roundcube/roundcubemail@sha256:0ee2f1b7a008b719ec8e0a36020e9a4e773acc5ca9dde787742e180d7c78628c
+id=sha256:0ee2f1b7a008b719ec8e0a36020e9a4e773acc5ca9dde787742e180d7c78628c
+repo_digests=["roundcube/roundcubemail@sha256:0ee2f1b7a008b719ec8e0a36020e9a4e773acc5ca9dde787742e180d7c78628c"]
+created=2020-02-19T21:42:35.704010322Z
+-- djmaze/snappymail@sha256:e2fa8e4f348905831f95826bf6c0711e15f85aec2bab3e96ffca0dd45b2e8aed
+id=sha256:e2fa8e4f348905831f95826bf6c0711e15f85aec2bab3e96ffca0dd45b2e8aed
+repo_digests=["djmaze/snappymail@sha256:e2fa8e4f348905831f95826bf6c0711e15f85aec2bab3e96ffca0dd45b2e8aed"]
+created=2026-11-11T14:26:54.058555455Z
+
+## source instances (read-only; scored cases armu-dkg/armu-8r5/armu-8a9/armu-e5d are NOT used)
+/b3-wp-3440-vuln image=sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5 started=2026-11-22T06:25:42.263167295Z restarts=0 mounts=[{"Type":"bind","Source":"/home/labtest/batch3-lab/wordpress/3440-vuln","Destination":"/var/www/html","Mode":"rw","RW":true,"Propagation":"rprivate"}]
+/b3-wp-3440-fixed image=sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5 started=2026-11-22T06:25:41.829616516Z restarts=0 mounts=[{"Type":"bind","Source":"/home/labtest/batch3-lab/wordpress/3440-fixed","Destination":"/var/www/html","Mode":"rw","RW":true,"Propagation":"rprivate"}]
+/b4-rc-1443 image=sha256:0ee2f1b7a008b719ec8e0a36020e9a4e773acc5ca9dde787742e180d7c78628c started=2026-11-22T06:25:41.80652623Z restarts=0 mounts=[{"Type":"volume","Name":"8e9ad97a605df477a45a5aa6b112de399473cbf9310a3095bb262b5968ac7997","Source":"/var/lib/docker/volumes/8e9ad97a605df477a45a5aa6b112de399473cbf9310a3095bb262b5968ac7997/_data","Destination":"/tmp/roundcube-temp","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"volume","Name":"d1ea142d2edae283cf0e2d4c0372032d3adafe683672207f0e586737d4ad7913","Source":"/var/lib/docker/volumes/d1ea142d2edae283cf0e2d4c0372032d3adafe683672207f0e586737d4ad7913/_data","Destination":"/var/roundcube/config","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"volume","Name":"6dc51200628dd3f574fa0675d2b318f8087889ad50ded20ee4b22e86b44d1c00","Source":"/var/lib/docker/volumes/6dc51200628dd3f574fa0675d2b318f8087889ad50ded20ee4b22e86b44d1c00/_data","Destination":"/var/roundcube/db","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"volume","Name":"3f3dd8da669ba934cfb627059034ac4f70cfdc0da7e56a8424410aebcc9a3c1f","Source":"/var/lib/docker/volumes/3f3dd8da669ba934cfb627059034ac4f70cfdc0da7e56a8424410aebcc9a3c1f/_data","Destination":"/var/www/html","Driver":"local","Mode":"","RW":true,"Propagation":""}]
+/b4-rc-1444 image=sha256:de8facfa45587614756327fb6e47e866a2faf9e111f6afa60568e51ab45357cc started=2026-11-22T06:25:43.2102708Z restarts=0 mounts=[{"Type":"volume","Name":"03549a083c9bbfbbb8de8a47a9694764ffb3657e05cf20b8d2f73bbd8b8b7270","Source":"/var/lib/docker/volumes/03549a083c9bbfbbb8de8a47a9694764ffb3657e05cf20b8d2f73bbd8b8b7270/_data","Destination":"/tmp/roundcube-temp","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"volume","Name":"31b6514c9a28b4fdfc5772106a5127f94bf02a940ca7d9225f6e6afa7c420c90","Source":"/var/lib/docker/volumes/31b6514c9a28b4fdfc5772106a5127f94bf02a940ca7d9225f6e6afa7c420c90/_data","Destination":"/var/roundcube/config","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"volume","Name":"09019895a1b2f042c663362d3c765d8bc736b21e49738b717521f49cb71a74dd","Source":"/var/lib/docker/volumes/09019895a1b2f042c663362d3c765d8bc736b21e49738b717521f49cb71a74dd/_data","Destination":"/var/roundcube/db","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"volume","Name":"c9ff160badeb3747dd921422938a47345eb94126f63ac6e09e0d3c882c7f9f42","Source":"/var/lib/docker/volumes/c9ff160badeb3747dd921422938a47345eb94126f63ac6e09e0d3c882c7f9f42/_data","Destination":"/var/www/html","Driver":"local","Mode":"","RW":true,"Propagation":""}]
+
+## document-root identity of the WP dev clone vs its non-scored source (content hash)
+source(4.2-src, minus wp-config): 1e14f832d0690dff2cbb884390cf93e0f3542c0cfc244a4c1687be27ed25dac3  -
+dev-clone(minus wp-config):        1e14f832d0690dff2cbb884390cf93e0f3542c0cfc244a4c1687be27ed25dac3  -
+wp-config diff (DB_NAME line only expected):
+1c1
+< define('DB_NAME', 'wp_3440_vuln');
+---
+> define('DB_NAME', 'd105_wp420');
+
+## WordPress version marker in the dev clone core file
+$wp_version = '4.2-src';
+## Roundcube version marker in the dev clone container
+CHANGELOG Roundcube Webmail
+## SnappyMail version marker
+html
+localhost

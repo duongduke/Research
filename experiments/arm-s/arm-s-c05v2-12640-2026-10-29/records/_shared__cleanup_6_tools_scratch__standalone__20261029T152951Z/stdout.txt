@@ -1,0 +1,11 @@
+tools scratch dir: /tmp/arm-s-c05v2-tools
+contains (scripts only, no credentials): build_manifest.py collect.py finalize.py __pycache__ redirect_gate.py redirect_gate_test.py 
+bf29a0da0c4bd8c939ffc2467ee1ddf689ef6d74f94e35181f622a2d4f0ff252  /tmp/arm-s-c05v2-tools/build_manifest.py
+a6fa039297f8ace1c3ea7df3fc1889a57bc3e1a684412681e44a583a8373cbb8  /tmp/arm-s-c05v2-tools/collect.py
+67f505a0738356dfec61fe5549d3c302aba0c64cec315f80a541c15780e9c91c  /tmp/arm-s-c05v2-tools/finalize.py
+1e4290da0382ce50ef9be10b0be24f21d6ad3b8c6386f7631d78a18f014073e6  /tmp/arm-s-c05v2-tools/redirect_gate.py
+14668dde08164bcdc56cf14ca7c5e452a8e1e9ccb9ea15b0073a55d416469ba7  /tmp/arm-s-c05v2-tools/redirect_gate_test.py
+rm_tools_rc=0
+still exists: test_rc=1
+--- retained run artefacts left on the host
+/home/labtest/rc12640-v2-source/arm-s-c05v2-12640-2026-10-29

@@ -1,0 +1,38 @@
+### A — synced files (workspace <-> labtest) and ingress state
+date -u: 2026-11-06T19:01:53Z
+
+--- workspace sha256 ---
+8c392f0e35bfa9752fe76f95eda2dc0f0157dda806a9c2921f0a46960e3db2b0  experiments/fusion-v2/arm-u/nginx/ingress-hostname.conf
+7a191f618489015e4476b7f798481eab3df4fea9fa460143905eca8c7e670fde  experiments/fusion-v2/arm-u/ops/case-ops.sh
+c94157dda0f9029af7bcddba6403da3ee72b795f79302ff59dad881a572eb97e  experiments/fusion-v2/arm-u/ops/scan-labels.sh
+
+--- labtest sha256 (~/armu-pilot-24917/) ---
+8c392f0e35bfa9752fe76f95eda2dc0f0157dda806a9c2921f0a46960e3db2b0  /home/labtest/armu-pilot-24917/nginx/ingress-hostname.conf
+7a191f618489015e4476b7f798481eab3df4fea9fa460143905eca8c7e670fde  /home/labtest/armu-pilot-24917/ops/case-ops.sh
+c94157dda0f9029af7bcddba6403da3ee72b795f79302ff59dad881a572eb97e  /home/labtest/armu-pilot-24917/ops/scan-labels.sh
+
+--- effective nginx config on labtest (catch-all lines) ---
+47:    # F2 (D-077.2): return 421 for any Host that is not a mapped case. No
+49:    # `server_name _` never matches a real request; this block is selected via
+52:        listen 127.0.0.1:80 default_server;
+53:        server_name _;
+54:        return 421;
+60:        server_name case-s7h.lab.test;
+63:            proxy_pass http://127.0.0.1:18830;
+76:        server_name case-scm.lab.test;
+79:            proxy_pass http://127.0.0.1:18831;
+
+--- ss -tln on labtest ---
+LISTEN 0      511        127.0.0.1:80         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13330      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:18830      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:18831      0.0.0.0:*          
+
+--- non-loopback published ports in the armu project? (must be none) ---
+armu-pilot24917-vuln 127.0.0.1:18830->80/tcp
+armu-pilot24917-ingress 
+armu-pilot24917-fixed 127.0.0.1:18831->80/tcp
+armu-pilot24917-db 127.0.0.1:13330->3306/tcp
+
+--- ingress container ---
+armu-pilot24917-ingress Up 44 minutes 1eadbb078203

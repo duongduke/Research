@@ -1,0 +1,10 @@
+# record_id: _shared__b0_4_listen_pre__standalone__20261029T151444Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'ss -tlnp; echo '"'"'--- ports 8851/8852'"'"'; ss -tln | grep -E '"'"':8851|:8852'"'"' || echo '"'"'FREE: neither 8851 nor 8852 is listening'"'"''
+
+# executed command string:
+ss -tlnp; echo '--- ports 8851/8852'; ss -tln | grep -E ':8851|:8852' || echo 'FREE: neither 8851 nor 8852 is listening'

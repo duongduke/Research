@@ -1,0 +1,3 @@
+[Thu Nov 19 19:23:51.739543 2026] [php:notice] [pid 19:tid 19] [client 127.0.0.1:0] There was an error with Backup Migration plugin: Class "BMI\\Plugin\\Heart\\BMI_Backup_Heart" not found
+[Thu Nov 19 19:23:51.739590 2026] [php:notice] [pid 19:tid 19] [client 127.0.0.1:0] Error: Class "BMI\\Plugin\\Heart\\BMI_Backup_Heart" not found in /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php:119\nStack trace:\n#0 {main}
+127.0.0.1 - - [19/Nov/2026:19:23:51 +0000] "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1" 200 288 "-" "Mozilla/5.0 (X11; Linux i686; rv:1.9.5.20) Gecko/ Firefox/7.0"

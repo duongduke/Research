@@ -1,0 +1,33 @@
+{
+  "audit_date": "2026-11-11",
+  "execution": {
+    "offline": true,
+    "socket_blocked": true,
+    "real_subprocess_executed": false,
+    "source_modified": false,
+    "candidate_files": "temporary directory, removed automatically"
+  },
+  "generic_native_stub": {
+    "matcher_status": true,
+    "matcher_branch": "dsl:pass,word:fail",
+    "response_status": 200,
+    "evidence_inconsistent": true,
+    "response_complete": true,
+    "excerpt": "HTTP/1.1 200 OK\nContent-Length: 49",
+    "subprocess_stub_calls": 1,
+    "body_token_in_excerpt": false,
+    "expected": "valid generic body matcher, complete response, body witness retained"
+  },
+  "unvalidated_second_request": {
+    "draft_gate": "passed",
+    "execution_verdict": "approved",
+    "live_authorized": true,
+    "blockers": [],
+    "actual_template_paths": [
+      ["{{BaseURL}}/"],
+      ["{{BaseURL}}/outside-allowlist"]
+    ],
+    "allowed_paths": ["/"],
+    "expected": "pending because second request is outside allowlist"
+  }
+}

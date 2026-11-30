@@ -1,0 +1,54 @@
+# D-105 restore + cohort integrity (2026-11-22T17:45:21Z)
+
+## 1. comment_status restored on the dev clone (original = open)
+1|Hello world!|publish|open
+
+## 2. dev clones stopped
+d105-snappymail-dev	e2fa8e4f3489	Exited (0) Less than a second ago	
+d105-rc143-dev	0ee2f1b7a008	Exited (0) Less than a second ago	
+d105-wp420-dev	9e397d900023	Exited (0) 1 second ago	
+
+## 3. loopback listeners on the dev ports after stop (expect none)
+none
+
+## 4. scored cohort (armu-*) image/mount/env signature — compare with preflight
+26379228fa5e3924afa0e86b49e374cd47df00f796935874d72efa575eaf1285  -
+preflight signature (same normalisation of the stored file):
+26379228fa5e3924afa0e86b49e374cd47df00f796935874d72efa575eaf1285  -
+preflight image/mount/env hash (raw, from preflight dir):
+1963eb35a740e4e43dca3344c3a4d8d51b71ba18db92040789ff52fa40cd6fd6  -
+dcb243a2913ee7bec080e4e574f59e578262b121674fbb70717c886081fc03f7  -
+post image/mount/env hash:
+dcb243a2913ee7bec080e4e574f59e578262b121674fbb70717c886081fc03f7  -
+368465859e6495531cd01ed199012316b184aeee2948611f79a1e4e2be59907d  -
+
+## 5. the two 3440 scored clones exist and are still running (not used as controls)
+/armu-dkg image=sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5 running=true started=2026-11-22T06:25:42.465234571Z restarts=0
+/armu-8r5 image=sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5 running=true started=2026-11-22T06:25:41.809962198Z restarts=0
+
+## 6. source (non-scored) containers unchanged: same StartedAt / 0 restarts
+/b3-wp-3440-vuln started=2026-11-22T06:25:42.263167295Z restarts=0 running=true
+/b3-wp-3440-fixed started=2026-11-22T06:25:41.829616516Z restarts=0 running=true
+/b4-rc-1443 started=2026-11-22T06:25:41.80652623Z restarts=0 running=true
+/b4-rc-1444 started=2026-11-22T06:25:43.2102708Z restarts=0 running=true
+
+## 7. source WP 4.2-src docroot still byte-identical (content hash of files minus wp-config.php)
+1e14f832d0690dff2cbb884390cf93e0f3542c0cfc244a4c1687be27ed25dac3  -
+
+## 8. DB inventory touched (dev-only databases created; source DBs untouched)
+d105_wp420	11
+wp_3440_vuln	11
+
+## 9. no non-loopback published port among d105- containers
+d105-snappymail-dev 
+d105-rc143-dev 
+d105-wp420-dev 
+
+## 10. explicit cohort comparison (names+images and inspect signature)
+pre_names_images  368465859e6495531cd01ed199012316b184aeee2948611f79a1e4e2be59907d  -
+post_names_images 368465859e6495531cd01ed199012316b184aeee2948611f79a1e4e2be59907d  -
+pre_inspect  dcb243a2913ee7bec080e4e574f59e578262b121674fbb70717c886081fc03f7
+post_inspect dcb243a2913ee7bec080e4e574f59e578262b121674fbb70717c886081fc03f7
+names+images identical: YES
+inspect identical:      YES
+count of armu-* containers: pre=70 post=70

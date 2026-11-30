@@ -1,0 +1,35 @@
+{
+ "case_id": null,
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "deployment-definition",
+ "executed_on": "labtest@192.168.153.141",
+ "fact_ids": [],
+ "instance": {
+  "container": "b3-wp-2745-fixed",
+  "container_id": null,
+  "docroot_served": null,
+  "image_digest": null,
+  "mounts": null,
+  "ports": null,
+  "realpath": null,
+  "status_at_read": null,
+  "tree_record": null
+ },
+ "limitations": [],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "standalone",
+ "record_id": "b3-wp-2745-fixed__tree_inspect__standalone__20261029T155345Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "value",
+ "status_reason": null,
+ "supports": "instance identity: container id, image, state, mounts, published ports",
+ "tool": {
+  "name": "inspect"
+ },
+ "utc_end": "2026-10-29T15:53:45Z",
+ "utc_start": "2026-10-29T15:53:45Z",
+ "value": {
+  "raw": "42c51db485c42d5f4cb0788d912cc7bb8da13f9cece76c689fb4f0edb1ab0b85|sha256:f3b8d54fe9b80e88255121a46933ca1961fb9f3f39e6981a668cdb7f019a5bbd|exited|2026-10-27T11:33:31.490820343Z|[{\"Destination\":\"/var/www/html\",\"Mode\":\"rw\",\"Propagation\":\"rprivate\",\"RW\":true,\"Source\":\"/home/labtest/batch3-lab/wordpress/2745-fixed\",\"Type\":\"bind\"}]|{}"
+ }
+}

@@ -1,0 +1,17 @@
+== 869  2026-11-25T06:26:01Z
+core VERSION:   const VERSION = '8.6.9';
+module core.extension sha256: de34ee2790717615447cbc77968253cad1a5dc5af760a6b194606b2bc79e7f61
+modules (db):
+
+rest.resource.entity.node:
+a:7:{s:8:"langcode";s:2:"en";s:6:"status";b:1;s:12:"dependencies";a:1:{s:6:"module";a:3:{i:0;s:10:"basic_auth";i:1;s:3:"hal";i:2;s:4:"node";}}s:2:"id";s:11:"entity.node";s:9:"plugin_id";s:11:"entity:node";s:11:"granularity";s:8:"resource";s:13:"configuration";a:3:{s:7:"methods";a:4:{i:0;s:3:"GET";i:1;s:4:"POST";i:2;s:5:"PATCH";i:3;s:6:"DELETE";}s:7:"formats";a:1:{i:0;s:8:"hal_json";}s:14:"authentication";a:1:{i:0;s:10:"basic_auth";}}}
+field_link configs:
+field.field.node.article.field_link
+field.storage.node.field_link
+nodes:
+1	article	Pilot article
+2	article	rq-benign
+node__field_link:
+2	0	http://example.com/benign
+node_revision count: 2
+marker file /tmp/rq-c1-poc-marker: ABSENT

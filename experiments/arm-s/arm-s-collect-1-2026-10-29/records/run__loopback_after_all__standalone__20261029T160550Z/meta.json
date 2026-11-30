@@ -1,0 +1,25 @@
+{
+ "case_id": null,
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "deployment-definition",
+ "executed_on": "labtest@192.168.153.141",
+ "fact_ids": [],
+ "instance": null,
+ "limitations": [],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "standalone",
+ "record_id": "run__loopback_after_all__standalone__20261029T160550Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "value",
+ "status_reason": null,
+ "supports": "run-level post-collection state/loopback/guard check",
+ "tool": {
+  "name": "host_state"
+ },
+ "utc_end": "2026-10-29T16:05:50Z",
+ "utc_start": "2026-10-29T16:05:50Z",
+ "value": {
+  "raw": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096       127.0.0.1:8712       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8711       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8830       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8831       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8848       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8842       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8843       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8841       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8846       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8847       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8844       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8845       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8930       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8920       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8921       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8912       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8906       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8907       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8904       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8905       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8910       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8911       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8908       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8909       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8902       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8903       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8901       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:13306      0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:13310      0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:13311      0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:13309      0.0.0.0:*          \nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*          \nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:13312      0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:13313      0.0.0.0:*          \nLISTEN 0      4096      127.0.0.54:53         0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:3026       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:3025       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8082       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8083       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8081       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8086       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8084       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8085       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:8190       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:3144       0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:3143       0.0.0.0:*          \nLISTEN 0      4096            [::]:22            [::]:*          \n"
+ }
+}

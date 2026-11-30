@@ -1,0 +1,3 @@
+env files left: 0
+phar files left: 2
+bbf096bccc6b1f3f1437e75e3254f0dcda879e924bbea403dff3cfb251d4e468  /tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar

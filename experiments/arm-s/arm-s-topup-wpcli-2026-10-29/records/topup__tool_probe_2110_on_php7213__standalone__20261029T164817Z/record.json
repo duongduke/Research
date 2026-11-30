@@ -1,0 +1,52 @@
+{
+ "argv": [
+  "docker",
+  "run",
+  "--rm",
+  "--name",
+  "rq-topup-probe2110",
+  "--network",
+  "none",
+  "--user",
+  "33",
+  "-w",
+  "/var/www/html",
+  "--entrypoint",
+  "php",
+  "-v",
+  "/home/labtest/batch0-lab/wordpress/8942-vuln:/var/www/html:ro",
+  "-v",
+  "/tmp/opencode/topup-wpcli/wp-cli-2.11.0.phar:/opt/wp-cli.phar:ro",
+  "sha256:871ae0ebe72e7eef309bf2b2b9a33ddaba19410a0b3b487b83a7b0252681659a",
+  "/opt/wp-cli.phar",
+  "core",
+  "version",
+  "--allow-root"
+ ],
+ "helper": {
+  "args": [
+   "core",
+   "version",
+   "--allow-root"
+  ],
+  "env_file": null,
+  "image": "sha256:871ae0ebe72e7eef309bf2b2b9a33ddaba19410a0b3b487b83a7b0252681659a",
+  "mounts": [
+   "/home/labtest/batch0-lab/wordpress/8942-vuln:/var/www/html:ro",
+   "/tmp/opencode/topup-wpcli/wp-cli-2.11.0.phar:/opt/wp-cli.phar:ro"
+  ],
+  "name": "rq-topup-probe2110",
+  "network": "none",
+  "user": "33"
+ },
+ "kind": "helper",
+ "note": "probe only: WP-CLI 2.11.0 'core version' on PHP 7.2.13 (not used for any case read; tests the 'newer PHAR cannot run on 7.2.13' premise)",
+ "rc": 0,
+ "record_id": "topup__tool_probe_2110_on_php7213__standalone__20261029T164817Z",
+ "state_effect": null,
+ "stderr_bytes": 0,
+ "stdout_bytes": 4,
+ "target": "HELPER:sha256:871ae0ebe72e7eef309bf2b2b9a33ddaba19410a0b3b487b83a7b0252681659a",
+ "utc_end": "2026-10-29T16:48:18Z",
+ "utc_start": "2026-10-29T16:48:17Z"
+}

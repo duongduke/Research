@@ -1,0 +1,22 @@
+# record_id: _shared__prep_net_create__standalone__20261029T152347Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'docker network create --label rc12640.run=arm-s-c05v2-12640-2026-10-29 rc12640-v2-arm-s-c05v2-12640-2026-10-29-app; echo "net_create_rc=$?"
+docker network inspect rc12640-v2-arm-s-c05v2-12640-2026-10-29-app --format '"'"'Id={{.Id}}
+Name={{.Name}}
+Driver={{.Driver}}
+Subnet={{range .IPAM.Config}}{{.Subnet}} {{end}}
+Labels={{json .Labels}}
+Containers={{range .Containers}}{{.Name}} {{end}}'"'"''
+
+# executed command string:
+docker network create --label rc12640.run=arm-s-c05v2-12640-2026-10-29 rc12640-v2-arm-s-c05v2-12640-2026-10-29-app; echo "net_create_rc=$?"
+docker network inspect rc12640-v2-arm-s-c05v2-12640-2026-10-29-app --format 'Id={{.Id}}
+Name={{.Name}}
+Driver={{.Driver}}
+Subnet={{range .IPAM.Config}}{{.Subnet}} {{end}}
+Labels={{json .Labels}}
+Containers={{range .Containers}}{{.Name}} {{end}}'

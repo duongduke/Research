@@ -1,0 +1,21 @@
+== FINAL baseline read 2026-11-03T00:41:42Z ==
+-- b2-wp-v
+before.sha256=db95efe44d4bab885498c9d914b9861ba95daacd0bace4b2a5d0a8193b8918e4
+before.value=["ultimate-member/ultimate-member.php","woocommerce-payments/woocommerce-payments.php","woocommerce/woocommerce.php"]
+-- b2-wp-f
+before.sha256=db95efe44d4bab885498c9d914b9861ba95daacd0bace4b2a5d0a8193b8918e4
+before.value=["ultimate-member/ultimate-member.php","woocommerce-payments/woocommerce-payments.php","woocommerce/woocommerce.php"]
+-- 10924
+before.sha256=1408acbc538209df9aa09e75bdcdbc34d1618e9fa1adf8dcbd8cb42c3e786582
+before.login_protection_enabled=1
+-- 6553
+1.3.8
+-- 6553 heart
+31379471e1fcf3d83c89e8f502aa6aafecfa863ebee7d839946e8dbddec70ae3
+-- 6340
+basic_auth,hal,rest,serialization
+-- 13671
+b1-d8-898 absent
+b1-d8-899 absent
+-- route 2FA
+400

@@ -1,0 +1,25 @@
+# Post-build regression + exposure check (labtest, captured 2026-11-06T23:27:33Z)
+# Nothing in nginx-ingress-all.conf was changed; this only confirms no collateral damage.
+
+== ingress routing ==
+case-unknown.lab.test    421
+case-s7h.lab.test        200
+case-scm.lab.test        200
+case-83w.lab.test        200
+case-76a.lab.test        200
+case-5tm.lab.test        200
+
+== backend listeners (must be 127.0.0.1 only, D-005) ==
+LISTEN 0      4096       127.0.0.1:19034      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19032      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19033      0.0.0.0:*          
+
+== published ports of the three clones ==
+armu-5tm 127.0.0.1:19034->80/tcp
+armu-76a 127.0.0.1:19033->80/tcp
+armu-83w 127.0.0.1:19032->80/tcp
+
+== containers ==
+armu-5tm	Up 9 minutes	dcba0d12e236
+armu-76a	Up 10 minutes	0c8dd1d9f90f
+armu-83w	Up 10 minutes	dcba0d12e236

@@ -1,0 +1,4 @@
+# Raw run output is ignored (ledger dumps / decisions / captures are artifacts,
+# not source). Keep this file so the directory exists.
+*
+!.gitignore

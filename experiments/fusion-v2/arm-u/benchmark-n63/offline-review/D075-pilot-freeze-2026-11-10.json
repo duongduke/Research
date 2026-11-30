@@ -1,0 +1,171 @@
+{
+  "artifact": "D-075 pilot freeze (native assess on CVE-2021-24917 pair)",
+  "created_utc": "2026-11-10T15:49:44Z",
+  "decision_context": {
+    "scope_decision": "D-074 (ACCEPTED) native WPScan + Nuclei on existing lab cohort",
+    "design_decision": "D-075 (PROPOSED) end-to-end agentic assessment (catalog -> scheduler -> template-draft branch)",
+    "milestones_frozen": [
+      "D075-IMPLEMENTATION-2026-11-10.md",
+      "D075-GATE-TRACE-2026-11-10.md"
+    ],
+    "prior_benchmark_freeze": "D-080 freeze-manifest-n63-2026-11-09.json",
+    "note": "Freeze is of the PILOT code/config only. Not a benchmark, not a methodology change, no commit."
+  },
+  "repo_root": "/mnt/d/ADMIN/Documents/do_an_tot_nghiep/experiments/fusion-v2",
+  "files": {
+    "cli.py": {
+      "sha256": "d0669c364a1c81fd38e14ca30919f3992d3411277e952c2808cca19ebcc35d51",
+      "bytes": 132322
+    },
+    "config/evidence-contracts-live.json": {
+      "sha256": "bf2ddee0ce97035def8415d7726f5c9fae725587db68c1d3a6a7f756ab8fae22",
+      "bytes": 13870
+    },
+    "config/evidence-contracts-nuclei.json": {
+      "sha256": "27029d9edd8e1753eede016ae70f5d7994de48e9104e047f995cf36cde36dd7f",
+      "bytes": 4302
+    },
+    "config/nuclei-template-catalog.json": {
+      "sha256": "394a2b9c8bd18cb264a4bdae18a1f7db6d5978212f2df79b1265601e116a5a73",
+      "bytes": 9743
+    },
+    "config/template-drafts/CVE-2017-1001000.yaml": {
+      "sha256": "5e668c75c7dc006bbb161ac30d5f0ae873622be33917c7ac9245a4e450c0e19c",
+      "bytes": 4237
+    },
+    "config/template-drafts/CVE-2023-5798.yaml": {
+      "sha256": "f322eaec7797c05fa193222329471ef28e2838a262485d76f22ce42ab5dc4048",
+      "bytes": 3100
+    },
+    "config/template-drafts/README.md": {
+      "sha256": "fb8c47e73db9694e0814383e8ae8cd79597d4638b59e453f2f830c82362d0fb3",
+      "bytes": 3019
+    },
+    "config/template-drafts/fixtures/CVE-2017-1001000__fixed__observe_wp_generator-0.txt": {
+      "sha256": "c0694ef5c2c6bb49cc8820b87f46777ef2b2e518d4562b0207808d33f7613954",
+      "bytes": 52147
+    },
+    "config/template-drafts/fixtures/CVE-2017-1001000__vuln__observe_wp_generator-0.txt": {
+      "sha256": "6d2937d90961d86a6a8d713bec745625dcccdcd2ff33737d958f2f2e621031a3",
+      "bytes": 52125
+    },
+    "runtime/assess.py": {
+      "sha256": "06338efba810f7389da92de06db52513a39f22618b3f82b11836a3679bb08ba7",
+      "bytes": 18582
+    },
+    "runtime/coordinator.py": {
+      "sha256": "f96562423b484f020d8a700bb093f491f3ce356a53153ecd7123c70e6d873778",
+      "bytes": 52046
+    },
+    "runtime/nuclei_catalog.py": {
+      "sha256": "68d3a157e5a79c5ca130266f61516969453de5cd127825ed60dc6974f3b7efcd",
+      "bytes": 15261
+    },
+    "runtime/nuclei_runner.py": {
+      "sha256": "95bb5a0d3c1b796ad40b5cfa5b685ab6567c926ab4f55cc3963b97720025361d",
+      "bytes": 45362
+    },
+    "runtime/policy.py": {
+      "sha256": "2c4c40fdce4e508c1a9d25848cd5db965a200a90dff6def914746cd669c15771",
+      "bytes": 22492
+    },
+    "runtime/template_draft.py": {
+      "sha256": "f3d27645de5e4550a764faa41cf67c858c42f066ebbe9a6681ba0cf9a0a73c7c",
+      "bytes": 29762
+    },
+    "runtime/transport.py": {
+      "sha256": "c93172fc5ccc0db6c76510ebe87a8b3e60fc154c2e2da7e074f67fe6040dd7ab",
+      "bytes": 15430
+    },
+    "runtime/wpscan_runner.py": {
+      "sha256": "4cf17d96ca5f16b803a95fd952981704c4738f4b7b83f9c3c19cbe54b1a70f22",
+      "bytes": 27389
+    }
+  },
+  "code_and_config_tree_sha256": "eabe9e9273073aad36a062b343e4bc69d7eff85e3d32abc0c8659513ef1da766",
+  "code_tree_method": "sha256 over sorted '<sha256>  <relpath>' lines, one per file, trailing newline",
+  "pins": {
+    "nuclei_template": {
+      "id": "CVE-2021-24917",
+      "rel": "experiments/methods/nuclei/templates/CVE-2021-24917.yaml",
+      "sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21"
+    },
+    "nuclei_binary": {
+      "version": "v3.11.1",
+      "sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+      "release_zip": "nuclei_3.11.1_linux_amd64.zip",
+      "release_zip_sha256": "ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6",
+      "templates_commit": "ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5",
+      "source_of_pins": "experiments/methods/nuclei/pins.txt"
+    },
+    "wpscan": {
+      "version": "3.8.28"
+    },
+    "nuclei_template_catalog": {
+      "path": "config/nuclei-template-catalog.json",
+      "sha256": "394a2b9c8bd18cb264a4bdae18a1f7db6d5978212f2df79b1265601e116a5a73"
+    },
+    "evidence_contracts_live_v5": {
+      "path": "config/evidence-contracts-live.json",
+      "sha256": "bf2ddee0ce97035def8415d7726f5c9fae725587db68c1d3a6a7f756ab8fae22"
+    },
+    "evidence_contracts_nuclei_overlay": {
+      "path": "config/evidence-contracts-nuclei.json",
+      "sha256": "27029d9edd8e1753eede016ae70f5d7994de48e9104e047f995cf36cde36dd7f"
+    },
+    "evidence_contracts_replay": {
+      "path": "config/evidence-contracts.json",
+      "sha256": "d4f691c4107fda8ef47ada61cf7210319e115eead7ba7d7186c0bf58a0d726ab"
+    },
+    "collector_mapping": {
+      "path": "notes/collector-mapping-30cve.md",
+      "sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3"
+    },
+    "cases_json": {
+      "path": "experiments/methods/data/cases.json",
+      "sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f"
+    },
+    "gate_spec": {
+      "path": "arm-u/ops/gate-spec.json",
+      "sha256": "3366122bd612dcee47aef7141a9329777095be22d1daba8747a57a2ba3ffd948"
+    },
+    "d080_freeze_manifest": {
+      "path": "arm-u/benchmark-n63/freeze-manifest-n63-2026-11-09.json",
+      "sha256": "0728dc9efffb2db1eddaadc8b5eeb221619af9a83a6a8e8387a61c726270b551"
+    }
+  },
+  "environment": {
+    "lab_host": "labtest@192.168.153.141 (loopback only, D-005)",
+    "ingress": "armu-ingress: nginx on 127.0.0.1:80, Host-routed; unknown Host -> 421",
+    "scanner_host": "walkzz@192.168.153.136 (fusion-v2 copy + .env + pinned nuclei v3.11.1 + WPScan 3.8.28)",
+    "tunnel": "ssh -L 127.0.0.1:18080:127.0.0.1:80 labtest@192.168.153.141",
+    "targets": {
+      "s7h": {
+        "hostname": "case-s7h.lab.test:18080",
+        "container": "armu-pilot24917-vuln",
+        "backend": "127.0.0.1:18830",
+        "plugin": "wps-hide-login 1.9",
+        "cve_case": "CVE-2021-24917__vuln"
+      },
+      "scm": {
+        "hostname": "case-scm.lab.test:18080",
+        "container": "armu-pilot24917-fixed",
+        "backend": "127.0.0.1:18831",
+        "plugin": "wps-hide-login 1.9.1",
+        "cve_case": "CVE-2021-24917__fixed"
+      }
+    }
+  },
+  "safety": {
+    "loopback_only": true,
+    "template_scope": [
+      "CVE-2021-24917"
+    ],
+    "template_request": "GET /wp-admin/options.php with Referer: something (read-only disclosure)",
+    "no_cgi": true,
+    "no_rce": true,
+    "no_exploit": true,
+    "no_benchmark_n63": true,
+    "committed": false
+  }
+}

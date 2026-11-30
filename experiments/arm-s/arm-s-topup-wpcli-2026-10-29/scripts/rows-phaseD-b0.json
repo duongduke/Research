@@ -1,0 +1,62 @@
+[
+ {
+  "kind": "host",
+  "argv": [
+   "docker",
+   "start",
+   "b0-db"
+  ],
+  "timeout": 600,
+  "note": "second minimal start only to load the pre-read dump back",
+  "state_effect": "started b0-db for restore; stopped again at the end of this phase",
+  "record_id": "CVE-2019-8942__vuln__db_restore_start__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "for i in $(seq 1 60); do s=$(docker inspect -f \"{{.State.Health.Status}}\" b0-db); echo \"try=$i health=$s\"; [ \"$s\" = healthy ] && exit 0; sleep 2; done; exit 3"
+  ],
+  "timeout": 600,
+  "note": "wait for the existing healthcheck before loading the dump",
+  "state_effect": null,
+  "record_id": "CVE-2019-8942__vuln__db_restore_health__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "docker exec -i b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot' < /home/labtest/rq-topup-wpcli/prep/db/wp_8942_vuln.sql; echo \"wp_8942_vuln load_rc=$?\" ; docker exec -i b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot' < /home/labtest/rq-topup-wpcli/prep/db/wp_8942_fixed.sql; echo \"wp_8942_fixed load_rc=$?\" ; docker exec -i b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot' < /home/labtest/rq-topup-wpcli/prep/db/wp_29447_vuln.sql; echo \"wp_29447_vuln load_rc=$?\" ; docker exec -i b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot' < /home/labtest/rq-topup-wpcli/prep/db/wp_29447_fixed.sql; echo \"wp_29447_fixed load_rc=$?\""
+  ],
+  "timeout": 900,
+  "note": "restore each database from the dump taken before the reads (exact pre-run content)",
+  "state_effect": "DB tables rewritten from prep/db/<db>.sql (pre-read dump)",
+  "record_id": "CVE-2019-8942__vuln__db_restore_load__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "echo \"-- wp_8942_vuln\" ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_8942_vuln.wp_options; checksum table wp_8942_vuln.wp_options; select count(*) from wp_8942_vuln.wp_users; checksum table wp_8942_vuln.wp_users\"' ; echo \"-- wp_8942_fixed\" ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_8942_fixed.wp_options; checksum table wp_8942_fixed.wp_options; select count(*) from wp_8942_fixed.wp_users; checksum table wp_8942_fixed.wp_users\"' ; echo \"-- wp_29447_vuln\" ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_29447_vuln.wp_options; checksum table wp_29447_vuln.wp_options; select count(*) from wp_29447_vuln.wp_users; checksum table wp_29447_vuln.wp_users\"' ; echo \"-- wp_29447_fixed\" ; docker exec b0-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_29447_fixed.wp_options; checksum table wp_29447_fixed.wp_options; select count(*) from wp_29447_fixed.wp_users; checksum table wp_29447_fixed.wp_users\"'"
+  ],
+  "timeout": 600,
+  "note": "must equal the PRE checksums recorded before the reads",
+  "state_effect": null,
+  "record_id": "CVE-2019-8942__vuln__db_restore_verify__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "docker",
+   "stop",
+   "b0-db"
+  ],
+  "timeout": 600,
+  "note": "final restore of container state: the DB was exited before this run",
+  "state_effect": "stopped b0-db (back to pre-run exited state)",
+  "record_id": "CVE-2019-8942__vuln__db_restore_stop__standalone__20261029T1645Z"
+ }
+]

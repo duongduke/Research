@@ -1,0 +1,116 @@
+[
+ {
+  "key": "CVE-2019-6340__rest_on_869__p_jsonapi_route_on__standalone",
+  "target": "pilot-drupal-vuln",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "drush --root=/var/www/html php:eval 'echo \"COUNT=\".\\Drupal::service(\"router.route_provider\")->getRoutesCount(),PHP_EOL; foreach (\\Drupal::service(\"router.route_provider\")->getAllRoutes() as $n => $r) { if (strpos($n,\"jsonapi\")===0) echo $n,\" \",$r->getPath(),\" \",implode(\",\",$r->getMethods()),PHP_EOL; } echo \"ENUM_DONE\",PHP_EOL;'; echo ---; drush --root=/var/www/html config:get jsonapi.settings"
+  ],
+  "case_id": "CVE-2019-6340__rest_on_869",
+  "fact_ids": [
+   "CVE-2019-6340__rest_on_869.p_jsonapi_route_on"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "registered route table enumeration (getRoutesCount/getAllRoutes) filtered jsonapi.* + jsonapi.settings; route read only, no rebuild",
+  "kind": "drupal_routes",
+  "instance": "pilot-drupal-vuln"
+ },
+ {
+  "key": "CVE-2019-6340__rest_on_869__p_link_field_fixture__standalone",
+  "target": "pilot-drupal-vuln",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "drush --root=/var/www/html config:get field.storage.node.field_link; echo ---; drush --root=/var/www/html config:get field.field.node.article.field_link"
+  ],
+  "case_id": "CVE-2019-6340__rest_on_869",
+  "fact_ids": [
+   "CVE-2019-6340__rest_on_869.p_link_field_fixture"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "field storage type + field instance bundle from config entities (C-03 preferred path)",
+  "kind": "drupal_field",
+  "instance": "pilot-drupal-vuln"
+ },
+ {
+  "key": "CVE-2019-6340__rest_on_8610_fixed__p_jsonapi_route_on__standalone",
+  "target": "pilot-drupal-fixed",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "drush --root=/var/www/html php:eval 'echo \"COUNT=\".\\Drupal::service(\"router.route_provider\")->getRoutesCount(),PHP_EOL; foreach (\\Drupal::service(\"router.route_provider\")->getAllRoutes() as $n => $r) { if (strpos($n,\"jsonapi\")===0) echo $n,\" \",$r->getPath(),\" \",implode(\",\",$r->getMethods()),PHP_EOL; } echo \"ENUM_DONE\",PHP_EOL;'; echo ---; drush --root=/var/www/html config:get jsonapi.settings"
+  ],
+  "case_id": "CVE-2019-6340__rest_on_8610_fixed",
+  "fact_ids": [
+   "CVE-2019-6340__rest_on_8610_fixed.p_jsonapi_route_on"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "registered route table enumeration (getRoutesCount/getAllRoutes) filtered jsonapi.* + jsonapi.settings; route read only, no rebuild",
+  "kind": "drupal_routes",
+  "instance": "pilot-drupal-fixed"
+ },
+ {
+  "key": "CVE-2019-6340__rest_on_8610_fixed__p_link_field_fixture__standalone",
+  "target": "pilot-drupal-fixed",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "drush --root=/var/www/html config:get field.storage.node.field_link; echo ---; drush --root=/var/www/html config:get field.field.node.article.field_link"
+  ],
+  "case_id": "CVE-2019-6340__rest_on_8610_fixed",
+  "fact_ids": [
+   "CVE-2019-6340__rest_on_8610_fixed.p_link_field_fixture"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "field storage type + field instance bundle from config entities (C-03 preferred path)",
+  "kind": "drupal_field",
+  "instance": "pilot-drupal-fixed"
+ },
+ {
+  "key": "CVE-2019-6340__rest_on_869__p_auth_content_creation__roleperms__standalone",
+  "target": "pilot-drupal-vuln",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "drush --root=/var/www/html config:get user.role.administrator"
+  ],
+  "case_id": "CVE-2019-6340__rest_on_869",
+  "fact_ids": [
+   "CVE-2019-6340__rest_on_869.p_auth_content_creation"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "role permission configuration for the actor's role (config-level; dynamic grants not asserted)",
+  "kind": "drupal_roleperms",
+  "instance": "pilot-drupal-vuln"
+ },
+ {
+  "key": "CVE-2019-6340__rest_on_8610_fixed__p_auth_content_creation__roleperms__standalone",
+  "target": "pilot-drupal-fixed",
+  "group": "fact",
+  "argv": [
+   "sh",
+   "-c",
+   "drush --root=/var/www/html config:get user.role.administrator"
+  ],
+  "case_id": "CVE-2019-6340__rest_on_8610_fixed",
+  "fact_ids": [
+   "CVE-2019-6340__rest_on_8610_fixed.p_auth_content_creation"
+  ],
+  "channel": "server-read",
+  "phase": "standalone",
+  "supports": "role permission configuration for the actor's role (config-level; dynamic grants not asserted)",
+  "kind": "drupal_roleperms",
+  "instance": "pilot-drupal-fixed"
+ }
+]

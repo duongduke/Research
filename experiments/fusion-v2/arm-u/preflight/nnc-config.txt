@@ -1,0 +1,11 @@
+item: nnc::config
+check_type: roundcube_config
+command: docker exec armu-nnc php -r '$config=[]; foreach (["/var/www/html/config/config.inc.php","/var/www/html/config/config.docker.inc.php"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config["db_dsnw"]??""); $db="?"; if (preg_match("#/([^/?]+)(\?|$)#",$dsn,$m)) $db=$m[1]; $h=(string)($config["default_host"]??""); $p=(int)($config["default_port"]??0); $sh=(string)($config["smtp_server"]??""); $sp=(int)($config["smtp_port"]??0); $tcp=@fsockopen($h,$p,$e,$s,2)?1:0; echo "db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp\n";'
+rc: 0
+
+--- stdout ---
+db=armu_nnc imap=imap:3143 smtp=imap:3025 imap_tcp=0
+
+--- stderr ---
+
+--- end ---

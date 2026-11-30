@@ -1,0 +1,1 @@
+/home/walkzz/nuclei-pinned/nuclei -u http://case-gc9.lab.test:18080 -t /home/walkzz/armu/experiments/methods/nuclei/templates/derived/CVE-2019-6340-hal.yaml -jsonl -o /home/walkzz/d109-6340-derived-verify-2026-11-24/scans/gc9/nuclei.jsonl -nc -duc -ni -nh -timeout 10 -retries 1 -rl 5 -stats=false -sresp -srd /home/walkzz/d109-6340-derived-verify-2026-11-24/scans/gc9/rr

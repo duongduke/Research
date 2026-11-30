@@ -1,7 +1,7 @@
 # Synthetic fixture mapping (step 3 phase C) — NOT part of the benchmark.
 
-> Hand-built, fake CVE IDs (`CVE-9000-*`) exercising the rule set that the five
-> methods implement.  Same schema as `notes/collector-mapping-30cve.md` (D-030), so
+> Hand-built, fake CVE IDs (`CVE-9000-*`) exercising the rule set that the **4**
+> methods of D-046 step 1b implement (2 level-1 + 2 level-2).  Same schema as `notes/collector-mapping-30cve.md` (D-030), so
 > the fixture runs through **the same** `methods.py` / `metrics.py` code path.
 > Nothing here is a measurement or a claim about any real CVE.
 
@@ -143,15 +143,15 @@ CVE-9000-0004:
     reason_ref: "fixture"
 ```
 
-## CVE-9000-0005 — same-tier conflict (NVD vs CPE) with no advisory range
+## CVE-9000-0005 — D-045 fold precedence: NVD `affected[]` fallback vs CPE (advisory null)
 
 ```yaml
 CVE-9000-0005:
   reference:
     ranges_by_source:
       cpe: {artifact: "fixture/snapshot/CVE-9000-0005/cpe.json", field: "cpe_match[]", literal: "widget:web 1.0<=v<3.0"}
-      nvd: {artifact: "fixture/snapshot/CVE-9000-0005/nvd.json", field: "configurations", literal: "widget:web <1.0"}
-      advisory: {artifact: "fixture/advisory_ranges.json", field: "CVE-9000-0005", literal: "null (no machine-readable range)"}
+      nvd: {artifact: "fixture/snapshot/CVE-9000-0005/nvd.json", field: "configurations", literal: "widget:web <1.0 (the removed `nvd_only` channel read this tree; it now only serves the fold via affected[])"}
+      advisory: {artifact: "fixture/advisory_ranges.json", field: "CVE-9000-0005", literal: "null (no machine-readable range) -> DD-1 falls back to NVD affected[]: 0<=v<1.0, with a decoy status=unaffected 1.0<=v<3.0 that must be ignored"}
     conditions:
       p_version_observed: {description: "version token observable (E5)", source_ref: "E5", observable: true, kind: build}
       p_no_precondition: {description: "no precondition", source_ref: "advisory", observable: false, kind: precondition}
@@ -391,4 +391,209 @@ CVE-9000-0013:
     used_for_rule_development: false
     used_for_signal_development: false
     reason_ref: "fixture — regression for the CVE-2023-2745 partial-scope encoding (a non-6.2 line is Unknown for the advisory, and fusion must still resolve it from NVD/CPE)"
+```
+
+## CVE-9000-0014 — DD-1 fold: advisory null + free-text `affected[]` is ignored
+
+```yaml
+CVE-9000-0014:
+  reference:
+    ranges_by_source:
+      cpe: {artifact: "fixture/snapshot/CVE-9000-0014/cpe.json", field: "cpe_match[]", literal: "widget:web 1.0<=v<2.0"}
+      nvd: {artifact: "fixture/snapshot/CVE-9000-0014/nvd.json", field: "configurations", literal: "widget:web 1.0<=v<2.0"}
+      advisory: {artifact: "fixture/advisory_ranges.json", field: "CVE-9000-0014", literal: "null (no machine-readable range)"}
+    conditions:
+      p_version_observed: {description: "version token observable (E5)", source_ref: "E5", observable: true, kind: build}
+    paths:
+      - {id: path_plain, all_of: [], scope_ref: "fixture SA-9000-14"}
+  method:
+    contract: {access_model: unauth, max_requests_per_case: 20}
+    probes:
+      - id: probe_version
+        request: {method: GET, path: "/"}
+        maps_to: p_version_observed
+        interpret: {true_when: "version token present", false_when: "no token", ambiguity_when: "absent", otherwise: Unknown}
+        validation: {status: verified, control_state_ids: ["f_fold_freetext"], artifact_refs: ["fixture/artifacts/captures.txt"]}
+    decision_inputs: [E1_cpe, E1_nvd, E1_advisory, E5]
+  development_use:
+    used_for_rule_development: false
+    used_for_signal_development: false
+    reason_ref: "fixture — D-045 DD-1: a free-text/`n/a` NVD affected[] entry (and its changes[]) is never turned into a range, so advisory_only stays Unknown while fusion still decides from CPE"
+```
+
+## CVE-9000-0015 — `patch_only` level 1 (resolved fix-commit → release range)
+
+```yaml
+CVE-9000-0015:
+  reference:
+    ranges_by_source:
+      cpe: {artifact: "fixture/snapshot/CVE-9000-0015/cpe.json", field: "cpe_match[]", literal: "widget:web v<3.2.0"}
+      nvd: {artifact: "fixture/snapshot/CVE-9000-0015/nvd.json", field: "configurations", literal: "widget:web v<3.2.0"}
+      advisory: {artifact: "fixture/advisory_ranges.json", field: "CVE-9000-0015", literal: "3.0.0<=v<3.2.0"}
+      patch: {artifact: "fixture/fixture_patch_ranges.json", field: "CVE-9000-0015", literal: "v<3.2.0 (fixed_release 3.2.0, upper bound only)"}
+    conditions:
+      p_version_observed: {description: "version token observable (E5)", source_ref: "E5", observable: true, kind: build}
+    paths:
+      - {id: path_plain, all_of: [], scope_ref: "fixture SA-9000-15"}
+  method:
+    contract: {access_model: unauth, max_requests_per_case: 20}
+    probes:
+      - id: probe_version
+        request: {method: GET, path: "/"}
+        maps_to: p_version_observed
+        interpret: {true_when: "version token present", false_when: "no token", ambiguity_when: "absent", otherwise: Unknown}
+        validation: {status: verified, control_state_ids: ["f_patch_in", "f_patch_fixed"], artifact_refs: ["fixture/artifacts/captures.txt"]}
+    decision_inputs: [E1_cpe, E1_advisory, E1_patch, E5]
+  development_use:
+    used_for_rule_development: false
+    used_for_signal_development: false
+    reason_ref: "fixture — D-044 step 2: the level-1 patch rule (version < fixed_release) in its agreeing case"
+```
+
+## CVE-9000-0016 — `patch_only` with `status = no_fix_commit`
+
+```yaml
+CVE-9000-0016:
+  reference:
+    ranges_by_source:
+      cpe: {artifact: "fixture/snapshot/CVE-9000-0016/cpe.json", field: "cpe_match[]", literal: "widget:web v<4.2.0"}
+      nvd: {artifact: "fixture/snapshot/CVE-9000-0016/nvd.json", field: "configurations", literal: "widget:web v<4.2.0"}
+      advisory: {artifact: "fixture/advisory_ranges.json", field: "CVE-9000-0016", literal: "4.0<=v<4.2.0"}
+      patch: {artifact: "fixture/fixture_patch_ranges.json", field: "CVE-9000-0016", literal: "none (status=no_fix_commit)"}
+    conditions:
+      p_version_observed: {description: "version token observable (E5)", source_ref: "E5", observable: true, kind: build}
+    paths:
+      - {id: path_plain, all_of: [], scope_ref: "fixture SA-9000-16"}
+  method:
+    contract: {access_model: unauth, max_requests_per_case: 20}
+    probes:
+      - id: probe_version
+        request: {method: GET, path: "/"}
+        maps_to: p_version_observed
+        interpret: {true_when: "version token present", false_when: "no token", ambiguity_when: "absent", otherwise: Unknown}
+        validation: {status: verified, control_state_ids: ["f_patch_missing"], artifact_refs: ["fixture/artifacts/captures.txt"]}
+    decision_inputs: [E1_cpe, E1_advisory, E1_patch, E5]
+  development_use:
+    used_for_rule_development: false
+    used_for_signal_development: false
+    reason_ref: "fixture — missing patch data must never be 'outside the range' (patch_only Unknown, fusion falls back to advisory)"
+```
+
+## CVE-9000-0017 — `patch_only` with `resolved` but an empty range list (defensive)
+
+```yaml
+CVE-9000-0017:
+  reference:
+    ranges_by_source:
+      cpe: {artifact: "fixture/snapshot/CVE-9000-0017/cpe.json", field: "cpe_match[]", literal: "widget:web v<5.2.0"}
+      nvd: {artifact: "fixture/snapshot/CVE-9000-0017/nvd.json", field: "configurations", literal: "widget:web v<5.2.0"}
+      advisory: {artifact: "fixture/advisory_ranges.json", field: "CVE-9000-0017", literal: "5.0<=v<5.2.0"}
+      patch: {artifact: "fixture/fixture_patch_ranges.json", field: "CVE-9000-0017", literal: "resolved but ranges=[] (malformed on purpose)"}
+    conditions:
+      p_version_observed: {description: "version token observable (E5)", source_ref: "E5", observable: true, kind: build}
+    paths:
+      - {id: path_plain, all_of: [], scope_ref: "fixture SA-9000-17"}
+  method:
+    contract: {access_model: unauth, max_requests_per_case: 20}
+    probes:
+      - id: probe_version
+        request: {method: GET, path: "/"}
+        maps_to: p_version_observed
+        interpret: {true_when: "version token present", false_when: "no token", ambiguity_when: "absent", otherwise: Unknown}
+        validation: {status: verified, control_state_ids: ["f_patch_empty"], artifact_refs: ["fixture/artifacts/captures.txt"]}
+    decision_inputs: [E1_cpe, E1_advisory, E1_patch, E5]
+  development_use:
+    used_for_rule_development: false
+    used_for_signal_development: false
+    reason_ref: "fixture — an empty range list is missing data even when the trace says resolved"
+```
+
+## CVE-9000-0018 — fusion precedence: advisory > patch (disagreement recorded)
+
+```yaml
+CVE-9000-0018:
+  reference:
+    ranges_by_source:
+      cpe: {artifact: "fixture/snapshot/CVE-9000-0018/cpe.json", field: "cpe_match[]", literal: "widget:web v<1.3"}
+      nvd: {artifact: "fixture/snapshot/CVE-9000-0018/nvd.json", field: "configurations", literal: "widget:web v<1.3"}
+      advisory: {artifact: "fixture/advisory_ranges.json", field: "CVE-9000-0018", literal: "1.0<=v<2.0"}
+      patch: {artifact: "fixture/fixture_patch_ranges.json", field: "CVE-9000-0018", literal: "v<1.2 (disagrees with the advisory at 1.2)"}
+    conditions:
+      p_version_observed: {description: "version token observable (E5)", source_ref: "E5", observable: true, kind: build}
+    paths:
+      - {id: path_plain, all_of: [], scope_ref: "fixture SA-9000-18"}
+  method:
+    contract: {access_model: unauth, max_requests_per_case: 20}
+    probes:
+      - id: probe_version
+        request: {method: GET, path: "/"}
+        maps_to: p_version_observed
+        interpret: {true_when: "version token present", false_when: "no token", ambiguity_when: "absent", otherwise: Unknown}
+        validation: {status: verified, control_state_ids: ["f_adv_patch_conflict"], artifact_refs: ["fixture/artifacts/captures.txt"]}
+    decision_inputs: [E1_cpe, E1_advisory, E1_patch, E5]
+  development_use:
+    used_for_rule_development: false
+    used_for_signal_development: false
+    reason_ref: "fixture — D-044 step 2 precedence: advisory is the authoritative statement; a patch disagreement is recorded, not resolved silently"
+```
+
+## CVE-9000-0019 — fusion precedence: patch > cpe when the advisory is null
+
+```yaml
+CVE-9000-0019:
+  reference:
+    ranges_by_source:
+      cpe: {artifact: "fixture/snapshot/CVE-9000-0019/cpe.json", field: "cpe_match[]", literal: "widget:web v<1.3"}
+      nvd: {artifact: "fixture/snapshot/CVE-9000-0019/nvd.json", field: "configurations", literal: "widget:web v<1.3"}
+      advisory: {artifact: "fixture/advisory_ranges.json", field: "CVE-9000-0019", literal: "null (prose only, no machine-readable range)"}
+      patch: {artifact: "fixture/fixture_patch_ranges.json", field: "CVE-9000-0019", literal: "v<1.2 (fixed_release 1.2)"}
+    conditions:
+      p_version_observed: {description: "version token observable (E5)", source_ref: "E5", observable: true, kind: build}
+    paths:
+      - {id: path_plain, all_of: [], scope_ref: "fixture SA-9000-19"}
+  method:
+    contract: {access_model: unauth, max_requests_per_case: 20}
+    probes:
+      - id: probe_version
+        request: {method: GET, path: "/"}
+        maps_to: p_version_observed
+        interpret: {true_when: "version token present", false_when: "no token", ambiguity_when: "absent", otherwise: Unknown}
+        validation: {status: verified, control_state_ids: ["f_patch_beats_cpe"], artifact_refs: ["fixture/artifacts/captures.txt"]}
+    decision_inputs: [E1_cpe, E1_advisory, E1_patch, E5]
+  development_use:
+    used_for_rule_development: false
+    used_for_signal_development: false
+    reason_ref: "fixture — D-044 step 2: with no advisory range the patch channel decides before CPE (a cell V7's advisory>cpe order could not produce)"
+```
+
+## CVE-9000-0020 — `nuclei_only` (D-044 step 3): real-scanner baseline, matched vs silence
+
+> The scanner method reads **only** `fixture/fixture_nuclei_scan.json`; the mapping
+> block exists so the other five methods still run on the same cases (they all abstain
+> here: no HTTP observation for this CVE).
+
+```yaml
+CVE-9000-0020:
+  reference:
+    ranges_by_source:
+      cpe: {artifact: "fixture/snapshot/CVE-9000-0020/cpe.json", field: "cpe_match[]", literal: "widget:web v<2.5"}
+      nvd: {artifact: "fixture/snapshot/CVE-9000-0020/nvd.json", field: "configurations", literal: "widget:web v<2.5"}
+      advisory: {artifact: "fixture/advisory_ranges.json", field: "CVE-9000-0020", literal: "1.0<=v<2.5"}
+    conditions:
+      p_version_observed: {description: "version token observable (E5)", source_ref: "E5", observable: true, kind: build}
+    paths:
+      - {id: path_plain, all_of: [], scope_ref: "fixture SA-9000-20"}
+  method:
+    contract: {access_model: unauth, max_requests_per_case: 20}
+    probes:
+      - id: probe_version
+        request: {method: GET, path: "/"}
+        maps_to: p_version_observed
+        interpret: {true_when: "version token present", false_when: "no token", ambiguity_when: "absent", otherwise: Unknown}
+        validation: {status: pending, control_state_ids: [], artifact_refs: [], note: "no capture for this synthetic CVE — every B/P_i method must abstain"}
+    decision_inputs: [E1_cpe, E1_advisory, E5]
+  development_use:
+    used_for_rule_development: false
+    used_for_signal_development: false
+    reason_ref: "fixture — D-044 step 3: the scanner baseline (matched -> Applicable, silence -> Unknown), incl. a template withheld for safety"
 ```

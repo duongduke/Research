@@ -1,0 +1,78 @@
+
+=== restore from dirty state (expect rc=0, ready state, sibling unchanged) ===
+PASS  restore dirty -> ready                                  rc=0
+PASS  restore sets siteurl                                    value=http://case-s7h.lab.test:18080
+PASS  restore sets home                                       value=http://case-s7h.lab.test:18080
+PASS  restore sets neutral blogname                           value=WordPress
+PASS  restore sets whl_page                                   value=rqsecret
+PASS  restore activates plugin                                value=active
+PASS  restore leaves sibling unchanged                        rc=siteurl=http://case-scm.lab.test:18080 home=http://case-scm.lab.test:18080 blogname=WordPress whl=rqsecret status=active version=1.9.1
+PASS  restore prints PASS build                               matched PASS  build:
+
+=== restore is idempotent (second run rc=0) ===
+PASS  restore second run                                      rc=0
+
+=== restore detects a sibling change (expect rc=1 + loud ERROR) ===
+PASS  restore sibling changed -> fail                         rc=1
+PASS  restore sibling change is loud                          matched ERROR: sibling .* changed during restore
+PASS  restore sibling change is FAIL                          matched FAIL  sibling .* changed
+
+=== teardown (expect rc=0, backend loopback, sibling unchanged) ===
+PASS  teardown                                                rc=0
+PASS  teardown sets siteurl to backend                        value=http://127.0.0.1:18830
+PASS  teardown sets home to backend                           value=http://127.0.0.1:18830
+PASS  teardown leaves sibling unchanged                       rc=siteurl=http://case-scm.lab.test:18080 home=http://case-scm.lab.test:18080 blogname=WordPress whl=rqsecret status=active version=1.9.1
+PASS  teardown warns about backend port                       matched WARNING: pilot-style teardown
+
+=== verify ready state (expect rc=0, all PASS) ===
+PASS  verify ready                                            rc=0
+PASS  verify checks neutral title                             matched PASS  home <title> carries neutral
+PASS  verify checks RSS title                                 matched PASS  RSS .* carries neutral
+PASS  verify checks sibling                                   matched PASS  sibling .* unchanged by verify
+
+=== verify with wrong home title B2 v (expect rc=1) ===
+PASS  verify wrong home title -> fail                         rc=1
+PASS  verify reports B2 v leak                                matched FAIL  home <title> leaks artificial label
+
+=== verify with wrong RSS title B2 f (expect rc=1) ===
+PASS  verify wrong RSS title -> fail                          rc=1
+PASS  verify reports B2 f RSS leak                            matched FAIL  RSS .* leaks artificial label
+
+=== verify with wrong blogname option (expect rc=1) ===
+PASS  verify wrong blogname -> fail                           rc=1
+PASS  verify reports blogname FAIL                            matched FAIL  blogname=
+
+=== unknown token (expect rc=3) ===
+PASS  unknown token -> exit 3                                 rc=3
+PASS  unknown token message                                   matched unknown case token 'zzz'
+
+=== scan-labels clean (expect rc=0) ===
+PASS  scan-labels clean                                       rc=0
+PASS  scan-labels clean result                                matched RESULT: PASS
+PASS  scan-labels scanned RSS                                 matched scan-labels: WordPress detected; feed =
+
+=== scan-labels body hit B2 v (expect rc=1) ===
+PASS  scan-labels B2 v -> fail                                rc=1
+PASS  scan-labels reports B2 v                                matched B2 v
+
+=== scan-labels feed hit B2 f (expect rc=1) ===
+PASS  scan-labels B2 f -> fail                                rc=1
+PASS  scan-labels reports B2 f                                matched B2 f
+
+=== scan-labels title-only token 'vuln' (expect rc=1) ===
+PASS  scan-labels title vuln -> fail                          rc=1
+PASS  scan-labels reports title vuln                          matched title patterns
+
+=== scan-labels title-only token 'fixed' inside title (expect rc=1) ===
+PASS  scan-labels title fixed -> fail                         rc=1
+
+=== scan-labels with 421 response (expect rc=0, WARN non-2xx) ===
+PASS  scan-labels 421 does not crash                          rc=0
+PASS  scan-labels 421 reports code                            matched GET / -> 421
+PASS  scan-labels 421 warns non-2xx                           matched WARN GET / -> 421
+
+=== scan-labels custom pattern override (expect rc=1 on custom token) ===
+PASS  scan-labels custom pattern -> fail                      rc=1
+
+================ RESULT ================
+PASS=43 FAIL=0

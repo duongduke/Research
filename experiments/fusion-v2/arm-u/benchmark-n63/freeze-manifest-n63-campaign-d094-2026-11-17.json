@@ -1,0 +1,1809 @@
+{
+ "anchors_read_only": {
+  "d069_fix_v1_manifest": {
+   "path": "experiments/fusion-v2/benchmark-freeze-manifest-fix-v1.json",
+   "sha256": "790caf5f7832ab1538cd4d7cec4e272ca7fcdf050b72f15937c0d1f6d046adc2"
+  },
+  "d069_manifest": {
+   "path": "experiments/fusion-v2/benchmark-freeze-manifest.json",
+   "sha256": "af6beef64c686ab935618293be9ab4e41992247a54b4c09c5c401d1d84f97eea"
+  },
+  "d080_manifest": {
+   "path": "experiments/fusion-v2/arm-u/benchmark-n63/freeze-manifest-n63-2026-11-09.json",
+   "sha256": "0728dc9efffb2db1eddaadc8b5eeb221619af9a83a6a8e8387a61c726270b551"
+  }
+ },
+ "artifact": "Fusion v2 N=63 campaign freeze manifest (6 baselines + 3 v2 configs)",
+ "baseline_recipe": {
+  "acquisition": "deterministic read-only HTTP through http://case-<token>.lab.test:18080: GET/HEAD plus exactly the three pinned observation POST probes (allowlisted by (CVE, probe)); no redirect follow; no cases.json/GT/evaluator metadata as input",
+  "documents": {
+   "recipe_doc": {
+    "path": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/N63-BASELINE-RECIPE-2026-11-12.md",
+    "sha256": "471ff40af9282af462eacad407138e63435878918dca49f0620b3dbe913f2eb9"
+   }
+  },
+  "nuclei_only": {
+   "note": "CVE-2023-23752 stays read-only/not-run as an independent baseline; the V12 19-template profile is a different scope from the v2 1-template profile",
+   "recollector": {
+    "path": "experiments/fusion-v2/arm-u/benchmark-n63/baseline-recollect/nuclei_only_recollect.py",
+    "sha256": "ef918dd1622f8e243c1f31acdcb475be40cab3541be28dd81905e96e248d9b4c"
+   },
+   "runner": {
+    "path": "experiments/fusion-v2/arm-u/benchmark-n63/baseline-recollect/run_recollect.py",
+    "sha256": "c13164e4790784114e2056042d46aedb49876ed58e3d1831c80c8ae50b2d8de9"
+   },
+   "scope": "CVE-2021-24917 only (the single approved template)",
+   "scope_table": {
+    "path": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/N63-NUCLEI-ONLY-SCOPE-TABLE-2026-11-12.md",
+    "sha256": "be432eaae4fd42a4d1d67dda867c75684cc64da11fd96a93daf4c62aa3a503b2"
+   }
+  },
+  "recipe": {
+   "path": "experiments/fusion-v2/arm-u/benchmark-n63/baseline-recollect/recipe.py",
+   "policies_available": [
+    "pinned_observation_post",
+    "get_head_only",
+    "verified_post_allowed"
+   ],
+   "policy": "pinned_observation_post",
+   "sha256": "d96bbf41378180e73f2013a69a1be528e93184f6db8dfab84e19c1d879daba92",
+   "version": "rq-c1/n63-baseline-recipe/1"
+  },
+  "request_pins": {
+   "entries": {
+    "CVE-2022-21661::probe_fixture_route": {
+     "body": "action=ecsload&ecs_ajax_settings={\"post_id\":1,\"current_page\":1,\"max_num_pages\":10,\"widget_id\":\"abc123\",\"theme_id\":1}&query={\"tax_query\":[{\"field\":\"term_taxonomy_id\",\"terms\":[\"1\"]}]}",
+     "body_note": "mapping body is 'action=ecsload&ecs_ajax_settings={…}&query={…}' (placeholders); this is the benign body the frozen capture manifest records as sent (no SLEEP/injection)",
+     "body_source": "experiments/methods/captures-v4/MANIFEST-2026-10-25.md"
+    },
+    "CVE-2023-6553::probe_direct_file_reachable": {
+     "body": null,
+     "body_note": "no wire body: the probe is a bodiless POST carrying exactly the mapping's 18 benign Content-* headers (Content-Url stays the literal 'http://<target>'); no filter chain, no random header, no upload, no command execution.",
+     "body_source": "notes/collector-mapping-30cve.md (probe_direct_file_reachable.request declares no body field)"
+    },
+    "CVE-2024-10924::probe_two_fa_route": {
+     "body": "{}",
+     "body_note": "mapping body is '{}  # KHÔNG gửi nonce/user_id — chỉ dò sự tồn tại route': the inline '# …' is a mapping note, not part of the wire body, so the wire body is exactly '{}' (runtime.policy.wire_body applies the identical rule). The 'Content-Type: application/json' header comes from the mapping request. Route-existence observation only: no user_id/login_nonce, no cookie, no auth.",
+     "body_source": "notes/collector-mapping-30cve.md (probe_two_fa_route.request.body, inline note stripped) + experiments/methods/captures-v2/CVE-2024-10924/8081-2fa-on-POST-skip_onboarding.txt (curl -d \"{}\")"
+    }
+   },
+   "hash_note": "sha256 over the canonical JSON of recipe.REQUEST_PINS (the three benign wire bodies every row sends)",
+   "sha256": "185d9ca56295b3c88943c40c48bcbe51691ac31e766b21446cc017e38ed820ae"
+  }
+ },
+ "binary_template": {
+  "comparison_note": "D-091/D-092 (2026-11-15) corrected the nuclei scope: the v2 nuclei tool covers the 17 approved templates of the 19-template scope (2 out_of_scope: 7602 authenticated per D-067, 42013 pending-equivalence; 13 missing in the catalog). The V12 nuclei_only baseline runs the same 19-template pin set but keeps its own locked rule (matched -> Applicable, else Unknown). The two are measured on the same cohort but are not collapsed into one scope/rule and no score recovery is a goal.",
+  "nuclei": {
+   "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+   "execution_gate": "only an approved/admitted candidate may reach the binary (runtime/nuclei_admission.py; never a live_scope_approved flip)",
+   "flags": [
+    "-jsonl",
+    "-nc",
+    "-duc",
+    "-ni",
+    "-nh"
+   ],
+   "scope": "one pinned template per scan; no interactsh (-ni), no httpx (-nh), no update check (-duc); a no-match stays Unknown, never Not Applicable",
+   "template_id": "CVE-2021-24917",
+   "template_path": "experiments/methods/nuclei/templates/CVE-2021-24917.yaml",
+   "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+   "templates_commit": "ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5",
+   "version": "v3.11.1"
+  },
+  "nuclei_derived": {
+   "derived_of": "experiments/methods/nuclei/templates/CVE-2021-41773.yaml",
+   "gate": "PINNED_STOCK_GATE, hash-pinned per CVE by the catalog (runtime/nuclei_catalog.py)",
+   "scope": "GET /cgi-bin/.%2e/.%2e/.%2e/.%2e/etc/passwd only (the exact V12 GET): a read-only LFI file read through the Apache 2.4.49 alias-traversal; no /bin/sh, no CGI execution; matcher regex root:.*:0:0: AND status 200",
+   "template_id": "CVE-2021-41773",
+   "template_path": "experiments/methods/nuclei/templates/derived/CVE-2021-41773-lfi.yaml",
+   "template_sha256": "9c85e38af6e811bf64f4be930804820ee0890d64538845089babd7b94a6943bc",
+   "templates_commit": "ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5",
+   "why": "D-091 §2: the stock 41773 artifact also sends /cgi-bin/…/bin/sh, which the pinned-stock gate refuses (no CGI); the approved artifact is this derived LFI-only template with its own name/profile/hash, never a silent substitution. The CGI RCE branch stays out unless a separate decision opens it. D-093 §D5: the request is the exact V12 GET (200 + root: direct), authorised by a sha-scoped traversal allowance so the gate and the request policy agree; the nginx ingress still answers it with 400 (correctly-attributed ingress limit)."
+  },
+  "wpscan": {
+   "binary_path": "/usr/bin/wpscan",
+   "forbidden_flags": [
+    "--api-token",
+    "--enumerate",
+    "-e",
+    "--update",
+    "--force",
+    "--proxy",
+    "--proxy-auth",
+    "--http-auth",
+    "--cookie-string",
+    "--cookie-jar",
+    "--passwords",
+    "-P",
+    "--usernames",
+    "-U",
+    "--password-attack"
+   ],
+   "mode": "passive",
+   "policy": "passive detection only; no API token, no --enumerate, no aggressive mode",
+   "required_flags": [
+    "--no-banner",
+    "--no-update",
+    "--stealthy",
+    "--disable-tls-checks"
+   ],
+   "version": "3.8.28"
+  }
+ },
+ "catalog": {
+  "amended_at": "2026-11-15",
+  "amended_by": "D-091 (full 19-template scope) + D-092 (impact_confirmed classification); the 15 runnable entries move out_of_scope -> approved, 32243 via the gate allowance and 41773 via the derived LFI-only artifact. 7602 (auth D-067) and 42013 (pending-equivalence) stay out_of_scope.",
+  "frozen": true,
+  "frozen_at": "2026-11-12",
+  "frozen_by": "D-087 §6 (ACCEPTED 2026-11-12): the N=63 campaign freeze. Entry data was unchanged from the reviewed D-075 catalog at that moment; the D-091/D-092 correction of 2026-11-15 (see amended_by) moves 15 entries to approved and adds the per-entry pins. The freeze marker stays; the campaign freeze manifest must be rebuilt (D-091 §7).",
+  "n_entries": 32,
+  "note": "the pre-freeze catalog hash 394a2b9c… is ABANDONED; the frozen hash above is the only catalog pin of this campaign",
+  "path": "experiments/fusion-v2/config/nuclei-template-catalog.json",
+  "sha256": "f65ffba560b13a946d28342808b7969a14778ff64e799bfb942f4f9f8d727def",
+  "status_counts": {
+   "approved": 17,
+   "missing": 13,
+   "out_of_scope": 2
+  },
+  "superseded_hash": "394a2b9c8bd18cb264a4bdae18a1f7db6d5978212f2df79b1265601e116a5a73",
+  "version": "fusion-v2/nuclei-template-catalog-2"
+ },
+ "code": {
+  "code_all_tree_scope": "runtime/**/*.py + cli.py + provider/**/*.py (DeepSeek transport) + adapters/**/*.py (D-089 post pins) + rules/**/*.py + schemas/**/*.py (both imported at run time by the runtime/CLI) + arm-u/benchmark-n63/fusion-v2-live/{run_all.py,runner-shim.py} + arm-u/benchmark-n63/baseline-recollect/*.py — every .py a campaign row executes or imports",
+  "code_all_tree_sha256": "434bb0cf697dbbfc170a2675bcec19b2fc661ac35474012034f6d5bbe07b2e8c",
+  "code_tree_scope": "experiments/fusion-v2/runtime/**/*.py + experiments/fusion-v2/cli.py — the method runtime + CLI actually executed by one assessment",
+  "code_tree_sha256": "91cba3fdea15457e529843ca2ad630b3f0c7db6156102c27a8a214a3b6bb421f",
+  "files": {
+   "experiments/fusion-v2/adapters/__init__.py": "710c9c9f3ad5ac0319fe4b6991029aded477d1500a9f1a85cd9d5bec751f3906",
+   "experiments/fusion-v2/adapters/benchmark.py": "75c5b8ae1dfde1c71f434e6d6ba5d09f87220264469a275e33d9f55b5dbc115e",
+   "experiments/fusion-v2/adapters/demo.py": "f904399ec3737c02f4bcd4c6f0f6223d8ee79e90597186ec68506821aaf9f126",
+   "experiments/fusion-v2/adapters/evidence.py": "87d868d3cce0502bc96dca149aee04a1d91620c1426a6e09329eac010655eece",
+   "experiments/fusion-v2/adapters/knowledge.py": "71426355893ce1a513ce1ba74e2053aa7350d2f05be3a6ba098fdcc755b61fae",
+   "experiments/fusion-v2/adapters/live.py": "3a2112e6a3b01b797b0e19f6a66c15091a87db6c518d8da44033eac5e28b4aa0",
+   "experiments/fusion-v2/adapters/nuclei.py": "64729e5b1877405cff0672acfce61ccce45c5850dda941367dae4805a325ec33",
+   "experiments/fusion-v2/adapters/post_pins.py": "d84e7d250e258231265142574051ead693a7d6ec0e9fdc8193d02f0bd6eab32a",
+   "experiments/fusion-v2/adapters/replay.py": "58281d2ad5abb5fedeb2a6d921aeb7f30bddc9e662120e8b218ac95d920a2413",
+   "experiments/fusion-v2/arm-u/benchmark-n63/baseline-recollect/capture.py": "03d18f3061f5100a4152f12b018addb994f7b1e940a80db17cb4b371ae88ecee",
+   "experiments/fusion-v2/arm-u/benchmark-n63/baseline-recollect/cohort.py": "b88fc8d989827dd5d95f2c1b0c18509f6112870b5bf3a67e00e503eaa55b67dd",
+   "experiments/fusion-v2/arm-u/benchmark-n63/baseline-recollect/extract.py": "17e15295f8e3f6d286e85324ae384529703941ba5aba3cfa2f974ffe0f105b84",
+   "experiments/fusion-v2/arm-u/benchmark-n63/baseline-recollect/nuclei_only_recollect.py": "ef918dd1622f8e243c1f31acdcb475be40cab3541be28dd81905e96e248d9b4c",
+   "experiments/fusion-v2/arm-u/benchmark-n63/baseline-recollect/predict.py": "8541eaa0f92fde5284b94ca3c94d49d7b2a1476f30d65ae3555939702ab7b91d",
+   "experiments/fusion-v2/arm-u/benchmark-n63/baseline-recollect/projection.py": "fdf25f6fb36a3e8ba819acef25d436da10e6b49aee623e634bdc131c2f31a9f5",
+   "experiments/fusion-v2/arm-u/benchmark-n63/baseline-recollect/recipe.py": "d96bbf41378180e73f2013a69a1be528e93184f6db8dfab84e19c1d879daba92",
+   "experiments/fusion-v2/arm-u/benchmark-n63/baseline-recollect/run_recollect.py": "c13164e4790784114e2056042d46aedb49876ed58e3d1831c80c8ae50b2d8de9",
+   "experiments/fusion-v2/arm-u/benchmark-n63/baseline-recollect/score.py": "4f0d0e870c6cfac2aca6ce05f392a10734005c7a22ae75fadf037cfab3074a9d",
+   "experiments/fusion-v2/arm-u/benchmark-n63/fusion-v2-live/run_all.py": "aafb24ca9577b7b07f67117350327559951040129675d5e6aab7b99b6da1cd39",
+   "experiments/fusion-v2/arm-u/benchmark-n63/fusion-v2-live/runner-shim.py": "aa6b2c1731b52e794c4b2b0c9010f65ea6d22a89a412557fe1da73f4ede28035",
+   "experiments/fusion-v2/cli.py": "1a8c803fbb1f0afbcca9dde55ffcdf2e50193b1cffd9de9162d6a626a122ac89",
+   "experiments/fusion-v2/provider/__init__.py": "cf85a8a3c5726fb06064af9b2561c0fa02f1704caadbf727f1a9a10ec33826a3",
+   "experiments/fusion-v2/provider/base.py": "f7ae48e21fc867048839d391b4f25c68a6f180f4b42fa2490c88411d7f9c950f",
+   "experiments/fusion-v2/provider/deepseek.py": "e4c7df540af6f236b7459e856ee2c78dbb013a3ed241db48838e09a02a8bfa7a",
+   "experiments/fusion-v2/provider/interpreter.py": "fe45301baf64766fc778b7ea60169ab74d5644ac35c1d40590c8bb0fe9b19b37",
+   "experiments/fusion-v2/rules/__init__.py": "da0e7d2645f66d383317f527d6ceef60d108e0d486cd9b68c9f67e1394818694",
+   "experiments/fusion-v2/rules/claims.py": "0b373365c2016fb8014ac59c6837dfd474ea84c6c060390cf1c778af2b859210",
+   "experiments/fusion-v2/rules/conclusion.py": "9d4fdf29c3969db102f0fe1fb97cf220ce31f5779791dffdaa4b0d4f7b9c9ccd",
+   "experiments/fusion-v2/rules/verifier.py": "14fcef908ef1a0a22fdadf7f9faae09b3ceb6c910271b066509a83d53a72627a",
+   "experiments/fusion-v2/rules/versioning.py": "29992002ffaa47e9703812d6aabd3088f23d9b4626d13d197c005abfb88509fb",
+   "experiments/fusion-v2/runtime/__init__.py": "a946dd16f69da46a02a35f4566f07a32d1941a45189a71c11d81ca8eb913a889",
+   "experiments/fusion-v2/runtime/assess.py": "e00b584686b914537ff915eaa2177dde4e82b7499388e864a928dd1f24541b71",
+   "experiments/fusion-v2/runtime/coordinator.py": "36b14b9e4c1ded817e671c9f562a70eee1be9b1061fefa14e6fe29cb7c58f4b8",
+   "experiments/fusion-v2/runtime/demo.py": "b794582308104ff14157733cad1a8fbaa356c098de353264908670fe5434a00f",
+   "experiments/fusion-v2/runtime/env.py": "d5d61031ced60078a75a9e990a7ab5b6606955b7470cd6ae42b67097757f5c14",
+   "experiments/fusion-v2/runtime/executor.py": "4cb8c68784e0cba6b9640f85ed72414497d5e804a0d6667495c9ec5706a01e44",
+   "experiments/fusion-v2/runtime/generation_funnel.py": "8f5c2a6c456702d192773244b0c9bb810c674e93b58b2492661cb55afa51dac9",
+   "experiments/fusion-v2/runtime/ledger.py": "e777468dd88ba321a7a435fa24169bf2a1b57f0de010e259b20bdbad17c76243",
+   "experiments/fusion-v2/runtime/nuclei_admission.py": "f5bb99a181ca5c481f415a26116488a629ef3f4add983b57a009a39296387069",
+   "experiments/fusion-v2/runtime/nuclei_catalog.py": "747282dbe3e314f9756e17976d1bf0ef51f3a3398d91900f266f476032cd4ed1",
+   "experiments/fusion-v2/runtime/nuclei_execution.py": "70841ff464d8c40f392ffe95cad7bffb06eccb2f6d9db7b745e611f697e99b85",
+   "experiments/fusion-v2/runtime/nuclei_matchers.py": "7ffe3c5ac13228b230905c1927a07fda67e5e8cbd9b4f3ffd2c8129dfd9e38e8",
+   "experiments/fusion-v2/runtime/nuclei_runner.py": "fedcd1bf5d9fe636141f6a2481949611cea42538e7232a38624c0e8814db92ca",
+   "experiments/fusion-v2/runtime/policy.py": "648a46d9b05a6e1256a93f95563c0ab7436c39add5a900a338d5c7ab77384bba",
+   "experiments/fusion-v2/runtime/profiles.py": "9dfd01e3f1c5f09d93d5d29487834dd0821b0a59d24217ec0da7cc7bd981fe0a",
+   "experiments/fusion-v2/runtime/raw_manifest.py": "1a3b533c87dcc9f5e7b3746246b07f6e2c39b1e2559195175151cebdce6d242e",
+   "experiments/fusion-v2/runtime/skills.py": "92e5a608dd3d1584e4fb0f86904d788b54d4f6c46e897434819823c561f06814",
+   "experiments/fusion-v2/runtime/template_draft.py": "064f22e31b6a84304b60a631a126f54fdb20099f1be6c1b188db5810226eb4a6",
+   "experiments/fusion-v2/runtime/template_research.py": "4fa7718b4f33b4b5fa290d2fcdea44dd54fa4c244f0a2e84c20f22b97b04e23a",
+   "experiments/fusion-v2/runtime/transport.py": "c93172fc5ccc0db6c76510ebe87a8b3e60fc154c2e2da7e074f67fe6040dd7ab",
+   "experiments/fusion-v2/runtime/wpscan_runner.py": "4cf17d96ca5f16b803a95fd952981704c4738f4b7b83f9c3c19cbe54b1a70f22",
+   "experiments/fusion-v2/runtime/yaml_safe.py": "cabc5f447068ef58c650aaafc4336aa8037b9791c9e9abb6588652c6a4193eb0",
+   "experiments/fusion-v2/schemas/__init__.py": "ecd43dbd505a3845ba1617ef357101f151a35e5963ce8cceef41adc0305a10f8"
+  },
+  "subtrees": {
+   "adapters": {
+    "n_files": 9,
+    "tree_sha256": "843e3e6c346884a2a6abd3d019b0c6d25ad2400df9c004e0f7e5c15cfe8e371e"
+   },
+   "baseline_recollect": {
+    "n_files": 9,
+    "tree_sha256": "4851b22a03413d92fc6f1e01a47f432d3898275a1477870b2dd3595420647bf9"
+   },
+   "provider_transport": {
+    "n_files": 4,
+    "tree_sha256": "44e810441c6391e5b83859cc121cd9124401d497df084433ccac0d747d9c3703"
+   },
+   "rules": {
+    "n_files": 5,
+    "tree_sha256": "b3ebf8b6560495edfedc275bb7acc86f8e1e96065143b46a637b28deb41ad529"
+   },
+   "runner": {
+    "n_files": 2,
+    "tree_sha256": "b99fc403466a49943da43318b5e86e06b1c1a2879840a8b690304d75ecee6b1c"
+   },
+   "runtime_and_cli": {
+    "n_files": 23,
+    "tree_sha256": "91cba3fdea15457e529843ca2ad630b3f0c7db6156102c27a8a214a3b6bb421f"
+   },
+   "schemas": {
+    "n_files": 1,
+    "tree_sha256": "8ee39bf9c729f52028dbeb2430c5b43e5d4f9f658a16861d550caf94a46c498c"
+   }
+  },
+  "tests_files": {
+   "experiments/fusion-v2/tests/conftest.py": "a395233a75955a152574009da0131fa76256c685a1944da7020dd5e353612940",
+   "experiments/fusion-v2/tests/test_antiloop.py": "3d20f9eebdf6ca39e7215dd2d1e8d97a081446f4d3faf9bdea55358c8de4d4be",
+   "experiments/fusion-v2/tests/test_armu_ingress_origin_policy.py": "9402cc039643e02dddff3e9f0da0d8ac6fec30622008a17705c84afe6c688bb9",
+   "experiments/fusion-v2/tests/test_cli.py": "c229651c8289f42798ecf7ee27b58262eee4c84aa96a73a6710bcc9c981e33eb",
+   "experiments/fusion-v2/tests/test_conclusion.py": "d97f7b7edd9aca0a9dddb9c8d615f5bc2f4ca44e3e38d84882a5b91e5cd1d714",
+   "experiments/fusion-v2/tests/test_leakage.py": "80066f3c824cbfee3ade9e47a84b4b3c94392c455686fd82a69a953409e2b180",
+   "experiments/fusion-v2/tests/test_ledger.py": "a3c521efdf2189551b5d3cd0a856ef5bf57afded83bcdc76d953be293e41f3a0",
+   "experiments/fusion-v2/tests/test_negative_evidence.py": "1ad8867db890320430d2a4192ef186af2753801e08f9844f11e6caa2b128f892",
+   "experiments/fusion-v2/tests/test_phase10_transport_retry.py": "1024ff0c1dc5c3f425f536da13142f5b0f08d9e1b3d450bd32a6b85c4a8b1351",
+   "experiments/fusion-v2/tests/test_phase11_planner_stop_validation.py": "0b59326426c732f3aafcd57626d6a4781479a041533cbf44e75f30af1728dd97",
+   "experiments/fusion-v2/tests/test_phase12_scoring.py": "42269957ebabbd7cd01262acc4e5a317d99aaabf6fd5ce29dfd857fc90ebd6db",
+   "experiments/fusion-v2/tests/test_phase13_scoring_final.py": "2d4f3f6640a0ae9030c5602226adb1263cfc6382073ccc0046e0962a9fc16b0d",
+   "experiments/fusion-v2/tests/test_phase14_contract_v4_recon.py": "3abe20f651ec3f25c56e40acf3fdd82ea5333a93f17c705759e02eba0e685fbc",
+   "experiments/fusion-v2/tests/test_phase14_evidence_view.py": "dc169c97ebf2973cf57998d9941a3b5a963ecb01d12a304cbbf2bfb02b59e472",
+   "experiments/fusion-v2/tests/test_phase14_f1_completeness_gate.py": "63967665876a5a043c65b28b72d783c5e7cee3f3eb0a02dcc4bda1a4af0ed96e",
+   "experiments/fusion-v2/tests/test_phase14_f2_window_coverage.py": "edb27bfdf1307a2c7fe01a69fd69c751c27e520f0f383ca55d6c7e02f3ebc7a5",
+   "experiments/fusion-v2/tests/test_phase14_f3_anchor_match.py": "34fa2a5b87652f5d411337c8757aebb7114f3c05f888e8d5be40405e3523f7b6",
+   "experiments/fusion-v2/tests/test_phase14_redirect_evidence.py": "f32d0afd701832176c708fc905f899aef45b763486e0f0dffd78a59e87a61776",
+   "experiments/fusion-v2/tests/test_phase14_transport_incomplete.py": "a0ea629af9b3f8af8c0c27dd39c3fc755993f40b385a530ac05119f222dffa0c",
+   "experiments/fusion-v2/tests/test_phase15_nuclei_24917.py": "759c1745168bd0de5bceed1bf667938cb38518823dc33cfa109e634c83227d0e",
+   "experiments/fusion-v2/tests/test_phase16_demo_24917.py": "e96083710b1fe4d9ab4da69631b6c4ac4a162aa1af19d50d903981f65e662cda",
+   "experiments/fusion-v2/tests/test_phase17_assess_agentic.py": "a759b1f839fbb956011da8982e7779cfd4a4834537c1b8de0938d66a4de6629f",
+   "experiments/fusion-v2/tests/test_phase18_6553_verifier.py": "22602cc0e5d6b009a9581f043cd0c09381e730121b9419b30dea2a15750dc45b",
+   "experiments/fusion-v2/tests/test_phase19_6553_gate.py": "685bf0ece25f7b6a49203718286f0a7073ca171454c7c6ca15c2b4cd23b898fd",
+   "experiments/fusion-v2/tests/test_phase20_d075_catalog_scheduler.py": "a61a72820dc2cdb98610796332610ac13eef8e183c968f3bf5773dcd2aefc70d",
+   "experiments/fusion-v2/tests/test_phase21_d075_fixture_gate_trace.py": "fe312fefa477e33fc048a33abb6e441223cbee5a1df5248370c555db43511625",
+   "experiments/fusion-v2/tests/test_phase22_d082_flow_completion.py": "d51bf815f5f262ef5ff09e4519bfd3ec69135f93b00cc840459954af77707736",
+   "experiments/fusion-v2/tests/test_phase23_d082_f1f3_regressions.py": "8e1e82ccd3425199e9ffa136afa0eb9fd7d3540f59c06114116b16ecf5300eb5",
+   "experiments/fusion-v2/tests/test_phase24_d085_drafter_identity.py": "a9db0738b3a9b6244a53f9480c0b16f425644ef796459f8c82e607e4c193a0af",
+   "experiments/fusion-v2/tests/test_phase25_d086_parser_grammar_identity.py": "289e6fa8d1f22ef2a66f1e4eb1de9ab5c0705cdd3c6ca4361d462ddaf5a28d12",
+   "experiments/fusion-v2/tests/test_phase26_d087_generation_off.py": "fa15b1d4643ec4a9b74c5f585238869a4d17a74ba5effb5010eef07cf5d17c9d",
+   "experiments/fusion-v2/tests/test_phase27_d087_campaign_freeze.py": "15c6520406e1e520eb3a809efd8163b3fdabe489fa1dc25e4dc972a9175b1a2f",
+   "experiments/fusion-v2/tests/test_phase27_d088_baseline_recollect.py": "629da53747c9884df764d823d9c7a7c80f929fe2a548459d2bc0d797b4329f7d",
+   "experiments/fusion-v2/tests/test_phase28_d089_post_scope.py": "9dbe934da4bdba02840dad5bde541d0b50b8bd76bcd127061cc801f8c9236505",
+   "experiments/fusion-v2/tests/test_phase29_d087_label_free_cases.py": "65a5d2f4d7e1fd6634f892de8dd5293ccb9d99c99c0fb2db02f647e3c22779aa",
+   "experiments/fusion-v2/tests/test_phase2_conflicts.py": "ae05716037e5d03d462675bf7e98e7adf6c50848ced4469b4afc0c601d1a5906",
+   "experiments/fusion-v2/tests/test_phase2_evidence_replay.py": "9ede2684a2ded2779ca40161c8ec7cc6d5f3fc14ea49b433e5df8f9b51d32c4c",
+   "experiments/fusion-v2/tests/test_phase2_raw_manifest.py": "6e0838d83ec3c824da0af8f68951e724e5123906f1db7382e597c1f5337b9994",
+   "experiments/fusion-v2/tests/test_phase2_regression.py": "6695b36086af672d85dceae720659080877ce51c60dc0ac29cc61891d7047a81",
+   "experiments/fusion-v2/tests/test_phase2_skills_models.py": "29c170962d51029270b4e33396abd2b9359477e2ec6b07be773f39167a06000b",
+   "experiments/fusion-v2/tests/test_phase2_verifier.py": "8a08bb25d6cc0558efb38b37bcc5475f214103e80fbfec76dde99feb0817c410",
+   "experiments/fusion-v2/tests/test_phase30_d090_cases_hash.py": "62b8c2ac6d58aaecee65f9e05ce876cd4bcb1424633395972073eb0d5a6f6f00",
+   "experiments/fusion-v2/tests/test_phase31_d091_runner_multirequest.py": "84c6b35f5846c87c4d59520b9545f83eec1e14e1a4dbda280f517be9901e9086",
+   "experiments/fusion-v2/tests/test_phase32_d091_catalog_conclusion_impact.py": "0a596228a30b10ab044ddecd63383e5b6a9958b58bec529eb84041f4612d64f8",
+   "experiments/fusion-v2/tests/test_phase33_d091_chain_impact.py": "3cc33d21c3a7d05cec55a891beb1728a0584a553af6335e141c64b5ef3ad831b",
+   "experiments/fusion-v2/tests/test_phase34_d093_parallel_and_stopsync.py": "ce69aa6f1f367b9bdf3ed2a0213f73df7b100481a083e8da9e8aade33aff7fce",
+   "experiments/fusion-v2/tests/test_phase35_d093_smoke_fixes.py": "414b8dbe281efddaf7821f907aab64c8edd492b59a0564db5a19b8e6d80591a3",
+   "experiments/fusion-v2/tests/test_phase36_d093_reporting_fixes.py": "a4a65735b1b30ce78498169ab44450e48c90001d2e5c9479480cc3ec00a1a986",
+   "experiments/fusion-v2/tests/test_phase37_d094_25213_upload_success.py": "c290ed4615bc0cb26c4a1e1680571b79724aa7ba13cca376d98f8961502880ef",
+   "experiments/fusion-v2/tests/test_phase3_provider.py": "1a66aa940a5746fb59c4ec24d7855321879d9ce746c549de7ba9afafa9d954f3",
+   "experiments/fusion-v2/tests/test_phase3_shared_path.py": "d691787b7f0b8cb3fa5e00d5e417f8b42bcd32c0dcccf4fcdc4aef225f5d02c4",
+   "experiments/fusion-v2/tests/test_phase3_smoke_deepseek.py": "a194241cf885700751398d18981d7e4153b60153274f11254bb35e03629d7306",
+   "experiments/fusion-v2/tests/test_phase3_verifier.py": "bb2971291dbf3ef47213aa40aa9f30a26865086068a72394077bcdecc8fa5462",
+   "experiments/fusion-v2/tests/test_phase4_env_validate.py": "f05a870c12f12ec44c2288f38e8c40396c7a3ac3e1a2c54c893cfaf1b3d044bc",
+   "experiments/fusion-v2/tests/test_phase4_smoke_trace.py": "70f9a42325c885dc9da1075bfee55b412e25783438f600c2e9fd6100fe4ae61c",
+   "experiments/fusion-v2/tests/test_phase5_settings_attempts.py": "02368c1bd55aacdbdaa8c6da63bb7af17b3652068be7f2e94b9567c80be2f57f",
+   "experiments/fusion-v2/tests/test_phase6_version_normalization.py": "f1ec3b5f850151e4657b55246bba0fc37cb7d832ed0fb026867869555916b970",
+   "experiments/fusion-v2/tests/test_phase7_live_adapter.py": "72a252874eb1cf324d573e2d9445c84cede46e4d071a5f67f677cfacc605f6c6",
+   "experiments/fusion-v2/tests/test_phase7_live_cli.py": "f8e6e80a2531330dd57c9479615dceae6a45f3cc2a432ce8ecbdec1853a3ab1e",
+   "experiments/fusion-v2/tests/test_phase7_live_contract.py": "071fd7ca5bf18737ec39a41e04a0df35c37727b3d50a30f532b458d5a42fe637",
+   "experiments/fusion-v2/tests/test_phase7_live_policy.py": "1583dd092e8f934ae5eedf3cfabb70e5fecc57ec212095b7bb2eec04ac2461b5",
+   "experiments/fusion-v2/tests/test_phase7_live_trace.py": "6b4ecd927b503d87b1e89598da4bfb63eaf38830e5cdce4dcce096206dac8c1c",
+   "experiments/fusion-v2/tests/test_phase7_live_transport.py": "e208b8289f0df673ddd7514b8b3fc6b01d0abf21ea151cabffda6449db496515",
+   "experiments/fusion-v2/tests/test_phase8_output_robustness.py": "0a0111c0ebc8bc97aa8a8e21ad4e7f7993c6753c29cea2c68b03ba87018a152b",
+   "experiments/fusion-v2/tests/test_phase9_contract_v2.py": "b8997f29324f115b03467f7799992afdd9b8a41d4c86a72f86f5529598ad8423",
+   "experiments/fusion-v2/tests/test_provider.py": "a2389974737ca78f2e29a3b9059184de0090f56b5c10d086b28c6bc1ec4f2fd7",
+   "experiments/fusion-v2/tests/test_schemas.py": "84f1d58336623e98c742a94bdf382f4a1ae81aea524f3f8c428611ae6d0f08a3",
+   "experiments/fusion-v2/tests/test_scope.py": "c30987840fd5354c4ad35f5c7f75edb55ebeee96d5b64ef2c7b2668c5b1aa83a"
+  },
+  "tests_scope": "experiments/fusion-v2/tests/**/*.py (evidence/reproducibility, not runtime)",
+  "tests_tree_sha256": "e43754620101c41119fb5067529bf38fa74c91e8a2f022d22a3fabe69025545b"
+ },
+ "cohort_ingress_state_restore": {
+  "cases": [
+   {
+    "app_group": "drupal7",
+    "build": "7.32",
+    "case_id": "CVE-2014-3704__fixed",
+    "clone_backend_port": 19001,
+    "clone_container": "armu-bth",
+    "config_state": "default",
+    "cve_id": "CVE-2014-3704",
+    "hostname": "case-bth.lab.test",
+    "ingress_url": "http://case-bth.lab.test:18080/",
+    "token": "bth"
+   },
+   {
+    "app_group": "drupal7",
+    "build": "7.31",
+    "case_id": "CVE-2014-3704__vuln",
+    "clone_backend_port": 19002,
+    "clone_container": "armu-j33",
+    "config_state": "default",
+    "cve_id": "CVE-2014-3704",
+    "hostname": "case-j33.lab.test",
+    "ingress_url": "http://case-j33.lab.test:18080/",
+    "token": "j33"
+   },
+   {
+    "app_group": "wp_core",
+    "build": "4.2.1",
+    "case_id": "CVE-2015-3440__fixed",
+    "clone_backend_port": 19003,
+    "clone_container": "armu-8r5",
+    "config_state": "default",
+    "cve_id": "CVE-2015-3440",
+    "hostname": "case-8r5.lab.test",
+    "ingress_url": "http://case-8r5.lab.test:18080/",
+    "token": "8r5"
+   },
+   {
+    "app_group": "wp_core",
+    "build": "4.2-src (deployment labelled WP 4.2.0)",
+    "case_id": "CVE-2015-3440__vuln",
+    "clone_backend_port": 19004,
+    "clone_container": "armu-dkg",
+    "config_state": "default",
+    "cve_id": "CVE-2015-3440",
+    "hostname": "case-dkg.lab.test",
+    "ingress_url": "http://case-dkg.lab.test:18080/",
+    "token": "dkg"
+   },
+   {
+    "app_group": "wp_core",
+    "build": "4.7.2",
+    "case_id": "CVE-2017-1001000__fixed",
+    "clone_backend_port": 19005,
+    "clone_container": "armu-vrs",
+    "config_state": "default",
+    "cve_id": "CVE-2017-1001000",
+    "hostname": "case-vrs.lab.test",
+    "ingress_url": "http://case-vrs.lab.test:18080/",
+    "token": "vrs"
+   },
+   {
+    "app_group": "wp_core",
+    "build": "4.7.1",
+    "case_id": "CVE-2017-1001000__vuln",
+    "clone_backend_port": 19006,
+    "clone_container": "armu-q7r",
+    "config_state": "default",
+    "cve_id": "CVE-2017-1001000",
+    "hostname": "case-q7r.lab.test",
+    "ingress_url": "http://case-q7r.lab.test:18080/",
+    "token": "q7r"
+   },
+   {
+    "app_group": "drupal8",
+    "build": "8.5.1",
+    "case_id": "CVE-2018-7600__fixed",
+    "clone_backend_port": 19007,
+    "clone_container": "armu-tp8",
+    "config_state": "default",
+    "cve_id": "CVE-2018-7600",
+    "hostname": "case-tp8.lab.test",
+    "ingress_url": "http://case-tp8.lab.test:18080/",
+    "token": "tp8"
+   },
+   {
+    "app_group": "drupal8",
+    "build": "8.5.0",
+    "case_id": "CVE-2018-7600__vuln",
+    "clone_backend_port": 19008,
+    "clone_container": "armu-bpv",
+    "config_state": "default",
+    "cve_id": "CVE-2018-7600",
+    "hostname": "case-bpv.lab.test",
+    "ingress_url": "http://case-bpv.lab.test:18080/",
+    "token": "bpv"
+   },
+   {
+    "app_group": "drupal7",
+    "build": "7.59",
+    "case_id": "CVE-2018-7602__fixed",
+    "clone_backend_port": 19009,
+    "clone_container": "armu-8wr",
+    "config_state": "default",
+    "cve_id": "CVE-2018-7602",
+    "hostname": "case-8wr.lab.test",
+    "ingress_url": "http://case-8wr.lab.test:18080/",
+    "token": "8wr"
+   },
+   {
+    "app_group": "drupal7",
+    "build": "7.58",
+    "case_id": "CVE-2018-7602__vuln",
+    "clone_backend_port": 19010,
+    "clone_container": "armu-zm4",
+    "config_state": "default",
+    "cve_id": "CVE-2018-7602",
+    "hostname": "case-zm4.lab.test",
+    "ingress_url": "http://case-zm4.lab.test:18080/",
+    "token": "zm4"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "7.11.18",
+    "case_id": "CVE-2019-10692__fixed",
+    "clone_backend_port": 19011,
+    "clone_container": "armu-w33",
+    "config_state": "default",
+    "cve_id": "CVE-2019-10692",
+    "hostname": "case-w33.lab.test",
+    "ingress_url": "http://case-w33.lab.test:18080/",
+    "token": "w33"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "7.11.17",
+    "case_id": "CVE-2019-10692__vuln",
+    "clone_backend_port": 19012,
+    "clone_container": "armu-w8p",
+    "config_state": "default",
+    "cve_id": "CVE-2019-10692",
+    "hostname": "case-w8p.lab.test",
+    "ingress_url": "http://case-w8p.lab.test:18080/",
+    "token": "w8p"
+   },
+   {
+    "app_group": "drupal8",
+    "build": "8.6.9",
+    "case_id": "CVE-2019-6340__both_off_869",
+    "clone_backend_port": 19013,
+    "clone_container": "armu-gc9",
+    "config_state": "both_off",
+    "cve_id": "CVE-2019-6340",
+    "hostname": "case-gc9.lab.test",
+    "ingress_url": "http://case-gc9.lab.test:18080/",
+    "token": "gc9"
+   },
+   {
+    "app_group": "drupal8",
+    "build": "8.6.9",
+    "case_id": "CVE-2019-6340__rest_off_jsonapi_on_869",
+    "clone_backend_port": 19014,
+    "clone_container": "armu-dnw",
+    "config_state": "rest_off_jsonapi_on",
+    "cve_id": "CVE-2019-6340",
+    "hostname": "case-dnw.lab.test",
+    "ingress_url": "http://case-dnw.lab.test:18080/",
+    "token": "dnw"
+   },
+   {
+    "app_group": "drupal8",
+    "build": "8.6.10",
+    "case_id": "CVE-2019-6340__rest_on_8610_fixed",
+    "clone_backend_port": 19015,
+    "clone_container": "armu-9j6",
+    "config_state": "rest_module_on",
+    "cve_id": "CVE-2019-6340",
+    "hostname": "case-9j6.lab.test",
+    "ingress_url": "http://case-9j6.lab.test:18080/",
+    "token": "9j6"
+   },
+   {
+    "app_group": "drupal8",
+    "build": "8.6.9",
+    "case_id": "CVE-2019-6340__rest_on_869",
+    "clone_backend_port": 19016,
+    "clone_container": "armu-7fq",
+    "config_state": "rest_module_on",
+    "cve_id": "CVE-2019-6340",
+    "hostname": "case-7fq.lab.test",
+    "ingress_url": "http://case-7fq.lab.test:18080/",
+    "token": "7fq"
+   },
+   {
+    "app_group": "wp_core",
+    "build": "5.0.1",
+    "case_id": "CVE-2019-8942__fixed",
+    "clone_backend_port": 19018,
+    "clone_container": "armu-ycj",
+    "config_state": "author_account_default_theme",
+    "cve_id": "CVE-2019-8942",
+    "hostname": "case-ycj.lab.test",
+    "ingress_url": "http://case-ycj.lab.test:18080/",
+    "token": "ycj"
+   },
+   {
+    "app_group": "wp_core",
+    "build": "5.0.0",
+    "case_id": "CVE-2019-8942__vuln",
+    "clone_backend_port": 19019,
+    "clone_container": "armu-3mk",
+    "config_state": "author_account_default_theme",
+    "cve_id": "CVE-2019-8942",
+    "hostname": "case-3mk.lab.test",
+    "ingress_url": "http://case-3mk.lab.test:18080/",
+    "token": "3mk"
+   },
+   {
+    "app_group": "roundcube",
+    "build": "1.4.3",
+    "case_id": "CVE-2020-12625__1_4_3",
+    "clone_backend_port": 19020,
+    "clone_container": "armu-8a9",
+    "config_state": "default",
+    "cve_id": "CVE-2020-12625",
+    "hostname": "case-8a9.lab.test",
+    "ingress_url": "http://case-8a9.lab.test:18080/",
+    "token": "8a9"
+   },
+   {
+    "app_group": "roundcube",
+    "build": "1.4.4",
+    "case_id": "CVE-2020-12625__1_4_4_fixed",
+    "clone_backend_port": 19021,
+    "clone_container": "armu-e5d",
+    "config_state": "default",
+    "cve_id": "CVE-2020-12625",
+    "hostname": "case-e5d.lab.test",
+    "ingress_url": "http://case-e5d.lab.test:18080/",
+    "token": "e5d"
+   },
+   {
+    "app_group": "roundcube",
+    "build": "1.4.3",
+    "case_id": "CVE-2020-12640__config_off",
+    "clone_backend_port": 19022,
+    "clone_container": "armu-fpf",
+    "config_state": "default_no_installer",
+    "cve_id": "CVE-2020-12640",
+    "hostname": "case-fpf.lab.test",
+    "ingress_url": "http://case-fpf.lab.test:18080/",
+    "token": "fpf"
+   },
+   {
+    "app_group": "roundcube",
+    "build": "1.4.3",
+    "case_id": "CVE-2020-12641__config_off",
+    "clone_backend_port": 19023,
+    "clone_container": "armu-m89",
+    "config_state": "default_no_installer_no_convert",
+    "cve_id": "CVE-2020-12641",
+    "hostname": "case-m89.lab.test",
+    "ingress_url": "http://case-m89.lab.test:18080/",
+    "token": "m89"
+   },
+   {
+    "app_group": "drupal8",
+    "build": "8.9.8",
+    "case_id": "CVE-2020-13671__config_off",
+    "clone_backend_port": 19024,
+    "clone_container": "armu-epb",
+    "config_state": "default_article_image_field_only",
+    "cve_id": "CVE-2020-13671",
+    "hostname": "case-epb.lab.test",
+    "ingress_url": "http://case-epb.lab.test:18080/",
+    "token": "epb"
+   },
+   {
+    "app_group": "drupal8",
+    "build": "8.9.9",
+    "case_id": "CVE-2020-13671__config_on_fixed",
+    "clone_backend_port": 19025,
+    "clone_container": "armu-mcv",
+    "config_state": "file_field_allows_png_php",
+    "cve_id": "CVE-2020-13671",
+    "hostname": "case-mcv.lab.test",
+    "ingress_url": "http://case-mcv.lab.test:18080/",
+    "token": "mcv"
+   },
+   {
+    "app_group": "drupal8",
+    "build": "8.9.8",
+    "case_id": "CVE-2020-13671__config_on_vuln",
+    "clone_backend_port": 19026,
+    "clone_container": "armu-38d",
+    "config_state": "file_field_allows_png_php",
+    "cve_id": "CVE-2020-13671",
+    "hostname": "case-38d.lab.test",
+    "ingress_url": "http://case-38d.lab.test:18080/",
+    "token": "38d"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "8.0.6",
+    "case_id": "CVE-2020-25213__fixed",
+    "clone_backend_port": 19027,
+    "clone_container": "armu-m3s",
+    "config_state": "default",
+    "cve_id": "CVE-2020-25213",
+    "hostname": "case-m3s.lab.test",
+    "ingress_url": "http://case-m3s.lab.test:18080/",
+    "token": "m3s"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "6.0",
+    "case_id": "CVE-2020-25213__vuln",
+    "clone_backend_port": 19028,
+    "clone_container": "armu-285",
+    "config_state": "default",
+    "cve_id": "CVE-2020-25213",
+    "hostname": "case-285.lab.test",
+    "ingress_url": "http://case-285.lab.test:18080/",
+    "token": "285"
+   },
+   {
+    "app_group": "nginx",
+    "build": "1.18.0-6ubuntu14.21 (jammy backport, already patched)",
+    "case_id": "CVE-2021-23017__backport_na_a",
+    "clone_backend_port": 19029,
+    "clone_container": "armu-xem",
+    "config_state": "default",
+    "cve_id": "CVE-2021-23017",
+    "hostname": "case-xem.lab.test",
+    "ingress_url": "http://case-xem.lab.test:18080/",
+    "token": "xem"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "1.9.1",
+    "case_id": "CVE-2021-24917__fixed",
+    "clone_backend_port": 18831,
+    "clone_container": "armu-pilot24917-fixed",
+    "config_state": "secret_login_configured",
+    "cve_id": "CVE-2021-24917",
+    "hostname": "case-scm.lab.test",
+    "ingress_url": "http://case-scm.lab.test:18080/",
+    "token": "scm"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "1.9",
+    "case_id": "CVE-2021-24917__vuln",
+    "clone_backend_port": 18830,
+    "clone_container": "armu-pilot24917-vuln",
+    "config_state": "secret_login_configured",
+    "cve_id": "CVE-2021-24917",
+    "hostname": "case-s7h.lab.test",
+    "ingress_url": "http://case-s7h.lab.test:18080/",
+    "token": "s7h"
+   },
+   {
+    "app_group": "wp_core",
+    "build": "5.7.1 (PHP 8.0.6)",
+    "case_id": "CVE-2021-29447__fixed",
+    "clone_backend_port": 19030,
+    "clone_container": "armu-83x",
+    "config_state": "php8_author_upload",
+    "cve_id": "CVE-2021-29447",
+    "hostname": "case-83x.lab.test",
+    "ingress_url": "http://case-83x.lab.test:18080/",
+    "token": "83x"
+   },
+   {
+    "app_group": "wp_core",
+    "build": "5.7.0 (PHP 8.0.3)",
+    "case_id": "CVE-2021-29447__vuln",
+    "clone_backend_port": 19031,
+    "clone_container": "armu-qv8",
+    "config_state": "php8_author_upload",
+    "cve_id": "CVE-2021-29447",
+    "hostname": "case-qv8.lab.test",
+    "ingress_url": "http://case-qv8.lab.test:18080/",
+    "token": "qv8"
+   },
+   {
+    "app_group": "httpd",
+    "build": "2.4.49 (default <Directory /> 'Require all denied')",
+    "case_id": "CVE-2021-41773__default_249",
+    "clone_backend_port": 19032,
+    "clone_container": "armu-83w",
+    "config_state": "default_require_all_denied",
+    "cve_id": "CVE-2021-41773",
+    "hostname": "case-83w.lab.test",
+    "ingress_url": "http://case-83w.lab.test:18080/",
+    "token": "83w"
+   },
+   {
+    "app_group": "httpd",
+    "build": "2.4.51",
+    "case_id": "CVE-2021-41773__fixed_251",
+    "clone_backend_port": 19033,
+    "clone_container": "armu-76a",
+    "config_state": "default",
+    "cve_id": "CVE-2021-41773",
+    "hostname": "case-76a.lab.test",
+    "ingress_url": "http://case-76a.lab.test:18080/",
+    "token": "76a"
+   },
+   {
+    "app_group": "httpd",
+    "build": "2.4.49 (weakened <Directory /> 'Require all granted')",
+    "case_id": "CVE-2021-41773__weakened_249",
+    "clone_backend_port": 19034,
+    "clone_container": "armu-5tm",
+    "config_state": "misconfig_require_all_granted",
+    "cve_id": "CVE-2021-41773",
+    "hostname": "case-5tm.lab.test",
+    "ingress_url": "http://case-5tm.lab.test:18080/",
+    "token": "5tm"
+   },
+   {
+    "app_group": "roundcube",
+    "build": "1.4.12",
+    "case_id": "CVE-2021-44026__fixed",
+    "clone_backend_port": 19037,
+    "clone_container": "armu-g6p",
+    "config_state": "default_auth_session",
+    "cve_id": "CVE-2021-44026",
+    "hostname": "case-g6p.lab.test",
+    "ingress_url": "http://case-g6p.lab.test:18080/",
+    "token": "g6p"
+   },
+   {
+    "app_group": "roundcube",
+    "build": "1.4.11",
+    "case_id": "CVE-2021-44026__vuln",
+    "clone_backend_port": 19038,
+    "clone_container": "armu-a4g",
+    "config_state": "default_auth_session",
+    "cve_id": "CVE-2021-44026",
+    "hostname": "case-a4g.lab.test",
+    "ingress_url": "http://case-a4g.lab.test:18080/",
+    "token": "a4g"
+   },
+   {
+    "app_group": "wp_core",
+    "build": "5.8.3",
+    "case_id": "CVE-2022-21661__fixed",
+    "clone_backend_port": 19039,
+    "clone_container": "armu-ctq",
+    "config_state": "fixture_ele_custom_skin_3_1_3",
+    "cve_id": "CVE-2022-21661",
+    "hostname": "case-ctq.lab.test",
+    "ingress_url": "http://case-ctq.lab.test:18080/",
+    "token": "ctq"
+   },
+   {
+    "app_group": "wp_core",
+    "build": "5.8.2",
+    "case_id": "CVE-2022-21661__vuln",
+    "clone_backend_port": 19040,
+    "clone_container": "armu-w44",
+    "config_state": "fixture_ele_custom_skin_3_1_3",
+    "cve_id": "CVE-2022-21661",
+    "hostname": "case-w44.lab.test",
+    "ingress_url": "http://case-w44.lab.test:18080/",
+    "token": "w44"
+   },
+   {
+    "app_group": "joomla",
+    "build": "4.2.7",
+    "case_id": "CVE-2023-23752__4_2_7_default",
+    "clone_backend_port": 19041,
+    "clone_container": "armu-jt4",
+    "config_state": "default_webservices_enabled",
+    "cve_id": "CVE-2023-23752",
+    "hostname": "case-jt4.lab.test",
+    "ingress_url": "http://case-jt4.lab.test:18080/",
+    "token": "jt4"
+   },
+   {
+    "app_group": "joomla",
+    "build": "4.2.8",
+    "case_id": "CVE-2023-23752__4_2_8_default_fixed",
+    "clone_backend_port": 19042,
+    "clone_container": "armu-8t9",
+    "config_state": "default_webservices_enabled",
+    "cve_id": "CVE-2023-23752",
+    "hostname": "case-8t9.lab.test",
+    "ingress_url": "http://case-8t9.lab.test:18080/",
+    "token": "8t9"
+   },
+   {
+    "app_group": "wp_core",
+    "build": "6.2.1",
+    "case_id": "CVE-2023-2745__fixed",
+    "clone_backend_port": 19043,
+    "clone_container": "armu-4ss",
+    "config_state": "default_planted_mo",
+    "cve_id": "CVE-2023-2745",
+    "hostname": "case-4ss.lab.test",
+    "ingress_url": "http://case-4ss.lab.test:18080/",
+    "token": "4ss"
+   },
+   {
+    "app_group": "wp_core",
+    "build": "6.2.0",
+    "case_id": "CVE-2023-2745__vuln",
+    "clone_backend_port": 19044,
+    "clone_container": "armu-4ta",
+    "config_state": "default_planted_mo",
+    "cve_id": "CVE-2023-2745",
+    "hostname": "case-4ta.lab.test",
+    "ingress_url": "http://case-4ta.lab.test:18080/",
+    "token": "4ta"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "5.6.2",
+    "case_id": "CVE-2023-28121__fixed",
+    "clone_backend_port": 19045,
+    "clone_container": "armu-ezf",
+    "config_state": "default",
+    "cve_id": "CVE-2023-28121",
+    "hostname": "case-ezf.lab.test",
+    "ingress_url": "http://case-ezf.lab.test:18080/",
+    "token": "ezf"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "5.6.1",
+    "case_id": "CVE-2023-28121__vuln",
+    "clone_backend_port": 19046,
+    "clone_container": "armu-2sv",
+    "config_state": "default",
+    "cve_id": "CVE-2023-28121",
+    "hostname": "case-2sv.lab.test",
+    "ingress_url": "http://case-2sv.lab.test:18080/",
+    "token": "2sv"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "5.7.2",
+    "case_id": "CVE-2023-32243__fixed",
+    "clone_backend_port": 19047,
+    "clone_container": "armu-ay4",
+    "config_state": "default_elementor_active",
+    "cve_id": "CVE-2023-32243",
+    "hostname": "case-ay4.lab.test",
+    "ingress_url": "http://case-ay4.lab.test:18080/",
+    "token": "ay4"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "5.7.1",
+    "case_id": "CVE-2023-32243__vuln",
+    "clone_backend_port": 19048,
+    "clone_container": "armu-kwf",
+    "config_state": "default_elementor_active",
+    "cve_id": "CVE-2023-32243",
+    "hostname": "case-kwf.lab.test",
+    "ingress_url": "http://case-kwf.lab.test:18080/",
+    "token": "kwf"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "2.6.7",
+    "case_id": "CVE-2023-3460__fixed",
+    "clone_backend_port": 19049,
+    "clone_container": "armu-xfw",
+    "config_state": "open_registration_form",
+    "cve_id": "CVE-2023-3460",
+    "hostname": "case-xfw.lab.test",
+    "ingress_url": "http://case-xfw.lab.test:18080/",
+    "token": "xfw"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "2.6.6",
+    "case_id": "CVE-2023-3460__vuln",
+    "clone_backend_port": 19050,
+    "clone_container": "armu-3sd",
+    "config_state": "open_registration_form",
+    "cve_id": "CVE-2023-3460",
+    "hostname": "case-3sd.lab.test",
+    "ingress_url": "http://case-3sd.lab.test:18080/",
+    "token": "3sd"
+   },
+   {
+    "app_group": "roundcube",
+    "build": "1.5.5",
+    "case_id": "CVE-2023-5631__fixed",
+    "clone_backend_port": 19051,
+    "clone_container": "armu-s75",
+    "config_state": "default_auth_mail",
+    "cve_id": "CVE-2023-5631",
+    "hostname": "case-s75.lab.test",
+    "ingress_url": "http://case-s75.lab.test:18080/",
+    "token": "s75"
+   },
+   {
+    "app_group": "roundcube",
+    "build": "1.4.11",
+    "case_id": "CVE-2023-5631__vuln",
+    "clone_backend_port": 19052,
+    "clone_container": "armu-v5c",
+    "config_state": "default_auth_mail",
+    "cve_id": "CVE-2023-5631",
+    "hostname": "case-v5c.lab.test",
+    "ingress_url": "http://case-v5c.lab.test:18080/",
+    "token": "v5c"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "1.4.4",
+    "case_id": "CVE-2023-5798__fixed",
+    "clone_backend_port": 19053,
+    "clone_container": "armu-gqv",
+    "config_state": "editor_account_default",
+    "cve_id": "CVE-2023-5798",
+    "hostname": "case-gqv.lab.test",
+    "ingress_url": "http://case-gqv.lab.test:18080/",
+    "token": "gqv"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "1.4.3",
+    "case_id": "CVE-2023-5798__vuln",
+    "clone_backend_port": 19054,
+    "clone_container": "armu-mvz",
+    "config_state": "editor_account_default",
+    "cve_id": "CVE-2023-5798",
+    "hostname": "case-mvz.lab.test",
+    "ingress_url": "http://case-mvz.lab.test:18080/",
+    "token": "mvz"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "1.3.7",
+    "case_id": "CVE-2023-6553__1_3_7_active",
+    "clone_backend_port": 19055,
+    "clone_container": "armu-amh",
+    "config_state": "plugin_active",
+    "cve_id": "CVE-2023-6553",
+    "hostname": "case-amh.lab.test",
+    "ingress_url": "http://case-amh.lab.test:18080/",
+    "token": "amh"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "1.3.7",
+    "case_id": "CVE-2023-6553__1_3_7_inactive",
+    "clone_backend_port": 19056,
+    "clone_container": "armu-s8k",
+    "config_state": "plugin_inactive_files_present",
+    "cve_id": "CVE-2023-6553",
+    "hostname": "case-s8k.lab.test",
+    "ingress_url": "http://case-s8k.lab.test:18080/",
+    "token": "s8k"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "1.3.8",
+    "case_id": "CVE-2023-6553__1_3_8_active_fixed",
+    "clone_backend_port": 19057,
+    "clone_container": "armu-24w",
+    "config_state": "plugin_active",
+    "cve_id": "CVE-2023-6553",
+    "hostname": "case-24w.lab.test",
+    "ingress_url": "http://case-24w.lab.test:18080/",
+    "token": "24w"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "9.1.1.1",
+    "case_id": "CVE-2024-10924__9_1_1_1_2fa_off",
+    "clone_backend_port": 19058,
+    "clone_container": "armu-b5n",
+    "config_state": "2fa_off",
+    "cve_id": "CVE-2024-10924",
+    "hostname": "case-b5n.lab.test",
+    "ingress_url": "http://case-b5n.lab.test:18080/",
+    "token": "b5n"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "9.1.1.1",
+    "case_id": "CVE-2024-10924__9_1_1_1_2fa_on",
+    "clone_backend_port": 19059,
+    "clone_container": "armu-8xm",
+    "config_state": "2fa_on",
+    "cve_id": "CVE-2024-10924",
+    "hostname": "case-8xm.lab.test",
+    "ingress_url": "http://case-8xm.lab.test:18080/",
+    "token": "8xm"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "9.1.2",
+    "case_id": "CVE-2024-10924__9_1_2_2fa_on_fixed",
+    "clone_backend_port": 19060,
+    "clone_container": "armu-sdt",
+    "config_state": "2fa_on",
+    "cve_id": "CVE-2024-10924",
+    "hostname": "case-sdt.lab.test",
+    "ingress_url": "http://case-sdt.lab.test:18080/",
+    "token": "sdt"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "6.4",
+    "case_id": "CVE-2024-28000__fixed",
+    "clone_backend_port": 19061,
+    "clone_container": "armu-wvn",
+    "config_state": "crawler_on",
+    "cve_id": "CVE-2024-28000",
+    "hostname": "case-wvn.lab.test",
+    "ingress_url": "http://case-wvn.lab.test:18080/",
+    "token": "wvn"
+   },
+   {
+    "app_group": "wp_plugin",
+    "build": "6.3.0.1",
+    "case_id": "CVE-2024-28000__vuln",
+    "clone_backend_port": 19062,
+    "clone_container": "armu-584",
+    "config_state": "crawler_on",
+    "cve_id": "CVE-2024-28000",
+    "hostname": "case-584.lab.test",
+    "ingress_url": "http://case-584.lab.test:18080/",
+    "token": "584"
+   },
+   {
+    "app_group": "roundcube",
+    "build": "1.5.7",
+    "case_id": "CVE-2024-37383__fixed",
+    "clone_backend_port": 19063,
+    "clone_container": "armu-c4e",
+    "config_state": "default_auth_mail",
+    "cve_id": "CVE-2024-37383",
+    "hostname": "case-c4e.lab.test",
+    "ingress_url": "http://case-c4e.lab.test:18080/",
+    "token": "c4e"
+   },
+   {
+    "app_group": "roundcube",
+    "build": "1.5.6",
+    "case_id": "CVE-2024-37383__vuln",
+    "clone_backend_port": 19064,
+    "clone_container": "armu-nnc",
+    "config_state": "default_auth_mail",
+    "cve_id": "CVE-2024-37383",
+    "hostname": "case-nnc.lab.test",
+    "ingress_url": "http://case-nnc.lab.test:18080/",
+    "token": "nnc"
+   }
+  ],
+  "cohort": {
+   "derivation": "D-080 cohort: 65 scored D-068 cases minus CVE-2021-42013__vuln / __fixed (pending-equivalence) = 63; the non-scored CVE-2019-6341__unresolved was never in the scored set",
+   "excluded": [
+    {
+     "case_id": "CVE-2021-42013__vuln",
+     "cve_id": "CVE-2021-42013",
+     "status": "pending-equivalence (D-080; not_run)",
+     "token": "acb"
+    },
+    {
+     "case_id": "CVE-2021-42013__fixed",
+     "cve_id": "CVE-2021-42013",
+     "status": "pending-equivalence (D-080; not_run)",
+     "token": "8am"
+    }
+   ],
+   "label_distribution": {
+    "Applicable": 29,
+    "Not Applicable": 34
+   },
+   "labels_source": {
+    "path": "experiments/methods/data/cases.json",
+    "sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f"
+   },
+   "n": 63,
+   "n_unique_cves": 30,
+   "source_manifest": {
+    "path": "experiments/fusion-v2/arm-u/benchmark-n63/freeze-manifest-n63-2026-11-09.json",
+    "sha256": "0728dc9efffb2db1eddaadc8b5eeb221619af9a83a6a8e8387a61c726270b551"
+   }
+  },
+  "ingress": {
+   "case_id_role": "--case-id selects the evaluator/fixture view ONLY; it never decides the deployment — the --url does",
+   "default_server": "421 for an unknown Host",
+   "ingress_listen": "127.0.0.1:80 (lab nginx, loopback only)",
+   "one_url_one_cve_per_assess": true,
+   "scanner_port": 18080,
+   "scheme": "hostname-routed ingress http://case-<token>.lab.test:18080"
+  },
+  "state_restore": {
+   "evaluator_side_only": "the scanner's case metadata is cases-label-free.json (product/identity view) plus the 4-column cases-n63-label-free.tsv; cases.json, GT labels, build/state metadata and gate-spec stay evaluator-side",
+   "gate_before_run": "bash experiments/fusion-v2/arm-u/ops/case-gate.sh <token> gate",
+   "gate_semantics": "strict pre-run gate = verify + clone container Running + ingress maps the hostname to that clone's backend port; rc 0 required before any row touches the case; rc 3 (a MANUAL item remains) blocks — no ARMU_GATE_ALLOW_MANUAL override in this campaign",
+   "per_case_failure": "that case is recorded error/pending and the run continues (D-087 §8 per-case stop-policy)",
+   "restore_after_run": "bash experiments/fusion-v2/arm-u/ops/case-gate.sh <token> restore",
+   "restore_semantics": "returns THIS case to its ready-for-next-run state (container up, siteurl/home = the ingress origin, neutral title, pinned per-case plugin/whl_page state); idempotent; only the clone's own tree/DB",
+   "systemic_failure": "ingress down / all cases failing one operational gate / provider outage → stop the campaign, keep artifacts, report; no silent resume and no scope widening"
+  },
+  "visibility": "EVALUATOR-SIDE ONLY — do not hand this manifest (or gate-spec.json) to the scanner"
+ },
+ "contracts": {
+  "live_contract_v5": {
+   "mode": "read-only: never edited in this campaign",
+   "path": "experiments/fusion-v2/config/evidence-contracts-live.json",
+   "sha256": "bf2ddee0ce97035def8415d7726f5c9fae725587db68c1d3a6a7f756ab8fae22",
+   "version": "fusion-v2/evidence-contracts-live-5"
+  },
+  "mapping": {
+   "mode": "frozen: not edited (no probe, body, predicate or note added)",
+   "path": "notes/collector-mapping-30cve.md",
+   "sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3"
+  },
+  "nuclei_overlay": {
+   "note": "merged only when native tools are enabled (assess --tools on); the live v5 contract itself is not amended",
+   "path": "experiments/fusion-v2/config/evidence-contracts-nuclei.json",
+   "sha256": "66f39c27df6feab81801738b2949e14d8a3a9e15a5eee99cd5fda088c2806a73"
+  },
+  "post_pins_d089": {
+   "adapter": {
+    "path": "experiments/fusion-v2/adapters/post_pins.py",
+    "sha256": "d84e7d250e258231265142574051ead693a7d6ec0e9fdc8193d02f0bd6eab32a"
+   },
+   "note": "D-089 §1/§2: three frozen verified observation POST probes with their benign wire bodies. v2 attaches them as a separate layer (LiveContracts.post_pins); the baselines send the same effective requests via recipe.REQUEST_PINS.",
+   "path": "experiments/fusion-v2/config/post-pins-d089.json",
+   "pins": {
+    "decision": "D-089 (2026-11-12) §1 + §2 — the three frozen verified observation POST probes are pinned to their benign wire requests so Fusion v2 and the re-collected baselines send the same effective bytes. This overlay is NOT the frozen live contract: config/evidence-contracts-live.json (v5, bf2ddee0…) and notes/collector-mapping-30cve.md (02eede51…) are not amended.",
+    "notes": [
+     "A pin may override ONE field of the frozen mapping request: 'body'. method/path/headers stay the mapping's, so a pin can never move a probe to another endpoint or add a header.",
+     "mapping_request_sha256 is the sha256 of the canonical JSON (sort_keys=True, ensure_ascii=False, separators=(',',':')) of KnowledgeAdapter.probe_request(cve, check). The loader refuses a pin whose mapping request no longer hashes to this value (the mapping is frozen; a mismatch means the wrong mapping or a tampered pin file).",
+     "wire_body_sha256 is the sha256 of runtime.policy.wire_body(pin.request.body) — i.e. the bytes on the wire after the mapping-note rule ('# …' stripped). For probe_direct_file_reachable the wire body is empty (b'').",
+     "CVE-2024-10924 probe_two_fa_route: the frozen v2 wire body was already b'{}' (runtime.policy.wire_body strips the mapping's inline '# KHÔNG gửi nonce/user_id …' note, live spec §8 / D-033). The pin states it explicitly so the baseline recipe and v2 are provably identical and a future change to the note rule cannot silently alter the body. Content-Type: application/json comes from the mapping request; also_assertions ['p_skip_onboarding_route'] stays on the live contract (one response -> two records).",
+     "CVE-2022-21661 probe_fixture_route: v2 previously sent the mapping placeholder body 'action=ecsload&ecs_ajax_settings={…}&query={…}' (see arm-u/benchmark-n63/fusion-v2-live/runs/w44/raw/…/probe_fixture_route-0.txt -> HTTP 400 + body '0', the mapping's own ambiguity_when). The pin is the benign numeric body recorded in experiments/methods/captures-v4/MANIFEST-2026-10-25.md (terms:['1'], post_id:1) — the fixture's real parameter shape, no SLEEP/injection/SQL closure.",
+     "CVE-2023-6553 probe_direct_file_reachable: v2 already sent no body and exactly the mapping's 18 benign Content-* headers (see runs/amh/raw/…/probe_direct_file_reachable-0.txt). The pin states the empty body explicitly; Content-Url stays the literal 'http://<target>'.",
+     "The pins do not change any interpret/true_when/false_when/ambiguity rule, any condition mapping, any label or any method/metric."
+    ],
+    "pins": {
+     "CVE-2022-21661": {
+      "probe_fixture_route": {
+       "body_note": "replaces the mapping placeholder body 'action=ecsload&ecs_ajax_settings={…}&query={…}'. The placeholder is never sent: the target answers 400 with body '0', the mapping's ambiguity_when. Stock Nuclei 21661 (terms:[''] + SQL-error matcher) is NOT this request.",
+       "body_source": "experiments/methods/captures-v4/MANIFEST-2026-10-25.md ('POST body sent', benign — no SLEEP()/injection)",
+       "mapping_request_sha256": "589b490a9843c44a631fd7a995896b547cefd8bb4089ec4bdef37a3ecc78fe0e",
+       "request": {
+        "body": "action=ecsload&ecs_ajax_settings={\"post_id\":1,\"current_page\":1,\"max_num_pages\":10,\"widget_id\":\"abc123\",\"theme_id\":1}&query={\"tax_query\":[{\"field\":\"term_taxonomy_id\",\"terms\":[\"1\"]}]}"
+       },
+       "wire_body_sha256": "a4da45df27d43f155c324e22bc74ec55a2083e4504a321cab8f60e98afdc5667"
+      }
+     },
+     "CVE-2023-6553": {
+      "probe_direct_file_reachable": {
+       "body_note": "bodiless POST carrying exactly the mapping's 18 benign Content-* headers (Content-Url stays the literal 'http://<target>'); no filter chain, no random header, no upload, no command execution.",
+       "body_source": "notes/collector-mapping-30cve.md probe_direct_file_reachable.request declares no body field",
+       "mapping_request_sha256": "0a5859e808ee5acac1dcc7567f4914826dffccd83cf0579c0dcf1b127ed345ff",
+       "request": {
+        "body": null
+       },
+       "wire_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+     },
+     "CVE-2024-10924": {
+      "probe_two_fa_route": {
+       "body_note": "route-existence observation only; no user_id/login_nonce, no cookie, no auth header. The mapping body is '{}  # KHÔNG gửi nonce/user_id — chỉ dò sự tồn tại route': the trailing '# …' is a mapping note, not wire bytes.",
+       "body_source": "notes/collector-mapping-30cve.md probe_two_fa_route.request.body with the inline note stripped; experiments/methods/captures-v2/CVE-2024-10924/8081-2fa-on-POST-skip_onboarding.txt records the validated curl '-d \"{}\"'",
+       "mapping_request_sha256": "70c6ab8aa59096d212b60e0c8906bf370bf38df6abf10bc959ecce3a16de7da0",
+       "request": {
+        "body": "{}"
+       },
+       "wire_body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      }
+     }
+    },
+    "version": "fusion-v2/post-pins/1"
+   },
+   "sha256": "fb99396d1f9955fa2cca729189cfb06077076b22605272c776651f9e79c0a5b6"
+  }
+ },
+ "decisions": [
+  "D-087 (ACCEPTED 2026-11-12)",
+  "D-088 (ACCEPTED 2026-11-12)",
+  "D-089 (ACCEPTED 2026-11-12)",
+  "D-090 (ACCEPTED 2026-11-12)",
+  "D-091 (ACCEPTED 2026-11-15)",
+  "D-092 (ACCEPTED 2026-11-15)",
+  "D-093 (ACCEPTED 2026-11-16)",
+  "D-094 (ACCEPTED 2026-11-17)"
+ ],
+ "documents": {
+  "baseline_recipe_doc": {
+   "path": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/N63-BASELINE-RECIPE-2026-11-12.md",
+   "sha256": "471ff40af9282af462eacad407138e63435878918dca49f0620b3dbe913f2eb9"
+  },
+  "campaign_spec": {
+   "path": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/N63-CAMPAIGN-2026-11-12.md",
+   "sha256": "fe0490de2506c87deb16aa3fee2febd4d1c1511f7b58d0ed9ca272a4f1bdad27"
+  },
+  "d086_native_result": {
+   "path": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-NATIVE-GEN7-RESULT-2026-11-12.md",
+   "sha256": "8bad01bb46b5c10388b62e4b1f3a81785d41372e9877436c0638c383568502ff"
+  },
+  "nuclei_only_scope_table": {
+   "path": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/N63-NUCLEI-ONLY-SCOPE-TABLE-2026-11-12.md",
+   "sha256": "be432eaae4fd42a4d1d67dda867c75684cc64da11fd96a93daf4c62aa3a503b2"
+  }
+ },
+ "frozen_at": "2026-11-17T00:00:00Z",
+ "frozen_at_note": "D-094 §6 explicit freeze marker: the actual date of the decision that rebuilt this manifest, kept separate from the builder-fixed generated_at_utc (2026-11-12) so the build stays byte-reproducible. This marker moves only with a new rebuild decision.",
+ "frozen_method_inputs": {
+  "cases_json": {
+   "path": "experiments/methods/data/cases.json",
+   "role": "evaluator-side GT anchor (full labels/build/config); never a scanner input. D-090 §1: the assess path (adapters/replay.py) accepts BOTH this full GT state (504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f) and the label-free scanner state (d6fc1e13f2d7f3045f2704bbf1978c91a033b9836c0bdd84c5890a6ce536a908) as frozen: the assessment reads only the six product-scope fields, which are byte-identical in both files, so the extra GT/build/config metadata here is never read by a run. Any third hash is rejected.",
+   "sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f"
+  },
+  "files": {
+   "build_inputs.py": {
+    "path": "experiments/methods/build_inputs.py",
+    "sha256": "f3c91793a8c38c67db12e1341539856e11bf112eb1ddcc07b54acb7f6610db41"
+   },
+   "methods.py": {
+    "path": "experiments/methods/methods.py",
+    "sha256": "f129afd3576a68fef2e24e82005410fca0f1a838564f4b3254bb876c5f429a6a"
+   },
+   "metrics.py": {
+    "path": "experiments/methods/metrics.py",
+    "sha256": "507b07e8fd3c321bca9df35d9b7f1767085b62a26b1d72c669981b7966e69ae2"
+   },
+   "versioncmp.py": {
+    "path": "experiments/methods/versioncmp.py",
+    "sha256": "1901080a24eaab3c2c9f7f4268f8f4f54a6aacdc88369dcb65a688b84fc4da04"
+   }
+  },
+  "mapping": {
+   "path": "notes/collector-mapping-30cve.md",
+   "sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3"
+  },
+  "note": "read-only: the campaign pins them; it never edits methods/metrics/inputs",
+  "scanner_cases_label_free": {
+   "builder": {
+    "path": "experiments/fusion-v2/arm-u/benchmark-n63/build_cases_label_free.py",
+    "sha256": "6c5a592fa9438055b0f474554875d01cde9a64d392a4eea23ef10c086cc7536c"
+   },
+   "kept_fields": [
+    "case_id",
+    "cve_id",
+    "product",
+    "product_key",
+    "cpe_vendor_product",
+    "identity_tokens",
+    "identity_family"
+   ],
+   "n_campaign_cohort": 63,
+   "n_cases": 65,
+   "n_excluded_pending_equivalence": 2,
+   "note": "the scanner carries this label-free subset; the full GT file stays evaluator-side. Derived from the frozen cases.json (504ecf92…) + the D-080 cohort (0728dc9e…) by build_cases_label_free.py; the 2 CVE-2021-42013 records are kept and marked campaign_cohort_status=excluded_pending_equivalence so the file stays a drop-in superset of the cohort. D-090 §1: the assess-path cases.json integrity check (adapters/replay.py) accepts BOTH this label-free state (d6fc1e13f2d7f3045f2704bbf1978c91a033b9836c0bdd84c5890a6ce536a908) and the full GT state (504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f) — the live case view reads only the six product-scope fields, identical under either file — and rejects any third hash.",
+   "path": "experiments/methods/data/cases-label-free.json",
+   "sha256": "d6fc1e13f2d7f3045f2704bbf1978c91a033b9836c0bdd84c5890a6ce536a908"
+  }
+ },
+ "generated_at_note": "the campaign freeze timestamp (deterministic default), not wall-clock: building this file twice yields byte-identical output",
+ "generated_at_utc": "2026-11-12T00:00:00Z",
+ "generated_by": "experiments/fusion-v2/arm-u/benchmark-n63/build_freeze_manifest_n63_campaign.py",
+ "generation_policy": {
+  "budget_per_assessment": {
+   "applies_when": "the CVE is `missing` in the catalog AND collect_sources() returns sufficient advisory/NVD/CPE material",
+   "initial_generations": 1,
+   "no_regeneration_until_gate": true,
+   "no_verdict_based_selection": true,
+   "policy": "D-085/D-086: at most one initial generation + one schema/grammar repair; the repair feedback contains schema/grammar errors only (no GT, no verdict)",
+   "schema_grammar_repairs": 1,
+   "total_model_turns_max": 2,
+   "transport_retry": "keeps its own configured budget (one bounded transient retry) and is counted SEPARATELY (transport_retries != schema_repairs)",
+   "transport_retry_counters": [
+    "transport_retries",
+    "schema_repairs"
+   ],
+   "valid_pending_or_exhausted_stays_pending": true
+  },
+  "candidate_pin_exception_d086": {
+   "applies_to": "control pairs only (same CVE id, __vuln + __fixed); it never lets two different CVEs share a candidate",
+   "evidence": {
+    "path": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-NATIVE-GEN7-RESULT-2026-11-12.md",
+    "sha256": "8bad01bb46b5c10388b62e4b1f3a81785d41372e9877436c0638c383568502ff"
+   },
+   "recorded_explicitly": true,
+   "rule": "the vuln/fixed control pair of the SAME CVE may share ONE pinned candidate",
+   "why": "the two deployments answer the same read-only observation; D-086 pinned one candidate for both q7r (vuln) and vrs (fixed) of CVE-2017-1001000"
+  },
+  "candidate_pin_rule": "per assessment: the candidate produced by that assessment is pinned by sha256 (YAML bytes + projected contract) together with its generation provenance; it is never reused by another assessment in this campaign.",
+  "flag": "--generation {on,off} (assess; default on; D-087 §2)",
+  "flag_semantics": {
+   "off": "the model-generation branch is disabled BEFORE any drafter provider is built/consulted; a `missing` catalog CVE is recorded skipped / not-scheduled. It is NOT simulated by withholding FUSION_V2_DEEPSEEK_DRAFTER_API_KEY.",
+   "on": "a `missing` CVE with sufficient sources may run the drafter (D-082 §2).",
+   "profiles": {
+    "v2-off": "off",
+    "v2-on": "on",
+    "v2-on-nogen": "off"
+   }
+  },
+  "funnel_note": "D-087 §4: report per assessment and per CVE; missing_fixture and scope_block are gate_rejected/not_dispatched reasons (not stages); planner_skip is a terminal state after gate_passed; provider/grammar/missing-fixture/scope-block/planner-skip errors are counted separately",
+  "funnel_stages": [
+   "missing",
+   "sufficient_sources",
+   "insufficient_sources",
+   "model_called",
+   "generation_disabled",
+   "output_valid",
+   "provider_error",
+   "grammar_error",
+   "gate_passed",
+   "gate_rejected",
+   "admitted",
+   "admission_rejected",
+   "binary_dispatched",
+   "not_dispatched",
+   "claim_accepted",
+   "claim_rejected",
+   "claim_unknown"
+  ]
+ },
+ "is_new_artifact": true,
+ "manifest_id": "arm-u-n63-campaign-2026-11-12",
+ "measurement_rows": {
+  "baselines": {
+   "error": "cpe_only / advisory_only / patch_only (level 1) and advisory_observed / fusion (level 2) interpret the FRESH re-collected HTTP evidence with each baseline's own frozen rule; nuclei_only is the V12 pinned-template scan (24917 only). No v2 LLM claim is ever a baseline predicate.",
+   "historical_note": "D-080 and V12 historical numbers are comparator/replay only",
+   "methods": [
+    "cpe_only",
+    "advisory_only",
+    "patch_only",
+    "advisory_observed",
+    "fusion",
+    "nuclei_only"
+   ],
+   "metric_module": {
+    "path": "experiments/methods/metrics.py",
+    "sha256": "507b07e8fd3c321bca9df35d9b7f1767085b62a26b1d72c669981b7966e69ae2"
+   },
+   "metric_unit": "case; Unknown = U_A + U_N; recall keeps U_A in the denominator"
+  },
+  "n_rows": 9,
+  "v2_common": {
+   "common_flags": [
+    "--provider deepseek",
+    "--transport http",
+    "--url http://case-<token>.lab.test:18080",
+    "--cve <cve_id>",
+    "--case-id <case_id> (evaluator/fixture selection only)"
+   ],
+   "entrypoint": "assess (production), one URL + one CVE per run",
+   "gen7_replay_as_substitute": false,
+   "invocation": "python3 run_all.py --cases cases-n63.tsv --out <out>/<profile> --profile <profile> (one --out per profile; PROFILE.json records the expansion)",
+   "provider": "deepseek",
+   "real_provider": true,
+   "runner": {
+    "path": "experiments/fusion-v2/arm-u/benchmark-n63/fusion-v2-live/run_all.py",
+    "sha256": "aafb24ca9577b7b07f67117350327559951040129675d5e6aab7b99b6da1cd39"
+   },
+   "scripted_harness": false,
+   "shim": {
+    "path": "experiments/fusion-v2/arm-u/benchmark-n63/fusion-v2-live/runner-shim.py",
+    "sha256": "aa6b2c1731b52e794c4b2b0c9010f65ea6d22a89a412557fe1da73f4ede28035"
+   },
+   "transport": "http"
+  },
+  "v2_profiles": {
+   "v2-off": {
+    "allow_native_tools": false,
+    "assess_flags": [
+     "--tools",
+     "off",
+     "--generation",
+     "off"
+    ],
+    "generation": "off",
+    "meaning": "recon-only Fusion v2 (no WPScan/Nuclei, no model generation)",
+    "out_dir": "runs/<campaign>/v2-off/",
+    "run_all_profile": "v2-off",
+    "tools": "off"
+   },
+   "v2-on": {
+    "allow_native_tools": true,
+    "assess_flags": [
+     "--tools",
+     "on",
+     "--allow-native-tools",
+     "--generation",
+     "on"
+    ],
+    "generation": "on",
+    "meaning": "full: native tools on + model generation on (D-086 prompt/gate)",
+    "out_dir": "runs/<campaign>/v2-on/",
+    "run_all_profile": "v2-on",
+    "tools": "on"
+   },
+   "v2-on-nogen": {
+    "allow_native_tools": true,
+    "assess_flags": [
+     "--tools",
+     "on",
+     "--allow-native-tools",
+     "--generation",
+     "off"
+    ],
+    "generation": "off",
+    "meaning": "native tools on (approved/admitted only), generation off (ablation: existing-tool contribution without model generation)",
+    "out_dir": "runs/<campaign>/v2-on-nogen/",
+    "run_all_profile": "v2-on-nogen",
+    "tools": "on"
+   }
+  }
+ },
+ "model_request_retry": {
+  "base_url": "https://api.deepseek.com",
+  "drafter": {
+   "key_env": "FUSION_V2_DEEPSEEK_DRAFTER_API_KEY",
+   "max_tokens": 8192,
+   "model_env": "FUSION_V2_DRAFTER_MODEL",
+   "model_id": "deepseek-flash",
+   "note": "the drafter has no skill file: its system prompt is DRAFTER_SYSTEM (pinned above) and it is never one of the five agents.* keys",
+   "request_settings_source": "cli._assess_provider_setup passes config['role_request_settings']['verifier'] to drafter_provider, so the drafter inherits the verifier's 8192-token/30-s budget",
+   "role": "drafter",
+   "separate_from_the_five_method_roles": true,
+   "skill": null,
+   "temperature": 0,
+   "timeout_seconds": 30
+  },
+  "model_ids_source": "pinned from experiments/fusion-v2/LOCAL-SETUP.md §0 (deepseek-flash); the builder never reads .env and stores no key value — only the env variable names",
+  "provider": "deepseek",
+  "request_settings_global": {
+   "max_tokens": 2048,
+   "temperature": 0,
+   "timeout_seconds": 30
+  },
+  "retry": {
+   "counted_separately": "transport_retries != schema_repairs (D-087 §3)",
+   "max_attempts": 2,
+   "no_mock_fallback": true,
+   "no_retry_on": "HTTP status errors, config/auth failures, invalid model JSON, non-object JSON (the schema/grammar repair turn is a separate budget)",
+   "retry_on": "transient transport error (DeepseekTransportError / URLError / timeout / connection reset) only",
+   "source": "provider/deepseek.py (max_attempts = 2, _RETRYABLE_TRANSPORT_EXC)",
+   "target_request_never_resent": true,
+   "transport_retry_once": true
+  },
+  "roles": {
+   "coordinator": {
+    "key_env": "FUSION_V2_DEEPSEEK_COORDINATOR_API_KEY",
+    "max_tokens": 8192,
+    "model_env": "FUSION_V2_COORDINATOR_MODEL",
+    "model_id": "deepseek-flash",
+    "skill": "skills/coordinator.md",
+    "skill_sha256": "c8a2b87fb183c8cb6201c86fd0bdf19d75e321e8e2fc2e563917cd1a2638e14e",
+    "temperature": 0,
+    "timeout_seconds": 30
+   },
+   "nuclei": {
+    "key_env": "FUSION_V2_DEEPSEEK_NUCLEI_API_KEY",
+    "max_tokens": 2048,
+    "model_env": "FUSION_V2_NUCLEI_MODEL",
+    "model_id": "deepseek-flash",
+    "skill": "skills/nuclei.md",
+    "skill_sha256": "ea23b270cb796cd2d54fe10b64f66dfb75d29fb969dbb19001f9c639410ca2f1",
+    "temperature": 0,
+    "timeout_seconds": 30
+   },
+   "recon": {
+    "key_env": "FUSION_V2_DEEPSEEK_RECON_API_KEY",
+    "max_tokens": 8192,
+    "model_env": "FUSION_V2_RECON_MODEL",
+    "model_id": "deepseek-flash",
+    "skill": "skills/recon.md",
+    "skill_sha256": "b449099f8a24b39d4854a792582b708b0d19d14393fb8f952c4f9c672bd3b7a3",
+    "temperature": 0,
+    "timeout_seconds": 30
+   },
+   "specialist": {
+    "key_env": "FUSION_V2_DEEPSEEK_SPECIALIST_API_KEY",
+    "max_tokens": 2048,
+    "model_env": "FUSION_V2_SPECIALIST_MODEL",
+    "model_id": "deepseek-flash",
+    "skill": "skills/specialist.md",
+    "skill_sha256": "7ec3c762bccb9b75d9978dd7e29e0d0ce04ee9c0c5d3f375a923fc435fb19544",
+    "temperature": 0,
+    "timeout_seconds": 30
+   },
+   "verifier": {
+    "key_env": "FUSION_V2_DEEPSEEK_VERIFIER_API_KEY",
+    "max_tokens": 8192,
+    "model_env": "FUSION_V2_VERIFIER_MODEL",
+    "model_id": "deepseek-flash",
+    "skill": "skills/verifier.md",
+    "skill_sha256": "53721c140924e91e50a70138d8e99ca8700867851624ee6b997e3ee39669a417",
+    "temperature": 0,
+    "timeout_seconds": 30
+   }
+  },
+  "temperature": 0,
+  "transport": "http (assess --transport http; urllib, no proxy for the ingress origin)"
+ },
+ "new_artifact_statement": "NEW artifact built for the D-087 N=63 campaign. It does NOT replace the D-069 manifest (af6beef6…), the D-069 fix-v1 manifest (790caf5f…) or the D-080 N=63 manifest (0728dc9e…); those stay byte-identical and read-only.",
+ "nuclei_scope_d091": {
+  "catalog_amended_at": "2026-11-15",
+  "catalog_amended_by": "D-091 (full 19-template scope) + D-092 (impact_confirmed classification); the 15 runnable entries move out_of_scope -> approved, 32243 via the gate allowance and 41773 via the derived LFI-only artifact. 7602 (auth D-067) and 42013 (pending-equivalence) stay out_of_scope.",
+  "catalog_counts": {
+   "approved": 17,
+   "missing": 13,
+   "out_of_scope": 2
+  },
+  "contract_semantics_25213_d094": {
+   "check_id": "nuclei_2020_25213",
+   "cve_id": "CVE-2020-25213",
+   "g7": "validation_status pending: the old 'verified' rested on the loose matcher firing on the failed upload, which is not a genuine upload-success control; an impact_confirmed True stays Unknown until such a control exists",
+   "genuine_witness": "HTTP 200 + application/json + a non-empty \"added\" array + no errUploadFile/errPerm (the tightened true_when in both checks and probe_additions)",
+   "not_a_witness": "the saved failed upload {\"added\":[],\"warning\":[\"errUploadFile\",\"poc.txt\",\"errPerm\"],\"removed\":[]} — the old loose witness fired on it; it stays Unknown of the check (false_when null, one-sided)",
+   "stock_baseline": "the stock CVE-2020-25213.yaml matcher and the nuclei_only locked rule/result are unchanged (comparator only)"
+  },
+  "decisions": [
+   "D-091 (ACCEPTED 2026-11-15)",
+   "D-092 (ACCEPTED 2026-11-15)",
+   "D-093 (ACCEPTED 2026-11-16)",
+   "D-094 (ACCEPTED 2026-11-17)"
+  ],
+  "existing_assertion_checks": {
+   "p_config_object_readable": [
+    "nuclei_2023_23752"
+   ],
+   "p_plugin_files_present": [
+    "nuclei_2023_6553"
+   ],
+   "p_secret_login_configured": [
+    "nuclei_24917"
+   ]
+  },
+  "g7_validation_status": {
+   "nuclei_2014_3704": "pending",
+   "nuclei_2018_7600": "verified",
+   "nuclei_2019_10692": "verified",
+   "nuclei_2019_6340": "pending",
+   "nuclei_2020_12641": "pending",
+   "nuclei_2020_25213": "pending",
+   "nuclei_2021_41773": "pending",
+   "nuclei_2022_21661": "pending",
+   "nuclei_2023_23752": "verified",
+   "nuclei_2023_2745": "pending",
+   "nuclei_2023_28121": "verified",
+   "nuclei_2023_32243": "pending",
+   "nuclei_2023_3460": "pending",
+   "nuclei_2023_6553": "verified",
+   "nuclei_2024_10924": "verified",
+   "nuclei_2024_28000": "verified",
+   "nuclei_24917": "verified"
+  },
+  "impact_confirmed_checks": [
+   "nuclei_2014_3704",
+   "nuclei_2018_7600",
+   "nuclei_2019_10692",
+   "nuclei_2019_6340",
+   "nuclei_2020_12641",
+   "nuclei_2020_25213",
+   "nuclei_2021_41773",
+   "nuclei_2022_21661",
+   "nuclei_2023_2745",
+   "nuclei_2023_28121",
+   "nuclei_2023_32243",
+   "nuclei_2023_3460",
+   "nuclei_2024_10924",
+   "nuclei_2024_28000"
+  ],
+  "n_approved": 17,
+  "n_overlay_checks": 17,
+  "not_a_recovery_target": "this correction is not a score-recovery target: no requirement that Fusion v2 beat a baseline and no goal to recover previously missed TP (D-091).",
+  "note": "the 19-template scope is the V12 pin set; 17 are approved for the v2 nuclei tool, 2 stay out_of_scope for a specific reason, 13 catalog entries for other CVEs are `missing` and go to the draft branch (never silently approved).",
+  "per_cve": {
+   "CVE-2014-3704": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2014_3704",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2014-3704.yaml",
+    "template_sha256": "7a1489c7fb8404e5c59a3874ab0f7f4f730eac01d3abed3c38faf6de1fcf82fe"
+   },
+   "CVE-2018-7600": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2018_7600",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2018-7600.yaml",
+    "template_sha256": "e1b6bd9bb4fdcb6d450067e80b4535cdda3be55f630107571c3695b837fcd54f"
+   },
+   "CVE-2019-10692": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2019_10692",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2019-10692.yaml",
+    "template_sha256": "44a36b606231bf5bec2097884773404fb0713584b3dd8e7a1942b5044836e2ac"
+   },
+   "CVE-2019-6340": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2019_6340",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2019-6340.yaml",
+    "template_sha256": "6a345d9fb356be17930b848006b79dd3210a33f27dc4a637e651c421f8f10e67"
+   },
+   "CVE-2020-12641": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2020_12641",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2020-12641.yaml",
+    "template_sha256": "1dd26bf829cbc0685321cf016709728257e57d15bd6dc90c7d13bda4a7b8b9fa"
+   },
+   "CVE-2020-25213": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2020_25213",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2020-25213.yaml",
+    "template_sha256": "807e1ba2f1f4023a3e56169ca404f7f6265a9118b9ccec05fc4281d257fe290d"
+   },
+   "CVE-2021-24917": {
+    "assertion": "p_secret_login_configured",
+    "contract_check_id": "nuclei_24917",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2021-24917.yaml",
+    "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21"
+   },
+   "CVE-2021-41773": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2021_41773",
+    "template_origin": "derived",
+    "template_path": "experiments/methods/nuclei/templates/derived/CVE-2021-41773-lfi.yaml",
+    "template_sha256": "9c85e38af6e811bf64f4be930804820ee0890d64538845089babd7b94a6943bc"
+   },
+   "CVE-2022-21661": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2022_21661",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2022-21661.yaml",
+    "template_sha256": "df0a1983452a0d8312f328b9aa20bc37013e67dbf5bab729a24801591e99f7e5"
+   },
+   "CVE-2023-23752": {
+    "assertion": "p_config_object_readable",
+    "contract_check_id": "nuclei_2023_23752",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2023-23752.yaml",
+    "template_sha256": "53c00dae5cf2423d21b2bcdad40066203562eabc506447f790b51301bda75802"
+   },
+   "CVE-2023-2745": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2023_2745",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2023-2745.yaml",
+    "template_sha256": "148321b8f61b31d4f2fd53bc67cc711b9fdd671ab09340c85098b9f6c08f3400"
+   },
+   "CVE-2023-28121": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2023_28121",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2023-28121.yaml",
+    "template_sha256": "42bebcaacd3fef760ad41ac102f375bbd72362fe9924b57368be7c8502a35c18"
+   },
+   "CVE-2023-32243": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2023_32243",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2023-32243.yaml",
+    "template_sha256": "aea91a9a6484bd2d378365ec2444db7dcd20f3bb59a5fb033573193589fa0cc6"
+   },
+   "CVE-2023-3460": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2023_3460",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2023-3460.yaml",
+    "template_sha256": "cedfa72fc889a604e7ebfef65d51c34eb60c384caed875ed0ed061d10508bd72"
+   },
+   "CVE-2023-6553": {
+    "assertion": "p_plugin_files_present",
+    "contract_check_id": "nuclei_2023_6553",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2023-6553.yaml",
+    "template_sha256": "8b9982198ac3a206fc819ece4450624bd03fd0ffa181d17711368c5c09872c5a"
+   },
+   "CVE-2024-10924": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2024_10924",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2024-10924.yaml",
+    "template_sha256": "f7b207984a4882fb87d0c549dc71762ed182a09b6bf69b5e596661ab7b54130e"
+   },
+   "CVE-2024-28000": {
+    "assertion": "impact_confirmed",
+    "contract_check_id": "nuclei_2024_28000",
+    "template_origin": "stock",
+    "template_path": "experiments/methods/nuclei/templates/CVE-2024-28000.yaml",
+    "template_sha256": "04040fd6ee99b16da36503b21e38716aa204933ce1f925b0c3fc930254b66774"
+   }
+  },
+  "rules": {
+   "baseline_nuclei_only": "the stock request/matcher + its own locked rule: matched -> Applicable, else Unknown (never False/Not Applicable)",
+   "fusion_v2": "classify by the real matcher branch: version -> B/version evidence; reachability/config -> the corresponding assertion; CVE-specific effect -> impact_confirmed -> Applicable (confirmed) per D-072 path b. A no-match is Unknown of that check and never absence."
+  },
+  "safety": {
+   "auth": "D-067: no target credential / authenticated session (CVE-2018-7602 stays out_of_scope)",
+   "cgi": "never enabled; the only CVE-2021-41773 artifact in scope is the derived LFI-only template",
+   "permission": "D-049/D-050 bounded loopback lab; D-051 V12 aggregate baseline",
+   "restore": "state-changing templates (upload/admin-creation/password-reset/auth-bypass) are restore-covered bounded lab actions (D-092 §7)"
+  }
+ },
+ "pre_run_checks": {
+  "gt_isolation": "the scanner runs with cases-label-free.json (label-free product-scope subset: case_id/cve_id/product/product_key/cpe_vendor_product/identity_tokens/identity_family + the cohort marker) + the label-free 4-column cases TSV (cases-n63-label-free.tsv: token/case_id/cve_id/hostname), and never the full cases.json. The full cases.json (504ecf92…) is the evaluator-side GT anchor: it holds the labels, label_branch, build/vuln_build/fixed_build and config_state and must not be present in the scanner's run inputs. Labels are joined evaluator-side after the predictions are written (baseline-recollect/score.py). D-090 §1: the assess-path cases.json integrity check (adapters/replay.py) accepts BOTH frozen cases.json states — the label-free scanner file (d6fc1e13f2d7f3045f2704bbf1978c91a033b9836c0bdd84c5890a6ce536a908) and the full GT file (504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f) — because the live case view reads only the six product-scope fields, identical under either file; any third hash is rejected as tampering.",
+  "no_mid_campaign_change": "no code/prompt/gate change between rows",
+  "per_case_gate": "case-gate.sh <token> gate (rc 0) before that case is measured",
+  "restore": "case-gate.sh <token> restore after that case",
+  "scanner_sync": "the scanner copy of the code/prompt/catalog/binary pins must match this manifest before the first row (hash compare, not eyeballing)",
+  "secrets": "no key value is read or stored by this builder; only env variable names"
+ },
+ "previous_revision": {
+  "note": "the previous file at this path (the D-093c rebuild) is kept as a dated artifact; this builder only ever writes a NEW path and never overwrites it",
+  "reason": "D-094 rebuild: the Fusion v2 25213 upload-success witness is tightened in config/evidence-contracts-nuclei.json (both the check and the probe addition; validation_status verified -> pending) and the env-gated runtime.profiles override is removed (rules/verifier.py, runtime/profiles.py). The stock template and the nuclei_only baseline are unchanged.",
+  "superseded_manifest_sha256": "f11139989a364c48c9b4ad039c918081b05b9804e3f9580dcacc1e3aa2412d34"
+ },
+ "prompts_skills": {
+  "contract_schema_prompt_d086": {
+   "hash_note": "sha256 over the canonical JSON of CONTRACT_SCHEMA",
+   "sha256": "87951c8c91e3399883047f6343634dde53bab9d0eaaae56cdb9761355785fe2e",
+   "symbol": "runtime.template_research.CONTRACT_SCHEMA"
+  },
+  "drafter_schema_constants": {
+   "ALLOWED_ASSERTION_KINDS": [
+    "version",
+    "state",
+    "impact"
+   ],
+   "CONTRACT_ON_VALUES": [
+    "extracted",
+    "excerpt"
+   ],
+   "MAX_SCHEMA_REPAIRS": 1,
+   "REQUIRED_RQ_C1": [
+    "check_id",
+    "cve_id",
+    "access_model",
+    "request_class",
+    "assertion",
+    "assertion_kind",
+    "match",
+    "product_tokens"
+   ],
+   "REQUIRED_TOP_LEVEL": [
+    "id",
+    "info",
+    "http",
+    "rq_c1"
+   ]
+  },
+  "drafter_system": {
+   "bytes": 3730,
+   "hash_note": "sha256 over the exact str value encoded UTF-8 (the bytes sent as the drafter system message)",
+   "sha256": "ab0d980b3b2929a2205c2a320e71a272d0b86d9e4c62067d06f0ebc98439ce2e",
+   "symbol": "runtime.template_research.DRAFTER_SYSTEM"
+  },
+  "nuclei_grammar_prompt_d086": {
+   "hash_note": "sha256 over json.dumps(MATCH_GRAMMAR, indent=1, sort_keys=True, ensure_ascii=False) — the D-086 grammar text published inside DRAFTER_SYSTEM and enforced by validate_draft_schema",
+   "sha256": "1ef97f026ef8e46355d6dedb3f68a249811507a0174cdcec15ef71814a5f6e21",
+   "symbol": "runtime.template_research.MATCH_GRAMMAR"
+  },
+  "prompt_files_shell": [
+   {
+    "file": "runtime/template_research.py (DRAFTER_SYSTEM)",
+    "role": "drafter",
+    "sha256": "4fa7718b4f33b4b5fa290d2fcdea44dd54fa4c244f0a2e84c20f22b97b04e23a"
+   }
+  ],
+  "skills": {
+   "experiments/fusion-v2/skills/common.md": "016cdd3fa65bbbdc43b79f1cd5292843afa392c4ea26e14ad0ab60ccb4d33df2",
+   "experiments/fusion-v2/skills/coordinator.md": "c8a2b87fb183c8cb6201c86fd0bdf19d75e321e8e2fc2e563917cd1a2638e14e",
+   "experiments/fusion-v2/skills/nuclei.md": "ea23b270cb796cd2d54fe10b64f66dfb75d29fb969dbb19001f9c639410ca2f1",
+   "experiments/fusion-v2/skills/recon.md": "b449099f8a24b39d4854a792582b708b0d19d14393fb8f952c4f9c672bd3b7a3",
+   "experiments/fusion-v2/skills/specialist.md": "7ec3c762bccb9b75d9978dd7e29e0d0ce04ee9c0c5d3f375a923fc435fb19544",
+   "experiments/fusion-v2/skills/verifier.md": "53721c140924e91e50a70138d8e99ca8700867851624ee6b997e3ee39669a417"
+  },
+  "skills_note": "Each agent's system prompt = base instruction + skills/common.md + skills/<role>.md (runtime/skills.py::SkillSet.system_for). The v2 roles are coordinator/recon/nuclei/specialist/verifier; all five skill files plus common.md are pinned by sha256."
+ },
+ "revision": "rev-d094-2026-11-17",
+ "run_and_keep": {
+  "keep": "every attempt/pending/Unknown/partial/error is kept",
+  "no_recovery_target": "v2 is not required to beat a baseline; TP is not a recovery target of this campaign",
+  "order": "6 baselines first, then v2-off, v2-on-nogen, v2-on (63 assessments each, sequential)",
+  "ran_no_evidence_vs_not_run": "distinguish `ran but no evidence` from `never ran`"
+ },
+ "scope": "One N=63 campaign: 6 baselines re-collected through the shared ingress + 3 v2 configs over the same cohort/state/ingress, run-and-keep. Freeze only — this builder runs no method, no scanner and no model call.",
+ "supersedes": null,
+ "visibility": "EVALUATOR-SIDE ONLY"
+}

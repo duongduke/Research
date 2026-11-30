@@ -1,0 +1,9 @@
+--- no self-generated config
+no_config_rc=0
+--- no datastore files
+find_rc=0
+--- tree file count (ref / copied)
+3013
+3001
+--- diff ref144 vs tree144 excluding installer (empty output = identical)
+diff_rc=0

@@ -1,0 +1,53 @@
+{
+ "artifact": "filtered v1 baseline for the Fusion v2 benchmark (D-068, N=65)",
+ "excluded_by_d068": [
+  "CVE-2020-12640__config_on_fixed",
+  "CVE-2020-12640__config_on_vuln",
+  "CVE-2020-12641__config_on_fixed",
+  "CVE-2020-12641__config_on_vuln"
+ ],
+ "generated_at_utc": "2026-11-03T10:13:36Z",
+ "generated_by": "experiments/fusion-v2/build_baseline_n65.py",
+ "methods": [
+  "advisory_observed",
+  "advisory_only",
+  "cpe_only",
+  "fusion",
+  "nuclei_only",
+  "patch_only"
+ ],
+ "n_metric_cases": 66,
+ "n_scored": 65,
+ "outputs": {
+  "metrics.json": {
+   "path": "experiments/fusion-v2/baseline/baseline-v1-n65/metrics.json",
+   "sha256": "406e30f80a5331fc8b7fc56bc6d86d6487583a47188928266f5068a9d1b0d587"
+  },
+  "predictions.json": {
+   "path": "experiments/fusion-v2/baseline/baseline-v1-n65/predictions.json",
+   "sha256": "763f047cc1b336dfdecbd4674da31690c54bdfb077b0eb1fc4ac82a95148ab86"
+  }
+ },
+ "sources": {
+  "cases": {
+   "path": "experiments/methods/data/cases.json",
+   "sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f"
+  },
+  "eligibility": {
+   "path": "experiments/fusion-v2/config/benchmark-eligibility.json",
+   "sha256": "89f565dc6ce8d2cb050caacffcf9220f09bae4a901e1413a70ebf069c62c89d0"
+  },
+  "metrics_module": {
+   "path": "experiments/methods/metrics.py",
+   "sha256": "507b07e8fd3c321bca9df35d9b7f1767085b62a26b1d72c669981b7966e69ae2"
+  },
+  "v13_metrics_untouched": {
+   "path": "experiments/methods/output/benchmark-v13/metrics.json",
+   "sha256": "6f306f588e575660a84974b658409d4757c5eead83ed63a5aee8bce0db685daf"
+  },
+  "v13_predictions": {
+   "path": "experiments/methods/output/benchmark-v13/predictions.json",
+   "sha256": "e36c683fb9a55c7e2110b145dcf0c50f1e2892df59b3ec7c93f222f27b04ec3f"
+  }
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "assertions": {
+  "asm-3e839e73bb8b2dd760a72f9a": {
+   "CVE-2017-1001000|{\"access_mod": {
+    "B": {
+     "acceptance": "pending",
+     "assertion_id": "B",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2017-1001000",
+     "evidence": [],
+     "reason": "initial state (no evidence yet)",
+     "record_id": "rec-000003",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-3e839e73bb8b2dd760a72f9a\",\"component\":\"wordpress\",\"cve_id\":\"CVE-2017-1001000\",\"target_id\":\"tgt-c16ce55761b73abfd470c8cd\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-c16ce55761b73abfd470c8cd\"}}",
+     "supersedes": null,
+     "value": "Unknown"
+    },
+    "p_rest_reachable": {
+     "acceptance": "accepted",
+     "assertion_id": "p_rest_reachable",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2017-1001000",
+     "evidence": [
+      {
+       "artifact_sha256": [
+        "db6522497df5d3b6e29f225957ebbec02854f24058d8b7580de21d3ba0cbc8fc"
+       ],
+       "check_id": "probe_rest_root",
+       "claim_id": "claim-63799c9ab320972ff841",
+       "claim_record": "rec-000026",
+       "excerpt_sha256": "bdbc3c78b03818682370b0c2adc60d8856e06211e3ccf78b1be6e56e0665a580",
+       "observation_id": "obs-9fc6f8abf4359e2958e2",
+       "value": "True"
+      }
+     ],
+     "reason": "contract true_when matched: HTTP/1.1 200 OK\nDate: Thu, 12 Nov 2026 04:01:21 GMT\nContent-Type: application/json; charset=UTF-8\nTransfer-Encoding: chunked\nConnection: close\nServer: Apache/2.4.10 (Debian)\nX-Powered-By: PHP/5.6.30\nX-Robots-Tag: noindex\nLink: <<redacted>>; rel=\"https://api.w.org/\"\nX-Content-Type-Options: nosniff\nAccess-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages\nAccess-Control-Allow-Headers: <redacted>, Content-Type\nAllow: GET\n\n{\"name\":\"WordPress\",\"description\":\"Just another WordPress site\",\"url\":\"http:\\/\\/case-vrs.lab.test:18080\",\"home\":\"http:\\/\\/case-vrs.lab.test:18080\",\"namespaces\":[\"oembed\\/1.0\",\"wp\\/v2\"],\"authentication\":[],\"routes\":{\"\\/\":{\"namespace\":\"\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/\"}},\"\\/oembed\\/1.0\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"oembed\\/1.0\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\"}},\"\\/oembed\\/1.0\\/embed\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"url\":{\"required\":true},\"format\":{\"required\":false,\"default\":\"json\"},\"maxwidth\":{\"required\":false,\"default\":600}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\\/embed\"}},\"\\/wp\\/v2\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"wp\\/v2\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/wp\\/v2\"}},\"\\/wp\\/v2\\/posts\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"page\":{\"required\":false,\"default\":1,\"description\":\"Current page of the collection.\",\"type\":\"integer\"},\"per_page\":{\"required\":false,\"default\":10,\"description\":\"Maximum number of items to be returned in result set.\",\"type\":\"integer\"},\"search\":{\"required\":false,\"description\":\"Limit results to those matching a string.\",\"type\":\"string\"},\"after\":{\"required\":false,\"description\":\"Limit response to posts published after a given ISO8601 compliant date.\",\"type\":\"string\"},\"author\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"author_exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"before\":{\"required\":false,\"description\":\"Limit response to posts published before a given ISO8601 compliant date.\",\"type\":\"string\"},\"exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"include\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"offset\":{\"required\":false,\"description\":\"Offset the result set by a specific number of items.\",\"type\":\"integer\"},\"order\":{\"required\":false,\"default\":\"desc\",\"enum\":[\"asc\",\"desc\"],\"description\":\"Order sort attribute ascending or descending.\",\"type\":\"string\"},\"orderby\":{\"required\":false,\"default\":\"date\",\"enum\":[\"date\",\"relevance\",\"id\",\"include\",\"title\",\"slug\"],\"description\":\"Sort collection by object attribute.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"Limit result set to posts with one or more specific slugs.\",\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"status\":{\"required\":false,\"default\":\"publish\",\"description\":\"Limit result set to posts assigned one or more statuses.\",\"type\":\"array\",\"items\":{\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\",\"trash\",\"auto-draft\",\"inherit\",\"any\"],\"type\":\"string\"}},\"categories\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"categories_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"sticky\":{\"required\":false,\"description\":\"Limit result set to items that are sticky.\",\"type\":\"boolean\"}}},{\"methods\":[\"POST\"],\"args\":{\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\"date_gmt\":{\"required\":false,\"description\":\"The date the object was published, as GMT.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"An alphanumeric identifier for the object unique to its type.\",\"type\":\"string\"},\"status\":{\"required\":false,\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\"],\"description\":\"A named status for the object.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"A password to protect access to the content and excerpt.\",\"type\":\"string\"},\"title\":{\"required\":false,\"description\":\"The title for the object.\",\"type\":\"object\"},\"content\":{\"required\":false,\"description\":\"The content for the object.\",\"type\":\"object\"},\"author\":{\"required\":false,\"description\":\"The ID for the author of the object.\",\"type\":\"integer\"},\"excerpt\":{\"required\":false,\"description\":\"The excerpt for the object.\",\"type\":\"object\"},\"featured_media\":{\"required\":false,\"description\":\"The ID of the featured media for the object.\",\"type\":\"integer\"},\"comment_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not comments are open on the object.\",\"type\":\"string\"},\"ping_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not the object can be pinged.\",\"type\":\"string\"},\"format\":{\"required\":false,\"enum\":[\"standard\",\"aside\",\"image\",\"video\",\"quote\",\"link\",\"gallery\",\"audio\"],\"description\":\"The format for the object.\",\"type\":\"string\"},\"meta\":{\"required\":false,\"description\":\"Meta fields.\",\"type\":\"object\"},\"sticky\":{\"required\":false,\"description\":\"Whether or not the object should be treated as sticky.\",\"type\":\"boolean\"},\"template\":{\"required\":false,\"enum\":[\"\"],\"description\":\"The theme file to use to display the object.\",\"type\":\"string\"},\"categories\":{\"required\":false,\"description\":\"The terms assigned to the object in the category taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"description\":\"The terms assigned to the object in the post_tag taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}}}}],\"_links\":{\"self\":\"http:\\/\\/case-vrs.lab.test:18080\\/?rest_route=\\/wp\\/v2\\/posts\"}},\"\\/wp\\/v2\\/posts\\/(?P<id>[\\\\d]+)\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"id\":{\"required\":false,\"description\":\"Unique identifier for the object.\",\"type\":\"integer\"},\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"The password for the post if it is password protected.\",\"type\":\"string\"}}},{\"methods\":[\"POST\",\"PUT\",\"PATCH\"],\"args\":{\"id\":{\"required\":false,\"description\":\"Unique identifier for the object.\",\"type\":\"integer\"},\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\" | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "record_id": "rec-000027",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-3e839e73bb8b2dd760a72f9a\",\"component\":\"wordpress\",\"cve_id\":\"CVE-2017-1001000\",\"target_id\":\"tgt-c16ce55761b73abfd470c8cd\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-c16ce55761b73abfd470c8cd\"}}",
+     "supersedes": "rec-000005",
+     "value": "True"
+    },
+    "p_version_observed": {
+     "acceptance": "accepted",
+     "assertion_id": "p_version_observed",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2017-1001000",
+     "evidence": [
+      {
+       "artifact_sha256": [
+        "d7e982252e8eaba752ab1eb17a2825600191a151d52835ac48fcd3598195dfe0"
+       ],
+       "check_id": "observe_wp_generator",
+       "claim_id": "claim-9fe8d9c8652ff6c22928",
+       "claim_record": "rec-000031",
+       "excerpt_sha256": "7d561760bfc186122f66a1d77b6e8264a5e36eecb69a0b303c9f63f5599f0562",
+       "observation_id": "obs-0f2df3675bc0941f7a29",
+       "value": "True"
+      }
+     ],
+     "reason": "contract true_when matched: 4.7.2 | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "record_id": "rec-000032",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-3e839e73bb8b2dd760a72f9a\",\"component\":\"wordpress\",\"cve_id\":\"CVE-2017-1001000\",\"target_id\":\"tgt-c16ce55761b73abfd470c8cd\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-c16ce55761b73abfd470c8cd\"}}",
+     "supersedes": "rec-000019",
+     "value": "True"
+    }
+   }
+  }
+ },
+ "fingerprints": [
+  {
+   "accepted_claims_at_run": 0,
+   "assessment_id": "asm-3e839e73bb8b2dd760a72f9a",
+   "fingerprint": "56b285cf3833159ee2ab4ad71b7510310008404cb6ccfc92d6f3f72fbaf6fec3",
+   "first_seq": 13,
+   "task_id": "task-71984c0d673e45dfe41a"
+  },
+  {
+   "accepted_claims_at_run": 1,
+   "assessment_id": "asm-3e839e73bb8b2dd760a72f9a",
+   "fingerprint": "179e9fc8e8c083768850afc83ce9a7cac8038345602c27698d26ee2a5336ebac",
+   "first_seq": 23,
+   "task_id": "task-cffd6e875e6f270ece24"
+  },
+  {
+   "accepted_claims_at_run": 2,
+   "assessment_id": "asm-3e839e73bb8b2dd760a72f9a",
+   "fingerprint": "bcc4a2ad24acbe5d4999659cb731f3b642cb581f925060cb4df0b3ef77beaeda",
+   "first_seq": 28,
+   "task_id": "task-aeb20aac69977896197c"
+  }
+ ],
+ "n_records": 33,
+ "run_id": "d086-vrs-gen7-attempt2-2026-11-12",
+ "version": "fusion-v2/ledger-2"
+}

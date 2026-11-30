@@ -1,0 +1,90 @@
+--- 2026-11-23T04:43:12Z module state (before: initial) ---
+ Status    :  not installed 
+ Version   :  8.x-1.24      
+
+--- core.extension blob (jsonapi present?) ---
+jsonapi absent from core.extension
+--- core.extension row sha256 ---
+de34ee2790717615447cbc77968253cad1a5dc5af760a6b194606b2bc79e7f61  -
+The following extensions will be enabled: jsonapi
+Do you really want to continue? (y/n): y
+jsonapi was enabled successfully.                                           [ok]
+jsonapi defines the following permissions: access jsonapi resource list
+warmup /jsonapi -> 406
+warmup /jsonapi/node/article -> 200
+--- 2026-11-23T04:43:22Z module state (after enable) ---
+ Status    :  enabled  
+ Version   :  8.x-1.24 
+
+--- core.extension blob (jsonapi present?) ---
+jsonapi
+--- core.extension row sha256 ---
+f5e61eae5ae550c35720ae1a125c5b78ca53756baef2a4c5f5dff73683b11a4b  -
+The following extensions will be uninstalled: jsonapi
+Do you really want to continue? (y/n): y
+jsonapi was successfully uninstalled.                                       [ok]
+post-uninstall settle /jsonapi -> 404
+post-uninstall settle /jsonapi/node/article -> 404
+--- 2026-11-23T04:43:26Z module state (after uninstall (reverted)) ---
+ Status    :  not installed 
+ Version   :  8.x-1.24      
+
+--- core.extension blob (jsonapi present?) ---
+jsonapi absent from core.extension
+--- core.extension row sha256 ---
+de34ee2790717615447cbc77968253cad1a5dc5af760a6b194606b2bc79e7f61  -
+
+=========== ROUND 2 (canonical Accept: application/vnd.api+json) ===========
+--- 2026-11-23T04:44:34Z module state (round2 before: initial (jsonapi uninstalled)) ---
+ Status    :  not installed 
+ Version   :  8.x-1.24      
+
+--- core.extension row sha256 ---
+de34ee2790717615447cbc77968253cad1a5dc5af760a6b194606b2bc79e7f61  -
+The following extensions will be enabled: jsonapi
+Do you really want to continue? (y/n): y
+jsonapi was enabled successfully.                                           [ok]
+jsonapi defines the following permissions: access jsonapi resource list
+warmup GET /jsonapi (Accept: application/vnd.api+json) -> 406
+--- 2026-11-23T04:44:47Z module state (round2 after enable) ---
+ Status    :  enabled  
+ Version   :  8.x-1.24 
+
+--- core.extension row sha256 ---
+f5e61eae5ae550c35720ae1a125c5b78ca53756baef2a4c5f5dff73683b11a4b  -
+The following extensions will be uninstalled: jsonapi
+Do you really want to continue? (y/n): y
+jsonapi was successfully uninstalled.                                       [ok]
+settle GET /jsonapi (Accept: application/vnd.api+json) -> 404
+--- 2026-11-23T04:44:50Z module state (round2 after uninstall (reverted to initial)) ---
+ Status    :  not installed 
+ Version   :  8.x-1.24      
+
+--- core.extension row sha256 ---
+de34ee2790717615447cbc77968253cad1a5dc5af760a6b194606b2bc79e7f61  -
+
+=========== ROUND 3 (final layout) ===========
+--- 2026-11-23T04:57:59Z module state (round3 before: initial (jsonapi uninstalled)) ---
+ Status    :  not installed 
+ Version   :  8.x-1.24      
+
+core.extension sha256: de34ee2790717615447cbc77968253cad1a5dc5af760a6b194606b2bc79e7f61  -
+The following extensions will be enabled: jsonapi
+Do you really want to continue? (y/n): y
+jsonapi was enabled successfully.                                           [ok]
+jsonapi defines the following permissions: access jsonapi resource list
+warmup /jsonapi/node/article -> 200
+--- 2026-11-23T04:58:02Z module state (round3 after enable) ---
+ Status    :  enabled  
+ Version   :  8.x-1.24 
+
+core.extension sha256: f5e61eae5ae550c35720ae1a125c5b78ca53756baef2a4c5f5dff73683b11a4b  -
+The following extensions will be uninstalled: jsonapi
+Do you really want to continue? (y/n): y
+jsonapi was successfully uninstalled.                                       [ok]
+settle /jsonapi/node/article -> 404
+--- 2026-11-23T04:58:06Z module state (round3 after uninstall (reverted to initial)) ---
+ Status    :  not installed 
+ Version   :  8.x-1.24      
+
+core.extension sha256: de34ee2790717615447cbc77968253cad1a5dc5af760a6b194606b2bc79e7f61  -

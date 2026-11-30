@@ -1,0 +1,5 @@
+## activate wp-file-manager on armu-285
++ wpcli 285 plugin activate wp-file-manager
+Plugin 'wp-file-manager' activated.
+Success: Activated 1 of 1 plugins.
+rc=0

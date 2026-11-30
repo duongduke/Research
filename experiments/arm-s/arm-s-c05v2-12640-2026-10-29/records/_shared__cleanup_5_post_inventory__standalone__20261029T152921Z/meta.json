@@ -1,0 +1,34 @@
+{
+  "record_id": "_shared__cleanup_5_post_inventory__standalone__20261029T152921Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T15:29:21Z",
+  "utc_end": "2026-10-29T15:29:22Z",
+  "tool": {},
+  "component": {},
+  "state_note": "",
+  "status": "value",
+  "status_reason": "rc=0; host inventory captured after cleanup for identity-by-identity comparison with the baseline",
+  "state_effect": "observed",
+  "supports": "host returns to its pre-run container/volume/listener state: same container identities and StartedAt values, no new volume, no listener on 8851/8852",
+  "limitations": [
+    "container count alone is only a secondary check; identity/StartedAt comparison is the primary one"
+  ],
+  "raw": {
+    "stdout_bytes": 21985,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  },
+  "run_id": "arm-s-c05v2-12640-2026-10-29",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "spec_d055_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540"
+}

@@ -1,0 +1,45 @@
+{
+  "offline_only": true,
+  "external_operations": "mocked with subprocess tripwire",
+  "reproductions": [
+    {
+      "scenario": "snapshot_failure",
+      "exit_code": 0,
+      "exception": null,
+      "scan_calls": 1,
+      "cleanup_calls": 1,
+      "restore_calls": 1,
+      "verify_calls": 1,
+      "record_status": "match",
+      "persisted_records": 1
+    },
+    {
+      "scenario": "restore_verify_failure",
+      "exit_code": 0,
+      "exception": null,
+      "scan_calls": 1,
+      "cleanup_calls": 1,
+      "restore_calls": 1,
+      "verify_calls": 1,
+      "record_status": "match",
+      "persisted_records": 1
+    },
+    {
+      "scenario": "scan_timeout",
+      "exit_code": null,
+      "exception": "TimeoutExpired",
+      "scan_calls": 1,
+      "cleanup_calls": 0,
+      "restore_calls": 0,
+      "verify_calls": 0,
+      "record_status": null,
+      "persisted_records": 0
+    },
+    {
+      "scenario": "empty_final_activation_key",
+      "baseline_field_count": 3,
+      "password_update_calls": 0,
+      "cleanup_reported_ok": true
+    }
+  ]
+}

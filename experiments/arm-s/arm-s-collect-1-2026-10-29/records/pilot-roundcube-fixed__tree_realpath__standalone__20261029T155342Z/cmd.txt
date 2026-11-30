@@ -1,0 +1,2 @@
+target=pilot-roundcube-fixed
+argv=["docker", "exec", "pilot-roundcube-fixed", "sh", "-c", "readlink -f /var/www/html"]

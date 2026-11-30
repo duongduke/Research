@@ -1,0 +1,24 @@
+### request
+author cookie + nonce while core REST disabled by mu-plugin (ambiguity control)
+GET /?rest_route=/wp/v2/users/me&context=edit HTTP/1.1
+Host: 127.0.0.1:19171
+Cookie: <redacted:session>
+X-WP-Nonce: <redacted:nonce>
+
+### response
+HTTP/1.1 401 Unauthorized
+Date: Wed, 25 Nov 2026 06:51:05 GMT
+Server: Apache/2.4.38 (Debian)
+X-Powered-By: PHP/8.0.3
+X-Robots-Tag: noindex
+Link: <http://127.0.0.1:19171/index.php?rest_route=/>; rel="https://api.w.org/"
+X-Content-Type-Options: nosniff
+Access-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages, Link
+Access-Control-Allow-Headers: Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0
+Content-Length: 97
+Content-Type: application/json; charset=UTF-8
+
+
+{"code":"gd4_rest_disabled","message":"REST disabled for G\u01104 control","data":{"status":401}}

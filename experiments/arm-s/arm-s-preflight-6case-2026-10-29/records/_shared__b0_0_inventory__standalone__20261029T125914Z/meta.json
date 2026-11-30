@@ -1,0 +1,32 @@
+{
+  "record_id": "_shared__b0_0_inventory__standalone__20261029T125914Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T12:59:14Z",
+  "utc_end": "2026-10-29T12:59:15Z",
+  "tool": {
+    "name": "docker",
+    "version": "29.8.2-server",
+    "sha256": ""
+  },
+  "component": {},
+  "state_note": "B0-0: which stacks are actually running before any read; no state change",
+  "status": "value",
+  "status_reason": "rc=0; all six target containers running and bound to 127.0.0.1",
+  "state_effect": "observed",
+  "supports": "locate running instance + published port for each of the six cases",
+  "limitations": [],
+  "raw": {
+    "stdout_bytes": 2786,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  }
+}

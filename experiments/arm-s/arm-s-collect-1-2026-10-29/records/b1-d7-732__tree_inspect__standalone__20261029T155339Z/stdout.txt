@@ -1,0 +1,1 @@
+0fde2cffd253de1a42f9db99fadd833922af9599947aa64793bd9ccd3b1709b2|sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0|running|2026-10-29T14:19:26.347535156Z|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"/home/labtest/batch1-lab/drupal/d7-732/html","Type":"bind"}]|{"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8902"}]}

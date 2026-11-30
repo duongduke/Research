@@ -1,0 +1,33 @@
+### D-107 capture — restore ledger and clone integrity
+
+Restore SQL (from `runtime/state_changing.py::restore_descriptor`, table prefix `wp_`):
+
+    DELETE FROM wp_comments WHERE comment_content LIKE 'D107COLUMNPROBE%';
+    SELECT COUNT(*) FROM wp_comments WHERE comment_content LIKE 'D107COLUMNPROBE%';   -- must be 0
+
+Observed sequence (captures/05-db-read.txt, 07-restore.txt, 08-postflight.txt):
+
+| step | query | result |
+|---|---|---|
+| before POST | `SELECT COUNT(*) AS marker_rows_before` | **0** |
+| after POST | marker row | `comment_ID=3, LENGTH=312, RIGHT(...,7)=TAILEND, comment_approved=0` |
+| after POST | `SELECT COUNT(*) AS n_now` | **3** (IDs 1, 2 pre-existing + ID 3 marker) |
+| delete | `DELETE FROM wp_comments WHERE comment_content LIKE 'D107COLUMNPROBE%'` | `delete_rc=0` |
+| delete | `SELECT COUNT(*) AS marker_rows_after_delete` | **0** |
+| after restore | `SELECT COUNT(*) AS n_after` | **2** |
+| after restore | rows | `1 Mr WordPress len=145 approved=1` · `2 tester len=65535 approved=1` |
+| postflight | `SELECT COUNT(*) AS marker_rows_postflight` | **0** |
+| postflight | `GET /?p=1` | **200** |
+| postflight | `comment_status` of post 1 | **open** (unchanged) |
+
+Interpretation: the clone is back to its exact pre-probe comment-table state —
+the two pre-existing comments (including the 65 535-byte TEXT-overflow row from the
+case reproduction, ID 2) are untouched, the marker row is gone, and no other table
+was written by the probe (`d107_strict_probe` was dropped; leftover_tables=0).
+
+The existing 65 535-byte comment ID 2 is a useful cross-check that this clone's
+`comment_content` really is TEXT: it already holds 65 535 bytes, which no
+`VARCHAR(255)` could.
+
+No snapshot tool was used: `state_tool.py` does not cover `wp_comments` (NOTE §2.4),
+so the D-107 delete + verify above is the restore of record for this clone.

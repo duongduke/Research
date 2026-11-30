@@ -1,0 +1,26 @@
+[
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "echo \"-- wp_b2_v\" ; docker exec b2-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_b2_v.wp_options; checksum table wp_b2_v.wp_options; select count(*) from wp_b2_v.wp_users; checksum table wp_b2_v.wp_users\"' ; echo \"-- wp_b2_f\" ; docker exec b2-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_b2_f.wp_options; checksum table wp_b2_f.wp_options; select count(*) from wp_b2_f.wp_users; checksum table wp_b2_f.wp_users\"'"
+  ],
+  "timeout": 600,
+  "note": "same counts/checksums after all reads of this cluster",
+  "state_effect": null,
+  "record_id": "CVE-2019-10692__vuln__db_option_checksum_post__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "mkdir -p /home/labtest/rq-topup-wpcli/prep/db ; docker exec b2-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --no-create-info --skip-extended-insert --skip-comments wp_b2_v wp_options' > /home/labtest/rq-topup-wpcli/prep/db/wp_b2_v.options.post.sql ; echo -n \"wp_b2_v \"; wc -l < /home/labtest/rq-topup-wpcli/prep/db/wp_b2_v.options.post.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_b2_v.options.post.sql ; docker exec b2-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --no-create-info --skip-extended-insert --skip-comments wp_b2_f wp_options' > /home/labtest/rq-topup-wpcli/prep/db/wp_b2_f.options.post.sql ; echo -n \"wp_b2_f \"; wc -l < /home/labtest/rq-topup-wpcli/prep/db/wp_b2_f.options.post.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_b2_f.options.post.sql"
+  ],
+  "timeout": 600,
+  "note": "wp_options row-level dump after the reads, for a line diff against the pre dump",
+  "state_effect": null,
+  "record_id": "CVE-2019-10692__vuln__db_options_dump_post__standalone__20261029T1645Z"
+ }
+]

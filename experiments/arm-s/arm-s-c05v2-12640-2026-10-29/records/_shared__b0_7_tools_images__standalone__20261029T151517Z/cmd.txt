@@ -1,0 +1,18 @@
+# record_id: _shared__b0_7_tools_images__standalone__20261029T151517Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'for t in 1.4.3 1.4.4; do
+ img=roundcube/roundcubemail:$t-apache
+ echo "=== $img"
+ docker run --rm --network none --entrypoint /bin/sh "$img" -c "for x in tar test ls grep sha256sum head getent nc timeout curl apache2ctl php diff awk; do printf \"%s: \" \$x; command -v \$x || echo MISSING; done; echo ---; php -v | head -1; echo ---; ls -d /usr/src/roundcubemail/installer 2>&1; echo rc=\$?; ls /var/www/html | head -20"
+done'
+
+# executed command string:
+for t in 1.4.3 1.4.4; do
+ img=roundcube/roundcubemail:$t-apache
+ echo "=== $img"
+ docker run --rm --network none --entrypoint /bin/sh "$img" -c "for x in tar test ls grep sha256sum head getent nc timeout curl apache2ctl php diff awk; do printf \"%s: \" \$x; command -v \$x || echo MISSING; done; echo ---; php -v | head -1; echo ---; ls -d /usr/src/roundcubemail/installer 2>&1; echo rc=\$?; ls /var/www/html | head -20"
+done

@@ -1,0 +1,35 @@
+# Pilot 24917 — evaluator-side state verification (read-only), 2026-11-06T16:31:27Z
+# host labtest@192.168.153.141, compose ~/pilot24917-lab
+== docker ps (pilot24917) ==
+pilot24917-ingress	Up About an hour	
+pilot24917-vuln	Up About an hour	127.0.0.1:18830->80/tcp
+pilot24917-fixed	Up About an hour	127.0.0.1:18831->80/tcp
+pilot24917-db	Up About an hour (healthy)	127.0.0.1:13330->3306/tcp
+
+== plugin main file header (bind mount) ==
+v: Version: 1.9
+f: Version: 1.9.1
+
+== readme Stable tag (bind mount) ==
+v: Stable tag: 1.9
+f: Stable tag: 1.9.1
+
+== DB options (read-only SELECT) ==
+v	home	http://127.0.0.1:18029
+v	siteurl	http://127.0.0.1:18029
+v	whl_page	rqsecret
+f	home	http://127.0.0.1:18030
+f	siteurl	http://127.0.0.1:18030
+f	whl_page	rqsecret
+
+== listening sockets (loopback check) ==
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.1:13330      0.0.0.0:*          
+LISTEN 0      511        127.0.0.1:18030      0.0.0.0:*          
+LISTEN 0      511        127.0.0.1:18029      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:18830      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:18831      0.0.0.0:*          
+
+== active plugin list contains wps-hide-login ==
+v	1
+f	1

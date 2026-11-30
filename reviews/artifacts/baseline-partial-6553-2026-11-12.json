@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-12",
+  "offline_only": true,
+  "network_or_binary_executed": false,
+  "results": [
+    {
+      "case": "complete_empty",
+      "metadata": {
+        "complete": true,
+        "received_bytes": 0,
+        "declared_content_length": 0
+      },
+      "extraction_status": "ran",
+      "observations": [
+        {
+          "condition_id": "p_plugin_files_present",
+          "predicate_value": true,
+          "capture_projection": {
+            "projection_id": "response_bytes",
+            "rule": "transport received_bytes + status",
+            "lines": [
+              "### RESPONSE 200 (0 bytes)"
+            ],
+            "matched": true,
+            "detail": {
+              "status": 200,
+              "received_bytes": 0,
+              "declared_content_length": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "incomplete_0_of_63",
+      "metadata": {
+        "complete": false,
+        "received_bytes": 0,
+        "declared_content_length": 63,
+        "incomplete_reason": "IncompleteRead(0 of 63)"
+      },
+      "extraction_status": "ran",
+      "observations": [
+        {
+          "condition_id": "p_plugin_files_present",
+          "predicate_value": true,
+          "capture_projection": {
+            "projection_id": "response_bytes",
+            "rule": "transport received_bytes + status",
+            "lines": [
+              "### RESPONSE 200 (0 bytes)"
+            ],
+            "matched": true,
+            "detail": {
+              "status": 200,
+              "received_bytes": 0,
+              "declared_content_length": "63"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+## set litespeed.conf.crawler=1 on armu-wvn
++ wpcli wvn option update litespeed.conf.crawler 1
+Success: Updated 'litespeed.conf.crawler' option.
+rc=0

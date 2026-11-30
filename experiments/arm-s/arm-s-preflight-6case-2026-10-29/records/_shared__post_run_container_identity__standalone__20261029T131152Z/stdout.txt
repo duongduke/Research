@@ -1,0 +1,68 @@
+/pilot-wp-vuln|5ae87929a00cb5812e6321ea4799ee0be4a5d2bca88c6c38fa8b9519a47688aa|2026-10-29T12:56:59.509245228Z|running
+/pilot-wp-fixed|c5a26a88adb75ef5a7f0b412d013c5c9e86407853e922d3669b36ab0a91dd66a|2026-10-29T12:56:59.662798714Z|running
+/b4-rc-1443|0154ecd2e555981a86bedd5b5a180bbf01ed066a3a761202fc0c3beadf82bc39|2026-10-29T12:56:59.549781178Z|running
+/b4-rc-1444|ece1474ffeb34f5e98ddeb855c2ee058dee98d3452cd40e653581ad9e94302ce|2026-10-29T12:56:59.677884423Z|running
+/pilot-roundcube-vuln|39d45be9d6f560ee5fbf30d6fdfaa18392bad471e657d6521f9a31d80a99d13b|2026-10-29T12:56:59.677580418Z|running
+/pilot-roundcube-fixed|d974565caacd808c5fd4aa75a9ab6c4ef9d99d12bc16f6a84c2ffd9981a86655|2026-10-29T12:56:58.939207759Z|running
+### all containers
+topup-wp|43693c77589b|Up 14 minutes
+topup-db|7db29378d4fd|Up 14 minutes (healthy)
+topup-jl428|91c0b3c0c293|Up 14 minutes
+topup-jl427|91c0b3c0c293|Up 14 minutes
+b1-d7-759|d6073e2f6c66|Up 14 minutes
+b1-d7-758|d6073e2f6c66|Up 14 minutes
+b1-d8-852|d6073e2f6c66|Up 14 minutes
+b1-d8-8612|d6073e2f6c66|Up 14 minutes
+b1-d8-853|d6073e2f6c66|Up 14 minutes
+b1-d7-731|d6073e2f6c66|Up 14 minutes
+b1-d8-899|d6073e2f6c66|Up 14 minutes
+b1-d7-732|d6073e2f6c66|Up 14 minutes
+b1-d8-851|d6073e2f6c66|Up 14 minutes
+b1-d8-898|d6073e2f6c66|Up 14 minutes
+b1-d8-850|d6073e2f6c66|Up 14 minutes
+b1-d8-8613|d6073e2f6c66|Up 14 minutes
+b1-db|7db29378d4fd|Up 14 minutes (healthy)
+b1-httpd-2450|b73a8591d3f1|Exited (0) 37 hours ago
+b1-httpd-2451|0c8dd1d9f90f|Exited (0) 37 hours ago
+b4-rc-157|5b4d3f1979e6|Up 14 minutes
+b4-rc-1443|0ee2f1b7a008|Up 14 minutes
+b4-rc-155|323c25b9bc28|Up 14 minutes
+b4-rc-1444|de8facfa4558|Up 14 minutes
+b4-rc-1411|72d1ace3b200|Up 14 minutes
+b4-rc-1412|8fbf7251c54a|Up 14 minutes
+b4-rc-156|2a0da9d91765|Up 14 minutes
+b4-rc-153|a8ea6fd751dc|Up 14 minutes
+b4-db|7db29378d4fd|Up 14 minutes (healthy)
+b4-imap|d6db42a4fc25|Up 14 minutes
+b2-wp-f|7e46cf337375|Up 14 minutes
+b2-wp-v|7e46cf337375|Up 14 minutes
+b2-attacker|1b668429b351|Exited (137) 2 weeks ago
+b2-db|7db29378d4fd|Up 14 minutes (healthy)
+b3-wp-2745-vuln|06b3c3b2fdc1|Exited (0) 2 days ago
+b3-wp-3440-vuln|9e397d900023|Exited (0) 2 weeks ago
+b3-wp-2745-fixed|f3b8d54fe9b8|Exited (0) 2 days ago
+b3-wp-1701-vuln|9e397d900023|Up 14 minutes
+b3-wp-3440-fixed|9e397d900023|Exited (0) 2 weeks ago
+b3-wp-1701-fixed|498509cc3778|Up 14 minutes
+b3-db|7db29378d4fd|Up 14 minutes (healthy)
+brepl-wp-fixed|43693c77589b|Exited (0) 2 weeks ago
+brepl-wp-vuln|43693c77589b|Exited (0) 2 weeks ago
+brepl-attacker|1b668429b351|Exited (137) 2 weeks ago
+brepl-db|7db29378d4fd|Exited (0) 2 weeks ago
+b0-nginx-jammy|rq-c1/nginx-jammy-backport:1.18.0|Up 14 minutes
+b0-wp-8942-vuln|871ae0ebe72e|Exited (0) 2 weeks ago
+b0-wp-8942-fixed|33da10a3c3fb|Exited (0) 2 weeks ago
+b0-wp-29447-vuln|0632e5687c13|Exited (0) 2 weeks ago
+b0-wp-21661-vuln|fc33b796b041|Exited (0) 2 days ago
+b0-wp-21661-fixed|70246a8dc828|Exited (0) 2 days ago
+b0-wp-29447-fixed|fb3de10a2019|Exited (0) 2 weeks ago
+b0-attacker|1b668429b351|Exited (137) 2 weeks ago
+b0-db|7db29378d4fd|Exited (0) 2 days ago
+pilot-drupal-fixed|8eec19505eb7|Up 14 minutes
+pilot-drupal-vuln|d6073e2f6c66|Up 14 minutes
+pilot-wp-fixed|43693c77589b|Up 14 minutes
+pilot-wp-vuln|43693c77589b|Up 14 minutes
+pilot-roundcube-vuln|0ee2f1b7a008|Up 14 minutes
+pilot-roundcube-fixed|de8facfa4558|Up 14 minutes
+pilot-db|7db29378d4fd|Up 14 minutes (healthy)
+pilot-imap|d6db42a4fc25|Up 14 minutes

@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "sh",
+  "-c",
+  "echo \"--- rq-topup containers:\"; docker ps -a --filter name=rq-topup- --format \"{{.Names}}|{{.Status}}\" | wc -l ; echo \"--- db/app states\"; docker ps -a --format \"{{.Names}}|{{.Status}}\" | grep -E \"^(b0-db|brepl-db|b2-db|b0-wp-8942|b0-wp-29447|brepl-wp|b2-wp)\"; echo \"--- loopback listener count\"; ss -tln | grep -c \"127.0.0.1\""
+ ],
+ "helper": null,
+ "kind": "host",
+ "note": "re-check after the three read-only WP-CLI version probes: no helper container, DBs back to exited, same listener set",
+ "rc": 0,
+ "record_id": "topup__final_state_recheck__standalone__20261029T165043Z",
+ "state_effect": null,
+ "stderr_bytes": 0,
+ "stdout_bytes": 443,
+ "target": "HOST",
+ "utc_end": "2026-10-29T16:50:43Z",
+ "utc_start": "2026-10-29T16:50:43Z"
+}

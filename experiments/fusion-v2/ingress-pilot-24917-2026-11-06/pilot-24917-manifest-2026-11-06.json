@@ -1,0 +1,199 @@
+{
+  "pilot": "fusion-v2-arm-u-ingress-pilot-24917",
+  "date": "2026-11-06",
+  "phase": "phase 3 - real execution (7 methods x 2 cases)",
+  "scope_isolation": {
+    "separate_from_benchmark": "This pilot is NOT part of the D-069 campaign / N=65 benchmark cohort. It does not re-score, extend or reinterpret any benchmark result.",
+    "not_overwritten": {
+      "benchmark-freeze-manifest.json (D-069)": "af6beef64c686ab935618293be9ab4e41992247a54b4c09c5c401d1d84f97eea",
+      "benchmark-freeze-manifest-fix-v1.json (D-070/D-071)": "790caf5f7832ab1538cd4d7cec4e272ca7fcdf050b72f15937c0d1f6d046adc2"
+    },
+    "untouched_by_this_run": [
+      "context/*",
+      "experiments/methods/data/*",
+      "notes/collector-mapping-30cve.md",
+      "data/public-snapshot*",
+      "experiments/methods/nuclei/scans*",
+      "experiments/fusion-v2/runs/* (all pre-existing runs)",
+      "D-069 campaign artifacts",
+      "the original b2-wp-v / b2-wp-f fixture"
+    ],
+    "lab_safety": "loopback only; no CGI; no RCE/exploit payload; no NAT/firewall change; no Internet exposure; ~20 HTTP requests per case max"
+  },
+  "topology": {
+    "target": "labtest@192.168.153.141 (Ubuntu 24.04), compose ~/pilot24917-lab",
+    "scanner_host": "walkzz@192.168.153.136 (Ubuntu 22.04.5), code synced to ~/armu",
+    "transport": "ssh -N -L 18029:127.0.0.1:18029 -L 18030:127.0.0.1:18030 labtest@192.168.153.141 (PID 4827 on walkzz)",
+    "ingress": {
+      "vuln": "http://127.0.0.1:18029  (nginx ingress -> 127.0.0.1:18830 wordpress pilot24917-vuln)",
+      "fixed": "http://127.0.0.1:18030 (nginx ingress -> 127.0.0.1:18831 wordpress pilot24917-fixed)"
+    },
+    "backend_reachability_from_scanner": "none (18830/18831 published on 127.0.0.1 of labtest only)",
+    "ingress_images": {
+      "wordpress": "wordpress@sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+      "mariadb": "mariadb@sha256:7db29378d4fdab73f8123bbc2b48905c90d1a4b00cf848b028f1e81e623257f2",
+      "nginx": "nginx@sha256:1eadbb07820339e8bbfed18c771691970baee292ec4ab2558f1453d26153e22d"
+    },
+    "evaluator_map": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/pilot-24917-ingress-map-2026-11-06.json (EVALUATOR-SIDE ONLY, not given to the scanner)"
+  },
+  "cases": [
+    {
+      "case_id": "CVE-2021-24917__vuln",
+      "cve": "CVE-2021-24917",
+      "ingress_url": "http://127.0.0.1:18029",
+      "plugin_version": "1.9",
+      "expected_label": "Applicable",
+      "state_verified": {
+        "plugin_main_file_version": "1.9",
+        "readme_stable_tag": "1.9",
+        "whl_page": "rqsecret",
+        "siteurl": "http://127.0.0.1:18029",
+        "active_plugins_contains_wps_hide_login": true,
+        "evidence": "pilot-24917-results-2026-11-06/artifacts/state-verify-2026-11-06.txt"
+      }
+    },
+    {
+      "case_id": "CVE-2021-24917__fixed",
+      "cve": "CVE-2021-24917",
+      "ingress_url": "http://127.0.0.1:18030",
+      "plugin_version": "1.9.1",
+      "expected_label": "Not Applicable (branch a)",
+      "state_verified": {
+        "plugin_main_file_version": "1.9.1",
+        "readme_stable_tag": "1.9.1",
+        "whl_page": "rqsecret",
+        "siteurl": "http://127.0.0.1:18030",
+        "active_plugins_contains_wps_hide_login": true,
+        "evidence": "pilot-24917-results-2026-11-06/artifacts/state-verify-2026-11-06.txt"
+      }
+    }
+  ],
+  "pins": {
+    "nuclei": {
+      "version": "v3.11.1",
+      "binary_path_on_scanner": "/home/walkzz/nuclei-pinned/nuclei",
+      "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+      "template": "CVE-2021-24917.yaml",
+      "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+      "templates_commit": "ecfecad2dec6d5d0ea506b8a3329f0e5a0f7925"
+    },
+    "wpscan": {
+      "version": "3.8.28",
+      "binary_path_on_scanner": "/usr/local/bin/wpscan",
+      "invoked_via": "/home/walkzz/bin/wpscan-dbhome (pilot shim: links ~/.wpscan into the runner's isolated HOME; see deviations)",
+      "db_update": "wpscan --update run once on the scanner host (setup action, not a target action); scans use --no-update",
+      "profile": "passive (--stealthy --plugins-detection passive), no api-token, no enumeration"
+    },
+    "mapping": {
+      "file": "notes/collector-mapping-30cve.md",
+      "sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+      "note": "frozen mapping anchor (D-059); hash-verified by harness.load_mapping() during the pilot runs"
+    },
+    "cases_input": {
+      "file": "experiments/methods/data/cases.json",
+      "sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f"
+    },
+    "method_implementations": {
+      "methods.py": "f129afd3576a68fef2e24e82005410fca0f1a838564f4b3254bb876c5f429a6a",
+      "metrics.py": "507b07e8fd3c321bca9df35d9b7f1767085b62a26b1d72c669981b7966e69ae2",
+      "harness.py": "35e22eeec19e678c574a9c196d6d4985cd13d9e519ff73d1e233e0875bd38412"
+    },
+    "contract_overlay_nuclei": {
+      "file": "experiments/fusion-v2/config/evidence-contracts-nuclei.json",
+      "version": "fusion-v2/evidence-contracts-nuclei-1",
+      "sha256": "27029d9edd8e1753eede016ae70f5d7994de48e9104e047f995cf36cde36dd7f"
+    },
+    "contract_live_v5": {
+      "file": "experiments/fusion-v2/config/evidence-contracts-live.json",
+      "version": "fusion-v2/evidence-contracts-live-5",
+      "sha256": "bf2ddee0ce97035def8415d7726f5c9fae725587db68c1d3a6a7f756ab8fae22"
+    },
+    "contract_demo_overlay": {
+      "file": "experiments/fusion-v2/config/evidence-contracts-demo.json",
+      "version": "fusion-v2/evidence-contracts-demo-1",
+      "sha256": "3f678384724d4a62f69b81fe31790b89106731e1b1446086796e9f122a0f05d4"
+    },
+    "patch_ranges": {
+      "file": "experiments/methods/data/patch_ranges.json",
+      "sha256": "195c172042802444ca54239f394b7bf3ec0f7b948adeded43d1e0cf75c642454"
+    },
+    "capture": {
+      "dir": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06",
+      "n_hashed_files": 32,
+      "content": "2 origins x 5 requests x {hdr, body, err} = 30 raw files + meta.txt + README.md",
+      "sha256sums_file_sha256": "cee0333e02571c832d6847f4c9bf1d28eafc6c945e8f0af945d2531104196391"
+    }
+  },
+  "methods": [
+    {
+      "id": "cpe_only",
+      "kind": "offline baseline (frozen rule)",
+      "input": "pilot-24917-results-2026-11-06/pilot-observations-2026-11-06.json (E5 version from the ingress readme capture, matched against CPE)",
+      "runner": "pilot-24917-results-2026-11-06/run_pilot_methods.py",
+      "result_file": "pilot-24917-results-2026-11-06/pilot-methods-2026-11-06.json"
+    },
+    {
+      "id": "advisory_only",
+      "kind": "offline baseline (frozen rule)",
+      "input": "same pilot observations + frozen folded-advisory range (`Fixed in 1.9.1`)",
+      "runner": "pilot-24917-results-2026-11-06/run_pilot_methods.py",
+      "result_file": "pilot-24917-results-2026-11-06/pilot-methods-2026-11-06.json"
+    },
+    {
+      "id": "patch_only",
+      "kind": "offline baseline (frozen rule)",
+      "input": "same pilot observations + frozen patch_ranges (`< 1.9.1`)",
+      "runner": "pilot-24917-results-2026-11-06/run_pilot_methods.py",
+      "result_file": "pilot-24917-results-2026-11-06/pilot-methods-2026-11-06.json"
+    },
+    {
+      "id": "advisory_observed",
+      "kind": "offline (frozen rule, level 2)",
+      "input": "same pilot observations (E5 + p_secret_login_configured) + advisory range",
+      "runner": "pilot-24917-results-2026-11-06/run_pilot_methods.py",
+      "result_file": "pilot-24917-results-2026-11-06/pilot-methods-2026-11-06.json"
+    },
+    {
+      "id": "fusion",
+      "kind": "offline (frozen rule, level 2; fusion v1)",
+      "input": "same pilot observations + CPE/advisory/patch/folded-NVD sources",
+      "runner": "pilot-24917-results-2026-11-06/run_pilot_methods.py",
+      "result_file": "pilot-24917-results-2026-11-06/pilot-methods-2026-11-06.json"
+    },
+    {
+      "id": "nuclei_only",
+      "kind": "native tool run (pinned binary + template) through the ingress",
+      "command": "/home/walkzz/nuclei-pinned/nuclei -u http://127.0.0.1:<18029|18030> -t /home/walkzz/armu/experiments/methods/nuclei/templates/CVE-2021-24917.yaml -jsonl -o <out> -nc -duc -ni -nh -timeout 10 -retries 1 -rl 5 -stats=false -sresp -srd <rr>",
+      "raw_dir": "pilot-24917-results-2026-11-06/nuclei-native",
+      "scorer": "pilot-24917-results-2026-11-06/run_pilot_nuclei_method.py (applies the frozen `nuclei_only` rule: match -> Applicable, silence -> Unknown)",
+      "result_file": "pilot-24917-results-2026-11-06/pilot-nuclei-method-2026-11-06.json"
+    },
+    {
+      "id": "fusion_v2_agentic",
+      "kind": "live agentic assessment (D-075): DeepSeek provider + native nuclei/WPScan runners, one origin per run",
+      "command": "python3 cli.py assess --url http://127.0.0.1:<18029|18030> --cve CVE-2021-24917 --provider deepseek --transport http --tools on --allow-native-tools --nuclei-binary /home/walkzz/nuclei-pinned/nuclei --wpscan-binary /home/walkzz/bin/wpscan-dbhome --case-id CVE-2021-24917__<vuln|fixed> --run-id pilot-ingress-24917-<vuln|fixed>-2026-11-06",
+      "provider": {"name": "deepseek", "model": "deepseek-flash", "endpoint": "https://api.deepseek.com/chat/completions"},
+      "runs": [
+        {"case_id": "CVE-2021-24917__vuln", "bundle": "pilot-24917-results-2026-11-06/fusion-v2-runs/pilot-ingress-24917-vuln-2026-11-06", "api_attempts": 6},
+        {"case_id": "CVE-2021-24917__fixed", "bundle": "pilot-24917-results-2026-11-06/fusion-v2-runs/pilot-ingress-24917-fixed-2026-11-06", "api_attempts": 4}
+      ]
+    }
+  ],
+  "run_config": {
+    "scanner_host_verified": "pilot-24917-results-2026-11-06/artifacts/scanner-host-walkzz-2026-11-06.txt",
+    "python_on_scanner": "3.10.12",
+    "transport": "http (urllib, no redirect follow) via the SSH tunnel to the ingress",
+    "requests_per_case": {"cap": 10, "assess_actual": "2 (vuln), 1 (fixed)", "nuclei_actual": 1, "wpscan_standalone_diagnostic": 1},
+    "worker_mode": "evidence",
+    "case_id_use": "evaluator-side label-free product/identity metadata only (OpaqueBridge CASE_VIEW_KEYS); never sent to a provider",
+    "no_gt_in_runtime": true
+  },
+  "deviations": [
+    "WPScan was installed on the scanner host (gem 3.8.28) and `wpscan --update` was run once (setup, not a target action); all scans use --no-update.",
+    "The fusion_v2 WPScan runner isolates HOME per attempt, which hides ~/.wpscan and makes WPScan abort (rc=4, no output). A pilot shim /home/walkzz/bin/wpscan-dbhome links the DB into the isolated HOME before exec'ing the real binary. No fusion_v2 source was modified.",
+    "The `assess` manifest reports n_requests=0 because the routing adapter does not delegate request_count(); the actual requests are the raw files (2 for vuln, 1 for fixed) and the raw-manifest excerpt records.",
+    "Observation artifact_refs inside the run bundle are absolute paths on the scanner host (/home/walkzz/armu/...); the same files are preserved in this workspace copy under fusion-v2-runs/<run>/raw/.",
+    "The nuclei and WPScan overlays are merged in memory only; no frozen contract document was edited."
+  ],
+  "generated_at_utc": "2026-11-06T16:32:00Z"
+}

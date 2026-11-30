@@ -1,0 +1,18 @@
+# CVE-2021-42013 fixed armu-8am (Apache 2.4.51) backend 19035, 2026-11-09
+ingress: status=400 bytes=157 sha256=b32689ac8b008179
+<html>
+<head><title>400 Bad Request</title></head>
+<body>
+<center><h1>400 Bad Request</h1></center>
+<hr><center>nginx/1.26.3</center>
+</body>
+</html>
+direct : status=400 bytes=226 sha256=a5c402fa795aa7b3
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>400 Bad Request</title>
+</head><body>
+<h1>Bad Request</h1>
+<p>Your browser sent a request that this server could not understand.<br />
+</p>
+</body></html>

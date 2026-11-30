@@ -1,0 +1,39 @@
+# dnw JSON:API state fix — case-gate.sh dnw verify (after state change)
+# captured: 2026-11-09T11:35:37Z
+
+== source container module state (read-only check: must be unchanged) ==
+lrwxrwxrwx 1 root staff 27 Oct  7 00:37 /usr/local/bin/drush -> /opt/drush/vendor/bin/drush
+src jsonapi=OFF rest=ON
+
+== case-gate.sh dnw verify ==
+== CVE-2019-6340__rest_off_jsonapi_on_869 (case-dnw.lab.test) via ingress 127.0.0.1:80 (mode=host, Host: case-dnw.lab.test:18080) ==
+  cve=CVE-2019-6340 scored=yes status=ready blocker=<none>
+PASS  container armu-dnw is running
+PASS  version[x_generator] X-Generator contains 'Drupal 8' (got: Drupal 8 (https://www.drupal.org))
+      note: X-Generator header is 'Drupal 8' only; exact core build 8.6.9 is evaluator-side (core/lib/Drupal.php, verify-phase2 results.tsv)
+PASS  config_probe[GET /jsonapi/node/article] -> 200
+      note: design-map §4 T2: rest_off_jsonapi_on -> /jsonapi/node/article 200
+PASS  config_probe[GET /node/1?_format=hal_json] -> 406
+      note: design-map §4 T2: REST off -> /node/1?_format=hal_json 406
+MANUAL  exact core build 8.6.9 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'
+PASS  label_scan clean (scan-labels.sh exit 0)
+FAIL  ingress_route identity /CHANGELOG.txt differs: ingress(status=404 body=dfcc1e4de91b) != direct(status=404 body=322d95322ceb) (wrong backend?)
+PASS  ingress_route case-dnw.lab.test -> 127.0.0.1:19014 (status 200)
+FAIL  port_leak: backend/DB port visible through the ingress: 13335 13344 
+== verify summary: PASS=6 FAIL=2 MANUAL=1 ==
+gate_rc=1
+
+== appendix: context of the port_leak substrings (added 2026-11-09T11:35:51Z) ==
+body bytes: 5016
+-- grep -o context for 13335 / 13344 --
+changed":1791333506
+created":1791333506
+"last_comment_timestamp":1791333506
+"last_comment_timestamp":1791334450
+"revision_timestamp":1791333506
+"revision_timestamp":1791334450
+-- real backend/DB ports present? --
+absent 19014
+absent 13340
+absent 13306
+absent 8083

@@ -1,0 +1,10 @@
+# record_id: _shared__image_source_tree_version__standalone__20261029T130452Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'for img in 0ee2f1b7a008b719ec8e0a36020e9a4e773acc5ca9dde787742e180d7c78628c de8facfa45587614756327fb6e47e866a2faf9e111f6afa60568e51ab45357cc; do echo "### $img"; docker run --rm --network none --entrypoint sh roundcube/roundcubemail@sha256:$img -c "grep -rn '"'"'define(.RCMAIL_VERSION.'"'"' /usr/src/roundcubemail/program/include/iniset.php"; done'
+
+# executed command string:
+for img in 0ee2f1b7a008b719ec8e0a36020e9a4e773acc5ca9dde787742e180d7c78628c de8facfa45587614756327fb6e47e866a2faf9e111f6afa60568e51ab45357cc; do echo "### $img"; docker run --rm --network none --entrypoint sh roundcube/roundcubemail@sha256:$img -c "grep -rn 'define(.RCMAIL_VERSION.' /usr/src/roundcubemail/program/include/iniset.php"; done

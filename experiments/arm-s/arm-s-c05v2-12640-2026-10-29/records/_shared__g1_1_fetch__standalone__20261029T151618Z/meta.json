@@ -1,0 +1,34 @@
+{
+  "record_id": "_shared__g1_1_fetch__standalone__20261029T151618Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T15:16:18Z",
+  "utc_end": "2026-10-29T15:16:30Z",
+  "tool": {},
+  "component": {},
+  "state_note": "creates RUN_ROOT and downloads S1/S2/S4/S5 into RUN_ROOT/src",
+  "status": "value",
+  "status_reason": "rc=0; S1/S2/S4/S5 downloaded fresh in the run; sizes 7028284/862/7029864/862 bytes as expected",
+  "state_effect": "changed",
+  "supports": "fresh acquisition of the exact-release complete archives and detached signatures in the execution run",
+  "limitations": [
+    "GitHub Releases exposes no asset digest for these releases; the SHA256 below is the hash of this download, not an upstream-published digest"
+  ],
+  "raw": {
+    "stdout_bytes": 4333,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  },
+  "run_id": "arm-s-c05v2-12640-2026-10-29",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "spec_d055_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540"
+}

@@ -1,0 +1,18 @@
+### request
+unauth GET literal /wp-json/... (plain-permalink behaviour)
+GET /wp-json/wp/v2/users/me?context=edit HTTP/1.1
+Host: 127.0.0.1:19171
+(no credential)
+
+### response
+HTTP/1.1 301 Moved Permanently
+Date: Wed, 25 Nov 2026 06:50:41 GMT
+Server: Apache/2.4.38 (Debian)
+X-Powered-By: PHP/8.0.3
+X-Redirect-By: WordPress
+Location: http://127.0.0.1:19171/wp-json/wp/v2/users/me/?context=edit
+Content-Length: 0
+Content-Type: text/html; charset=UTF-8
+
+
+

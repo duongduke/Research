@@ -1,0 +1,373 @@
+{
+ "cases": [
+  {
+   "B": "False",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_config_object_readable",
+       "value": "Unknown"
+      }
+     ],
+     "path_id": "path_unauth_config_disclosure",
+     "value": "Unknown"
+    }
+   ],
+   "assessment_id": "asm-19277e15641e2155aea754c5",
+   "claims": [
+    [
+     "p_version_observed",
+     "True",
+     "accepted"
+    ]
+   ],
+   "cve_id": "CVE-2023-23752",
+   "prediction": "Not Applicable",
+   "rounds": 1,
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "tasks": [
+    "observe_joomla_version"
+   ]
+  },
+  {
+   "B": "False",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_diroots_require_all_granted",
+       "value": "Unknown"
+      },
+      {
+       "condition": "p_file_outside_docroot",
+       "value": "Unknown"
+      }
+     ],
+     "path_id": "path_traversal_disclosure",
+     "value": "Unknown"
+    }
+   ],
+   "assessment_id": "asm-67c464fc45c1b96d4a92de56",
+   "claims": [
+    [
+     "p_version_observed",
+     "True",
+     "accepted"
+    ]
+   ],
+   "cve_id": "CVE-2021-41773",
+   "prediction": "Not Applicable",
+   "rounds": 1,
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "tasks": [
+    "observe_server_header"
+   ]
+  },
+  {
+   "B": "False",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_2fa_enabled",
+       "value": "Unknown"
+      },
+      {
+       "condition": "p_skip_onboarding_route",
+       "value": "Unknown"
+      }
+     ],
+     "path_id": "path_two_fa_skip_onboarding",
+     "value": "Unknown"
+    }
+   ],
+   "assessment_id": "asm-8235b3191475cd5d975034fd",
+   "claims": [
+    [
+     "p_version_observed",
+     "True",
+     "accepted"
+    ]
+   ],
+   "cve_id": "CVE-2024-10924",
+   "prediction": "Not Applicable",
+   "rounds": 1,
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "tasks": [
+    "observe_plugin_asset_version"
+   ]
+  },
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_diroots_require_all_granted",
+       "value": "Unknown"
+      },
+      {
+       "condition": "p_file_outside_docroot",
+       "value": "Unknown"
+      }
+     ],
+     "path_id": "path_traversal_disclosure",
+     "value": "Unknown"
+    }
+   ],
+   "assessment_id": "asm-91db57dbe394d1460e8a4d56",
+   "claims": [
+    [
+     "p_version_observed",
+     "True",
+     "accepted"
+    ]
+   ],
+   "cve_id": "CVE-2021-41773",
+   "prediction": "Unknown",
+   "rounds": 1,
+   "run_status": "completed",
+   "stop_reason": "no-allowed-action",
+   "tasks": [
+    "observe_server_header"
+   ]
+  },
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_diroots_require_all_granted",
+       "value": "Unknown"
+      },
+      {
+       "condition": "p_file_outside_docroot",
+       "value": "Unknown"
+      }
+     ],
+     "path_id": "path_traversal_disclosure",
+     "value": "Unknown"
+    }
+   ],
+   "assessment_id": "asm-9ffb2dbb1648ff39ceadab9c",
+   "claims": [
+    [
+     "p_version_observed",
+     "True",
+     "accepted"
+    ]
+   ],
+   "cve_id": "CVE-2021-41773",
+   "prediction": "Unknown",
+   "rounds": 1,
+   "run_status": "completed",
+   "stop_reason": "no-allowed-action",
+   "tasks": [
+    "observe_server_header"
+   ]
+  },
+  {
+   "B": "False",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_rest_reachable",
+       "value": "Unknown"
+      }
+     ],
+     "path_id": "path_rest_content_injection",
+     "value": "Unknown"
+    }
+   ],
+   "assessment_id": "asm-b90f4069f7b6090d38a1e91b",
+   "claims": [
+    [
+     "p_version_observed",
+     "True",
+     "accepted"
+    ]
+   ],
+   "cve_id": "CVE-2017-1001000",
+   "prediction": "Not Applicable",
+   "rounds": 1,
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "tasks": [
+    "observe_wp_generator"
+   ]
+  },
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_2fa_enabled",
+       "value": "False"
+      },
+      {
+       "condition": "p_skip_onboarding_route",
+       "value": "False"
+      }
+     ],
+     "path_id": "path_two_fa_skip_onboarding",
+     "value": "False"
+    }
+   ],
+   "assessment_id": "asm-e6b7e41f44ad0d07268d0676",
+   "claims": [
+    [
+     "p_2fa_enabled",
+     "False",
+     "accepted"
+    ],
+    [
+     "p_skip_onboarding_route",
+     "False",
+     "accepted"
+    ],
+    [
+     "p_version_observed",
+     "True",
+     "accepted"
+    ]
+   ],
+   "cve_id": "CVE-2024-10924",
+   "prediction": "Not Applicable",
+   "rounds": 2,
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "tasks": [
+    "observe_plugin_asset_version",
+    "probe_two_fa_route"
+   ]
+  },
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_config_object_readable",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_unauth_config_disclosure",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-eaefa0fed437f946c389810e",
+   "claims": [
+    [
+     "p_config_object_readable",
+     "True",
+     "accepted"
+    ],
+    [
+     "p_version_observed",
+     "True",
+     "accepted"
+    ]
+   ],
+   "cve_id": "CVE-2023-23752",
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "tasks": [
+    "observe_joomla_version",
+    "probe_config_application_public"
+   ]
+  },
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_2fa_enabled",
+       "value": "True"
+      },
+      {
+       "condition": "p_skip_onboarding_route",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_two_fa_skip_onboarding",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-edfdb68cce714dd65408c7e5",
+   "claims": [
+    [
+     "p_2fa_enabled",
+     "True",
+     "accepted"
+    ],
+    [
+     "p_skip_onboarding_route",
+     "True",
+     "accepted"
+    ],
+    [
+     "p_version_observed",
+     "True",
+     "accepted"
+    ]
+   ],
+   "cve_id": "CVE-2024-10924",
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "tasks": [
+    "observe_plugin_asset_version",
+    "probe_two_fa_route"
+   ]
+  },
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_rest_reachable",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_rest_content_injection",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-f6ef15054786099fd5502488",
+   "claims": [
+    [
+     "p_rest_reachable",
+     "True",
+     "accepted"
+    ],
+    [
+     "p_version_observed",
+     "True",
+     "accepted"
+    ]
+   ],
+   "cve_id": "CVE-2017-1001000",
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "tasks": [
+    "observe_wp_generator",
+    "probe_rest_root"
+   ]
+  }
+ ],
+ "n": 10
+}

@@ -1,0 +1,26 @@
+### request
+subscriber cookie + valid wp_rest nonce
+GET /?rest_route=/wp/v2/users/me&context=edit HTTP/1.1
+Host: 127.0.0.1:19171
+Cookie: <redacted:session>
+X-WP-Nonce: <redacted:nonce>
+
+### response
+HTTP/1.1 200 OK
+Date: Wed, 25 Nov 2026 06:50:42 GMT
+Server: Apache/2.4.38 (Debian)
+X-Powered-By: PHP/8.0.3
+X-Robots-Tag: noindex
+Link: <http://127.0.0.1:19171/index.php?rest_route=/>; rel="https://api.w.org/"
+X-Content-Type-Options: nosniff
+Access-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages, Link
+Access-Control-Allow-Headers: Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0
+X-WP-Nonce: <redacted>
+Allow: GET, POST, PUT, PATCH
+Content-Length: 890
+Content-Type: application/json; charset=UTF-8
+
+
+{"id":3,"username":"subscriber","name":"subscriber","first_name":"","last_name":"","email":"subscriber@lab.test","url":"","description":"","link":"http:\/\/127.0.0.1:19171\/?author=3","locale":"en_US","nickname":"subscriber","slug":"subscriber","roles":["subscriber"],"registered_date":"2026-11-25T05:40:36+00:00","capabilities":{"read":true,"level_0":true,"subscriber":true},"extra_capabilities":{"subscriber":true},"avatar_urls":{"24":"http:\/\/0.gravatar.com\/avatar\/c6ebc9e51b04f4338a08a026ed4d7a90?s=24&d=mm&r=g","48":"http:\/\/0.gravatar.com\/avatar\/c6ebc9e51b04f4338a08a026ed4d7a90?s=48&d=mm&r=g","96":"http:\/\/0.gravatar.com\/avatar\/c6ebc9e51b04f4338a08a026ed4d7a90?s=96&d=mm&r=g"},"meta":[],"_links":{"self":[{"href":"http:\/\/127.0.0.1:19171\/index.php?rest_route=\/wp\/v2\/users\/3"}],"collection":[{"href":"http:\/\/127.0.0.1:19171\/index.php?rest_route=\/wp\/v2\/users"}]}}

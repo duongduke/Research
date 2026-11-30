@@ -1,0 +1,3 @@
+-rw-r--r-- 1 root root 17 Sep 30 00:13 /usr/local/apache2/lab-marker.txt
+7f842c7761bf40994cfa22c2f830455a299939983696d2ae3eaacb1dfcd0ef04  /usr/local/apache2/lab-marker.txt
+/usr/local/apache2/htdocs

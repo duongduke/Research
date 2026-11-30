@@ -1,0 +1,34 @@
+########## case-s7h.lab.test ##########
+--- 1. plugin readme Stable tag ---
+status=200 bytes=13053
+Stable tag: 1.9
+
+--- 2. /wp-login.php (version/disclosure signal, 301 to whl_page) ---
+HTTP/1.1 301 Moved Permanently
+Location: http://case-s7h.lab.test:18080/-/-/-/-/-/-/-/-/-/-/
+
+--- 3. /wp-admin/options.php + Referer (disclosure marker) ---
+HTTP/1.1 302 Found
+Location: http://case-s7h.lab.test:18080/?rqsecret&redirect_to=http%3A%2F%2Fcase-s7h.lab.test%3A18080%2Frq-c1-random-referer&reauth=1
+
+--- 4. backend-port leak scan over headers+body of both responses ---
+RESULT: no backend-port leak (18830/18831/13330 absent)
+(negative control matched -> scan is live)
+
+########## case-scm.lab.test ##########
+--- 1. plugin readme Stable tag ---
+status=200 bytes=13201
+Stable tag: 1.9.1
+
+--- 2. /wp-login.php (version/disclosure signal, 301 to whl_page) ---
+HTTP/1.1 301 Moved Permanently
+Location: http://case-scm.lab.test:18080/-/-/-/-/-/-/-/-/-/-/
+
+--- 3. /wp-admin/options.php + Referer (disclosure marker) ---
+HTTP/1.1 302 Found
+Location: http://case-scm.lab.test:18080/?404
+
+--- 4. backend-port leak scan over headers+body of both responses ---
+RESULT: no backend-port leak (18830/18831/13330 absent)
+(negative control matched -> scan is live)
+

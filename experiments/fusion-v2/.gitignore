@@ -1,0 +1,14 @@
+# Local secrets — never commit a real .env (design §4.2)
+.env
+
+# GĐ4 / D-110 §3 — credential REFERENCES (the registry names a role and a file;
+# the value lives outside the repo under <workspace>/secrets, also gitignored).
+# The committed shape is auth-secrets.example.json.
+config/auth-secrets.json
+
+# Run output is raw (see runs/.gitignore)
+runs/*
+!runs/.gitignore
+
+# Test cache
+.pytest_cache/

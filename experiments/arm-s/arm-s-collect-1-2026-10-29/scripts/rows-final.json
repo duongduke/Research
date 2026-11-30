@@ -1,0 +1,12 @@
+[
+ {"key":"run__loopback_after_all__standalone","target":"HOST","group":"tree","kind":"host_state",
+  "argv":["sh","-c","ss -tlnp"],"case_id":null,"fact_ids":[],"channel":"deployment-definition","phase":"standalone",
+  "supports":"loopback/listener state after the collection (all container ports must be 127.0.0.1)"},
+ {"key":"run__container_states_after_all__standalone","target":"HOST","group":"tree","kind":"host_state",
+  "argv":["sh","-c","docker ps -a --format '{{.Names}}|{{.Status}}' | sort"],"case_id":null,"fact_ids":[],
+  "channel":"deployment-definition","phase":"standalone","supports":"container states after the collection (ST/Apache restored to stopped)"},
+ {"key":"run__guard_config_check__standalone","target":"HOST","group":"tree","kind":"host_state",
+  "argv":["sh","-c","docker exec pilot-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb-dump -uroot --single-transaction --no-create-info --skip-extended-insert --order-by-primary drupal_vuln config' | sha256sum; docker exec pilot-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb-dump -uroot --single-transaction --no-create-info --skip-extended-insert --order-by-primary drupal_fixed config' | sha256sum"],
+  "case_id":null,"fact_ids":[],"channel":"server-read","phase":"standalone",
+  "supports":"post-bootstrap config-table content hash used for the guard comparison (canonical check below)"}
+]

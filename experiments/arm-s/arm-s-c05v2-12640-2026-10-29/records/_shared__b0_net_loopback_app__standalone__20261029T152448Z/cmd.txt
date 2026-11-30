@@ -1,0 +1,22 @@
+# record_id: _shared__b0_net_loopback_app__standalone__20261029T152448Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'echo '"'"'--- listeners on 8851/8852'"'"'
+ss -tlnp | grep -E '"'"':8851|:8852'"'"'
+echo '"'"'--- any non-loopback binding on 8851/8852 (must be empty)'"'"'
+ss -tln | awk '"'"'NR>1 && ($4 ~ /:8851$/ || $4 ~ /:8852$/) && $4 !~ /^127\.0\.0\.1:/ {print "NON_LOOPBACK: " $4}'"'"'
+echo '"'"'--- published port host IPs from docker'"'"'
+docker ps --filter name=rc12640-v2-arm-s-c05v2-12640-2026-10-29 --format '"'"'{{.Names}} {{.Ports}}'"'"'
+docker inspect rc12640-v2-arm-s-c05v2-12640-2026-10-29-c143 rc12640-v2-arm-s-c05v2-12640-2026-10-29-c144 --format '"'"'{{.Name}} {{json .HostConfig.PortBindings}}'"'"''
+
+# executed command string:
+echo '--- listeners on 8851/8852'
+ss -tlnp | grep -E ':8851|:8852'
+echo '--- any non-loopback binding on 8851/8852 (must be empty)'
+ss -tln | awk 'NR>1 && ($4 ~ /:8851$/ || $4 ~ /:8852$/) && $4 !~ /^127\.0\.0\.1:/ {print "NON_LOOPBACK: " $4}'
+echo '--- published port host IPs from docker'
+docker ps --filter name=rc12640-v2-arm-s-c05v2-12640-2026-10-29 --format '{{.Names}} {{.Ports}}'
+docker inspect rc12640-v2-arm-s-c05v2-12640-2026-10-29-c143 rc12640-v2-arm-s-c05v2-12640-2026-10-29-c144 --format '{{.Name}} {{json .HostConfig.PortBindings}}'

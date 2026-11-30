@@ -1,0 +1,25 @@
+[
+ {
+  "kind": "host",
+  "record_id": "CVE-2019-10692__vuln__db_options_restore__standalone__20261029T1645Z",
+  "timeout": 600,
+  "note": "restore ONLY wp_options on the live b2 DB from the pre-read table block; the b2 app containers stay running (never stopped by this run)",
+  "state_effect": "wp_options table of wp_b2_v/wp_b2_f rewritten from the pre-read dump",
+  "argv": [
+   "sh",
+   "-c",
+   "for d in wp_b2_v wp_b2_f; do docker exec -i b2-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot' < /home/labtest/rq-topup-wpcli/prep/db/$d.options.pre.sql; echo \"$d restore_rc=$?\"; done"
+  ]
+ },
+ {
+  "kind": "host",
+  "record_id": "CVE-2019-10692__vuln__db_option_checksum_restored__standalone__20261029T1645Z",
+  "timeout": 300,
+  "note": "must equal the PRE checksums recorded before the route reads",
+  "argv": [
+   "sh",
+   "-c",
+   "echo \"-- wp_b2_v\" ; docker exec b2-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_b2_v.wp_options; checksum table wp_b2_v.wp_options; select count(*) from wp_b2_v.wp_users; checksum table wp_b2_v.wp_users\"' ; echo \"-- wp_b2_f\" ; docker exec b2-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_b2_f.wp_options; checksum table wp_b2_f.wp_options; select count(*) from wp_b2_f.wp_users; checksum table wp_b2_f.wp_users\"'"
+  ]
+ }
+]

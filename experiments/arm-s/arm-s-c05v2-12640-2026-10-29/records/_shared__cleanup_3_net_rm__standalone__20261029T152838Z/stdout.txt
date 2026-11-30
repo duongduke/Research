@@ -1,0 +1,19 @@
+rc12640-v2-arm-s-c05v2-12640-2026-10-29-app
+net_rm_rc=0
+--- network gone?
+inspect_rc=1
+--- remaining networks
+NETWORK ID     NAME                  DRIVER    SCOPE
+1f3e8d44942e   b1-net                bridge    local
+5f38d2db2af7   b1a-net               bridge    local
+cd471c1a116e   b2-net                bridge    local
+467b7be3bfa9   b3-net                bridge    local
+3dc808aca185   b4-net                bridge    local
+dfe691ebd2d9   batch0-net            bridge    local
+f2582eb5819f   brepl-net             bridge    local
+179dc9280604   bridge                bridge    local
+846badc9ba03   host                  host      local
+31729da0bcb9   nginx-23017_default   bridge    local
+176126686e45   none                  null      local
+459264fa8a39   pilot-net             bridge    local
+b55aa6cd4471   topup-net             bridge    local

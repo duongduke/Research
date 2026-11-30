@@ -1,0 +1,130 @@
+{
+ "version": "fusion-v2/evidence-contracts-2",
+ "notes": [
+  "Executable form of the frozen mapping's interpret.true_when/false_when/ambiguity_when.",
+  "The prose contract is still sent to the model from CVEKnowledge; these patterns are the deterministic mini-interpreter's data, not adapter code.",
+  "No reference predicate_value / label / B / prediction appears here."
+ ],
+ "checks": {
+  "observe_server_header": {
+   "assertion": "p_version_observed",
+   "extract": {
+    "patterns": [
+     "Server:\\s*(Apache/[0-9.]+)"
+    ],
+    "group": 1
+   },
+   "true_when": {
+    "pattern": "^Apache/2\\.4\\.\\d+$",
+    "on": "extracted"
+   },
+   "false_when": null,
+   "ambiguity_when": null,
+   "version_from": "extracted",
+   "contract_ref": "notes/collector-mapping-30cve.md#observe_server_header.interpret"
+  },
+  "observe_plugin_asset_version": {
+   "assertion": "p_version_observed",
+   "extract": {
+    "patterns": [
+     "plugin asset ver\\s*->\\s*ver=([0-9.]+)"
+    ],
+    "group": 1
+   },
+   "true_when": {
+    "pattern": "^[0-9][0-9A-Za-z.\\-]*$",
+    "on": "extracted"
+   },
+   "false_when": null,
+   "ambiguity_when": null,
+   "version_from": "extracted",
+   "contract_ref": "notes/collector-mapping-30cve.md#observe_plugin_asset_version.interpret"
+  },
+  "observe_wp_generator": {
+   "assertion": "p_version_observed",
+   "extract": {
+    "patterns": [
+     "generator meta\\s*->\\s*content=\"WordPress ([^\"]+)\"",
+     "generator:\\s*content=\"WordPress\\s+([^\"]+)\""
+    ],
+    "group": 1
+   },
+   "true_when": {
+    "pattern": "^[0-9][0-9A-Za-z.\\-]*$",
+    "on": "extracted"
+   },
+   "false_when": null,
+   "ambiguity_when": null,
+   "version_from": "extracted",
+   "contract_ref": "notes/collector-mapping-30cve.md#observe_wp_generator.interpret"
+  },
+  "observe_joomla_version": {
+   "assertion": "p_version_observed",
+   "extract": {
+    "patterns": [
+     "<version>\\s*([0-9][0-9A-Za-z.\\-]*)\\s*</version>"
+    ],
+    "group": 1
+   },
+   "true_when": {
+    "pattern": "^[0-9][0-9A-Za-z.\\-]*$",
+    "on": "extracted"
+   },
+   "false_when": null,
+   "ambiguity_when": null,
+   "version_from": "extracted",
+   "contract_ref": "notes/collector-mapping-30cve.md#observe_joomla_version.interpret"
+  },
+  "probe_two_fa_route": {
+   "assertion": "p_2fa_enabled",
+   "extract": null,
+   "true_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+400\\b.*?rest_missing_callback_param",
+    "on": "excerpt"
+   },
+   "false_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+404\\b.*?rest_no_route",
+    "on": "excerpt"
+   },
+   "ambiguity_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+(?:401|403|200)\\b",
+    "on": "excerpt"
+   },
+   "version_from": null,
+   "contract_ref": "notes/collector-mapping-30cve.md#probe_two_fa_route.interpret"
+  },
+  "probe_rest_root": {
+   "assertion": "p_rest_reachable",
+   "extract": null,
+   "true_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+200\\b.*?\"routes\"\\s*:",
+    "on": "excerpt"
+   },
+   "false_when": null,
+   "ambiguity_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+(?:401|403|404)\\b",
+    "on": "excerpt"
+   },
+   "version_from": null,
+   "contract_ref": "notes/collector-mapping-30cve.md#probe_rest_root.interpret"
+  },
+  "probe_config_application_public": {
+   "assertion": "p_config_object_readable",
+   "extract": null,
+   "true_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+200\\b.*?(?:\"dbprefix\"|\"sitename\"|\"host\"|\"user\")",
+    "on": "excerpt"
+   },
+   "false_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+401\\b",
+    "on": "excerpt"
+   },
+   "ambiguity_when": {
+    "pattern": "(?s)HTTP/1\\.[01]\\s+(?:403|404|500)\\b",
+    "on": "excerpt"
+   },
+   "version_from": null,
+   "contract_ref": "notes/collector-mapping-30cve.md#probe_config_application_public.interpret"
+  }
+ }
+}

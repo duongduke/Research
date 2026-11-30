@@ -1,0 +1,74 @@
+{
+ "excerpts": [
+  {
+   "artifact_sha256": "a533c86816552f221160a67165d9fbf5376f0a0656cef08ff04885dc02861e71",
+   "assertion_id": null,
+   "bytes": 52016,
+   "check_id": null,
+   "coverage_gaps": [],
+   "coverage_incomplete": false,
+   "excerpt_bytes": 52016,
+   "excerpt_offset": 435,
+   "excerpt_sha256": "04a7522d2bc672a1b710484c9376327199de11e16ee12866c17793a928a55092",
+   "kind": "excerpt",
+   "path": "/home/walkzz/d086-out/q7r-attempt3/tools/nuclei-d086-q7r-gen7-attempt3-2026-11-12/assessment-asm-77ad25ecd06601ee59c2c7c2/attempt-01/rr/http/case_q7r_lab_test:18080_draft_cve_2017_1001000_wp_rest_id_version.txt",
+   "raw_sha256": "a533c86816552f221160a67165d9fbf5376f0a0656cef08ff04885dc02861e71",
+   "read_at_utc": "2026-11-12T04:01:19Z",
+   "sha256": "04a7522d2bc672a1b710484c9376327199de11e16ee12866c17793a928a55092",
+   "source": "nuclei-live:http://case-q7r.lab.test:18080:excerpt",
+   "truncated": false,
+   "windows": []
+  },
+  {
+   "artifact_sha256": "1aa4adf9b118f01f2470e834290b583a4bb6ec09c1c752eb9473d20b3d267f90",
+   "assertion_id": "p_rest_reachable",
+   "bytes": 7972,
+   "check_id": "probe_rest_root",
+   "coverage_gaps": [],
+   "coverage_incomplete": false,
+   "excerpt_bytes": 7972,
+   "excerpt_length": 8000,
+   "excerpt_offset": 76,
+   "excerpt_sha256": "1c02bd182a6f2f82b374bbe5c4931c90e48eb809507389923636c7416e87e3e4",
+   "kind": "excerpt",
+   "path": "/home/walkzz/d086-out/q7r-attempt3/raw/asm-77ad25ecd06601ee59c2c7c2/probe_rest_root-0.txt",
+   "raw_sha256": "1aa4adf9b118f01f2470e834290b583a4bb6ec09c1c752eb9473d20b3d267f90",
+   "read_at_utc": "2026-11-12T04:01:20Z",
+   "sha256": "1c02bd182a6f2f82b374bbe5c4931c90e48eb809507389923636c7416e87e3e4",
+   "source": "live:asm-77ad25ecd06601ee59c2c7c2:probe_rest_root",
+   "truncated": true,
+   "truncated_at": 8076,
+   "windows": []
+  }
+ ],
+ "files": [
+  {
+   "bytes": 60787,
+   "kind": "file",
+   "path": "/home/walkzz/d086-out/q7r-attempt3/tools/nuclei-d086-q7r-gen7-attempt3-2026-11-12/assessment-asm-77ad25ecd06601ee59c2c7c2/attempt-01/nuclei.jsonl",
+   "read_at_utc": "2026-11-12T04:01:19Z",
+   "sha256": "fa18f2f855f0ba058e71ec70d3fe68831fb94efbe745835074de67feb7a6e358",
+   "source": "nuclei-live:http://case-q7r.lab.test:18080:jsonl"
+  },
+  {
+   "bytes": 52467,
+   "kind": "file",
+   "path": "/home/walkzz/d086-out/q7r-attempt3/tools/nuclei-d086-q7r-gen7-attempt3-2026-11-12/assessment-asm-77ad25ecd06601ee59c2c7c2/attempt-01/rr/http/case_q7r_lab_test:18080_draft_cve_2017_1001000_wp_rest_id_version.txt",
+   "read_at_utc": "2026-11-12T04:01:19Z",
+   "sha256": "a533c86816552f221160a67165d9fbf5376f0a0656cef08ff04885dc02861e71",
+   "source": "nuclei-live:http://case-q7r.lab.test:18080:rr"
+  },
+  {
+   "bytes": 49027,
+   "kind": "file",
+   "path": "/home/walkzz/d086-out/q7r-attempt3/raw/asm-77ad25ecd06601ee59c2c7c2/probe_rest_root-0.txt",
+   "read_at_utc": "2026-11-12T04:01:20Z",
+   "sha256": "1aa4adf9b118f01f2470e834290b583a4bb6ec09c1c752eb9473d20b3d267f90",
+   "source": "live:asm-77ad25ecd06601ee59c2c7c2:probe_rest_root"
+  }
+ ],
+ "n_excerpts": 2,
+ "n_files": 3,
+ "run_id": "d086-q7r-gen7-attempt3-2026-11-12",
+ "version": "fusion-v2/raw-manifest-1"
+}

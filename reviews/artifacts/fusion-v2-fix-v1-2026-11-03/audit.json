@@ -1,0 +1,141 @@
+{
+  "artifact": "Synthetic offline review reproductions, not benchmark results",
+  "incomplete_claim": {
+    "synthetic_model_proposal": true,
+    "adapter_status": "ok",
+    "response_complete": false,
+    "received_bytes": 0,
+    "declared_content_length": 63,
+    "has_incomplete_marker": true,
+    "executable_contract": null,
+    "observation_errors": [],
+    "claim_errors": [],
+    "accepted_value": "True",
+    "acceptance": "accepted",
+    "reason": "Synthetic model proposal: HTTP 200 and zero received bytes | accepted: schema + evidence refs + hash + scope + G7 + contract",
+    "contract_checks": null
+  },
+  "repeated_anchors": {
+    "check_id": "observe_wp_generator",
+    "raw_contract": {
+      "extracted": "5.8.2",
+      "extracted_version": "5.8.2",
+      "extracted_version_info": {
+        "product": null,
+        "version": "5.8.2",
+        "raw": "5.8.2"
+      },
+      "true_match": true,
+      "false_match": false,
+      "ambiguity_match": false
+    },
+    "excerpt_contract": {
+      "extracted": null,
+      "extracted_version": null,
+      "extracted_version_info": {
+        "product": null,
+        "version": null,
+        "raw": null
+      },
+      "true_match": false,
+      "false_match": false,
+      "ambiguity_match": false
+    },
+    "excerpt_bytes": 12690,
+    "truncated": true,
+    "windows": [
+      {
+        "kind": "match",
+        "raw_offset": 13832,
+        "length": 2410
+      }
+    ]
+  },
+  "oversized_merged_window": {
+    "check_id": "probe_um_register_form",
+    "raw_contract": {
+      "extracted": null,
+      "extracted_version": null,
+      "extracted_version_info": {
+        "product": null,
+        "version": null,
+        "raw": null
+      },
+      "true_match": true,
+      "false_match": false,
+      "ambiguity_match": false
+    },
+    "excerpt_contract": {
+      "extracted": null,
+      "extracted_version": null,
+      "extracted_version_info": {
+        "product": null,
+        "version": null,
+        "raw": null
+      },
+      "true_match": false,
+      "false_match": true,
+      "ambiguity_match": false
+    },
+    "excerpt_bytes": 8023,
+    "truncated": true,
+    "windows": []
+  },
+  "version_and_attribution": {
+    "freeze_sha256": "af6beef64c686ab935618293be9ab4e41992247a54b4c09c5c401d1d84f97eea",
+    "n_frozen_files": 46,
+    "frozen_file_mismatches": [
+      {
+        "path": "experiments/fusion-v2/adapters/live.py",
+        "expected": "4285740e1f31bf7537d225e59e1aec346c5818bcf27bfd8296c0ab3a3a2c979e",
+        "actual": "cd24ef4513fdeec3e95af61e4b730d12df4e8aecba9b1d9242ee8ff3a4c514a3"
+      },
+      {
+        "path": "experiments/fusion-v2/config/agents.example.yaml",
+        "expected": "d11d7b3aa7bbdbb694e5cba95f305889a6162971a5ccaa6c41dece3df15f4e15",
+        "actual": "ca3a3d658e4c4310c74d15313927cce603a8c6d6a070fddfc4a838980682c0f3"
+      },
+      {
+        "path": "experiments/fusion-v2/config/evidence-contracts-live.json",
+        "expected": "53396058362f2e37db14a5dd2240e725c2bd96a57665d45604285c444eac84ac",
+        "actual": "0911e3f30fddd676b17a2d5cd021bf25a90e46f3f541d255e8065a5b9dd1faca"
+      },
+      {
+        "path": "experiments/fusion-v2/runtime/executor.py",
+        "expected": "f32eacc10987ea8710bdd0a1980b60029e7412db5e5790d3f81b17b1d730a761",
+        "actual": "ca9400d8db0f823594e261cc4d562f5fe5ea00fd22378fad0e66eb7985296f36"
+      },
+      {
+        "path": "experiments/fusion-v2/runtime/raw_manifest.py",
+        "expected": "34f00bee744e45571623c0d538f63e0a17fa315fa3d3352a85eeedf163d1c40a",
+        "actual": "ceb219903fd87bf8c323596fc270bb1b173fcc8bbfabcb09c0a041aafb981411"
+      },
+      {
+        "path": "experiments/fusion-v2/runtime/transport.py",
+        "expected": "7f2f3f193d2c76c211db670a96a96ea7c69efde257c3017aa25179b80975c073",
+        "actual": "c93172fc5ccc0db6c76510ebe87a8b3e60fc154c2e2da7e074f67fe6040dd7ab"
+      }
+    ],
+    "v3_backup_sha256": "53396058362f2e37db14a5dd2240e725c2bd96a57665d45604285c444eac84ac",
+    "v4_sha256": "0911e3f30fddd676b17a2d5cd021bf25a90e46f3f541d255e8065a5b9dd1faca",
+    "attribution_entries": 21,
+    "attribution_summary_matches": true,
+    "attribution_primary_counts": {
+      "redirect-block": 3,
+      "excerpt-truncation": 12,
+      "transport-incomplete": 6
+    },
+    "attribution_primary_defects_match": true,
+    "planner_stop_count": 20,
+    "planner_by_cve": {
+      "CVE-2019-6340": 8,
+      "CVE-2019-8942": 3,
+      "CVE-2020-25213": 1,
+      "CVE-2021-29447": 2,
+      "CVE-2023-28121": 1,
+      "CVE-2023-5798": 5
+    },
+    "planner_cases_all_baseline_unknown": true
+  },
+  "full_pytest": "Not rerun: local Python 3.12 has no pytest module"
+}

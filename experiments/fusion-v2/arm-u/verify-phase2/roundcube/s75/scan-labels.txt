@@ -1,0 +1,8 @@
+scan-labels: url            = http://127.0.0.1:80/
+scan-labels: body patterns  = B2 v|B2 f|b2-wp|wp_b2_v|wp_b2_f|pilot24917|armu-pilot|b0-wp-|b1-|b2-|b3-|b4-|brepl-|topup-|pilot-
+scan-labels: title patterns = \b(vuln|fixed)\b|config_on|config_off  (applied to <title> only)
+scan-labels: GET / -> 200 (5271 bytes)
+ok   home       body clean
+ok   home       titles clean
+INFO not detected as WordPress; feed scan skipped
+RESULT: PASS - no artificial lab labels found

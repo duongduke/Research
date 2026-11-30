@@ -1,0 +1,10 @@
+item: xem::version
+check_type: dpkg_version
+command: docker exec armu-xem dpkg-query -W -f='${Version}' nginx
+rc: 0
+
+--- stdout ---
+1.18.0-6ubuntu14.21
+--- stderr ---
+
+--- end ---

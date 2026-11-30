@@ -1,0 +1,409 @@
+### request
+admin GET /wp-admin/site-health.php on WP 5.7.0 (survey only; 8942 runs 5.0.x)
+GET /wp-admin/site-health.php HTTP/1.1
+Host: 127.0.0.1:19171
+Cookie: <redacted:session>
+
+### response
+HTTP/1.1 200 OK
+Date: Wed, 25 Nov 2026 06:51:38 GMT
+Server: Apache/2.4.38 (Debian)
+X-Powered-By: PHP/8.0.3
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: strict-origin-when-cross-origin
+Set-Cookie: <redacted>
+Set-Cookie: <redacted>
+Vary: Accept-Encoding
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=UTF-8
+
+
+<!DOCTYPE html>
+<html class="wp-toolbar"
+	lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<title>Site Health Status &lsaquo; B0 WP 5.7.0-php8 &#8212; WordPress</title>
+<script type="text/javascript">
+addLoadEvent = function(func){if(typeof jQuery!=='undefined')jQuery(document).ready(func);else if(typeof wpOnload!=='function'){wpOnload=func;}else{var oldonload=wpOnload;wpOnload=function(){oldonload();func();}}};
+var ajaxurl = '/wp-admin/admin-ajax.php',
+	pagenow = 'site-health',
+	typenow = '',
+	adminpage = 'site-health-php',
+	thousandsSeparator = ',',
+	decimalPoint = '.',
+	isRtl = 0;
+</script>
+<link rel='dns-prefetch' href='//s.w.org' />
+<style>
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+	<link rel='stylesheet' href='http://127.0.0.1:19171/wp-admin/load-styles.php?c=0&amp;dir=ltr&amp;load%5Bchunk_0%5D=dashicons,admin-bar,site-health,common,forms,admin-menu,dashboard,list-tables,edit,revisions,media,themes,about,nav-menus,wp-poi&amp;load%5Bchunk_1%5D=nter,widgets,site-icon,l10n,buttons,wp-auth-check&amp;ver=5.7' media='all' />
+		<script>
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/13.0.1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/13.0.1\/svg\/","svgExt":".svg","source":{"concatemoji":"http:\/\/127.0.0.1:19171\/wp-includes\/js\/wp-emoji-release.min.js?ver=5.7"}};
+			!function(e,a,t){var n,r,o,i=a.createElement("canvas"),p=i.getContext&&i.getContext("2d");function s(e,t){var a=String.fromCharCode;p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,e),0,0);e=i.toDataURL();return p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,t),0,0),e===i.toDataURL()}function c(e){var t=a.createElement("script");t.src=e,t.defer=t.type="text/javascript",a.getElementsByTagName("head")[0].appendChild(t)}for(o=Array("flag","emoji"),t.supports={everything:!0,everythingExceptFlag:!0},r=0;r<o.length;r++)t.supports[o[r]]=function(e){if(!p||!p.fillText)return!1;switch(p.textBaseline="top",p.font="600 32px Arial",e){case"flag":return s([127987,65039,8205,9895,65039],[127987,65039,8203,9895,65039])?!1:!s([55356,56826,55356,56819],[55356,56826,8203,55356,56819])&&!s([55356,57332,56128,56423,56128,56418,56128,56421,56128,56430,56128,56423,56128,56447],[55356,57332,8203,56128,56423,8203,56128,56418,8203,56128,56421,8203,56128,56430,8203,56128,56423,8203,56128,56447]);case"emoji":return!s([55357,56424,8205,55356,57212],[55357,56424,8203,55356,57212])}return!1}(o[r]),t.supports.everything=t.supports.everything&&t.supports[o[r]],"flag"!==o[r]&&(t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&t.supports[o[r]]);t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&!t.supports.flag,t.DOMReady=!1,t.readyCallback=function(){t.DOMReady=!0},t.supports.everything||(n=function(){t.readyCallback()},a.addEventListener?(a.addEventListener("DOMContentLoaded",n,!1),e.addEventListener("load",n,!1)):(e.attachEvent("onload",n),a.attachEvent("onreadystatechange",function(){"complete"===a.readyState&&t.readyCallback()})),(n=t.source||{}).concatemoji?c(n.concatemoji):n.wpemoji&&n.twemoji&&(c(n.twemoji),c(n.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+		
+<script>
+/* <![CDATA[ */
+var userSettings = {"url":"\/","uid":"1","time":"1795589498","secure":""};/* ]]> */
+</script>
+<script src='http://127.0.0.1:19171/wp-admin/load-scripts.php?c=0&amp;load%5Bchunk_0%5D=jquery-core,jquery-migrate,utils&amp;ver=5.7'></script>
+	<link id="wp-admin-canonical" rel="canonical" href="http://127.0.0.1:19171/wp-admin/site-health.php" />
+	<script>
+		if ( window.history.replaceState ) {
+			window.history.replaceState( null, null, document.getElementById( 'wp-admin-canonical' ).href + window.location.hash );
+		}
+	</script>
+	<script type="text/javascript">var _wpColorScheme = {"icons":{"base":"#a7aaad","focus":"#72aee6","current":"#fff"}};</script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"><style media="print">#wpadminbar { display:none; }</style>
+	</head>
+<body class="wp-admin wp-core-ui no-js site-health site-health-php auto-fold admin-bar branch-5-7 version-5-7 admin-color-fresh locale-en-us no-customize-support no-svg">
+<script type="text/javascript">
+	document.body.className = document.body.className.replace('no-js','js');
+</script>
+
+	<script>
+		(function() {
+			var request, b = document.body, c = 'className', cs = 'customize-support', rcs = new RegExp('(^|\\s+)(no-)?'+cs+'(\\s+|$)');
+
+				request = true;
+	
+			b[c] = b[c].replace( rcs, ' ' );
+			// The customizer requires postMessage and CORS (if the site is cross domain).
+			b[c] += ( window.postMessage && request ? ' ' : ' no-' ) + cs;
+		}());
+	</script>
+	
+<div id="wpwrap">
+
+<div id="adminmenumain" role="navigation" aria-label="Main menu">
+<a href="#wpbody-content" class="screen-reader-shortcut">Skip to main content</a>
+<a href="#wp-toolbar" class="screen-reader-shortcut">Skip to toolbar</a>
+<div id="adminmenuback"></div>
+<div id="adminmenuwrap">
+<ul id="adminmenu">
+
+
+	<li class="wp-first-item wp-has-submenu wp-not-current-submenu menu-top menu-top-first menu-icon-dashboard menu-top-last" id="menu-dashboard">
+	<a href='index.php' class="wp-first-item wp-has-submenu wp-not-current-submenu menu-top menu-top-first menu-icon-dashboard menu-top-last" aria-haspopup="true"><div class="wp-menu-arrow"><div></div></div><div class='wp-menu-image dashicons-before dashicons-dashboard' aria-hidden='true'><br /></div><div class='wp-menu-name'>Dashboard</div></a>
+	<ul class='wp-submenu wp-submenu-wrap'><li class='wp-submenu-head' aria-hidden='true'>Dashboard</li><li class="wp-first-item"><a href='index.php' class="wp-first-item">Home</a></li><li><a href='update-core.php'>Updates <span class="update-plugins count-4"><span class="update-count">4</span></span></a></li></ul></li>
+	<li class="wp-not-current-submenu wp-menu-separator" aria-hidden="true"><div class="separator"></div></li>
+	<li class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-post open-if-no-js menu-top-first" id="menu-posts">
+	<a href='edit.php' class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-post open-if-no-js menu-top-first" aria-haspopup="true"><div class="wp-menu-arrow"><div></div></div><div class='wp-menu-image dashicons-before dashicons-admin-post' aria-hidden='true'><br /></div><div class='wp-menu-name'>Posts</div></a>
+	<ul class='wp-submenu wp-submenu-wrap'><li class='wp-submenu-head' aria-hidden='true'>Posts</li><li class="wp-first-item"><a href='edit.php' class="wp-first-item">All Posts</a></li><li><a href='post-new.php'>Add New</a></li><li><a href='edit-tags.php?taxonomy=category'>Categories</a></li><li><a href='edit-tags.php?taxonomy=post_tag'>Tags</a></li></ul></li>
+	<li class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-media" id="menu-media">
+	<a href='upload.php' class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-media" aria-haspopup="true"><div class="wp-menu-arrow"><div></div></div><div class='wp-menu-image dashicons-before dashicons-admin-media' aria-hidden='true'><br /></div><div class='wp-menu-name'>Media</div></a>
+	<ul class='wp-submenu wp-submenu-wrap'><li class='wp-submenu-head' aria-hidden='true'>Media</li><li class="wp-first-item"><a href='upload.php' class="wp-first-item">Library</a></li><li><a href='media-new.php'>Add New</a></li></ul></li>
+	<li class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-page" id="menu-pages">
+	<a href='edit.php?post_type=page' class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-page" aria-haspopup="true"><div class="wp-menu-arrow"><div></div></div><div class='wp-menu-image dashicons-before dashicons-admin-page' aria-hidden='true'><br /></div><div class='wp-menu-name'>Pages</div></a>
+	<ul class='wp-submenu wp-submenu-wrap'><li class='wp-submenu-head' aria-hidden='true'>Pages</li><li class="wp-first-item"><a href='edit.php?post_type=page' class="wp-first-item">All Pages</a></li><li><a href='post-new.php?post_type=page'>Add New</a></li></ul></li>
+	<li class="wp-not-current-submenu menu-top menu-icon-comments menu-top-last" id="menu-comments">
+	<a href='edit-comments.php' class="wp-not-current-submenu menu-top menu-icon-comments menu-top-last" ><div class="wp-menu-arrow"><div></div></div><div class='wp-menu-image dashicons-before dashicons-admin-comments' aria-hidden='true'><br /></div><div class='wp-menu-name'>Comments <span class="awaiting-mod count-0"><span class="pending-count" aria-hidden="true">0</span><span class="comments-in-moderation-text screen-reader-text">0 Comments in moderation</span></span></div></a></li>
+	<li class="wp-not-current-submenu wp-menu-separator" aria-hidden="true"><div class="separator"></div></li>
+	<li class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-appearance menu-top-first" id="menu-appearance">
+	<a href='themes.php' class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-appearance menu-top-first" aria-haspopup="true"><div class="wp-menu-arrow"><div></div></div><div class='wp-menu-image dashicons-before dashicons-admin-appearance' aria-hidden='true'><br /></div><div class='wp-menu-name'>Appearance</div></a>
+	<ul class='wp-submenu wp-submenu-wrap'><li class='wp-submenu-head' aria-hidden='true'>Appearance</li><li class="wp-first-item"><a href='themes.php' class="wp-first-item">Themes</a></li><li class="hide-if-no-customize"><a href='customize.php?return=%2Fwp-admin%2Fsite-health.php' class="hide-if-no-customize">Customize</a></li><li><a href='widgets.php'>Widgets</a></li><li><a href='nav-menus.php'>Menus</a></li><li class="hide-if-no-customize"><a href='customize.php?return=%2Fwp-admin%2Fsite-health.php&#038;autofocus%5Bcontrol%5D=background_image' class="hide-if-no-customize">Background</a></li><li><a href='themes.php?page=custom-background'>Background</a></li><li><a href='theme-editor.php'>Theme Editor</a></li></ul></li>
+	<li class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-plugins" id="menu-plugins">
+	<a href='plugins.php' class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-plugins" aria-haspopup="true"><div class="wp-menu-arrow"><div></div></div><div class='wp-menu-image dashicons-before dashicons-admin-plugins' aria-hidden='true'><br /></div><div class='wp-menu-name'>Plugins <span class="update-plugins count-0"><span class="plugin-count">0</span></span></div></a>
+	<ul class='wp-submenu wp-submenu-wrap'><li class='wp-submenu-head' aria-hidden='true'>Plugins <span class="update-plugins count-0"><span class="plugin-count">0</span></span></li><li class="wp-first-item"><a href='plugins.php' class="wp-first-item">Installed Plugins</a></li><li><a href='plugin-install.php'>Add New</a></li><li><a href='plugin-editor.php'>Plugin Editor</a></li></ul></li>
+	<li class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-users" id="menu-users">
+	<a href='users.php' class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-users" aria-haspopup="true"><div class="wp-menu-arrow"><div></div></div><div class='wp-menu-image dashicons-before dashicons-admin-users' aria-hidden='true'><br /></div><div class='wp-menu-name'>Users</div></a>
+	<ul class='wp-submenu wp-submenu-wrap'><li class='wp-submenu-head' aria-hidden='true'>Users</li><li class="wp-first-item"><a href='users.php' class="wp-first-item">All Users</a></li><li><a href='user-new.php'>Add New</a></li><li><a href='profile.php'>Profile</a></li></ul></li>
+	<li class="wp-has-submenu wp-has-current-submenu wp-menu-open menu-top menu-icon-tools" id="menu-tools">
+	<a href='tools.php' class="wp-has-submenu wp-has-current-submenu wp-menu-open menu-top menu-icon-tools" ><div class="wp-menu-arrow"><div></div></div><div class='wp-menu-image dashicons-before dashicons-admin-tools' aria-hidden='true'><br /></div><div class='wp-menu-name'>Tools</div></a>
+	<ul class='wp-submenu wp-submenu-wrap'><li class='wp-submenu-head' aria-hidden='true'>Tools</li><li class="wp-first-item"><a href='tools.php' class="wp-first-item">Available Tools</a></li><li><a href='import.php'>Import</a></li><li><a href='export.php'>Export</a></li><li class="current"><a href='site-health.php' class="current" aria-current="page">Site Health</a></li><li><a href='export-personal-data.php'>Export Personal Data</a></li><li><a href='erase-personal-data.php'>Erase Personal Data</a></li></ul></li>
+	<li class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-settings menu-top-last" id="menu-settings">
+	<a href='options-general.php' class="wp-has-submenu wp-not-current-submenu menu-top menu-icon-settings menu-top-last" aria-haspopup="true"><div class="wp-menu-arrow"><div></div></div><div class='wp-menu-image dashicons-before dashicons-admin-settings' aria-hidden='true'><br /></div><div class='wp-menu-name'>Settings</div></a>
+	<ul class='wp-submenu wp-submenu-wrap'><li class='wp-submenu-head' aria-hidden='true'>Settings</li><li class="wp-first-item"><a href='options-general.php' class="wp-first-item">General</a></li><li><a href='options-writing.php'>Writing</a></li><li><a href='options-reading.php'>Reading</a></li><li><a href='options-discussion.php'>Discussion</a></li><li><a href='options-media.php'>Media</a></li><li><a href='options-permalink.php'>Permalinks</a></li><li><a href='options-privacy.php'>Privacy</a></li></ul></li><li id="collapse-menu" class="hide-if-no-js"><button type="button" id="collapse-button" aria-label="Collapse Main menu" aria-expanded="true"><span class="collapse-button-icon" aria-hidden="true"></span><span class="collapse-button-label">Collapse menu</span></button></li></ul>
+</div>
+</div>
+<div id="wpcontent">
+
+		<div id="wpadminbar" class="nojq nojs">
+						<div class="quicklinks" id="wp-toolbar" role="navigation" aria-label="Toolbar">
+				<ul id='wp-admin-bar-root-default' class="ab-top-menu"><li id='wp-admin-bar-menu-toggle'><a class='ab-item' href='#'><span class="ab-icon"></span><span class="screen-reader-text">Menu</span></a></li><li id='wp-admin-bar-wp-logo' class="menupop"><a class='ab-item' aria-haspopup="true" href='http://127.0.0.1:19171/wp-admin/about.php'><span class="ab-icon"></span><span class="screen-reader-text">About WordPress</span></a><div class="ab-sub-wrapper"><ul id='wp-admin-bar-wp-logo-default' class="ab-submenu"><li id='wp-admin-bar-about'><a class='ab-item' href='http://127.0.0.1:19171/wp-admin/about.php'>About WordPress</a></li></ul><ul id='wp-admin-bar-wp-logo-external' class="ab-sub-secondary ab-submenu"><li id='wp-admin-bar-wporg'><a class='ab-item' href='https://wordpress.org/'>WordPress.org</a></li><li id='wp-admin-bar-documentation'><a class='ab-item' href='https://wordpress.org/support/'>Documentation</a></li><li id='wp-admin-bar-support-forums'><a class='ab-item' href='https://wordpress.org/support/forums/'>Support</a></li><li id='wp-admin-bar-feedback'><a class='ab-item' href='https://wordpress.org/support/forum/requests-and-feedback'>Feedback</a></li></ul></div></li><li id='wp-admin-bar-site-name' class="menupop"><a class='ab-item' aria-haspopup="true" href='http://127.0.0.1:19171/'>B0 WP 5.7.0-php8</a><div class="ab-sub-wrapper"><ul id='wp-admin-bar-site-name-default' class="ab-submenu"><li id='wp-admin-bar-view-site'><a class='ab-item' href='http://127.0.0.1:19171/'>Visit Site</a></li></ul></div></li><li id='wp-admin-bar-updates'><a class='ab-item' href='http://127.0.0.1:19171/wp-admin/update-core.php' title='1 WordPress Update, 3 Theme Updates'><span class="ab-icon"></span><span class="ab-label">4</span><span class="screen-reader-text">1 WordPress Update, 3 Theme Updates</span></a></li><li id='wp-admin-bar-comments'><a class='ab-item' href='http://127.0.0.1:19171/wp-admin/edit-comments.php'><span class="ab-icon"></span><span class="ab-label awaiting-mod pending-count count-0" aria-hidden="true">0</span><span class="screen-reader-text comments-in-moderation-text">0 Comments in moderation</span></a></li><li id='wp-admin-bar-new-content' class="menupop"><a class='ab-item' aria-haspopup="true" href='http://127.0.0.1:19171/wp-admin/post-new.php'><span class="ab-icon"></span><span class="ab-label">New</span></a><div class="ab-sub-wrapper"><ul id='wp-admin-bar-new-content-default' class="ab-submenu"><li id='wp-admin-bar-new-post'><a class='ab-item' href='http://127.0.0.1:19171/wp-admin/post-new.php'>Post</a></li><li id='wp-admin-bar-new-media'><a class='ab-item' href='http://127.0.0.1:19171/wp-admin/media-new.php'>Media</a></li><li id='wp-admin-bar-new-page'><a class='ab-item' href='http://127.0.0.1:19171/wp-admin/post-new.php?post_type=page'>Page</a></li><li id='wp-admin-bar-new-user'><a class='ab-item' href='http://127.0.0.1:19171/wp-admin/user-new.php'>User</a></li></ul></div></li></ul><ul id='wp-admin-bar-top-secondary' class="ab-top-secondary ab-top-menu"><li id='wp-admin-bar-my-account' class="menupop with-avatar"><a class='ab-item' aria-haspopup="true" href='http://127.0.0.1:19171/wp-admin/profile.php'>Howdy, <span class="display-name">admin</span><img alt='' src='http://2.gravatar.com/avatar/2dcaa346cf4a3c9e926ba2e13bc14041?s=26&#038;d=mm&#038;r=g' srcset='http://2.gravatar.com/avatar/2dcaa346cf4a3c9e926ba2e13bc14041?s=52&#038;d=mm&#038;r=g 2x' class='avatar avatar-26 photo' height='26' width='26' loading='lazy'/></a><div class="ab-sub-wrapper"><ul id='wp-admin-bar-user-actions' class="ab-submenu"><li id='wp-admin-bar-user-info'><a class='ab-item' tabindex="-1" href='http://127.0.0.1:19171/wp-admin/profile.php'><img alt='' src='http://2.gravatar.com/avatar/2dcaa346cf4a3c9e926ba2e13bc14041?s=64&#038;d=mm&#038;r=g' srcset='http://2.gravatar.com/avatar/2dcaa346cf4a3c9e926ba2e13bc14041?s=128&#038;d=mm&#038;r=g 2x' class='avatar avatar-64 photo' height='64' width='64' loading='lazy'/><span class='display-name'>admin</span></a></li><li id='wp-admin-bar-edit-profile'><a class='ab-item' href='http://127.0.0.1:19171/wp-admin/profile.php'>Edit Profile</a></li><li id='wp-admin-bar-logout'><a class='ab-item' href='http://127.0.0.1:19171/wp-login.php?action=logout&#038;_wpnonce=<redacted>'>Log Out</a></li></ul></div></li></ul>			</div>
+						<a class="screen-reader-shortcut" href="http://127.0.0.1:19171/wp-login.php?action=logout&#038;_wpnonce=<redacted>">Log Out</a>
+					</div>
+
+		
+<div id="wpbody" role="main">
+
+<div id="wpbody-content">
+		<div id="screen-meta" class="metabox-prefs">
+
+			<div id="contextual-help-wrap" class="hidden no-sidebar" tabindex="-1" aria-label="Contextual Help Tab">
+				<div id="contextual-help-back"></div>
+				<div id="contextual-help-columns">
+					<div class="contextual-help-tabs">
+						<ul>
+												</ul>
+					</div>
+
+					
+					<div class="contextual-help-tabs-wrap">
+											</div>
+				</div>
+			</div>
+				</div>
+		<div class='update-nag notice notice-warning inline'><a href="https://wordpress.org/support/wordpress-version/version-7-1-5/">WordPress 7.1.5</a> is available! <a href="http://127.0.0.1:19171/wp-admin/update-core.php" aria-label="Please update WordPress now">Please update now</a>.</div><div class="health-check-header">
+	<div class="health-check-title-section">
+		<h1>
+			Site Health		</h1>
+	</div>
+
+	
+	<div class="health-check-title-section site-health-progress-wrapper loading hide-if-no-js">
+		<div class="site-health-progress">
+			<svg role="img" aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 200 200" version="1.1" xmlns="http://www.w3.org/2000/svg">
+				<circle r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48" stroke-dashoffset="0"></circle>
+				<circle id="bar" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48" stroke-dashoffset="0"></circle>
+			</svg>
+		</div>
+		<div class="site-health-progress-label">
+			Results are still loading&hellip;		</div>
+	</div>
+
+	<nav class="health-check-tabs-wrapper hide-if-no-js" aria-label="Secondary menu">
+		<a href="http://127.0.0.1:19171/wp-admin/site-health.php" class="health-check-tab active" aria-current="true">
+			Status		</a>
+
+		<a href="http://127.0.0.1:19171/wp-admin/site-health.php?tab=debug" class="health-check-tab">
+			Info		</a>
+	</nav>
+</div>
+
+<hr class="wp-header-end">
+
+<div class="notice notice-error hide-if-js">
+	<p>The Site Health check requires JavaScript.</p>
+</div>
+
+<div class="health-check-body hide-if-no-js">
+	<div class="site-status-all-clear hide">
+		<p class="icon">
+			<span class="dashicons dashicons-yes"></span>
+		</p>
+
+		<p class="encouragement">
+			Great job!		</p>
+
+		<p>
+			Everything is running smoothly here.		</p>
+	</div>
+
+	<div class="site-status-has-issues">
+		<h2>
+			Site Health Status		</h2>
+
+		<p>The site health check shows critical information about your WordPress configuration and items that require your attention.</p>
+
+		<div class="site-health-issues-wrapper" id="health-check-issues-critical">
+			<h3 class="site-health-issue-count-title">
+				<span class="issue-count">0</span> critical issues			</h3>
+
+			<div id="health-check-site-status-critical" class="health-check-accordion issues"></div>
+		</div>
+
+		<div class="site-health-issues-wrapper" id="health-check-issues-recommended">
+			<h3 class="site-health-issue-count-title">
+				<span class="issue-count">0</span> recommended improvements			</h3>
+
+			<div id="health-check-site-status-recommended" class="health-check-accordion issues"></div>
+		</div>
+	</div>
+
+	<div class="site-health-view-more">
+		<button type="button" class="button site-health-view-passed" aria-expanded="false" aria-controls="health-check-issues-good">
+			Passed tests			<span class="icon"></span>
+		</button>
+	</div>
+
+	<div class="site-health-issues-wrapper hidden" id="health-check-issues-good">
+		<h3 class="site-health-issue-count-title">
+			<span class="issue-count">0</span> items with no issues detected		</h3>
+
+		<div id="health-check-site-status-good" class="health-check-accordion issues"></div>
+	</div>
+</div>
+
+<script id="tmpl-health-check-issue" type="text/template">
+	<h4 class="health-check-accordion-heading">
+		<button aria-expanded="false" class="health-check-accordion-trigger" aria-controls="health-check-accordion-block-{{ data.test }}" type="button">
+			<span class="title">{{ data.label }}</span>
+			<# if ( data.badge ) { #>
+				<span class="badge {{ data.badge.color }}">{{ data.badge.label }}</span>
+			<# } #>
+			<span class="icon"></span>
+		</button>
+	</h4>
+	<div id="health-check-accordion-block-{{ data.test }}" class="health-check-accordion-panel" hidden="hidden">
+		{{{ data.description }}}
+		<# if ( data.actions ) { #>
+			<div class="actions">
+				{{{ data.actions }}}
+			</div>
+		<# } #>
+	</div>
+</script>
+
+
+<div class="clear"></div></div><!-- wpbody-content -->
+<div class="clear"></div></div><!-- wpbody -->
+<div class="clear"></div></div><!-- wpcontent -->
+
+<div id="wpfooter" role="contentinfo">
+		<p id="footer-left" class="alignleft">
+		<span id="footer-thankyou">Thank you for creating with <a href="https://wordpress.org/">WordPress</a>.</span>	</p>
+	<p id="footer-upgrade" class="alignright">
+		<strong><a href="http://127.0.0.1:19171/wp-admin/update-core.php">Get Version 7.1.5</a></strong>	</p>
+	<div class="clear"></div>
+</div>
+	<div id="wp-auth-check-wrap" class="hidden">
+	<div id="wp-auth-check-bg"></div>
+	<div id="wp-auth-check">
+	<button type="button" class="wp-auth-check-close button-link"><span class="screen-reader-text">Close dialog</span></button>
+			<div id="wp-auth-check-form" class="loading" data-src="http://127.0.0.1:19171/wp-login.php?interim-login=1&#038;wp_lang=en_US"></div>
+			<div class="wp-auth-fallback">
+		<p><b class="wp-auth-fallback-expired" tabindex="0">Session expired</b></p>
+		<p><a href="http://127.0.0.1:19171/wp-login.php" target="_blank">Please log in again.</a>
+		The login page will open in a new tab. After logging in you can close it and return to this page.</p>
+	</div>
+	</div>
+	</div>
+	<script src='http://127.0.0.1:19171/wp-admin/load-scripts.php?c=0&amp;load%5Bchunk_0%5D=hoverIntent&amp;ver=5.7'></script>
+<script src='http://127.0.0.1:19171/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=7.4.4' id='wp-polyfill-js'></script>
+<script id='wp-polyfill-js-after'>
+( 'fetch' in window ) || document.write( '<script src="http://127.0.0.1:19171/wp-includes/js/dist/vendor/wp-polyfill-fetch.min.js?ver=3.0.0"></scr' + 'ipt>' );( document.contains ) || document.write( '<script src="http://127.0.0.1:19171/wp-includes/js/dist/vendor/wp-polyfill-node-contains.min.js?ver=3.42.0"></scr' + 'ipt>' );( window.DOMRect ) || document.write( '<script src="http://127.0.0.1:19171/wp-includes/js/dist/vendor/wp-polyfill-dom-rect.min.js?ver=3.42.0"></scr' + 'ipt>' );( window.URL && window.URL.prototype && window.URLSearchParams ) || document.write( '<script src="http://127.0.0.1:19171/wp-includes/js/dist/vendor/wp-polyfill-url.min.js?ver=3.6.4"></scr' + 'ipt>' );( window.FormData && window.FormData.prototype.keys ) || document.write( '<script src="http://127.0.0.1:19171/wp-includes/js/dist/vendor/wp-polyfill-formdata.min.js?ver=3.0.12"></scr' + 'ipt>' );( Element.prototype.matches && Element.prototype.closest ) || document.write( '<script src="http://127.0.0.1:19171/wp-includes/js/dist/vendor/wp-polyfill-element-closest.min.js?ver=2.0.2"></scr' + 'ipt>' );( 'objectFit' in document.documentElement.style ) || document.write( '<script src="http://127.0.0.1:19171/wp-includes/js/dist/vendor/wp-polyfill-object-fit.min.js?ver=2.3.4"></scr' + 'ipt>' );
+</script>
+<script src='http://127.0.0.1:19171/wp-includes/js/dist/hooks.min.js?ver=50e23bed88bcb9e6e14023e9961698c1' id='wp-hooks-js'></script>
+<script src='http://127.0.0.1:19171/wp-includes/js/dist/i18n.min.js?ver=db9a9a37da262883343e941c3731bc67' id='wp-i18n-js'></script>
+<script id='wp-i18n-js-after'>
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+</script>
+<script id='common-js-translations'>
+( function( domain, translations ) {
+	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+	localeData[""].domain = domain;
+	wp.i18n.setLocaleData( localeData, domain );
+} )( "default", { "locale_data": { "messages": { "": {} } } } );
+</script>
+<script src='http://127.0.0.1:19171/wp-admin/js/common.min.js?ver=5.7' id='common-js'></script>
+<script src='http://127.0.0.1:19171/wp-includes/js/hoverintent-js.min.js?ver=2.2.1' id='hoverintent-js-js'></script>
+<script src='http://127.0.0.1:19171/wp-includes/js/admin-bar.min.js?ver=5.7' id='admin-bar-js'></script>
+<script src='http://127.0.0.1:19171/wp-includes/js/clipboard.min.js?ver=5.7' id='clipboard-js'></script>
+<script src='http://127.0.0.1:19171/wp-includes/js/underscore.min.js?ver=1.8.3' id='underscore-js'></script>
+<script id='wp-util-js-extra'>
+var _wpUtilSettings = {"ajax":{"url":"\/wp-admin\/admin-ajax.php"}};
+</script>
+<script src='http://127.0.0.1:19171/wp-includes/js/wp-util.min.js?ver=5.7' id='wp-util-js'></script>
+<script src='http://127.0.0.1:19171/wp-includes/js/dist/dom-ready.min.js?ver=eb19f7980f0268577acb5c2da5457de3' id='wp-dom-ready-js'></script>
+<script id='wp-a11y-js-translations'>
+( function( domain, translations ) {
+	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+	localeData[""].domain = domain;
+	wp.i18n.setLocaleData( localeData, domain );
+} )( "default", { "locale_data": { "messages": { "": {} } } } );
+</script>
+<script src='http://127.0.0.1:19171/wp-includes/js/dist/a11y.min.js?ver=5e00de7a43b31bbb9eaf685f089a3903' id='wp-a11y-js'></script>
+<script id='wp-api-request-js-extra'>
+var wpApiSettings = {"root":"http:\/\/127.0.0.1:19171\/index.php?rest_route=\/","nonce":"<redacted>","versionString":"wp\/v2\/"};
+</script>
+<script src='http://127.0.0.1:19171/wp-includes/js/api-request.min.js?ver=5.7' id='wp-api-request-js'></script>
+<script src='http://127.0.0.1:19171/wp-includes/js/dist/vendor/lodash.min.js?ver=4.17.19' id='lodash-js'></script>
+<script id='lodash-js-after'>
+window.lodash = _.noConflict();
+</script>
+<script src='http://127.0.0.1:19171/wp-includes/js/dist/url.min.js?ver=0ac7e0472c46121366e7ce07244be1ac' id='wp-url-js'></script>
+<script id='site-health-js-extra'>
+var SiteHealth = {"screen":"site-health","nonce":{"site_status":"1300a3bb03","site_status_result":"e7d0480517"},"site_status":{"direct":[{"label":"WordPress update available (7.1.5)","status":"recommended","badge":{"label":"Performance","color":"blue"},"description":"<p>A new version of WordPress is available.<\/p>","actions":"<a href=\"http:\/\/127.0.0.1:19171\/wp-admin\/update-core.php\">Install the latest version of WordPress<\/a>","test":"wordpress_version"},{"label":"You should remove inactive plugins","status":"recommended","badge":{"label":"Security","color":"blue"},"description":"<p>Plugins extend your site&#8217;s functionality with things like contact forms, ecommerce and much more. That means they have deep access to your site, so it&#8217;s vital to keep them up to date.<\/p><p>Your site has 0 active plugins, and they are all up to date.<\/p><p>Your site has 2 inactive plugins. Inactive plugins are tempting targets for attackers. If you&#8217;re not going to use a plugin, we recommend you remove it.<\/p>","actions":"<p><a href=\"http:\/\/127.0.0.1:19171\/wp-admin\/plugins.php\">Manage your plugins<\/a><\/p><p><a href=\"http:\/\/127.0.0.1:19171\/wp-admin\/plugins.php?plugin_status=inactive\">Manage inactive plugins<\/a><\/p>","test":"plugin_version"},{"label":"You should remove inactive themes","status":"recommended","badge":{"label":"Security","color":"blue"},"description":"<p>Themes add your site&#8217;s look and feel. It&#8217;s important to keep them up to date, to stay consistent with your brand and keep your site secure.<\/p><p>Your site has 3 themes waiting to be updated.<\/p><p>Your site has 2 inactive themes, other than Twenty Twenty-One, your active theme. We recommend removing any unused themes to enhance your site&#8217;s security.<\/p>","actions":"<p><a href=\"http:\/\/127.0.0.1:19171\/wp-admin\/themes.php\">Manage your themes<\/a><\/p>","test":"theme_version"},{"label":"Your site is running an outdated version of PHP (8.0.3), which requires an update","status":"critical","badge":{"label":"Security","color":"blue"},"description":"<p>PHP is the programming language used to build and maintain WordPress. Newer versions of PHP are created with increased performance in mind, so you may see a positive effect on your site&#8217;s performance. The minimum recommended version of PHP is 8.3.<\/p>","actions":"<p><a href=\"https:\/\/wordpress.org\/support\/update-php\/\" target=\"_blank\" rel=\"noopener\">Learn more about updating PHP <span class=\"screen-reader-text\">(opens in a new tab)<\/span><span aria-hidden=\"true\" class=\"dashicons dashicons-external\"><\/span><\/a><\/p>","test":"php_version"},{"label":"One or more recommended modules are missing","status":"recommended","badge":{"label":"Performance","color":"blue"},"description":"<p>PHP modules perform most of the tasks on the server that make your site run. Any changes to these must be made by your server administrator.<\/p><p>The WordPress Hosting Team maintains a list of those modules, both recommended and required, in <a href=\"https:\/\/make.wordpress.org\/hosting\/handbook\/handbook\/server-environment\/#php-extensions\" target=\"_blank\" rel=\"noopener\">the team handbook <span class=\"screen-reader-text\">(opens in a new tab)<\/span><span aria-hidden=\"true\" class=\"dashicons dashicons-external\"><\/span><\/a>.<\/p><ul><li><span class='dashicons warning'><span class='screen-reader-text'>Warning<\/span><\/span> The optional module, imagick, is not installed, or has been disabled.<\/li><\/ul>","actions":"","test":"php_extensions"},{"label":"PHP default timezone is valid","status":"good","badge":{"label":"Performance","color":"blue"},"description":"<p>PHP default timezone was configured by WordPress on loading. This is necessary for correct calculations of dates and times.<\/p>","actions":"","test":"php_default_timezone"},{"label":"No PHP sessions detected","status":"good","badge":{"label":"Performance","color":"blue"},"description":"<p>PHP sessions created by a <code>session_start()<\/code> function call may interfere with REST API and loopback requests. An active session should be closed by <code>session_write_close()<\/code> before making any HTTP requests.<\/p>","test":"php_sessions"},{"label":"SQL server is up to date","status":"good","badge":{"label":"Performance","color":"blue"},"description":"<p>The SQL server is a required piece of software for the database WordPress uses to store all your site&#8217;s content and settings.<\/p>","actions":"<p><a href=\"https:\/\/wordpress.org\/about\/requirements\/\" target=\"_blank\" rel=\"noopener\">Learn more about what WordPress requires to run. <span class=\"screen-reader-text\">(opens in a new tab)<\/span><span aria-hidden=\"true\" class=\"dashicons dashicons-external\"><\/span><\/a><\/p>","test":"sql_server"},{"label":"UTF8MB4 is supported","status":"good","badge":{"label":"Performance","color":"blue"},"description":"<p>UTF8MB4 is the character set WordPress prefers for database storage because it safely supports the widest set of characters and encodings, including Emoji, enabling better support for non-English languages.<\/p><p>Your MariaDB version supports utf8mb4.<\/p>","actions":"","test":"utf8mb4_support"},{"label":"Your site can communicate securely with other services","status":"good","badge":{"label":"Security","color":"blue"},"description":"<p>Securely communicating between servers are needed for transactions such as fetching files, conducting sales on store sites, and much more.<\/p>","actions":"","test":"ssl_support"},{"label":"A scheduled event has failed","status":"recommended","badge":{"label":"Performance","color":"blue"},"description":"<p>The scheduled event, recovery_mode_clean_expired_keys, failed to run. Your site still works, but this may indicate that scheduling posts or automated updates may not work as intended.<\/p>","actions":"","test":"scheduled_events"},{"label":"HTTP requests seem to be working as expected","status":"good","badge":{"label":"Performance","color":"blue"},"description":"<p>It is possible for site maintainers to block all, or some, communication to other sites and services. If set up incorrectly, this may prevent plugins and themes from working as intended.<\/p>","actions":"","test":"http_requests"},{"label":"Your site is not set to output debug information","status":"good","badge":{"label":"Security","color":"blue"},"description":"<p>Debug mode is often enabled to gather more details about an error or site failure, but may contain sensitive information which should not be available on a publicly available website.<\/p>","actions":"<p><a href=\"https:\/\/wordpress.org\/support\/article\/debugging-in-wordpress\/\" target=\"_blank\" rel=\"noopener\">Learn more about debugging in WordPress. <span class=\"screen-reader-text\">(opens in a new tab)<\/span><span aria-hidden=\"true\" class=\"dashicons dashicons-external\"><\/span><\/a><\/p>","test":"is_in_debug_mode"},{"label":"Files can be uploaded.","status":"good","badge":{"label":"Performance","color":"blue"},"description":"<p>The <code>file_uploads<\/code> directive in <code>php.ini<\/code> determines if uploading files is allowed on your site.<\/p>","actions":"","test":"file_uploads"},{"label":"Plugin and theme auto-updates appear to be configured correctly","status":"good","badge":{"label":"Security","color":"blue"},"description":"<p>Plugin and theme auto-updates ensure that the latest versions are always installed.<\/p>","actions":"","test":"plugin_theme_auto_updates"},{"label":"The REST API encountered an error","status":"critical","badge":{"label":"Performance","color":"blue"},"description":"<p>The REST API is one way WordPress, and other applications, communicate with the server. One example is the block editor screen, which relies on this to display, and save, your posts and pages.<\/p><p>The REST API request failed due to an error.<br>Error: cURL error 7: Failed to connect to 127.0.0.1 port 19171: Connection refused (http_request_failed)<\/p>","actions":"","test":"rest_availability"}],"async":[{"test":"http:\/\/127.0.0.1:19171\/index.php?rest_route=\/wp-site-health\/v1\/tests\/dotorg-communication","has_rest":true,"completed":false,"headers":[]},{"test":"http:\/\/127.0.0.1:19171\/index.php?rest_route=\/wp-site-health\/v1\/tests\/background-updates","has_rest":true,"completed":false,"headers":[]},{"test":"http:\/\/127.0.0.1:19171\/index.php?rest_route=\/wp-site-health\/v1\/tests\/loopback-requests","has_rest":true,"completed":false,"headers":[]},{"test":"http:\/\/127.0.0.1:19171\/index.php?rest_route=\/wp-site-health\/v1\/tests\/https-status","has_rest":true,"completed":false,"headers":[]},{"test":"http:\/\/127.0.0.1:19171\/index.php?rest_route=\/wp-site-health\/v1\/tests\/authorization-header","has_rest":true,"completed":false,"headers":{"Authorization":"Basic dXNlcjpwd2Q="}}],"issues":{"good":0,"recommended":0,"critical":0}}};
+</script>
+<script id='site-health-js-translations'>
+( function( domain, translations ) {
+	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+	localeData[""].domain = domain;
+	wp.i18n.setLocaleData( localeData, domain );
+} )( "default", { "locale_data": { "messages": { "": {} } } } );
+</script>
+<script src='http://127.0.0.1:19171/wp-admin/js/site-health.min.js?ver=5.7' id='site-health-js'></script>
+<script src='http://127.0.0.1:19171/wp-admin/js/svg-painter.js?ver=5.7' id='svg-painter-js'></script>
+<script id='heartbeat-js-extra'>
+var heartbeatSettings = {"nonce":"<redacted>"};
+</script>
+<script src='http://127.0.0.1:19171/wp-includes/js/heartbeat.min.js?ver=5.7' id='heartbeat-js'></script>
+<script id='wp-auth-check-js-translations'>
+( function( domain, translations ) {
+	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+	localeData[""].domain = domain;
+	wp.i18n.setLocaleData( localeData, domain );
+} )( "default", { "locale_data": { "messages": { "": {} } } } );
+</script>
+<script src='http://127.0.0.1:19171/wp-includes/js/wp-auth-check.min.js?ver=5.7' id='wp-auth-check-js'></script>
+	<script type="text/javascript">
+	var compressionNonce = "7322bf4e56";
+	var testCompression = {
+		get : function(test) {
+			var x;
+			if ( window.XMLHttpRequest ) {
+				x = new XMLHttpRequest();
+			} else {
+				try{x=new ActiveXObject('Msxml2.XMLHTTP');}catch(e){try{x=new ActiveXObject('Microsoft.XMLHTTP');}catch(e){};}
+			}
+
+			if (x) {
+				x.onreadystatechange = function() {
+					var r, h;
+					if ( x.readyState == 4 ) {
+						r = x.responseText.substr(0, 18);
+						h = x.getResponseHeader('Content-Encoding');
+						testCompression.check(r, h, test);
+					}
+				};
+
+				x.open('GET', ajaxurl + '?action=wp-compression-test&test='+test+'&_ajax_nonce='+compressionNonce+'&'+(new Date()).getTime(), true);
+				x.send('');
+			}
+		},
+
+		check : function(r, h, test) {
+			if ( ! r && ! test )
+				this.get(1);
+
+			if ( 1 == test ) {
+				if ( h && ( h.match(/deflate/i) || h.match(/gzip/i) ) )
+					this.get('no');
+				else
+					this.get(2);
+
+				return;
+			}
+
+			if ( 2 == test ) {
+				if ( '"wpCompressionTest' === r )
+					this.get('yes');
+				else
+					this.get('no');
+			}
+		}
+	};
+	testCompression.check();
+	</script>
+	
+<div class="clear"></div></div><!-- wpwrap -->
+<script type="text/javascript">if(typeof wpOnload=='function')wpOnload();</script>
+</body>
+</html>
+

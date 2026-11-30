@@ -1,0 +1,14 @@
+curl_rc=0
+-rw-rw-r-- 1 labtest labtest 8431 Oct 29 15:19 roundcube-devs-key.asc
+3c29e4b94aec5dd87c5cd0ba31330ad75a2a2e8c906158d3777256475037dd33  roundcube-devs-key.asc
+import_rc=0
+--- pinned fingerprint lookup (colon format; fpr line must equal pinned)
+tru::1:1793287181:0:3:1:5
+pub:-:4096:1:5AB2BAA141C4F7D5:1460494185:::-:::scESC::::::23::0:
+fpr:::::::::F3E4C04BB3DB5D4215C45F7F5AB2BAA141C4F7D5:
+uid:-::::1460494185::3CE3F5E47D4728ED4FCC26E06210CB0F45750411::Roundcube Developers <devs@roundcube.net>::::::::::0:
+sub:-:4096:1:C2946A9609CD56B4:1460494333::::::s::::::23:
+fpr:::::::::8970E37A698AF775D87D590DC2946A9609CD56B4:
+sub:-:4096:1:571EC1EDEA5D365B:1460494185::::::e::::::23:
+fpr:::::::::D3DE18A94AE5F7E8A4958C5E571EC1EDEA5D365B:
+list_rc=0

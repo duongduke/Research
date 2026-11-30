@@ -1,0 +1,17 @@
+### restore (D-107)
+## before
+marker_rows_before_delete
+1
+delete_rc=0
+## after
+marker_rows_after_delete
+0
+## whole-table state after restore
+n_after
+2
+comment_ID	comment_author	len	comment_approved
+1	Mr WordPress	145	1
+2	tester	65535	1
+## comment_status of post 1 unchanged
+ID	comment_status
+1	open

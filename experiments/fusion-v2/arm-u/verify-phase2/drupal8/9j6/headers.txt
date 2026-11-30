@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Date: Fri, 06 Nov 2026 19:53:43 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: Apache/2.4.25 (Debian)
+X-Powered-By: PHP/7.2.16
+Set-Cookie: SESS43a8be97ac4b0771d8ea9c0bc0a20a3d=IDmLkUNSFgPX8im0UEW63JvXtxyZLA12zqLPdiE-X9I; expires=Sun, 29-Nov-2026 23:27:03 GMT; Max-Age=2000000; path=/; domain=.case-9j6.lab.test; HttpOnly
+Cache-Control: must-revalidate, no-cache, private
+X-Drupal-Dynamic-Cache: MISS
+X-UA-Compatible: IE=edge
+Content-language: en
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Expires: Sun, 19 Nov 1978 05:00:00 GMT
+Vary: Accept-Encoding
+X-Generator: Drupal 8 (https://www.drupal.org)
+

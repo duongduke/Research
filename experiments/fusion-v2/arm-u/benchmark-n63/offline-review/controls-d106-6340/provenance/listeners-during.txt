@@ -1,0 +1,16 @@
+# listeners while the dev clone is running (2026-11-23T05:07:03Z)
+## the dev clone's listener
+LISTEN 0      4096       127.0.0.1:19120      0.0.0.0:*          
+
+## any TCP listener NOT bound to 127.0.0.1 (expect only the VM's own sshd 0.0.0.0:22 + the systemd-resolved stubs; no lab container)
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*          
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*          
+LISTEN 0      4096            [::]:22            [::]:*          
+
+## docker port bindings of the dev clone
+{"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"19120"}]}
+
+## host-published container ports not bound to 127.0.0.1 (expect none)
+none

@@ -1,0 +1,2 @@
+elementor,inactive,3.5.6
+essential-addons-for-elementor-lite,inactive,5.7.1

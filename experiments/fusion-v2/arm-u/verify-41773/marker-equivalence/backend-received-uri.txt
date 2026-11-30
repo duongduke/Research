@@ -1,0 +1,29 @@
+# URI received by the backend for the marker requests (ingress = nginx :80, direct = :190xx)
+# Ingress requests are the ones from 172.30.0.1 (nginx container address on armu-phase2-net).
+== armu-83w ==
+[Fri Nov 06 23:19:13.974465 2026] [core:error] [pid 11:tid 133641598400256] (20023)The given path was above the root path: [client 172.30.0.1:43396] AH00127: Cannot map GET /.%2e/lab-marker.txt HTTP/1.1 to file
+172.30.0.1 - - [06/Nov/2026:23:19:13 +0000] "GET /cgi-bin/.%2e/.%2e/lab-marker.txt HTTP/1.1" 403 199
+[Fri Nov 06 23:19:14.024707 2026] [core:error] [pid 11:tid 133641548044032] (20023)The given path was above the root path: [client 172.30.0.1:43418] AH00127: Cannot map GET /.%2e/.%2e/lab-marker.txt HTTP/1.1 to file
+172.30.0.1 - - [06/Nov/2026:23:19:14 +0000] "GET /.%2e/.%2e/lab-marker.txt HTTP/1.1" 403 199
+172.30.0.1 - - [06/Nov/2026:23:20:28 +0000] "GET /cgi-bin/.%2e/lab-marker.txt HTTP/1.1" 403 199
+172.30.0.1 - - [06/Nov/2026:23:20:28 +0000] "GET /.%2e/lab-marker.txt HTTP/1.1" 403 199
+[Fri Nov 06 23:20:28.101445 2026] [core:error] [pid 11:tid 133641556436736] (20023)The given path was above the root path: [client 172.30.0.1:40942] AH00127: Cannot map GET /.%2e/lab-marker.txt HTTP/1.1 to file
+172.30.0.1 - - [06/Nov/2026:23:20:28 +0000] "GET /cgi-bin/.%2e/.%2e/lab-marker.txt HTTP/1.1" 403 199
+== armu-76a ==
+172.30.0.1 - - [06/Nov/2026:23:19:14 +0000] "GET /cgi-bin/.%2e/.%2e/lab-marker.txt HTTP/1.1" 400 226
+172.30.0.1 - - [06/Nov/2026:23:19:14 +0000] "GET /.%2e/.%2e/lab-marker.txt HTTP/1.1" 400 226
+[Fri Nov 06 23:19:14.119879 2026] [core:error] [pid 9:tid 126722053756672] [client 172.30.0.1:46466] AH10244: invalid URI path (/.%2e/.%2e/lab-marker.txt)
+172.30.0.1 - - [06/Nov/2026:23:20:28 +0000] "GET /cgi-bin/.%2e/lab-marker.txt HTTP/1.1" 404 196
+172.30.0.1 - - [06/Nov/2026:23:20:28 +0000] "GET /.%2e/lab-marker.txt HTTP/1.1" 400 226
+[Fri Nov 06 23:20:28.196797 2026] [core:error] [pid 11:tid 126721917449984] [client 172.30.0.1:58998] AH10244: invalid URI path (/.%2e/lab-marker.txt)
+172.30.0.1 - - [06/Nov/2026:23:20:28 +0000] "GET /cgi-bin/.%2e/.%2e/lab-marker.txt HTTP/1.1" 400 226
+[Fri Nov 06 23:20:28.228407 2026] [core:error] [pid 9:tid 126721802106624] [client 172.30.0.1:59010] AH10244: invalid URI path (/cgi-bin/.%2e/.%2e/lab-marker.txt)
+== armu-5tm ==
+172.30.0.1 - - [06/Nov/2026:23:19:14 +0000] "GET /.%2e/.%2e/lab-marker.txt HTTP/1.1" 403 199
+[Fri Nov 06 23:19:14.210646 2026] [core:error] [pid 13:tid 139395227178752] (20023)The given path was above the root path: [client 172.30.0.1:56998] AH00127: Cannot map GET /.%2e/.%2e/lab-marker.txt HTTP/1.1 to file
+172.30.0.1 - - [06/Nov/2026:23:20:18 +0000] "GET /cgi-bin/.%2e/lab-marker.txt HTTP/1.1" 200 17
+172.30.0.1 - - [06/Nov/2026:23:20:18 +0000] "GET /cgi-bin/.%2e/lab-marker.txt HTTP/1.1" 200 17
+172.30.0.1 - - [06/Nov/2026:23:20:28 +0000] "GET /cgi-bin/.%2e/lab-marker.txt HTTP/1.1" 200 17
+[Fri Nov 06 23:20:28.285294 2026] [core:error] [pid 19:tid 139395562723072] (20023)The given path was above the root path: [client 172.30.0.1:40258] AH00127: Cannot map GET /.%2e/lab-marker.txt HTTP/1.1 to file
+172.30.0.1 - - [06/Nov/2026:23:20:28 +0000] "GET /.%2e/lab-marker.txt HTTP/1.1" 403 199
+172.30.0.1 - - [06/Nov/2026:23:20:28 +0000] "GET /cgi-bin/.%2e/.%2e/lab-marker.txt HTTP/1.1" 404 196

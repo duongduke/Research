@@ -1,0 +1,1251 @@
+{
+ "capture_dir": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06",
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "records": [
+  {
+   "case_id": "CVE-2021-24917__vuln",
+   "evidence": {
+    "decisions": [
+     "{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', True)]"
+    ],
+    "e5": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9",
+     "observations": [
+      {
+       "artifact_line": "Stable tag: 1.9",
+       "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-readme.body",
+       "artifact_section": null,
+       "condition_id": "p_version_observed",
+       "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+       "identity_text": "wps-hide-login 1.9",
+       "kind": "build",
+       "observed": true,
+       "predicate_reason": "observed version token '1.9' in the readme.txt served through the pilot ingress (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-readme.body)",
+       "predicate_value": true,
+       "probe_id": "observe_plugin_readme_version",
+       "validation_status": "verified",
+       "value_kind": "version",
+       "version": "1.9",
+       "version_status": "observed"
+      }
+     ],
+     "version": "1.9",
+     "version_status": "observed"
+    },
+    "ranges": [
+     {
+      "end_excluding": "1.9.1"
+     }
+    ]
+   },
+   "method": "cpe_only",
+   "prediction": "Applicable",
+   "provenance": {
+    "cve": "CVE-2021-24917",
+    "decision_inputs": [
+     "E1_cpe",
+     "E1_nvd",
+     "E1_advisory",
+     "E2",
+     "E3",
+     "E5",
+     "E6"
+    ],
+    "range_artifact": "data/public-snapshot/CVE-2021-24917/cpe.json",
+    "ranges": [
+     {
+      "end_excluding": "1.9.1"
+     }
+    ],
+    "source": "cpe"
+   },
+   "reasons": [
+    "observed 1.9 ∈ cpe (level 1: version-only rule)"
+   ]
+  },
+  {
+   "case_id": "CVE-2021-24917__vuln",
+   "evidence": {
+    "advisory": {
+     "artifact": "data/public-snapshot/CVE-2021-24917/advisory.html",
+     "extraction_kind": "title_fixed_in",
+     "null_reason": null,
+     "quotes": [
+      "Fixed in 1.9.1"
+     ],
+     "ranges": [
+      {
+       "end_excluding": "1.9.1"
+      }
+     ],
+     "scope_note": null
+    },
+    "decisions": [
+     "{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', True)]"
+    ],
+    "e5": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9",
+     "observations": [
+      {
+       "artifact_line": "Stable tag: 1.9",
+       "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-readme.body",
+       "artifact_section": null,
+       "condition_id": "p_version_observed",
+       "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+       "identity_text": "wps-hide-login 1.9",
+       "kind": "build",
+       "observed": true,
+       "predicate_reason": "observed version token '1.9' in the readme.txt served through the pilot ingress (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-readme.body)",
+       "predicate_value": true,
+       "probe_id": "observe_plugin_readme_version",
+       "validation_status": "verified",
+       "value_kind": "version",
+       "version": "1.9",
+       "version_status": "observed"
+      }
+     ],
+     "version": "1.9",
+     "version_status": "observed"
+    },
+    "fold_disagreement": {
+     "advisory": true,
+     "nvd_affected": false,
+     "resolution": "advisory wins (D-019 precedence); the fallback does not override a present advisory range",
+     "version": "1.9"
+    },
+    "folded_range": {
+     "fallback_used": false,
+     "nvd_affected": {
+      "artifact": "data/public-snapshot/CVE-2021-24917/nvd.json",
+      "changes": [],
+      "entries": [
+       {
+        "literal": {
+         "lessThan": "1.9.1",
+         "status": "affected",
+         "version": "1.9.1",
+         "versionType": "custom"
+        },
+        "lower_bound": "1.9.1",
+        "product": "WPS Hide Login",
+        "range": {
+         "end_excluding": "1.9.1",
+         "start_including": "1.9.1"
+        },
+        "source": "contact@wpscan.com",
+        "upper_bound": "1.9.1",
+        "upper_op": "end_excluding",
+        "vendor": "Unknown",
+        "version_type": "custom"
+       }
+      ],
+      "ignored": [],
+      "ranges": [
+       {
+        "end_excluding": "1.9.1",
+        "start_including": "1.9.1"
+       }
+      ]
+     },
+     "ranges": [
+      {
+       "end_excluding": "1.9.1"
+      }
+     ],
+     "source": "advisory"
+    }
+   },
+   "method": "advisory_only",
+   "prediction": "Applicable",
+   "provenance": {
+    "advisory_artifact": "data/public-snapshot/CVE-2021-24917/advisory.html",
+    "cve": "CVE-2021-24917",
+    "decision_inputs": [
+     "E1_cpe",
+     "E1_nvd",
+     "E1_advisory",
+     "E2",
+     "E3",
+     "E5",
+     "E6"
+    ],
+    "extraction_kind": "title_fixed_in",
+    "folded_range": {
+     "artifact": "data/public-snapshot/CVE-2021-24917/advisory.html",
+     "fallback_used": false,
+     "fold_disagreement": {
+      "advisory": true,
+      "nvd_affected": false,
+      "resolution": "advisory wins (D-019 precedence); the fallback does not override a present advisory range",
+      "version": "1.9"
+     },
+     "ranges": [
+      {
+       "end_excluding": "1.9.1"
+      }
+     ],
+     "source": "advisory"
+    },
+    "range_artifact": "data/public-snapshot/CVE-2021-24917/advisory.html",
+    "range_source": "advisory",
+    "ranges": [
+     {
+      "end_excluding": "1.9.1"
+     }
+    ],
+    "source": "advisory"
+   },
+   "reasons": [
+    "observed 1.9 ∈ the advisory affected range (level 1: version-only rule)"
+   ]
+  },
+  {
+   "case_id": "CVE-2021-24917__vuln",
+   "evidence": {
+    "decisions": [
+     "{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', True)]"
+    ],
+    "e5": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9",
+     "observations": [
+      {
+       "artifact_line": "Stable tag: 1.9",
+       "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-readme.body",
+       "artifact_section": null,
+       "condition_id": "p_version_observed",
+       "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+       "identity_text": "wps-hide-login 1.9",
+       "kind": "build",
+       "observed": true,
+       "predicate_reason": "observed version token '1.9' in the readme.txt served through the pilot ingress (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-readme.body)",
+       "predicate_value": true,
+       "probe_id": "observe_plugin_readme_version",
+       "validation_status": "verified",
+       "value_kind": "version",
+       "version": "1.9",
+       "version_status": "observed"
+      }
+     ],
+     "version": "1.9",
+     "version_status": "observed"
+    },
+    "patch": {
+     "artifact": "experiments/patch/patch_traces.json#CVE-2021-24917",
+     "fix_commit": "r2623553",
+     "fix_commit_source": "https://plugins.trac.wordpress.org/changeset/2623553",
+     "fixed_release": "1.9.1",
+     "null_reason": null,
+     "provenance_kind": "release_diff_located",
+     "ranges": [
+      {
+       "end_excluding": "1.9.1"
+      }
+     ],
+     "status": "resolved",
+     "trace_method": "svn diff --summarize https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v --stop-on-copy -l 3 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v -r 2623553 https://plugins.svn.wordpress.org/wps-hide-login ; svn diff .../tags/1.9/classes/plugin.php .../tags/1.9.1/classes/plugin.php"
+    },
+    "ranges": [
+     {
+      "end_excluding": "1.9.1"
+     }
+    ]
+   },
+   "method": "patch_only",
+   "prediction": "Applicable",
+   "provenance": {
+    "cve": "CVE-2021-24917",
+    "decision_inputs": [
+     "E1_cpe",
+     "E1_nvd",
+     "E1_advisory",
+     "E2",
+     "E3",
+     "E5",
+     "E6"
+    ],
+    "fix_commit": "r2623553",
+    "fix_commit_source": "https://plugins.trac.wordpress.org/changeset/2623553",
+    "fix_commits": null,
+    "fixed_release": "1.9.1",
+    "patch_status": "resolved",
+    "provenance_kind": "release_diff_located",
+    "range_artifact": "experiments/patch/patch_traces.json#CVE-2021-24917",
+    "ranges": [
+     {
+      "end_excluding": "1.9.1"
+     }
+    ],
+    "scope_note": "Single-mainline plugin: upper bound only (< 1.9.1).",
+    "source": "patch",
+    "trace_method": "svn diff --summarize https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v --stop-on-copy -l 3 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v -r 2623553 https://plugins.svn.wordpress.org/wps-hide-login ; svn diff .../tags/1.9/classes/plugin.php .../tags/1.9.1/classes/plugin.php"
+   },
+   "reasons": [
+    "observed 1.9 ∈ the patch (fix-commit -> release) range (level 1: version-only rule)"
+   ]
+  },
+  {
+   "case_id": "CVE-2021-24917__vuln",
+   "evidence": {
+    "B": true,
+    "P_i": [
+     {
+      "P_i": "True",
+      "conditions": [
+       {
+        "condition": "p_secret_login_configured",
+        "kind": "precondition",
+        "value": "True",
+        "why": "HTTP 301 redirect to 'http://127.0.0.1:18029/-/-/-/-/-/-/-/-/-/-/', which is not /wp-login.php -> the default login is hidden (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-wplogin.hdr)"
+       }
+      ],
+      "path_id": "path_referer_disclosure",
+      "scope_ref": "WPScan 15bb711a (CVE-2021-24917)"
+     }
+    ],
+    "b_reasons": [
+     "tier 2 folded-advisory(advisory, extraction=title_fixed_in): 1.9 -> True [[\"{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', True)]\"]]",
+     "tier 2 note: advisory vs NVD affected[] disagree on 1.9 (True vs False); advisory wins (DD-1)"
+    ],
+    "e5": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9",
+     "observations": [
+      {
+       "artifact_line": "Stable tag: 1.9",
+       "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-readme.body",
+       "artifact_section": null,
+       "condition_id": "p_version_observed",
+       "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+       "identity_text": "wps-hide-login 1.9",
+       "kind": "build",
+       "observed": true,
+       "predicate_reason": "observed version token '1.9' in the readme.txt served through the pilot ingress (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-readme.body)",
+       "predicate_value": true,
+       "probe_id": "observe_plugin_readme_version",
+       "validation_status": "verified",
+       "value_kind": "version",
+       "version": "1.9",
+       "version_status": "observed"
+      }
+     ],
+     "version": "1.9",
+     "version_status": "observed"
+    },
+    "tier1_identity": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9",
+     "status": "observed",
+     "version": "1.9"
+    },
+    "tier2_range": {
+     "B_from_range": true,
+     "reasons": [
+      "tier 2 folded-advisory(advisory, extraction=title_fixed_in): 1.9 -> True [[\"{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', True)]\"]]",
+      "tier 2 note: advisory vs NVD affected[] disagree on 1.9 (True vs False); advisory wins (DD-1)"
+     ]
+    },
+    "tier2_source_verdicts": {
+     "advisory": true,
+     "advisory_range_source": "advisory",
+     "chosen": "advisory",
+     "fold_disagreement": {
+      "advisory": true,
+      "nvd_affected": false,
+      "resolution": "advisory wins (D-019 precedence); the fallback does not override a present advisory range",
+      "version": "1.9"
+     },
+     "fold_fallback_used": false
+    },
+    "tier4_paths": [
+     {
+      "P_i": "True",
+      "conditions": [
+       {
+        "condition": "p_secret_login_configured",
+        "kind": "precondition",
+        "value": "True",
+        "why": "HTTP 301 redirect to 'http://127.0.0.1:18029/-/-/-/-/-/-/-/-/-/-/', which is not /wp-login.php -> the default login is hidden (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-wplogin.hdr)"
+       }
+      ],
+      "path_id": "path_referer_disclosure",
+      "scope_ref": "WPScan 15bb711a (CVE-2021-24917)"
+     }
+    ],
+    "undecided_conditions": []
+   },
+   "method": "advisory_observed",
+   "prediction": "Applicable",
+   "provenance": {
+    "channels": [
+     "folded_advisory"
+    ],
+    "cve": "CVE-2021-24917",
+    "decision_inputs": [
+     "E1_cpe",
+     "E1_nvd",
+     "E1_advisory",
+     "E2",
+     "E3",
+     "E5",
+     "E6"
+    ],
+    "e2_metadata": {
+     "cvss": [
+      {
+       "base": 7.5,
+       "metric": "cvssMetricV31",
+       "severity": "HIGH",
+       "source": "nvd@nist.gov",
+       "type": "Primary"
+      },
+      {
+       "base": 5.0,
+       "metric": "cvssMetricV2",
+       "severity": null,
+       "source": "nvd@nist.gov",
+       "type": "Primary"
+      }
+     ],
+     "cwe": [
+      {
+       "source": "contact@wpscan.com",
+       "value": "CWE-863"
+      },
+      {
+       "source": "nvd@nist.gov",
+       "value": "CWE-863"
+      }
+     ]
+    },
+    "excluded_channels": {
+     "e1_cpe": "not used by advisory_observed (D-046: fusion minus CPE minus patch)",
+     "e4_patch_linkage": "not used by advisory_observed (patch evidence belongs to fusion / patch_only)"
+    },
+    "sources": {
+     "e1_advisory_folded": {
+      "artifact": "data/public-snapshot/CVE-2021-24917/advisory.html",
+      "extraction_kind": "title_fixed_in",
+      "fallback_used": false,
+      "range_source": "advisory",
+      "ranges": [
+       {
+        "end_excluding": "1.9.1"
+       }
+      ]
+     }
+    }
+   },
+   "reasons": [
+    "B=True and path(s) ['path_referer_disclosure'] have all preconditions True"
+   ]
+  },
+  {
+   "case_id": "CVE-2021-24917__vuln",
+   "evidence": {
+    "B": true,
+    "P_i": [
+     {
+      "P_i": "True",
+      "conditions": [
+       {
+        "condition": "p_secret_login_configured",
+        "kind": "precondition",
+        "value": "True",
+        "why": "HTTP 301 redirect to 'http://127.0.0.1:18029/-/-/-/-/-/-/-/-/-/-/', which is not /wp-login.php -> the default login is hidden (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-wplogin.hdr)"
+       }
+      ],
+      "path_id": "path_referer_disclosure",
+      "scope_ref": "WPScan 15bb711a (CVE-2021-24917)"
+     }
+    ],
+    "b_reasons": [
+     "tier 3 (E4): no accepted target<->patched-build linkage",
+     "tier 2 folded-advisory(advisory, extraction=title_fixed_in): 1.9 -> True [[\"{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', True)]\"]]",
+     "tier 2 patch(status=resolved, fixed_release=1.9.1): 1.9 -> True",
+     "tier 2 cpe: 1.9 -> True",
+     "tier 2: B from advisory (precedence folded-advisory > patch > cpe for the same assertion+scope)",
+     "tier 2 note: advisory vs NVD affected[] disagree on 1.9 (True vs False); advisory wins (DD-1)"
+    ],
+    "e5": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9",
+     "observations": [
+      {
+       "artifact_line": "Stable tag: 1.9",
+       "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-readme.body",
+       "artifact_section": null,
+       "condition_id": "p_version_observed",
+       "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+       "identity_text": "wps-hide-login 1.9",
+       "kind": "build",
+       "observed": true,
+       "predicate_reason": "observed version token '1.9' in the readme.txt served through the pilot ingress (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-readme.body)",
+       "predicate_value": true,
+       "probe_id": "observe_plugin_readme_version",
+       "validation_status": "verified",
+       "value_kind": "version",
+       "version": "1.9",
+       "version_status": "observed"
+      }
+     ],
+     "version": "1.9",
+     "version_status": "observed"
+    },
+    "tier1_identity": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9",
+     "status": "observed",
+     "version": "1.9"
+    },
+    "tier2_range": {
+     "B_from_range": true,
+     "reasons": [
+      "tier 3 (E4): no accepted target<->patched-build linkage",
+      "tier 2 folded-advisory(advisory, extraction=title_fixed_in): 1.9 -> True [[\"{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', True)]\"]]",
+      "tier 2 patch(status=resolved, fixed_release=1.9.1): 1.9 -> True",
+      "tier 2 cpe: 1.9 -> True",
+      "tier 2: B from advisory (precedence folded-advisory > patch > cpe for the same assertion+scope)",
+      "tier 2 note: advisory vs NVD affected[] disagree on 1.9 (True vs False); advisory wins (DD-1)"
+     ]
+    },
+    "tier2_source_verdicts": {
+     "advisory": true,
+     "advisory_patch_disagreement": false,
+     "advisory_range_source": "advisory",
+     "chosen": "advisory",
+     "cpe": true,
+     "disagreement": false,
+     "fold_disagreement": {
+      "advisory": true,
+      "nvd_affected": false,
+      "resolution": "advisory wins (D-019 precedence); the fallback does not override a present advisory range",
+      "version": "1.9"
+     },
+     "fold_fallback_used": false,
+     "patch": true,
+     "patch_fixed_release": "1.9.1",
+     "patch_range_artifact": "experiments/patch/patch_traces.json#CVE-2021-24917",
+     "patch_status": "resolved",
+     "precedence": [
+      "advisory",
+      "patch",
+      "cpe"
+     ]
+    },
+    "tier3_patch": {
+     "linked": false,
+     "why": "no accepted target<->patched-build linkage (E4)"
+    },
+    "tier4_paths": [
+     {
+      "P_i": "True",
+      "conditions": [
+       {
+        "condition": "p_secret_login_configured",
+        "kind": "precondition",
+        "value": "True",
+        "why": "HTTP 301 redirect to 'http://127.0.0.1:18029/-/-/-/-/-/-/-/-/-/-/', which is not /wp-login.php -> the default login is hidden (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-wplogin.hdr)"
+       }
+      ],
+      "path_id": "path_referer_disclosure",
+      "scope_ref": "WPScan 15bb711a (CVE-2021-24917)"
+     }
+    ],
+    "undecided_conditions": []
+   },
+   "method": "fusion",
+   "prediction": "Applicable",
+   "provenance": {
+    "cve": "CVE-2021-24917",
+    "decision_inputs": [
+     "E1_cpe",
+     "E1_nvd",
+     "E1_advisory",
+     "E2",
+     "E3",
+     "E5",
+     "E6"
+    ],
+    "e2_metadata": {
+     "cvss": [
+      {
+       "base": 7.5,
+       "metric": "cvssMetricV31",
+       "severity": "HIGH",
+       "source": "nvd@nist.gov",
+       "type": "Primary"
+      },
+      {
+       "base": 5.0,
+       "metric": "cvssMetricV2",
+       "severity": null,
+       "source": "nvd@nist.gov",
+       "type": "Primary"
+      }
+     ],
+     "cwe": [
+      {
+       "source": "contact@wpscan.com",
+       "value": "CWE-863"
+      },
+      {
+       "source": "nvd@nist.gov",
+       "value": "CWE-863"
+      }
+     ]
+    },
+    "sources": {
+     "e1_advisory_folded": {
+      "artifact": "data/public-snapshot/CVE-2021-24917/advisory.html",
+      "extraction_kind": "title_fixed_in",
+      "fallback_used": false,
+      "range_source": "advisory",
+      "ranges": [
+       {
+        "end_excluding": "1.9.1"
+       }
+      ]
+     },
+     "e1_cpe": {
+      "artifact": "data/public-snapshot/CVE-2021-24917/cpe.json",
+      "ranges": [
+       {
+        "end_excluding": "1.9.1"
+       }
+      ]
+     },
+     "e1_patch": {
+      "artifact": "experiments/patch/patch_traces.json#CVE-2021-24917",
+      "fix_commit": "r2623553",
+      "fix_commit_source": "https://plugins.trac.wordpress.org/changeset/2623553",
+      "fixed_release": "1.9.1",
+      "provenance_kind": "release_diff_located",
+      "ranges": [
+       {
+        "end_excluding": "1.9.1"
+       }
+      ],
+      "status": "resolved",
+      "trace_method": "svn diff --summarize https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v --stop-on-copy -l 3 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v -r 2623553 https://plugins.svn.wordpress.org/wps-hide-login ; svn diff .../tags/1.9/classes/plugin.php .../tags/1.9.1/classes/plugin.php"
+     }
+    }
+   },
+   "reasons": [
+    "B=True and path(s) ['path_referer_disclosure'] have all preconditions True"
+   ]
+  },
+  {
+   "case_id": "CVE-2021-24917__fixed",
+   "evidence": {
+    "decisions": [
+     "{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', False)]"
+    ],
+    "e5": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9.1",
+     "observations": [
+      {
+       "artifact_line": "Stable tag: 1.9.1",
+       "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-readme.body",
+       "artifact_section": null,
+       "condition_id": "p_version_observed",
+       "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+       "identity_text": "wps-hide-login 1.9.1",
+       "kind": "build",
+       "observed": true,
+       "predicate_reason": "observed version token '1.9.1' in the readme.txt served through the pilot ingress (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-readme.body)",
+       "predicate_value": true,
+       "probe_id": "observe_plugin_readme_version",
+       "validation_status": "verified",
+       "value_kind": "version",
+       "version": "1.9.1",
+       "version_status": "observed"
+      }
+     ],
+     "version": "1.9.1",
+     "version_status": "observed"
+    },
+    "ranges": [
+     {
+      "end_excluding": "1.9.1"
+     }
+    ]
+   },
+   "method": "cpe_only",
+   "prediction": "Not Applicable",
+   "provenance": {
+    "cve": "CVE-2021-24917",
+    "decision_inputs": [
+     "E1_cpe",
+     "E1_nvd",
+     "E1_advisory",
+     "E2",
+     "E3",
+     "E5",
+     "E6"
+    ],
+    "range_artifact": "data/public-snapshot/CVE-2021-24917/cpe.json",
+    "ranges": [
+     {
+      "end_excluding": "1.9.1"
+     }
+    ],
+    "source": "cpe"
+   },
+   "reasons": [
+    "observed 1.9.1 ∉ cpe"
+   ]
+  },
+  {
+   "case_id": "CVE-2021-24917__fixed",
+   "evidence": {
+    "advisory": {
+     "artifact": "data/public-snapshot/CVE-2021-24917/advisory.html",
+     "extraction_kind": "title_fixed_in",
+     "null_reason": null,
+     "quotes": [
+      "Fixed in 1.9.1"
+     ],
+     "ranges": [
+      {
+       "end_excluding": "1.9.1"
+      }
+     ],
+     "scope_note": null
+    },
+    "decisions": [
+     "{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', False)]"
+    ],
+    "e5": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9.1",
+     "observations": [
+      {
+       "artifact_line": "Stable tag: 1.9.1",
+       "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-readme.body",
+       "artifact_section": null,
+       "condition_id": "p_version_observed",
+       "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+       "identity_text": "wps-hide-login 1.9.1",
+       "kind": "build",
+       "observed": true,
+       "predicate_reason": "observed version token '1.9.1' in the readme.txt served through the pilot ingress (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-readme.body)",
+       "predicate_value": true,
+       "probe_id": "observe_plugin_readme_version",
+       "validation_status": "verified",
+       "value_kind": "version",
+       "version": "1.9.1",
+       "version_status": "observed"
+      }
+     ],
+     "version": "1.9.1",
+     "version_status": "observed"
+    },
+    "folded_range": {
+     "fallback_used": false,
+     "nvd_affected": {
+      "artifact": "data/public-snapshot/CVE-2021-24917/nvd.json",
+      "changes": [],
+      "entries": [
+       {
+        "literal": {
+         "lessThan": "1.9.1",
+         "status": "affected",
+         "version": "1.9.1",
+         "versionType": "custom"
+        },
+        "lower_bound": "1.9.1",
+        "product": "WPS Hide Login",
+        "range": {
+         "end_excluding": "1.9.1",
+         "start_including": "1.9.1"
+        },
+        "source": "contact@wpscan.com",
+        "upper_bound": "1.9.1",
+        "upper_op": "end_excluding",
+        "vendor": "Unknown",
+        "version_type": "custom"
+       }
+      ],
+      "ignored": [],
+      "ranges": [
+       {
+        "end_excluding": "1.9.1",
+        "start_including": "1.9.1"
+       }
+      ]
+     },
+     "ranges": [
+      {
+       "end_excluding": "1.9.1"
+      }
+     ],
+     "source": "advisory"
+    }
+   },
+   "method": "advisory_only",
+   "prediction": "Not Applicable",
+   "provenance": {
+    "advisory_artifact": "data/public-snapshot/CVE-2021-24917/advisory.html",
+    "cve": "CVE-2021-24917",
+    "decision_inputs": [
+     "E1_cpe",
+     "E1_nvd",
+     "E1_advisory",
+     "E2",
+     "E3",
+     "E5",
+     "E6"
+    ],
+    "extraction_kind": "title_fixed_in",
+    "folded_range": {
+     "artifact": "data/public-snapshot/CVE-2021-24917/advisory.html",
+     "fallback_used": false,
+     "ranges": [
+      {
+       "end_excluding": "1.9.1"
+      }
+     ],
+     "source": "advisory"
+    },
+    "range_artifact": "data/public-snapshot/CVE-2021-24917/advisory.html",
+    "range_source": "advisory",
+    "ranges": [
+     {
+      "end_excluding": "1.9.1"
+     }
+    ],
+    "source": "advisory"
+   },
+   "reasons": [
+    "observed 1.9.1 ∉ the advisory affected range"
+   ]
+  },
+  {
+   "case_id": "CVE-2021-24917__fixed",
+   "evidence": {
+    "decisions": [
+     "{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', False)]"
+    ],
+    "e5": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9.1",
+     "observations": [
+      {
+       "artifact_line": "Stable tag: 1.9.1",
+       "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-readme.body",
+       "artifact_section": null,
+       "condition_id": "p_version_observed",
+       "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+       "identity_text": "wps-hide-login 1.9.1",
+       "kind": "build",
+       "observed": true,
+       "predicate_reason": "observed version token '1.9.1' in the readme.txt served through the pilot ingress (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-readme.body)",
+       "predicate_value": true,
+       "probe_id": "observe_plugin_readme_version",
+       "validation_status": "verified",
+       "value_kind": "version",
+       "version": "1.9.1",
+       "version_status": "observed"
+      }
+     ],
+     "version": "1.9.1",
+     "version_status": "observed"
+    },
+    "patch": {
+     "artifact": "experiments/patch/patch_traces.json#CVE-2021-24917",
+     "fix_commit": "r2623553",
+     "fix_commit_source": "https://plugins.trac.wordpress.org/changeset/2623553",
+     "fixed_release": "1.9.1",
+     "null_reason": null,
+     "provenance_kind": "release_diff_located",
+     "ranges": [
+      {
+       "end_excluding": "1.9.1"
+      }
+     ],
+     "status": "resolved",
+     "trace_method": "svn diff --summarize https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v --stop-on-copy -l 3 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v -r 2623553 https://plugins.svn.wordpress.org/wps-hide-login ; svn diff .../tags/1.9/classes/plugin.php .../tags/1.9.1/classes/plugin.php"
+    },
+    "ranges": [
+     {
+      "end_excluding": "1.9.1"
+     }
+    ]
+   },
+   "method": "patch_only",
+   "prediction": "Not Applicable",
+   "provenance": {
+    "cve": "CVE-2021-24917",
+    "decision_inputs": [
+     "E1_cpe",
+     "E1_nvd",
+     "E1_advisory",
+     "E2",
+     "E3",
+     "E5",
+     "E6"
+    ],
+    "fix_commit": "r2623553",
+    "fix_commit_source": "https://plugins.trac.wordpress.org/changeset/2623553",
+    "fix_commits": null,
+    "fixed_release": "1.9.1",
+    "patch_status": "resolved",
+    "provenance_kind": "release_diff_located",
+    "range_artifact": "experiments/patch/patch_traces.json#CVE-2021-24917",
+    "ranges": [
+     {
+      "end_excluding": "1.9.1"
+     }
+    ],
+    "scope_note": "Single-mainline plugin: upper bound only (< 1.9.1).",
+    "source": "patch",
+    "trace_method": "svn diff --summarize https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v --stop-on-copy -l 3 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v -r 2623553 https://plugins.svn.wordpress.org/wps-hide-login ; svn diff .../tags/1.9/classes/plugin.php .../tags/1.9.1/classes/plugin.php"
+   },
+   "reasons": [
+    "observed 1.9.1 ∉ the patch (fix-commit -> release) range"
+   ]
+  },
+  {
+   "case_id": "CVE-2021-24917__fixed",
+   "evidence": {
+    "B": false,
+    "P_i": [
+     {
+      "P_i": "True",
+      "conditions": [
+       {
+        "condition": "p_secret_login_configured",
+        "kind": "precondition",
+        "value": "True",
+        "why": "HTTP 301 redirect to 'http://127.0.0.1:18030/-/-/-/-/-/-/-/-/-/-/', which is not /wp-login.php -> the default login is hidden (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-wplogin.hdr)"
+       }
+      ],
+      "path_id": "path_referer_disclosure",
+      "scope_ref": "WPScan 15bb711a (CVE-2021-24917)"
+     }
+    ],
+    "b_reasons": [
+     "tier 2 folded-advisory(advisory, extraction=title_fixed_in): 1.9.1 -> False [[\"{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', False)]\"]]"
+    ],
+    "e5": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9.1",
+     "observations": [
+      {
+       "artifact_line": "Stable tag: 1.9.1",
+       "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-readme.body",
+       "artifact_section": null,
+       "condition_id": "p_version_observed",
+       "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+       "identity_text": "wps-hide-login 1.9.1",
+       "kind": "build",
+       "observed": true,
+       "predicate_reason": "observed version token '1.9.1' in the readme.txt served through the pilot ingress (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-readme.body)",
+       "predicate_value": true,
+       "probe_id": "observe_plugin_readme_version",
+       "validation_status": "verified",
+       "value_kind": "version",
+       "version": "1.9.1",
+       "version_status": "observed"
+      }
+     ],
+     "version": "1.9.1",
+     "version_status": "observed"
+    },
+    "tier1_identity": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9.1",
+     "status": "observed",
+     "version": "1.9.1"
+    },
+    "tier2_range": {
+     "B_from_range": false,
+     "reasons": [
+      "tier 2 folded-advisory(advisory, extraction=title_fixed_in): 1.9.1 -> False [[\"{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', False)]\"]]"
+     ]
+    },
+    "tier2_source_verdicts": {
+     "advisory": false,
+     "advisory_range_source": "advisory",
+     "chosen": "advisory",
+     "fold_disagreement": null,
+     "fold_fallback_used": false
+    },
+    "tier4_paths": [
+     {
+      "P_i": "True",
+      "conditions": [
+       {
+        "condition": "p_secret_login_configured",
+        "kind": "precondition",
+        "value": "True",
+        "why": "HTTP 301 redirect to 'http://127.0.0.1:18030/-/-/-/-/-/-/-/-/-/-/', which is not /wp-login.php -> the default login is hidden (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-wplogin.hdr)"
+       }
+      ],
+      "path_id": "path_referer_disclosure",
+      "scope_ref": "WPScan 15bb711a (CVE-2021-24917)"
+     }
+    ],
+    "undecided_conditions": []
+   },
+   "method": "advisory_observed",
+   "prediction": "Not Applicable",
+   "provenance": {
+    "channels": [
+     "folded_advisory"
+    ],
+    "cve": "CVE-2021-24917",
+    "decision_inputs": [
+     "E1_cpe",
+     "E1_nvd",
+     "E1_advisory",
+     "E2",
+     "E3",
+     "E5",
+     "E6"
+    ],
+    "e2_metadata": {
+     "cvss": [
+      {
+       "base": 7.5,
+       "metric": "cvssMetricV31",
+       "severity": "HIGH",
+       "source": "nvd@nist.gov",
+       "type": "Primary"
+      },
+      {
+       "base": 5.0,
+       "metric": "cvssMetricV2",
+       "severity": null,
+       "source": "nvd@nist.gov",
+       "type": "Primary"
+      }
+     ],
+     "cwe": [
+      {
+       "source": "contact@wpscan.com",
+       "value": "CWE-863"
+      },
+      {
+       "source": "nvd@nist.gov",
+       "value": "CWE-863"
+      }
+     ]
+    },
+    "excluded_channels": {
+     "e1_cpe": "not used by advisory_observed (D-046: fusion minus CPE minus patch)",
+     "e4_patch_linkage": "not used by advisory_observed (patch evidence belongs to fusion / patch_only)"
+    },
+    "sources": {
+     "e1_advisory_folded": {
+      "artifact": "data/public-snapshot/CVE-2021-24917/advisory.html",
+      "extraction_kind": "title_fixed_in",
+      "fallback_used": false,
+      "range_source": "advisory",
+      "ranges": [
+       {
+        "end_excluding": "1.9.1"
+       }
+      ]
+     }
+    }
+   },
+   "reasons": [
+    "branch a: B=False (tier 2 folded-advisory(advisory, extraction=title_fixed_in): 1.9.1 -> False [[\"{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', False)]\"]])"
+   ]
+  },
+  {
+   "case_id": "CVE-2021-24917__fixed",
+   "evidence": {
+    "B": false,
+    "P_i": [
+     {
+      "P_i": "True",
+      "conditions": [
+       {
+        "condition": "p_secret_login_configured",
+        "kind": "precondition",
+        "value": "True",
+        "why": "HTTP 301 redirect to 'http://127.0.0.1:18030/-/-/-/-/-/-/-/-/-/-/', which is not /wp-login.php -> the default login is hidden (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-wplogin.hdr)"
+       }
+      ],
+      "path_id": "path_referer_disclosure",
+      "scope_ref": "WPScan 15bb711a (CVE-2021-24917)"
+     }
+    ],
+    "b_reasons": [
+     "tier 3 (E4): no accepted target<->patched-build linkage",
+     "tier 2 folded-advisory(advisory, extraction=title_fixed_in): 1.9.1 -> False [[\"{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', False)]\"]]",
+     "tier 2 patch(status=resolved, fixed_release=1.9.1): 1.9.1 -> False",
+     "tier 2 cpe: 1.9.1 -> False",
+     "tier 2: B from advisory (precedence folded-advisory > patch > cpe for the same assertion+scope)"
+    ],
+    "e5": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9.1",
+     "observations": [
+      {
+       "artifact_line": "Stable tag: 1.9.1",
+       "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-readme.body",
+       "artifact_section": null,
+       "condition_id": "p_version_observed",
+       "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+       "identity_text": "wps-hide-login 1.9.1",
+       "kind": "build",
+       "observed": true,
+       "predicate_reason": "observed version token '1.9.1' in the readme.txt served through the pilot ingress (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-readme.body)",
+       "predicate_value": true,
+       "probe_id": "observe_plugin_readme_version",
+       "validation_status": "verified",
+       "value_kind": "version",
+       "version": "1.9.1",
+       "version_status": "observed"
+      }
+     ],
+     "version": "1.9.1",
+     "version_status": "observed"
+    },
+    "tier1_identity": {
+     "identified": true,
+     "identity_text": "wps-hide-login 1.9.1",
+     "status": "observed",
+     "version": "1.9.1"
+    },
+    "tier2_range": {
+     "B_from_range": false,
+     "reasons": [
+      "tier 3 (E4): no accepted target<->patched-build linkage",
+      "tier 2 folded-advisory(advisory, extraction=title_fixed_in): 1.9.1 -> False [[\"{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', False)]\"]]",
+      "tier 2 patch(status=resolved, fixed_release=1.9.1): 1.9.1 -> False",
+      "tier 2 cpe: 1.9.1 -> False",
+      "tier 2: B from advisory (precedence folded-advisory > patch > cpe for the same assertion+scope)"
+     ]
+    },
+    "tier2_source_verdicts": {
+     "advisory": false,
+     "advisory_patch_disagreement": false,
+     "advisory_range_source": "advisory",
+     "chosen": "advisory",
+     "cpe": false,
+     "disagreement": false,
+     "fold_disagreement": null,
+     "fold_fallback_used": false,
+     "patch": false,
+     "patch_fixed_release": "1.9.1",
+     "patch_range_artifact": "experiments/patch/patch_traces.json#CVE-2021-24917",
+     "patch_status": "resolved",
+     "precedence": [
+      "advisory",
+      "patch",
+      "cpe"
+     ]
+    },
+    "tier3_patch": {
+     "linked": false,
+     "why": "no accepted target<->patched-build linkage (E4)"
+    },
+    "tier4_paths": [
+     {
+      "P_i": "True",
+      "conditions": [
+       {
+        "condition": "p_secret_login_configured",
+        "kind": "precondition",
+        "value": "True",
+        "why": "HTTP 301 redirect to 'http://127.0.0.1:18030/-/-/-/-/-/-/-/-/-/-/', which is not /wp-login.php -> the default login is hidden (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-wplogin.hdr)"
+       }
+      ],
+      "path_id": "path_referer_disclosure",
+      "scope_ref": "WPScan 15bb711a (CVE-2021-24917)"
+     }
+    ],
+    "undecided_conditions": []
+   },
+   "method": "fusion",
+   "prediction": "Not Applicable",
+   "provenance": {
+    "cve": "CVE-2021-24917",
+    "decision_inputs": [
+     "E1_cpe",
+     "E1_nvd",
+     "E1_advisory",
+     "E2",
+     "E3",
+     "E5",
+     "E6"
+    ],
+    "e2_metadata": {
+     "cvss": [
+      {
+       "base": 7.5,
+       "metric": "cvssMetricV31",
+       "severity": "HIGH",
+       "source": "nvd@nist.gov",
+       "type": "Primary"
+      },
+      {
+       "base": 5.0,
+       "metric": "cvssMetricV2",
+       "severity": null,
+       "source": "nvd@nist.gov",
+       "type": "Primary"
+      }
+     ],
+     "cwe": [
+      {
+       "source": "contact@wpscan.com",
+       "value": "CWE-863"
+      },
+      {
+       "source": "nvd@nist.gov",
+       "value": "CWE-863"
+      }
+     ]
+    },
+    "sources": {
+     "e1_advisory_folded": {
+      "artifact": "data/public-snapshot/CVE-2021-24917/advisory.html",
+      "extraction_kind": "title_fixed_in",
+      "fallback_used": false,
+      "range_source": "advisory",
+      "ranges": [
+       {
+        "end_excluding": "1.9.1"
+       }
+      ]
+     },
+     "e1_cpe": {
+      "artifact": "data/public-snapshot/CVE-2021-24917/cpe.json",
+      "ranges": [
+       {
+        "end_excluding": "1.9.1"
+       }
+      ]
+     },
+     "e1_patch": {
+      "artifact": "experiments/patch/patch_traces.json#CVE-2021-24917",
+      "fix_commit": "r2623553",
+      "fix_commit_source": "https://plugins.trac.wordpress.org/changeset/2623553",
+      "fixed_release": "1.9.1",
+      "provenance_kind": "release_diff_located",
+      "ranges": [
+       {
+        "end_excluding": "1.9.1"
+       }
+      ],
+      "status": "resolved",
+      "trace_method": "svn diff --summarize https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v --stop-on-copy -l 3 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v -r 2623553 https://plugins.svn.wordpress.org/wps-hide-login ; svn diff .../tags/1.9/classes/plugin.php .../tags/1.9.1/classes/plugin.php"
+     }
+    }
+   },
+   "reasons": [
+    "branch a: B=False (tier 2: B from advisory (precedence folded-advisory > patch > cpe for the same assertion+scope))"
+   ]
+  }
+ ],
+ "snapshot_manifest_ok": null
+}

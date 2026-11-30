@@ -1,0 +1,10 @@
+# record_id: _shared__post_run_container_identity__standalone__20261029T131152Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'docker inspect pilot-wp-vuln pilot-wp-fixed b4-rc-1443 b4-rc-1444 pilot-roundcube-vuln pilot-roundcube-fixed --format '"'"'{{.Name}}|{{.Id}}|{{.State.StartedAt}}|{{.State.Status}}'"'"'; echo '"'"'### all containers'"'"'; docker ps -a --format '"'"'{{.Names}}|{{.Image}}|{{.Status}}'"'"''
+
+# executed command string:
+docker inspect pilot-wp-vuln pilot-wp-fixed b4-rc-1443 b4-rc-1444 pilot-roundcube-vuln pilot-roundcube-fixed --format '{{.Name}}|{{.Id}}|{{.State.StartedAt}}|{{.State.Status}}'; echo '### all containers'; docker ps -a --format '{{.Names}}|{{.Image}}|{{.Status}}'

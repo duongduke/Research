@@ -1,0 +1,63 @@
+{
+ "decisions": [
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_rest_reachable",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_rest_content_injection",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-77ad25ecd06601ee59c2c7c2",
+   "conflicts": [],
+   "cve_id": "CVE-2017-1001000",
+   "decision_id": "dec-33d008dfc67e1e87b751",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "32418152ef77a010816f927597a793a5d0e985492bb082bfcedeba4edc6122f4"
+     ],
+     "assertion_id": "p_rest_reachable",
+     "claims": [
+      "claim-696c43c8812fe6e85279"
+     ],
+     "observations": [
+      "obs-3f91c7c2ea22c10dfd6c"
+     ],
+     "reason": "Status line 'HTTP/1.1 200 OK' with 'Content-Type: application/json; charset=UTF-8' and a body opening with WordPress REST index JSON containing the \"routes\" object ({\"name\":\"WordPress\",...\"routes\":{\"\\/\":...,\"\\/wp\\/v2\":...}}). This matches true_when (HTTP 200 and JSON body has 'routes'); it does not match false_when (non-JSON body) nor ambiguity_when (404/401/403/redirect). Truncation occurs at the end of the body but the deciding token 'routes' is present in the received portion, so the check is decidable. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True"
+    },
+    {
+     "artifact_sha256": [
+      "aad03edc6d8e97b2cc9209dfa59ac73b38215f6d55324344aa85b1c0fc62735f"
+     ],
+     "assertion_id": "p_version_observed",
+     "claims": [
+      "claim-070134a3dacfe21c22b0"
+     ],
+     "observations": [
+      "obs-ab2d4903db7bef86930a"
+     ],
+     "reason": "Contract true_when: generator content = \"WordPress <ver>\". Excerpt body contains `<meta name=\"generator\" content=\"WordPress 4.7.1\" />`, matching the true_when pattern and yielding version token 4.7.1. Corroborating query strings (?ver=4.7.1) exist but are not needed for the decision; header/status-only fields (Server: Apache/2.4.10) belong to a different assertion. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_id": "d085-q7r-run1-2026-11-12",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-11T23:38:34Z",
+   "unresolved_claims": []
+  }
+ ],
+ "mode": "assess",
+ "run_id": "d085-q7r-run1-2026-11-12"
+}

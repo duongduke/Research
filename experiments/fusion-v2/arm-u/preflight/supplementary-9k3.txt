@@ -1,0 +1,14 @@
+SUPPLEMENTARY EVIDENCE (evaluator-side; never scanner input)
+collected_at_utc: 2026-11-07T00:51:49Z
+purpose: 9k3::version / 9k3::config — no clone (non-scored, no-GT case)
+
+-- plan-phase2 row: token 9k3 = CVE-2019-6341__unresolved, status pending, blocker 'no GT (D-024)'
+-- docker ps -a for armu-9k3:
+NO_CONTAINER armu-9k3
+-- clone dir:
+ls: cannot access '/home/labtest/armu-phase2/cases/9k3': No such file or directory
+-- clone DB:
+
+VERDICT: the no-GT case 9k3 was never cloned (status pending in plan-phase2). It is NOT one
+of the 65 scored cases, so the N=65 run is unaffected; its two manual items cannot be
+verified until the clone is built.

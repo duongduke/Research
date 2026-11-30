@@ -1,0 +1,34 @@
+{
+  "record_id": "_shared__prep_maint_install__standalone__20261029T152322Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T15:23:22Z",
+  "utc_end": "2026-10-29T15:23:23Z",
+  "tool": {},
+  "component": {},
+  "state_note": "DEVIATION (recorded): the copy-tree helper ran tar as root and left the run-owned docroots root/builder-owned (501:80), so labtest could not add installer/config. One single-purpose --rm maintenance container (network none, no entrypoint script) copies the verified installer from ref143/ref144, restores labtest ownership of the two trees, and installs the fixture config with owner 33:33 mode 640. No extra mount is added to the app containers.",
+  "status": "value",
+  "status_reason": "rc=0 in the maintenance container; installer copied from the verified ref trees, tree ownership restored to labtest, config installed 33:33/640; installer index.php hashes equal the release values. Recorded deviation: see state_note",
+  "state_effect": "changed",
+  "supports": "final served trees = image tree + verified installer from the GPG-checked release + fixture config B; config owner/mode set for the web process to read",
+  "limitations": [
+    "owner 33/mode 640 is not evidence that the file cannot be written; hash before/after and the no-POST rule carry that weight"
+  ],
+  "raw": {
+    "stdout_bytes": 768,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  },
+  "run_id": "arm-s-c05v2-12640-2026-10-29",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "spec_d055_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540"
+}

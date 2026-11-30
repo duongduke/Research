@@ -1,0 +1,5 @@
+gpg: key 5AB2BAA141C4F7D5: 7 signatures not checked due to missing keys
+gpg: key 5AB2BAA141C4F7D5: public key "Roundcube Developers <devs@roundcube.net>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+gpg: no ultimately trusted keys found

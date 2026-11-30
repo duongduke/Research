@@ -1,0 +1,7 @@
+### frozen wire body
+payload_len=312
+payload_tail=TAILEND
+body_bytes=406
+sha256=2d8b0246ea2c6b14ae7791dfa47f416797f74bbb38e1d03bbcf8e0a56c346024
+expected_sha256=2d8b0246ea2c6b14ae7791dfa47f416797f74bbb38e1d03bbcf8e0a56c346024
+SHA_MATCH=yes

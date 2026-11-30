@@ -1,0 +1,14 @@
+== verify CVE-2021-24917__vuln (case-s7h.lab.test) via ingress 127.0.0.1:80 (Host: case-s7h.lab.test:18080) ==
+PASS  plugin wps-hide-login active 1.9
+PASS  whl_page=rqsecret
+PASS  siteurl/home = http://case-s7h.lab.test:18080
+PASS  readme Stable tag = 1.9 (ingress)
+PASS  readme body identical ingress vs direct backend (1.9)
+PASS  /wp-login.php -> 301
+PASS  /wp-login.php Location on ingress origin: http://case-s7h.lab.test:18080/-/-/-/-/-/-/-/-/-/-/
+PASS  /wp-admin/options.php (+Referer) -> 302
+PASS  options.php Location on ingress origin: http://case-s7h.lab.test:18080/?rqsecret&redirect_to=http%3A%2F%2Fcase-s7h.lab.test%3A18080%2Frq-c1-random-referer&reauth=1
+PASS  options.php Location carries the pilot marker '?rqsecret&redirect_to'
+PASS  no backend-port leak (18830/18831 absent)
+== verify OK (CVE-2021-24917__vuln) ==
+EXIT=0

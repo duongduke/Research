@@ -1,0 +1,10 @@
+### GET http://case-scm.lab.test:18080/wp-admin/options.php  (Referer: http://case-scm.lab.test:18080/rq-c1-random-referer)
+HTTP/1.1 302 Found
+Date: Fri, 06 Nov 2026 18:19:12 GMT
+Content-Type: text/html; charset=UTF-8
+Content-Length: 0
+Connection: keep-alive
+Server: Apache/2.4.54 (Debian)
+X-Powered-By: PHP/7.4.33
+Location: http://case-scm.lab.test:18080/?404
+

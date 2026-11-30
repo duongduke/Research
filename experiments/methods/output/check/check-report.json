@@ -1,8 +1,17 @@
 {
  "mode": "check (pre-step-4 structural gate; no benchmark result emitted)",
- "generated_at_utc": "2026-10-17T15:44:04Z",
- "mapping_sha256": "c186250ea27797c7203161aa113e6484cbab3bd877cdfe979ba0174d2500e42c",
+ "generated_at_utc": "2026-10-29T14:55:21Z",
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
  "snapshot_manifest_sha256": "854853ec2ca083a1f779da22debc4413131fe3695aa32e2fff01649f1d227bf7",
+ "patch_ranges_sha256": "195c172042802444ca54239f394b7bf3ec0f7b948adeded43d1e0cf75c642454",
+ "nuclei_scan_version": "v10",
+ "nuclei_scan_sha256": "ced9f8f113f59406366b2b5cb2959e3c60159bf39cfeac1bd52674e7bcc18cd8",
+ "nuclei_case_coverage": {
+  "n_cases": 70,
+  "n_scan_records": 70,
+  "missing": [],
+  "extra": []
+ },
  "snapshot_cohorts": [
   {
    "dir": "data/public-snapshot",
@@ -17,9 +26,9 @@
    "n_cves_loaded": 2
   }
  ],
- "n_cases": 69,
- "n_methods": 5,
- "n_records": 345,
+ "n_cases": 70,
+ "n_methods": 6,
+ "n_records": 420,
  "all_predictions_in_allowed_set": true,
  "invalid_predictions": [],
  "label_isolation_preserved": true,

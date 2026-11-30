@@ -1,0 +1,24 @@
+# record_id: _shared__g1_1_fetch__standalone__20261029T151618Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'mkdir -p /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/src /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/ref143 /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/ref144 /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/tree143 /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/tree144 && chmod 750 /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29 && cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/src &&
+for v in 1.4.3 1.4.4; do
+  for f in roundcubemail-$v-complete.tar.gz roundcubemail-$v-complete.tar.gz.asc; do
+    printf '"'"'%s '"'"' "$f"
+    curl -sS -L --max-time 180 -o "$f" -w '"'"'http=%{http_code} bytes=%{size_download} ip=%{remote_ip} url=%{url_effective}\n'"'"' "https://github.com/roundcube/roundcubemail/releases/download/$v/$f"
+  done
+done
+echo '"'"'--- stored sizes'"'"'; stat -c '"'"'%n %s'"'"' *.tar.gz *.asc'
+
+# executed command string:
+mkdir -p /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/src /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/ref143 /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/ref144 /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/tree143 /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/tree144 && chmod 750 /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29 && cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/src &&
+for v in 1.4.3 1.4.4; do
+  for f in roundcubemail-$v-complete.tar.gz roundcubemail-$v-complete.tar.gz.asc; do
+    printf '%s ' "$f"
+    curl -sS -L --max-time 180 -o "$f" -w 'http=%{http_code} bytes=%{size_download} ip=%{remote_ip} url=%{url_effective}\n' "https://github.com/roundcube/roundcubemail/releases/download/$v/$f"
+  done
+done
+echo '--- stored sizes'; stat -c '%n %s' *.tar.gz *.asc

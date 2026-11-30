@@ -1,0 +1,36 @@
+{
+ "case_id": null,
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "server-read",
+ "executed_on": "walkzz@192.168.153.136",
+ "fact_ids": [],
+ "instance": {
+  "container": "rq-c1-apache51",
+  "container_id": "14c52704193007465df5dec7f1db7aae08f816081bfaab25a6e524d5dc843351",
+  "docroot_served": "/var/www/html",
+  "image_digest": "sha256:0c8dd1d9f90f0da8a29a25dcc092aed76b09a1c9e5e6e93c8db3903c8ce6ef29",
+  "mounts": [],
+  "ports": {},
+  "realpath": null,
+  "status_at_read": "exited",
+  "tree_record": "ST_before__inspect__rq-c1-apache51__20261029T155823Z"
+ },
+ "limitations": [],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "standalone",
+ "record_id": "ST_read__dirroot__rq-c1-apache51__20261029T155831Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "value",
+ "status_reason": null,
+ "supports": "<Directory /> authorization block (effective config)",
+ "tool": {
+  "name": "st_dirroot"
+ },
+ "utc_end": "2026-10-29T15:58:31Z",
+ "utc_start": "2026-10-29T15:58:31Z",
+ "value": {
+  "directory_root_require_all_granted": false,
+  "raw": "247-#\n248:<Directory />\n249-    AllowOverride none\n250-    Require all denied\n251-</Directory>\n252-"
+ }
+}

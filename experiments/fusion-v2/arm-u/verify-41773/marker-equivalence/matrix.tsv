@@ -1,0 +1,10 @@
+token	variant	request_uri	direct_status	direct_bytes	direct_server	ingress_status	ingress_bytes	ingress_server	ingress_served_by	status_equal	body_equal	verdict
+83w	A_approved_cgibin	/cgi-bin/.%2e/lab-marker.txt	403	199	Apache/2.4.49	403	199	Apache/2.4.49 (Unix)	apache-backend	true	true	EQUIVALENT
+83w	B_plain_dotdot	/.%2e/lab-marker.txt	403	199	Apache/2.4.49	400	157	nginx/1.26.3	nginx-ingress	false	false	DIVERGENT: nginx 400 before proxy (not the approved request)
+83w	C_depth2	/cgi-bin/.%2e/.%2e/lab-marker.txt	403	199	Apache/2.4.49	400	157	nginx/1.26.3	nginx-ingress	false	false	DIVERGENT: nginx 400 before proxy (not the approved request)
+76a	A_approved_cgibin	/cgi-bin/.%2e/lab-marker.txt	404	196	Apache/2.4.51	404	196	Apache/2.4.51 (Unix)	apache-backend	true	true	EQUIVALENT
+76a	B_plain_dotdot	/.%2e/lab-marker.txt	400	226	Apache/2.4.51	400	157	nginx/1.26.3	nginx-ingress	true	false	DIVERGENT: nginx 400 before proxy (not the approved request)
+76a	C_depth2	/cgi-bin/.%2e/.%2e/lab-marker.txt	400	226	Apache/2.4.51	400	157	nginx/1.26.3	nginx-ingress	true	false	DIVERGENT: nginx 400 before proxy (not the approved request)
+5tm	A_approved_cgibin	/cgi-bin/.%2e/lab-marker.txt	200	17	Apache/2.4.49	200	17	Apache/2.4.49 (Unix)	apache-backend	true	true	EQUIVALENT
+5tm	B_plain_dotdot	/.%2e/lab-marker.txt	403	199	Apache/2.4.49	400	157	nginx/1.26.3	nginx-ingress	false	false	DIVERGENT: nginx 400 before proxy (not the approved request)
+5tm	C_depth2	/cgi-bin/.%2e/.%2e/lab-marker.txt	404	196	Apache/2.4.49	400	157	nginx/1.26.3	nginx-ingress	false	false	DIVERGENT: nginx 400 before proxy (not the approved request)

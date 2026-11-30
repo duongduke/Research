@@ -1,0 +1,2 @@
+capture_start_utc=2026-11-23T15:06:48Z (POST Date header; 01-preflight written seconds earlier)
+capture_end_utc=2026-11-23T15:06:50Z

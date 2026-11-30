@@ -1,65 +1,795 @@
 {
  "_comment": "Synthetic fixture snapshot (step 3 phase C). Same shape as harness.load_snapshot(): {cve_id: {cpe: <cpe.json dict>, nvd: <nvd.json dict>}}. Not a real snapshot; no real CVE data.",
  "CVE-9000-0001": {
-  "cpe": {"cve_id": "CVE-9000-0001", "n_cpe_match_entries": 1,
-   "cpe_match": [{"cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "vulnerable": true, "versionStartIncluding": "2.0", "versionEndExcluding": "3.0"}]},
-  "nvd": {"vulnerabilities": [{"cve": {"id": "CVE-9000-0001", "configurations": [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "versionStartIncluding": "2.0", "versionEndExcluding": "3.0"}]}]}]}}]}
+  "cpe": {
+   "cve_id": "CVE-9000-0001",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionStartIncluding": "2.0",
+     "versionEndExcluding": "3.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0001",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionStartIncluding": "2.0",
+            "versionEndExcluding": "3.0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  "CVE-9000-0002": {
-  "cpe": {"cve_id": "CVE-9000-0002", "n_cpe_match_entries": 2,
+  "cpe": {
+   "cve_id": "CVE-9000-0002",
+   "n_cpe_match_entries": 2,
    "cpe_match": [
-    {"cpeName": "cpe:2.3:a:widget:web:1.4:*:*:*:*:*:*:*", "vulnerable": true},
-    {"cpeName": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*", "vulnerable": false, "versionEndExcluding": "99.0"}]},
-  "nvd": {"vulnerabilities": [{"cve": {"id": "CVE-9000-0002", "configurations": [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:widget:web:1.4:*:*:*:*:*:*:*"}]}]}]}}]}
+    {
+     "cpeName": "cpe:2.3:a:widget:web:1.4:*:*:*:*:*:*:*",
+     "vulnerable": true
+    },
+    {
+     "cpeName": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*",
+     "vulnerable": false,
+     "versionEndExcluding": "99.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0002",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:1.4:*:*:*:*:*:*:*"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  "CVE-9000-0003": {
-  "cpe": {"cve_id": "CVE-9000-0003", "n_cpe_match_entries": 1,
-   "cpe_match": [{"cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "vulnerable": true, "versionStartIncluding": "1.0", "versionEndExcluding": "2.0"}]},
-  "nvd": {"vulnerabilities": [{"cve": {"id": "CVE-9000-0003", "configurations": [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "versionStartIncluding": "1.0", "versionEndExcluding": "2.0"}]}]}]}}]}
+  "cpe": {
+   "cve_id": "CVE-9000-0003",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionStartIncluding": "1.0",
+     "versionEndExcluding": "2.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0003",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionStartIncluding": "1.0",
+            "versionEndExcluding": "2.0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  "CVE-9000-0004": {
-  "cpe": {"cve_id": "CVE-9000-0004", "n_cpe_match_entries": 1,
-   "cpe_match": [{"cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "vulnerable": true, "versionStartIncluding": "1.0", "versionEndExcluding": "3.0"}]},
-  "nvd": {"vulnerabilities": [{"cve": {"id": "CVE-9000-0004", "configurations": [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "versionStartIncluding": "1.0", "versionEndExcluding": "3.0"}]}]}]}}]}
+  "cpe": {
+   "cve_id": "CVE-9000-0004",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionStartIncluding": "1.0",
+     "versionEndExcluding": "3.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0004",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionStartIncluding": "1.0",
+            "versionEndExcluding": "3.0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  "CVE-9000-0005": {
-  "cpe": {"cve_id": "CVE-9000-0005", "n_cpe_match_entries": 1,
-   "cpe_match": [{"cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "vulnerable": true, "versionStartIncluding": "1.0", "versionEndExcluding": "3.0"}]},
-  "nvd": {"vulnerabilities": [{"cve": {"id": "CVE-9000-0005", "configurations": [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "versionEndExcluding": "1.0"}]}]}]}}]}
+  "cpe": {
+   "cve_id": "CVE-9000-0005",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionStartIncluding": "1.0",
+     "versionEndExcluding": "3.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0005",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionEndExcluding": "1.0"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "affected": [
+       {
+        "source": "fixture@example",
+        "affectedData": [
+         {
+          "vendor": "widget",
+          "product": "web",
+          "defaultStatus": "unaffected",
+          "versions": [
+           {
+            "version": "0",
+            "lessThan": "1.0",
+            "versionType": "custom",
+            "status": "affected"
+           },
+           {
+            "version": "1.0",
+            "lessThan": "3.0",
+            "versionType": "custom",
+            "status": "unaffected"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  "CVE-9000-0006": {
-  "cpe": {"cve_id": "CVE-9000-0006", "n_cpe_match_entries": 1,
-   "cpe_match": [{"cpeName": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*", "vulnerable": true, "versionEndExcluding": "9.0"}]},
-  "nvd": {"vulnerabilities": [{"cve": {"id": "CVE-9000-0006", "configurations": [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*", "versionEndExcluding": "9.0"}]}]}]}}]}
+  "cpe": {
+   "cve_id": "CVE-9000-0006",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionEndExcluding": "9.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0006",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*",
+            "versionEndExcluding": "9.0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  "CVE-9000-0007": {
-  "cpe": {"cve_id": "CVE-9000-0007", "n_cpe_match_entries": 1,
-   "cpe_match": [{"cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "vulnerable": true, "versionStartIncluding": "1.0", "versionEndExcluding": "2.0"}]},
-  "nvd": {"vulnerabilities": [{"cve": {"id": "CVE-9000-0007", "configurations": [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "versionStartIncluding": "1.0", "versionEndExcluding": "2.0"}]}]}]}}]}
+  "cpe": {
+   "cve_id": "CVE-9000-0007",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionStartIncluding": "1.0",
+     "versionEndExcluding": "2.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0007",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionStartIncluding": "1.0",
+            "versionEndExcluding": "2.0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  "CVE-9000-0008": {
-  "cpe": {"cve_id": "CVE-9000-0008", "n_cpe_match_entries": 1,
-   "cpe_match": [{"cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "vulnerable": true, "versionStartIncluding": "1.0", "versionEndExcluding": "2.0"}]},
-  "nvd": {"vulnerabilities": [{"cve": {"id": "CVE-9000-0008", "configurations": [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "versionStartIncluding": "1.0", "versionEndExcluding": "2.0"}]}]}]}}]}
+  "cpe": {
+   "cve_id": "CVE-9000-0008",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionStartIncluding": "1.0",
+     "versionEndExcluding": "2.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0008",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionStartIncluding": "1.0",
+            "versionEndExcluding": "2.0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  "CVE-9000-0010": {
-  "cpe": {"cve_id": "CVE-9000-0010", "n_cpe_match_entries": 1,
-   "cpe_match": [{"cpeName": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*", "vulnerable": true, "versionEndExcluding": "9.0"}]},
-  "nvd": {"vulnerabilities": [{"cve": {"id": "CVE-9000-0010", "configurations": [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*", "versionEndExcluding": "9.0"}]}]}]}}]}
+  "cpe": {
+   "cve_id": "CVE-9000-0010",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionEndExcluding": "9.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0010",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*",
+            "versionEndExcluding": "9.0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  "CVE-9000-0011": {
-  "cpe": {"cve_id": "CVE-9000-0011", "n_cpe_match_entries": 1,
-   "cpe_match": [{"cpeName": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*", "vulnerable": true, "versionEndExcluding": "9.0"}]},
-  "nvd": {"vulnerabilities": [{"cve": {"id": "CVE-9000-0011", "configurations": [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*", "versionEndExcluding": "9.0"}]}]}]}}]}
+  "cpe": {
+   "cve_id": "CVE-9000-0011",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionEndExcluding": "9.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0011",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*",
+            "versionEndExcluding": "9.0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  "CVE-9000-0012": {
-  "cpe": {"cve_id": "CVE-9000-0012", "n_cpe_match_entries": 1,
-   "cpe_match": [{"cpeName": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*", "vulnerable": true, "versionEndExcluding": "9.0"}]},
-  "nvd": {"vulnerabilities": [{"cve": {"id": "CVE-9000-0012", "configurations": [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*", "versionEndExcluding": "9.0"}]}]}]}}]}
+  "cpe": {
+   "cve_id": "CVE-9000-0012",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionEndExcluding": "9.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0012",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*",
+            "versionEndExcluding": "9.0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
  },
  "CVE-9000-0013": {
-  "cpe": {"cve_id": "CVE-9000-0013", "n_cpe_match_entries": 1,
-   "cpe_match": [{"cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "vulnerable": true, "versionEndExcluding": "4.1.38"}]},
-  "nvd": {"vulnerabilities": [{"cve": {"id": "CVE-9000-0013", "configurations": [{"nodes": [{"operator": "OR", "cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*", "versionEndExcluding": "4.1.38"}]}]}]}}]}
+  "cpe": {
+   "cve_id": "CVE-9000-0013",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionEndExcluding": "4.1.38"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0013",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionEndExcluding": "4.1.38"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "CVE-9000-0014": {
+  "cpe": {
+   "cve_id": "CVE-9000-0014",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionStartIncluding": "1.0",
+     "versionEndExcluding": "2.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0014",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionStartIncluding": "1.0",
+            "versionEndExcluding": "2.0"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "affected": [
+       {
+        "source": "fixture@example",
+        "affectedData": [
+         {
+          "vendor": "widget",
+          "product": "web",
+          "defaultStatus": "unaffected",
+          "versions": [
+           {
+            "version": "versions 1.0 thru 1.9.9 before 2.0",
+            "status": "affected",
+            "changes": [
+             {
+              "at": "2.0",
+              "status": "unaffected"
+             }
+            ]
+           },
+           {
+            "version": "n/a",
+            "status": "affected"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "CVE-9000-0015": {
+  "cpe": {
+   "cve_id": "CVE-9000-0015",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionEndExcluding": "3.2.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0015",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionEndExcluding": "3.2.0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "CVE-9000-0016": {
+  "cpe": {
+   "cve_id": "CVE-9000-0016",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionEndExcluding": "4.2.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0016",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionEndExcluding": "4.2.0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "CVE-9000-0017": {
+  "cpe": {
+   "cve_id": "CVE-9000-0017",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionEndExcluding": "5.2.0"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0017",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionEndExcluding": "5.2.0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "CVE-9000-0018": {
+  "cpe": {
+   "cve_id": "CVE-9000-0018",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionEndExcluding": "1.3"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0018",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionEndExcluding": "1.3"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "CVE-9000-0019": {
+  "cpe": {
+   "cve_id": "CVE-9000-0019",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionEndExcluding": "1.3"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0019",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionEndExcluding": "1.3"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "CVE-9000-0020": {
+  "cpe": {
+   "cve_id": "CVE-9000-0020",
+   "n_cpe_match_entries": 1,
+   "cpe_match": [
+    {
+     "cpeName": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+     "vulnerable": true,
+     "versionEndExcluding": "2.5"
+    }
+   ]
+  },
+  "nvd": {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-9000-0020",
+      "configurations": [
+       {
+        "nodes": [
+         {
+          "operator": "OR",
+          "cpeMatch": [
+           {
+            "vulnerable": true,
+            "criteria": "cpe:2.3:a:widget:web:*:*:*:*:*:*:*:*",
+            "versionEndExcluding": "2.5"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
  }
 }

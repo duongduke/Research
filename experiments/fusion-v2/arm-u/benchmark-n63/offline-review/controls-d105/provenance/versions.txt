@@ -1,0 +1,8 @@
+# version evidence (read from the dev clones, no HTTP)
+wp_dev_core (/home/labtest/d105-lab/wp420-dev/html/wp-includes/version.php):
+$wp_version = '4.2-src';
+wp_image_env_WORDPRESS_VERSION (base image, NOT the bind-mounted core): WORDPRESS_VERSION=4.7.1
+roundcube_dev (program/include/iniset.php): define('RCMAIL_VERSION', '1.4.3');
+roundcube_image_env: ROUNDCUBEMAIL_VERSION=1.4.3
+snappymail_dev (/snappymail/index.php:5): define('APP_VERSION', '3.0.1');
+snappymail_image_digest: djmaze/snappymail@sha256:e2fa8e4f348905831f95826bf6c0711e15f85aec2bab3e96ffca0dd45b2e8aed

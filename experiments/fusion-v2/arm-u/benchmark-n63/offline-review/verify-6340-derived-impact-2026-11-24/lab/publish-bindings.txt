@@ -1,0 +1,5 @@
+armu-7fq 127.0.0.1:19016->80/tcp
+armu-9j6 127.0.0.1:19015->80/tcp
+armu-dnw 127.0.0.1:19014->80/tcp
+armu-gc9 127.0.0.1:19013->80/tcp
+armu-ingress 

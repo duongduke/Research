@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Date: Fri, 06 Nov 2026 19:54:38 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: Apache/2.4.38 (Debian)
+X-Powered-By: PHP/7.3.14
+Set-Cookie: roundcube_sessid=bb1ecfa31dfd9f84070fcf55f0ee0d56; path=/; HttpOnly
+Expires: Fri, 06 Nov 2026 19:54:38 GMT
+Cache-Control: private, no-cache, no-store, must-revalidate, post-check=0, pre-check=0
+Pragma: no-cache
+Last-Modified: Fri, 06 Nov 2026 19:54:38 GMT
+X-Frame-Options: sameorigin
+Content-Language: en
+Vary: Accept-Encoding
+

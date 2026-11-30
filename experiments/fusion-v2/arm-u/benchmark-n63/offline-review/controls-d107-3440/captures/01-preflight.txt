@@ -1,0 +1,39 @@
+### D-107 capture preflight  2026-11-23T15:06:45Z
+## host
+labtest
+Linux 6.8.0-149-generic x86_64
+## container
+d105-wp420-dev | 9e397d900023 | 127.0.0.1:19110->80/tcp | Up 25 minutes
+## image digest
+sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5
+## listeners :19110 (must be 127.0.0.1 only)
+LISTEN 0      4096       127.0.0.1:19110      0.0.0.0:*          
+## any non-loopback published container port (must be none)
+none
+## WP generator
+content="WordPress 4.2-src"
+## post 1
+ID	post_status	comment_status	ping_status
+1	publish	open	open
+## comments before
+n_before
+2
+comment_ID	comment_author	len	comment_approved
+1	Mr WordPress	145	1
+2	tester	65535	1
+## comment_content column
+COLUMN_TYPE	CHARACTER_MAXIMUM_LENGTH
+text	65535
+## server sql_mode
+v	@@sql_mode
+10.11.19-MariaDB-ubu2204	STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION
+## comment options
+option_name	option_value
+comment_moderation	0
+comment_registration	0
+comment_whitelist	1
+default_comment_status	open
+require_name_email	1
+## leftover D107 marker rows (must be 0)
+marker_rows_before
+0

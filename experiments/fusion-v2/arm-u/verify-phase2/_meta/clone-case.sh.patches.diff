@@ -1,0 +1,81 @@
+--- clone-case.sh.orig	2026-11-06 19:31:33.796382375 +0000
++++ clone-case.sh	2026-11-06 19:57:44.309572611 +0000
+@@ -248,10 +248,10 @@
+     fi
+     local mounts dest
+     mounts=$(probe "" docker inspect \
+-      -f '{{range .Mounts}}{{.Source}}|{{.Destination}}{{"\n"}}{{end}}' \
++      -f '{{range .Mounts}}{{.Type}}|{{.Source}}|{{.Destination}}{{"\n"}}{{end}}' \
+       "$SOURCE_CONTAINER") || true
+     dest=$SOURCE_DOCROOT
+-    SRC_TREE=$(printf '%s\n' "$mounts" | awk -F'|' -v d="$dest" '$2==d {print $1; exit}')
++    SRC_TREE=$(printf '%s\n' "$mounts" | awk -F'|' -v d="$dest" '$1=="bind" && $3==d {print $2; exit}')
+     if [ -n "$SRC_TREE" ]; then
+       SRC_MODE=tree
+       say "  source tree : $SRC_TREE (bind mount at $SOURCE_DOCROOT)"
+@@ -336,7 +336,11 @@
+   case "$APP_GROUP" in
+     wp_core|wp_plugin) file="$html/wp-config.php" ;;
+     drupal7|drupal8) file="$html/sites/default/settings.php" ;;
+-    roundcube) file="$html/config/config.inc.php" ;;
++    roundcube)
++      file="$html/config/config.inc.php"
++      if [ -f "$html/config/config.docker.inc.php" ] && grep -q "db_dsnw" "$html/config/config.docker.inc.php"; then
++        file="$html/config/config.docker.inc.php"
++      fi ;;
+     joomla) file="$html/configuration.php" ;;
+     httpd|nginx)
+       say "  config      : $APP_GROUP has no DB config to repoint"
+@@ -360,6 +364,7 @@
+     return 0
+   fi
+ 
++  chmod u+w "$file" 2>/dev/null || true
+   ARMU_PATCH_KIND=$APP_GROUP \
+   ARMU_PATCH_DB=$CLONE_DB \
+   ARMU_PATCH_USER=$CLONE_DB_USER \
+@@ -402,7 +407,7 @@
+ def sub_array_key(key, value, scope_start):
+     """Replace 'key' => 'value' inside the first $databases block."""
+     global text
+-    idx = text.find(scope_start)
++    idx = text.rfind(scope_start)
+     if idx < 0:
+         return 0
+     head, tail = text[:idx], text[idx:]
+@@ -439,6 +444,9 @@
+     sys.exit(9)
+ 
+ if count < required:
++    if kind in ("wp_core", "wp_plugin") and "getenv_docker" in text:
++        print("      DB settings are env-driven (getenv_docker); the clone env supplies the per-case DB")
++        sys.exit(0)
+     sys.stderr.write(
+         "ERROR: patched %d/%d DB settings in %s (app_group=%s)\n" % (count, required, path, kind)
+     )
+@@ -522,7 +530,7 @@
+   fi
+   say "  import      : -> $CLONE_DB"
+   local sql
+-  sql=$(printf 'DROP DATABASE IF EXISTS `%s`; CREATE DATABASE `%s` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE USER IF NOT EXISTS %s@%% IDENTIFIED BY %s; ALTER USER %s@%% IDENTIFIED BY %s; GRANT ALL PRIVILEGES ON `%s`.* TO %s@%%; FLUSH PRIVILEGES;' \
++  sql=$(printf 'DROP DATABASE IF EXISTS `%s`; CREATE DATABASE `%s` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE USER IF NOT EXISTS %s@\x27%%\x27 IDENTIFIED BY %s; ALTER USER %s@\x27%%\x27 IDENTIFIED BY %s; GRANT ALL PRIVILEGES ON `%s`.* TO %s@\x27%%\x27; FLUSH PRIVILEGES;' \
+     "$CLONE_DB" "$CLONE_DB" \
+     "'$CLONE_DB_USER'" "'${ARMU_CLONE_DB_PASS:-}'" \
+     "'$CLONE_DB_USER'" "'${ARMU_CLONE_DB_PASS:-}'" \
+@@ -639,6 +647,16 @@
+         printf 'WORDPRESS_DB_PASSWORD=%s\n' "${ARMU_CLONE_DB_PASS:-}"
+         printf 'WORDPRESS_TABLE_PREFIX=%s\n' "${ARMU_TABLE_PREFIX:-wp_}"
+       } >> "$out" ;;
++    roundcube)
++      # 1.4.11+ entrypoint regenerates config.docker.inc.php from these on start.
++      {
++        printf 'ROUNDCUBEMAIL_DB_TYPE=mysql\n'
++        printf 'ROUNDCUBEMAIL_DB_HOST=%s\n' "$ARMU_DB_CONTAINER"
++        printf 'ROUNDCUBEMAIL_DB_PORT=3306\n'
++        printf 'ROUNDCUBEMAIL_DB_NAME=%s\n' "$CLONE_DB"
++        printf 'ROUNDCUBEMAIL_DB_USER=%s\n' "$CLONE_DB_USER"
++        printf 'ROUNDCUBEMAIL_DB_PASSWORD=%s\n' "${ARMU_CLONE_DB_PASS:-}"
++      } >> "$out" ;;
+     *) : ;;
+   esac
+   say "  env file    : $out (source env minus DB/password vars + clone DB vars)"

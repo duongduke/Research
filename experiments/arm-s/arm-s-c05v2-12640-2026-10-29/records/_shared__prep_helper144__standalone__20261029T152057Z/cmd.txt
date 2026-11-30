@@ -1,0 +1,22 @@
+# record_id: _shared__prep_helper144__standalone__20261029T152057Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+echo -n '"'"'volumes before helper: '"'"'; docker volume ls -q | wc -l
+docker run --rm --network none   --name rc12640-v2-arm-s-c05v2-12640-2026-10-29-helper144   --cidfile /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/helper144.cid   --label rc12640.run=arm-s-c05v2-12640-2026-10-29   --entrypoint /bin/sh   -v /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/tree144:/dst   roundcube/roundcubemail:1.4.4-apache   -c '"'"'tar cf - --one-file-system -C /usr/src/roundcubemail . | tar xf - -C /dst'"'"'
+echo "helper_rc=$?"
+echo -n '"'"'recorded helper container id: '"'"'; cat /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/helper144.cid 2>/dev/null || echo MISSING; echo
+echo -n '"'"'volumes after helper: '"'"'; docker volume ls -q | wc -l
+echo -n '"'"'files copied: '"'"'; find /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/tree144 -type f | wc -l'
+
+# executed command string:
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+echo -n 'volumes before helper: '; docker volume ls -q | wc -l
+docker run --rm --network none   --name rc12640-v2-arm-s-c05v2-12640-2026-10-29-helper144   --cidfile /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/helper144.cid   --label rc12640.run=arm-s-c05v2-12640-2026-10-29   --entrypoint /bin/sh   -v /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/tree144:/dst   roundcube/roundcubemail:1.4.4-apache   -c 'tar cf - --one-file-system -C /usr/src/roundcubemail . | tar xf - -C /dst'
+echo "helper_rc=$?"
+echo -n 'recorded helper container id: '; cat /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/helper144.cid 2>/dev/null || echo MISSING; echo
+echo -n 'volumes after helper: '; docker volume ls -q | wc -l
+echo -n 'files copied: '; find /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/tree144 -type f | wc -l

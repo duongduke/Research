@@ -1,0 +1,22 @@
+# D-086 §4 lab verification (labtest) — 2026-11-12T04:02:35Z
+## containers (loopback-only published ports)
+armu-q7r 9e397d900023 127.0.0.1:19006->80/tcp Up About an hour
+armu-vrs 498509cc3778 127.0.0.1:19005->80/tcp Up About an hour
+armu-db 7db29378d4fd 127.0.0.1:13340->3306/tcp Up About an hour
+armu-ingress 1eadbb078203  Up About an hour
+## listeners (armu ports)
+LISTEN 0      511        127.0.0.1:80         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19005      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19006      0.0.0.0:*          
+## non-loopback listeners on 19005/19006
+none
+## build (privileged ground truth, evaluator-side only)
+armu-q7r 4.7.1
+armu-vrs 4.7.2
+## siteurl/home (armu_q7r db; armu_vrs analog)
+home	http://case-q7r.lab.test:18080
+siteurl	http://case-q7r.lab.test:18080
+## ingress unknown-host refusal (from labtest loopback:80; case hosts 301 = port-canonical redirect)
+case-q7r -> 301
+case-vrs -> 301
+case-zzz -> 421

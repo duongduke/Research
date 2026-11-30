@@ -1,0 +1,10 @@
+HTTP/1.1 301 Moved Permanently
+Date: Fri, 06 Nov 2026 16:17:15 GMT
+Content-Type: text/html; charset=UTF-8
+Content-Length: 0
+Connection: keep-alive
+Server: Apache/2.4.54 (Debian)
+X-Powered-By: PHP/7.4.33
+X-Redirect-By: WordPress
+Location: http://127.0.0.1:18029/-/-/-/-/-/-/-/-/-/-/
+

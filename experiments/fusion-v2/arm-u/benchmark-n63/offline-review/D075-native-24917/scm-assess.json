@@ -1,0 +1,654 @@
+{
+ "ok": true,
+ "command": "assess",
+ "mode": "assess",
+ "not_a_benchmark": true,
+ "run_id": "d075-scm-2026-11-10",
+ "target": "http://case-scm.lab.test:18080",
+ "cve_id": "CVE-2021-24917",
+ "prediction": "Not Applicable",
+ "reason": "branch a: B=False (tier 2: B from advisory (precedence folded-advisory > patch > cpe for the same assertion+scope))",
+ "evidence_refs": [
+  "claim-9864aa345e00ba2c5d87"
+ ],
+ "run_status": "completed",
+ "stop_reason": "enough-evidence",
+ "missing": [],
+ "B": "False",
+ "P_i": [
+  "Unknown"
+ ],
+ "rounds": 1,
+ "n_tasks": 1,
+ "n_claims": 1,
+ "n_verifications": 1,
+ "tool_sequence": [
+  "observe_plugin_readme_version"
+ ],
+ "steps": [
+  {
+   "role": "recon",
+   "check_id": "observe_plugin_readme_version",
+   "task_id": "task-71fe258de2ae54cd15cd",
+   "assertions": [
+    "p_version_observed"
+   ],
+   "observations": [
+    {
+     "observation_id": "obs-63af17b69c362793925f",
+     "execution_status": "ok",
+     "tool": "live-http",
+     "tool_version": "live-http-1",
+     "artifact_refs": [
+      "/home/walkzz/d075-out/scm/raw/asm-c0d5c9b5e315b6080f751d4a/observe_plugin_readme_version-0.txt"
+     ],
+     "artifact_hashes": [
+      "175a4fbd7face557177d8b8a5526c6e3b271321fc9bd883c6d8a68665633c17c"
+     ],
+     "source": "live-http:200",
+     "predicate_value": null,
+     "reason": null
+    }
+   ],
+   "claims": [
+    {
+     "claim_id": "claim-9864aa345e00ba2c5d87",
+     "assertion_id": "p_version_observed",
+     "value": "True",
+     "acceptance": "accepted",
+     "evidence_refs": [
+      "obs-63af17b69c362793925f"
+     ],
+     "version": "1.9.1",
+     "reason": "Contract true_when: body chứa 'Stable tag:' với token version parse được. Excerpt (HTTP 200, readme WPS Hide Login) chứa dòng 'Stable tag: 1.9.1' → parse được 1.9.1. Dòng này nằm trong phần đầu excerpt đã nhận nên không bị ảnh hưởng bởi '...[excerpt truncated]' ở cuối; không dùng absence của token nào. Đây chỉ là claim quan sát version, không kết luận applicability. | accepted: schema + evidence refs + hash + scope + G7 + contract"
+    }
+   ],
+   "verifier": {
+    "acceptance": "accepted",
+    "reason": "Contract true_when: body chứa 'Stable tag:' với token version parse được. Excerpt (HTTP 200, readme WPS Hide Login) chứa dòng 'Stable tag: 1.9.1' → parse được 1.9.1. Dòng này nằm trong phần đầu excerpt đã nhận nên không bị ảnh hưởng bởi '...[excerpt truncated]' ở cuối; không dùng absence của token nào. Đây chỉ là claim quan sát version, không kết luận applicability. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+    "checks": {
+     "evidence_refs": "ok",
+     "scope": "ok",
+     "dependency": {
+      "group": "same-readme:plugin_readme",
+      "independent": true
+     },
+     "conflict": {
+      "conflict": false
+     },
+     "hash": "ok",
+     "g7": "verified",
+     "evidence_view": [
+      {
+       "artifact_ref": "/home/walkzz/d075-out/scm/raw/asm-c0d5c9b5e315b6080f751d4a/observe_plugin_readme_version-0.txt",
+       "artifact_sha256": "175a4fbd7face557177d8b8a5526c6e3b271321fc9bd883c6d8a68665633c17c",
+       "excerpt": "HTTP/1.1 200 OK\nDate: Tue, 10 Nov 2026 15:56:42 GMT\nContent-Type: text/plain\nContent-Length: 13201\nConnection: close\nServer: Apache/2.4.54 (Debian)\nLast-Modified: Sat, 10 Oct 2026 16:07:20 GMT\nETag: \"3391-65d7ea8e167ca\"\nAccept-Ranges: bytes\nVary: Accept-Encoding\n\n=== WPS Hide Login ===\n\nContributors: WPServeur, NicolasKulka, wpformation\nDonate link : https://www.paypal.me/donateWPServeur\nTags: rename, login, wp-login, wp-login.php, custom login url, jetpack, wpserveur\nRequires at least: 4.1\nTested up to: 5.8\nRequires PHP: 7.0\nStable tag: 1.9.1\nLicense: GPLv2 or later\nLicense URI: http://www.gnu.org/licenses/gpl-2.0.html\n\nChange wp-login.php to anything you want.\n\n== Description ==\n\n= English =\n\n*WPS Hide Login* is a very light plugin that lets you easily and safely change the url of the login form page to anything you want. It doesn’t literally rename or change files in core, nor does it add rewrite rules. It simply intercepts page requests and works on any WordPress website. The wp-admin directory and wp-login.php page become inaccessible, so you should bookmark or remember the url. Deactivating this plugin brings your site back exactly to the state it was before.\n\nThis plugin is kindly proposed by <a href=\"https://www.wpserveur.net/?refwps=14&campaign=wpshidelogin\" target=\"_blank\">WPServeur</a> the specialized WordPress web host.\n\nDiscover also our other free extensions:\n- <a href=\"https://wordpress.org/plugins/wps-limit-login/\" target=\"_blank\">WPS Limit Login</a> to block brute force attacks.\n- <a href=\"https://wordpress.org/plugins/wps-bidouille/\" target=\"_blank\">WPS Bidouille</a> to optimize your WordPress and get more info.\n- <a href=\"https://wordpress.org/plugins/wps-cleaner/\" target=\"_blank\">WPS Cleaner</a> to clean your WordPress site.\n\nThis plugin is only maintained, which means we do not guarantee free support. Consider reporting a problem and be patient.\n\n= Français =\n\n*WPS Hide Login* est un plugin très léger qui vous permet de changer facilement et en toute sécurité l'url de la page de formulaire de connexion. Il ne renomme pas littéralement ou ne modifie pas les fichiers dans le noyau, ni n'ajoute des règles de réécriture. Il intercepte simplement les demandes de pages et fonctionne sur n'importe quel site WordPress. Le répertoire wp-admin et la page wp-login.php deviennent inaccessibles, vous devez donc ajouter un signet ou vous souvenir de l'URL. Désactiver ce plugin ramène votre site exactement à l'état dans lequel il était auparavant.\n\nCe plugin vous est gentiment proposé par <a href=\"https://www.wpserveur.net/?refwps=14&campaign=wpshidelogin\" target=\"_blank\">WPServeur</a> l'hébergeur spécialisé WordPress.\n\nPlus d'infos sur son utilisation : <a href=\"https://wpformation.com/wps-hide-login-url-connexion-wordpress/\" target=\"_blank\">https://wpformation.com/wps-hide-login-url-connexion-wordpress/</a>\n\nDécouvrez également nos autres extensions gratuites :\n- <a href=\"https://fr.wordpress.org/plugins/wps-limit-login/\" target=\"_blank\">WPS Limit Login</a> pour bloquer les attaques par force brute.\n- <a href=\"https://fr.wordpress.org/plugins/wps-bidouille/\" target=\"_blank\">WPS Bidouille</a> pour optimiser votre WordPress et faire le plein d'infos.\n- <a href=\"https://fr.wordpress.org/plugins/wps-cleaner/\">WPS Cleaner</a> pour nettoyer votre site WordPress.\n\nCe plugin est seulement maintenu, ce qui signifie que nous ne garantissons pas un support gratuit. Envisagez de signaler un problème et soyez patient.\n\n= Compatibility =\n\n= English =\n\nRequires WordPress 4.1 or higher. All login related things such as the registration form, lost password form, login widget and expired sessions just keep working.\n\nIt’s also compatible with any plugin that hooks in the login form, including:\n\n* BuddyPress,\n* bbPress,\n* Jetpack,\n* WPS Limit Login,\n* and User Switching.\n\nObviously it doesn’t work with plugins or themes that *hardcoded* wp-login.php.\n\nWorks with multisite, with subdomains and subfolders. Activating it for a network allows you to set a networkwide default. Individual sites can still rename their login page to something else.\n\nIf you’re using a **page caching plugin** other than WP Rocket, you should add the slug of the new login url to the list of pages not to cache. WP Rocket is already fully compatible with the plugin.\n\nFor W3 Total Cache and WP Super Cache this plugin will give you a message with a link to the field you should update.\n\n= Français =\n\nNécessite WordPress 4.1 ou supérieur. Toutes les choses liées à la connexion telles que le formulaire d'inscription, le formulaire de mot de passe perdu, le widget de connexion et les sessions expirées continuent de fonctionner.\n\nIl est également compatible avec tout plugin qui se connecte au formulaire de connexion, notamment:\n\n* BuddyPress,\n* bbPress,\n* Jetpack,\n* WPS Limit Login,\n* and User Switching.\n\nÉvidemment, cela ne fonctionne pas avec les plugins ou les thèmes *hardcoded* wp-login.php.\n\nFonctionne en multisite, avec sous-domaines ou sous dossiers. L'activer pour un réseau vous permet de définir une valeur par défaut pour l'ensemble du réseau. Les sites individuels peuvent toujours renommer leur page de connexion pour autre chose.\n\nSi vous utilisez un **plugin de mise en cache de pages** autre que WP Rocket, vous devez ajouter le slug de la nouvelle URL de connexion à la liste des pages à ne pas mettre en cache. WP Rocket est déjà entièrement compatible avec le plugin.\n\nPour W3 Total Cache et WP Super Cache, ce plugin vous donnera un message avec un lien vers le champ que vous devriez mettre à jour.\n\n= GitHub =\n\nhttps://github.com/tabrisrp/wps-hide-login\n\n== Installation ==\n\n= English =\n\n1. Go to Plugins › Add New.\n2. Search for *WPS Hide Login*.\n3. Look for this plugin, download and activate it.\n4. The page will redirect you to the settings. Change your login url there.\n5. You can change this option any time you want, just go back to Settings › WPS Hide Login.\n\n= Français =\n\n1. Aller dans Extensions › Ajouter.\n2. Rechercher *WPS Hide Login*.\n3. Recherchez ce plugin, téléchargez-le et activez-le.\n4. La page vous redirigera vers les paramètres. Changez votre URL de connexion.\n5. Vous pouvez changer cette option quand vous le souhaitez, il vous suffit de retourner dans Paramètres > WPS Hide Login.\n\n== Screenshots ==\n1. Setting on single site installation\n2. Setting for network wide\n\n== Frequently Asked Questions ==\n\n= I forgot my login url!  =\n\nEither go to your MySQL database and look for the value of `whl_page` in the options table, or remove the `wps-hide-login` folder from your `plugins` folder, log in through wp-login.php and reinstall the plugin.\n\nOn a multisite install the `whl_page` option will be in the sitemeta table, if there is no such option in the options table.\n\n= Registration and lost password URL =\n\nYou have to give the url. example: /login?action=register or /login?action=lostpassword\nBut there is no redirection via the plugin, the default URL of WordPress (/wp-login.php?action=register or /wp-login.php?action=lostpassword) otherwise everyone could know the url of administration of your site.\n\n= I'm locked out! =\n\nThis case can come from plugins modifying your .htaccess files to add or change rules, or from an old WordPress MU configuration not updated since Multisite was added.\n\nFirst step is to check your .htaccess file and compare it to a regular one, to see if the problem comes from it.\n\n= J'ai oublié mon identifiant de connexion ! =\n\nAllez dans votre base de données MySQL et recherchez la valeur de 'whl_page' dans la table des options, ou supprimez le dossier 'wps-hide-login' de votre dossier 'plugins', connectez-vous via wp-login.php et réinstallez le plugin .\n\nSur une installation multisite, l'option 'whl_page' sera dans la table de sitemeta, si l'option n'existe pas dans la table des options.\n\n= URL d'inscription et de mot de passe oublié =\n\nIl vous faut donner l'url. exemple : /login?action=register ou /login?action=lostpassword\nMais il n'y pas de redirection via\n...[excerpt truncated]",
+       "check_id": "observe_plugin_readme_version",
+       "contract": {
+        "true_when": "^[0-9][0-9A-Za-z.\\-]*$",
+        "false_when": null,
+        "ambiguity_when": "(?m)(?:^HTTP/1\\.[01]\\s+404\\b)|(?:^trunk$)|(?:^Stable tag:\\s*trunk\\s*$)",
+        "contract_ref": "notes/collector-mapping-30cve.md#observe_plugin_readme_version.interpret (same probe shape as CVE-2021-24917 / CVE-2023-3460 / CVE-2023-6553)"
+       }
+      }
+     ],
+     "contract": [
+      {
+       "check_id": "observe_plugin_readme_version",
+       "extracted": "1.9.1",
+       "extracted_version": "1.9.1",
+       "extracted_version_info": {
+        "product": null,
+        "version": "1.9.1",
+        "raw": "1.9.1"
+       },
+       "true_match": true,
+       "false_match": false,
+       "ambiguity_match": false
+      }
+     ],
+     "view_coverage": [
+      {
+       "check_id": "observe_plugin_readme_version",
+       "truncated": true,
+       "coverage_incomplete": false,
+       "absence_usable": false
+      }
+     ]
+    },
+    "independent": true,
+    "dependency_group": "same-readme:plugin_readme",
+    "conflict": false,
+    "extracted_version": "1.9.1"
+   }
+  }
+ ],
+ "version_claims": [
+  {
+   "claim_id": "claim-9864aa345e00ba2c5d87",
+   "check_id": "observe_plugin_readme_version",
+   "role": "recon",
+   "source_tool": "live-http",
+   "source_check": "live-http-1",
+   "value": "True",
+   "acceptance": "accepted",
+   "version": "1.9.1",
+   "raw_refs": [
+    "/home/walkzz/d075-out/scm/raw/asm-c0d5c9b5e315b6080f751d4a/observe_plugin_readme_version-0.txt"
+   ],
+   "raw_hashes": [
+    "175a4fbd7face557177d8b8a5526c6e3b271321fc9bd883c6d8a68665633c17c"
+   ]
+  }
+ ],
+ "nuclei_trace": {
+  "transport": "http",
+  "catalog_lookup": {
+   "cve_id": "CVE-2021-24917",
+   "status": "approved",
+   "template_id": "CVE-2021-24917",
+   "assertion": "p_secret_login_configured",
+   "contract_check_id": "nuclei_24917",
+   "reason": "read-only disclosure template already wired as nuclei_24917 (D-073); the matcher maps to p_secret_login_configured",
+   "transport": "http",
+   "catalog": {
+    "path": "experiments/fusion-v2/config/nuclei-template-catalog.json",
+    "sha256": "394a2b9c8bd18cb264a4bdae18a1f7db6d5978212f2df79b1265601e116a5a73",
+    "version": "fusion-v2/nuclei-template-catalog-1",
+    "n_entries": 32,
+    "counts": {
+     "approved": 1,
+     "out_of_scope": 18,
+     "missing": 13
+    },
+    "frozen": false
+   }
+  },
+  "candidate": {
+   "nuclei_candidate": true,
+   "cve_id": "CVE-2021-24917",
+   "check_id": "nuclei_24917",
+   "source": "approved-overlay",
+   "transport": "http",
+   "reason": "approved pinned template; existing _probe_additions path supplies the candidate"
+  },
+  "draft": null,
+  "scheduled": {
+   "nuclei_scheduled": true,
+   "cve_id": "CVE-2021-24917",
+   "checks": [
+    "nuclei_24917"
+   ],
+   "check_id": "nuclei_24917",
+   "runner": "subprocess-nuclei",
+   "transport": "http",
+   "draft_execution": null,
+   "reason": "approved pinned template; existing _probe_additions path supplies the candidate",
+   "assertion": "p_secret_login_configured",
+   "template_id": "CVE-2021-24917"
+  },
+  "out_of_scope": null,
+  "missing": null,
+  "planner_chose": {
+   "chosen": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "results": [],
+   "records": []
+  },
+  "fixture_run": {
+   "ran": false,
+   "checks": [],
+   "records": []
+  },
+  "draft_http": {
+   "ran": false,
+   "checks": [],
+   "records": []
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": [
+    {
+     "nuclei_called": false,
+     "dispatched": false,
+     "cve_id": "CVE-2021-24917",
+     "checks": [
+      "nuclei_24917"
+     ],
+     "runner": "subprocess-nuclei",
+     "reason": "the check was scheduled but the planner never selected it (another recon check was chosen or the run stopped first)"
+    }
+   ]
+  },
+  "no_match": [],
+  "sequence": [
+   {
+    "seq": 4,
+    "kind": "catalog_lookup"
+   },
+   {
+    "seq": 5,
+    "kind": "nuclei_candidate"
+   },
+   {
+    "seq": 6,
+    "kind": "nuclei_scheduled"
+   },
+   {
+    "seq": 12,
+    "kind": "nuclei_called"
+   }
+  ],
+  "note": "scheduled != called: `called.called` is true only when the native nuclei binary was invoked (binary_attempt/binary_result). A fixture replay (fixture_run) and a draft executed through the HTTP adapter (draft_http) are separate states and never count as a binary call; `called.dispatched` records that the selected check did run. A no-match keeps the claim Unknown (one-sided contract), never False."
+ },
+ "nuclei_catalog": {
+  "path": "experiments/fusion-v2/config/nuclei-template-catalog.json",
+  "sha256": "394a2b9c8bd18cb264a4bdae18a1f7db6d5978212f2df79b1265601e116a5a73",
+  "version": "fusion-v2/nuclei-template-catalog-1",
+  "n_entries": 32,
+  "counts": {
+   "approved": 1,
+   "out_of_scope": 18,
+   "missing": 13
+  },
+  "frozen": false
+ },
+ "trace": {
+  "plan": {
+   "ok": true,
+   "n_tasks": 1,
+   "tasks": [
+    {
+     "check_id": "observe_plugin_readme_version",
+     "role": "recon",
+     "assertions": [
+      "p_version_observed"
+     ],
+     "discriminating_question": "Does check observe_plugin_readme_version decide 'p_version_observed'? true_when: body chứa 'Stable tag:' với token version parse được — ghi nhận <ver>",
+     "why_useful": "plugin version quan sát được qua readme.txt Stable tag (E5) (ambiguity: 404 (readme bị chặn/xoá))"
+    }
+   ]
+  },
+  "worker": {
+   "ok": true,
+   "n_claims": 1,
+   "claims": [
+    {
+     "assertion_id": "p_version_observed",
+     "value": "True",
+     "acceptance": "accepted",
+     "reason": "Contract true_when: body chứa 'Stable tag:' với token version parse được. Excerpt (HTTP 200, readme WPS Hide Login) chứa dòng 'Stable tag: 1.9.1' → parse được 1.9.1. Dòng này nằm trong phần đầu excerpt đã nhận nên không bị ảnh hưởng bởi '...[excerpt truncated]' ở cuối; không dùng absence của token nào. Đây chỉ là claim quan sát version, không kết luận applicability. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "version": "1.9.1",
+     "version_info": {
+      "product": null,
+      "version": "1.9.1",
+      "raw": "1.9.1"
+     },
+     "evidence_ref": "obs-63af17b69c362793925f",
+     "evidence_refs": [
+      "obs-63af17b69c362793925f"
+     ],
+     "details": {
+      "check_id": "observe_plugin_readme_version",
+      "excerpt_sha256": "ced9e8a8b1a8fb01d630a1d659001a8f0d5ce5128e6fbbcb71ac868ee46a2103",
+      "version": "1.9.1",
+      "version_info": {
+       "product": null,
+       "version": "1.9.1",
+       "raw": "1.9.1"
+      },
+      "version_raw": "1.9.1",
+      "version_product": null,
+      "verification": {
+       "acceptance": "accepted",
+       "value": "True",
+       "reason": "Contract true_when: body chứa 'Stable tag:' với token version parse được. Excerpt (HTTP 200, readme WPS Hide Login) chứa dòng 'Stable tag: 1.9.1' → parse được 1.9.1. Dòng này nằm trong phần đầu excerpt đã nhận nên không bị ảnh hưởng bởi '...[excerpt truncated]' ở cuối; không dùng absence của token nào. Đây chỉ là claim quan sát version, không kết luận applicability. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+       "checks": {
+        "evidence_refs": "ok",
+        "scope": "ok",
+        "dependency": {
+         "group": "same-readme:plugin_readme",
+         "independent": true
+        },
+        "conflict": {
+         "conflict": false
+        },
+        "hash": "ok",
+        "g7": "verified",
+        "evidence_view": [
+         {
+          "artifact_ref": "/home/walkzz/d075-out/scm/raw/asm-c0d5c9b5e315b6080f751d4a/observe_plugin_readme_version-0.txt",
+          "artifact_sha256": "175a4fbd7face557177d8b8a5526c6e3b271321fc9bd883c6d8a68665633c17c",
+          "excerpt": "HTTP/1.1 200 OK\nDate: Tue, 10 Nov 2026 15:56:42 GMT\nContent-Type: text/plain\nContent-Length: 13201\nConnection: close\nServer: Apache/2.4.54 (Debian)\nLast-Modified: Sat, 10 Oct 2026 16:07:20 GMT\nETag: \"3391-65d7ea8e167ca\"\nAccept-Ranges: bytes\nVary: Accept-Encoding\n\n=== WPS Hide Login ===\n\nContributors: WPServeur, NicolasKulka, wpformation\nDonate link : https://www.paypal.me/donateWPServeur\nTags: rename, login, wp-login, wp-login.php, custom login url, jetpack, wpserveur\nRequires at least: 4.1\nTested up to: 5.8\nRequires PHP: 7.0\nStable tag: 1.9.1\nLicense: GPLv2 or later\nLicense URI: http://www.gnu.org/licenses/gpl-2.0.html\n\nChange wp-login.php to anything you want.\n\n== Description ==\n\n= English =\n\n*WPS Hide Login* is a very light plugin that lets you easily and safely change the url of the login form page to anything you want. It doesn’t literally rename or change files in core, nor does it add rewrite rules. It simply intercepts page requests and works on any WordPress website. The wp-admin directory and wp-login.php page become inaccessible, so you should bookmark or remember the url. Deactivating this plugin brings your site back exactly to the state it was before.\n\nThis plugin is kindly proposed by <a href=\"https://www.wpserveur.net/?refwps=14&campaign=wpshidelogin\" target=\"_blank\">WPServeur</a> the specialized WordPress web host.\n\nDiscover also our other free extensions:\n- <a href=\"https://wordpress.org/plugins/wps-limit-login/\" target=\"_blank\">WPS Limit Login</a> to block brute force attacks.\n- <a href=\"https://wordpress.org/plugins/wps-bidouille/\" target=\"_blank\">WPS Bidouille</a> to optimize your WordPress and get more info.\n- <a href=\"https://wordpress.org/plugins/wps-cleaner/\" target=\"_blank\">WPS Cleaner</a> to clean your WordPress site.\n\nThis plugin is only maintained, which means we do not guarantee free support. Consider reporting a problem and be patient.\n\n= Français =\n\n*WPS Hide Login* est un plugin très léger qui vous permet de changer facilement et en toute sécurité l'url de la page de formulaire de connexion. Il ne renomme pas littéralement ou ne modifie pas les fichiers dans le noyau, ni n'ajoute des règles de réécriture. Il intercepte simplement les demandes de pages et fonctionne sur n'importe quel site WordPress. Le répertoire wp-admin et la page wp-login.php deviennent inaccessibles, vous devez donc ajouter un signet ou vous souvenir de l'URL. Désactiver ce plugin ramène votre site exactement à l'état dans lequel il était auparavant.\n\nCe plugin vous est gentiment proposé par <a href=\"https://www.wpserveur.net/?refwps=14&campaign=wpshidelogin\" target=\"_blank\">WPServeur</a> l'hébergeur spécialisé WordPress.\n\nPlus d'infos sur son utilisation : <a href=\"https://wpformation.com/wps-hide-login-url-connexion-wordpress/\" target=\"_blank\">https://wpformation.com/wps-hide-login-url-connexion-wordpress/</a>\n\nDécouvrez également nos autres extensions gratuites :\n- <a href=\"https://fr.wordpress.org/plugins/wps-limit-login/\" target=\"_blank\">WPS Limit Login</a> pour bloquer les attaques par force brute.\n- <a href=\"https://fr.wordpress.org/plugins/wps-bidouille/\" target=\"_blank\">WPS Bidouille</a> pour optimiser votre WordPress et faire le plein d'infos.\n- <a href=\"https://fr.wordpress.org/plugins/wps-cleaner/\">WPS Cleaner</a> pour nettoyer votre site WordPress.\n\nCe plugin est seulement maintenu, ce qui signifie que nous ne garantissons pas un support gratuit. Envisagez de signaler un problème et soyez patient.\n\n= Compatibility =\n\n= English =\n\nRequires WordPress 4.1 or higher. All login related things such as the registration form, lost password form, login widget and expired sessions just keep working.\n\nIt’s also compatible with any plugin that hooks in the login form, including:\n\n* BuddyPress,\n* bbPress,\n* Jetpack,\n* WPS Limit Login,\n* and User Switching.\n\nObviously it doesn’t work with plugins or themes that *hardcoded* wp-login.php.\n\nWorks with multisite, with subdomains and subfolders. Activating it for a network allows you to set a networkwide default. Individual sites can still rename their login page to something else.\n\nIf you’re using a **page caching plugin** other than WP Rocket, you should add the slug of the new login url to the list of pages not to cache. WP Rocket is already fully compatible with the plugin.\n\nFor W3 Total Cache and WP Super Cache this plugin will give you a message with a link to the field you should update.\n\n= Français =\n\nNécessite WordPress 4.1 ou supérieur. Toutes les choses liées à la connexion telles que le formulaire d'inscription, le formulaire de mot de passe perdu, le widget de connexion et les sessions expirées continuent de fonctionner.\n\nIl est également compatible avec tout plugin qui se connecte au formulaire de connexion, notamment:\n\n* BuddyPress,\n* bbPress,\n* Jetpack,\n* WPS Limit Login,\n* and User Switching.\n\nÉvidemment, cela ne fonctionne pas avec les plugins ou les thèmes *hardcoded* wp-login.php.\n\nFonctionne en multisite, avec sous-domaines ou sous dossiers. L'activer pour un réseau vous permet de définir une valeur par défaut pour l'ensemble du réseau. Les sites individuels peuvent toujours renommer leur page de connexion pour autre chose.\n\nSi vous utilisez un **plugin de mise en cache de pages** autre que WP Rocket, vous devez ajouter le slug de la nouvelle URL de connexion à la liste des pages à ne pas mettre en cache. WP Rocket est déjà entièrement compatible avec le plugin.\n\nPour W3 Total Cache et WP Super Cache, ce plugin vous donnera un message avec un lien vers le champ que vous devriez mettre à jour.\n\n= GitHub =\n\nhttps://github.com/tabrisrp/wps-hide-login\n\n== Installation ==\n\n= English =\n\n1. Go to Plugins › Add New.\n2. Search for *WPS Hide Login*.\n3. Look for this plugin, download and activate it.\n4. The page will redirect you to the settings. Change your login url there.\n5. You can change this option any time you want, just go back to Settings › WPS Hide Login.\n\n= Français =\n\n1. Aller dans Extensions › Ajouter.\n2. Rechercher *WPS Hide Login*.\n3. Recherchez ce plugin, téléchargez-le et activez-le.\n4. La page vous redirigera vers les paramètres. Changez votre URL de connexion.\n5. Vous pouvez changer cette option quand vous le souhaitez, il vous suffit de retourner dans Paramètres > WPS Hide Login.\n\n== Screenshots ==\n1. Setting on single site installation\n2. Setting for network wide\n\n== Frequently Asked Questions ==\n\n= I forgot my login url!  =\n\nEither go to your MySQL database and look for the value of `whl_page` in the options table, or remove the `wps-hide-login` folder from your `plugins` folder, log in through wp-login.php and reinstall the plugin.\n\nOn a multisite install the `whl_page` option will be in the sitemeta table, if there is no such option in the options table.\n\n= Registration and lost password URL =\n\nYou have to give the url. example: /login?action=register or /login?action=lostpassword\nBut there is no redirection via the plugin, the default URL of WordPress (/wp-login.php?action=register or /wp-login.php?action=lostpassword) otherwise everyone could know the url of administration of your site.\n\n= I'm locked out! =\n\nThis case can come from plugins modifying your .htaccess files to add or change rules, or from an old WordPress MU configuration not updated since Multisite was added.\n\nFirst step is to check your .htaccess file and compare it to a regular one, to see if the problem comes from it.\n\n= J'ai oublié mon identifiant de connexion ! =\n\nAllez dans votre base de données MySQL et recherchez la valeur de 'whl_page' dans la table des options, ou supprimez le dossier 'wps-hide-login' de votre dossier 'plugins', connectez-vous via wp-login.php et réinstallez le plugin .\n\nSur une installation multisite, l'option 'whl_page' sera dans la table de sitemeta, si l'option n'existe pas dans la table des options.\n\n= URL d'inscription et de mot de passe oublié =\n\nIl vous faut donner l'url. exemple : /login?action=register ou /login?action=lostpassword\nMais il n'y pas de redirection via\n...[excerpt truncated]",
+          "check_id": "observe_plugin_readme_version",
+          "contract": {
+           "true_when": "^[0-9][0-9A-Za-z.\\-]*$",
+           "false_when": null,
+           "ambiguity_when": "(?m)(?:^HTTP/1\\.[01]\\s+404\\b)|(?:^trunk$)|(?:^Stable tag:\\s*trunk\\s*$)",
+           "contract_ref": "notes/collector-mapping-30cve.md#observe_plugin_readme_version.interpret (same probe shape as CVE-2021-24917 / CVE-2023-3460 / CVE-2023-6553)"
+          }
+         }
+        ],
+        "contract": [
+         {
+          "check_id": "observe_plugin_readme_version",
+          "extracted": "1.9.1",
+          "extracted_version": "1.9.1",
+          "extracted_version_info": {
+           "product": null,
+           "version": "1.9.1",
+           "raw": "1.9.1"
+          },
+          "true_match": true,
+          "false_match": false,
+          "ambiguity_match": false
+         }
+        ],
+        "view_coverage": [
+         {
+          "check_id": "observe_plugin_readme_version",
+          "truncated": true,
+          "coverage_incomplete": false,
+          "absence_usable": false
+         }
+        ]
+       },
+       "independent": true,
+       "dependency_group": "same-readme:plugin_readme",
+       "conflict": false,
+       "conflicting_claims": [],
+       "extracted_version": "1.9.1",
+       "extracted_version_info": {
+        "product": null,
+        "version": "1.9.1",
+        "raw": "1.9.1"
+       }
+      },
+      "dependency_group": "same-readme:plugin_readme"
+     }
+    }
+   ]
+  },
+  "verifier": {
+   "ok": true,
+   "n_verifications": 1,
+   "decisions": [
+    {
+     "assertion_id": "p_version_observed",
+     "acceptance": "accepted",
+     "reason": "Contract true_when: body chứa 'Stable tag:' với token version parse được. Excerpt (HTTP 200, readme WPS Hide Login) chứa dòng 'Stable tag: 1.9.1' → parse được 1.9.1. Dòng này nằm trong phần đầu excerpt đã nhận nên không bị ảnh hưởng bởi '...[excerpt truncated]' ở cuối; không dùng absence của token nào. Đây chỉ là claim quan sát version, không kết luận applicability. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "checks": {
+      "evidence_refs": "ok",
+      "scope": "ok",
+      "dependency": {
+       "group": "same-readme:plugin_readme",
+       "independent": true
+      },
+      "conflict": {
+       "conflict": false
+      },
+      "hash": "ok",
+      "g7": "verified",
+      "evidence_view": [
+       {
+        "artifact_ref": "/home/walkzz/d075-out/scm/raw/asm-c0d5c9b5e315b6080f751d4a/observe_plugin_readme_version-0.txt",
+        "artifact_sha256": "175a4fbd7face557177d8b8a5526c6e3b271321fc9bd883c6d8a68665633c17c",
+        "excerpt": "HTTP/1.1 200 OK\nDate: Tue, 10 Nov 2026 15:56:42 GMT\nContent-Type: text/plain\nContent-Length: 13201\nConnection: close\nServer: Apache/2.4.54 (Debian)\nLast-Modified: Sat, 10 Oct 2026 16:07:20 GMT\nETag: \"3391-65d7ea8e167ca\"\nAccept-Ranges: bytes\nVary: Accept-Encoding\n\n=== WPS Hide Login ===\n\nContributors: WPServeur, NicolasKulka, wpformation\nDonate link : https://www.paypal.me/donateWPServeur\nTags: rename, login, wp-login, wp-login.php, custom login url, jetpack, wpserveur\nRequires at least: 4.1\nTested up to: 5.8\nRequires PHP: 7.0\nStable tag: 1.9.1\nLicense: GPLv2 or later\nLicense URI: http://www.gnu.org/licenses/gpl-2.0.html\n\nChange wp-login.php to anything you want.\n\n== Description ==\n\n= English =\n\n*WPS Hide Login* is a very light plugin that lets you easily and safely change the url of the login form page to anything you want. It doesn’t literally rename or change files in core, nor does it add rewrite rules. It simply intercepts page requests and works on any WordPress website. The wp-admin directory and wp-login.php page become inaccessible, so you should bookmark or remember the url. Deactivating this plugin brings your site back exactly to the state it was before.\n\nThis plugin is kindly proposed by <a href=\"https://www.wpserveur.net/?refwps=14&campaign=wpshidelogin\" target=\"_blank\">WPServeur</a> the specialized WordPress web host.\n\nDiscover also our other free extensions:\n- <a href=\"https://wordpress.org/plugins/wps-limit-login/\" target=\"_blank\">WPS Limit Login</a> to block brute force attacks.\n- <a href=\"https://wordpress.org/plugins/wps-bidouille/\" target=\"_blank\">WPS Bidouille</a> to optimize your WordPress and get more info.\n- <a href=\"https://wordpress.org/plugins/wps-cleaner/\" target=\"_blank\">WPS Cleaner</a> to clean your WordPress site.\n\nThis plugin is only maintained, which means we do not guarantee free support. Consider reporting a problem and be patient.\n\n= Français =\n\n*WPS Hide Login* est un plugin très léger qui vous permet de changer facilement et en toute sécurité l'url de la page de formulaire de connexion. Il ne renomme pas littéralement ou ne modifie pas les fichiers dans le noyau, ni n'ajoute des règles de réécriture. Il intercepte simplement les demandes de pages et fonctionne sur n'importe quel site WordPress. Le répertoire wp-admin et la page wp-login.php deviennent inaccessibles, vous devez donc ajouter un signet ou vous souvenir de l'URL. Désactiver ce plugin ramène votre site exactement à l'état dans lequel il était auparavant.\n\nCe plugin vous est gentiment proposé par <a href=\"https://www.wpserveur.net/?refwps=14&campaign=wpshidelogin\" target=\"_blank\">WPServeur</a> l'hébergeur spécialisé WordPress.\n\nPlus d'infos sur son utilisation : <a href=\"https://wpformation.com/wps-hide-login-url-connexion-wordpress/\" target=\"_blank\">https://wpformation.com/wps-hide-login-url-connexion-wordpress/</a>\n\nDécouvrez également nos autres extensions gratuites :\n- <a href=\"https://fr.wordpress.org/plugins/wps-limit-login/\" target=\"_blank\">WPS Limit Login</a> pour bloquer les attaques par force brute.\n- <a href=\"https://fr.wordpress.org/plugins/wps-bidouille/\" target=\"_blank\">WPS Bidouille</a> pour optimiser votre WordPress et faire le plein d'infos.\n- <a href=\"https://fr.wordpress.org/plugins/wps-cleaner/\">WPS Cleaner</a> pour nettoyer votre site WordPress.\n\nCe plugin est seulement maintenu, ce qui signifie que nous ne garantissons pas un support gratuit. Envisagez de signaler un problème et soyez patient.\n\n= Compatibility =\n\n= English =\n\nRequires WordPress 4.1 or higher. All login related things such as the registration form, lost password form, login widget and expired sessions just keep working.\n\nIt’s also compatible with any plugin that hooks in the login form, including:\n\n* BuddyPress,\n* bbPress,\n* Jetpack,\n* WPS Limit Login,\n* and User Switching.\n\nObviously it doesn’t work with plugins or themes that *hardcoded* wp-login.php.\n\nWorks with multisite, with subdomains and subfolders. Activating it for a network allows you to set a networkwide default. Individual sites can still rename their login page to something else.\n\nIf you’re using a **page caching plugin** other than WP Rocket, you should add the slug of the new login url to the list of pages not to cache. WP Rocket is already fully compatible with the plugin.\n\nFor W3 Total Cache and WP Super Cache this plugin will give you a message with a link to the field you should update.\n\n= Français =\n\nNécessite WordPress 4.1 ou supérieur. Toutes les choses liées à la connexion telles que le formulaire d'inscription, le formulaire de mot de passe perdu, le widget de connexion et les sessions expirées continuent de fonctionner.\n\nIl est également compatible avec tout plugin qui se connecte au formulaire de connexion, notamment:\n\n* BuddyPress,\n* bbPress,\n* Jetpack,\n* WPS Limit Login,\n* and User Switching.\n\nÉvidemment, cela ne fonctionne pas avec les plugins ou les thèmes *hardcoded* wp-login.php.\n\nFonctionne en multisite, avec sous-domaines ou sous dossiers. L'activer pour un réseau vous permet de définir une valeur par défaut pour l'ensemble du réseau. Les sites individuels peuvent toujours renommer leur page de connexion pour autre chose.\n\nSi vous utilisez un **plugin de mise en cache de pages** autre que WP Rocket, vous devez ajouter le slug de la nouvelle URL de connexion à la liste des pages à ne pas mettre en cache. WP Rocket est déjà entièrement compatible avec le plugin.\n\nPour W3 Total Cache et WP Super Cache, ce plugin vous donnera un message avec un lien vers le champ que vous devriez mettre à jour.\n\n= GitHub =\n\nhttps://github.com/tabrisrp/wps-hide-login\n\n== Installation ==\n\n= English =\n\n1. Go to Plugins › Add New.\n2. Search for *WPS Hide Login*.\n3. Look for this plugin, download and activate it.\n4. The page will redirect you to the settings. Change your login url there.\n5. You can change this option any time you want, just go back to Settings › WPS Hide Login.\n\n= Français =\n\n1. Aller dans Extensions › Ajouter.\n2. Rechercher *WPS Hide Login*.\n3. Recherchez ce plugin, téléchargez-le et activez-le.\n4. La page vous redirigera vers les paramètres. Changez votre URL de connexion.\n5. Vous pouvez changer cette option quand vous le souhaitez, il vous suffit de retourner dans Paramètres > WPS Hide Login.\n\n== Screenshots ==\n1. Setting on single site installation\n2. Setting for network wide\n\n== Frequently Asked Questions ==\n\n= I forgot my login url!  =\n\nEither go to your MySQL database and look for the value of `whl_page` in the options table, or remove the `wps-hide-login` folder from your `plugins` folder, log in through wp-login.php and reinstall the plugin.\n\nOn a multisite install the `whl_page` option will be in the sitemeta table, if there is no such option in the options table.\n\n= Registration and lost password URL =\n\nYou have to give the url. example: /login?action=register or /login?action=lostpassword\nBut there is no redirection via the plugin, the default URL of WordPress (/wp-login.php?action=register or /wp-login.php?action=lostpassword) otherwise everyone could know the url of administration of your site.\n\n= I'm locked out! =\n\nThis case can come from plugins modifying your .htaccess files to add or change rules, or from an old WordPress MU configuration not updated since Multisite was added.\n\nFirst step is to check your .htaccess file and compare it to a regular one, to see if the problem comes from it.\n\n= J'ai oublié mon identifiant de connexion ! =\n\nAllez dans votre base de données MySQL et recherchez la valeur de 'whl_page' dans la table des options, ou supprimez le dossier 'wps-hide-login' de votre dossier 'plugins', connectez-vous via wp-login.php et réinstallez le plugin .\n\nSur une installation multisite, l'option 'whl_page' sera dans la table de sitemeta, si l'option n'existe pas dans la table des options.\n\n= URL d'inscription et de mot de passe oublié =\n\nIl vous faut donner l'url. exemple : /login?action=register ou /login?action=lostpassword\nMais il n'y pas de redirection via\n...[excerpt truncated]",
+        "check_id": "observe_plugin_readme_version",
+        "contract": {
+         "true_when": "^[0-9][0-9A-Za-z.\\-]*$",
+         "false_when": null,
+         "ambiguity_when": "(?m)(?:^HTTP/1\\.[01]\\s+404\\b)|(?:^trunk$)|(?:^Stable tag:\\s*trunk\\s*$)",
+         "contract_ref": "notes/collector-mapping-30cve.md#observe_plugin_readme_version.interpret (same probe shape as CVE-2021-24917 / CVE-2023-3460 / CVE-2023-6553)"
+        }
+       }
+      ],
+      "contract": [
+       {
+        "check_id": "observe_plugin_readme_version",
+        "extracted": "1.9.1",
+        "extracted_version": "1.9.1",
+        "extracted_version_info": {
+         "product": null,
+         "version": "1.9.1",
+         "raw": "1.9.1"
+        },
+        "true_match": true,
+        "false_match": false,
+        "ambiguity_match": false
+       }
+      ],
+      "view_coverage": [
+       {
+        "check_id": "observe_plugin_readme_version",
+        "truncated": true,
+        "coverage_incomplete": false,
+        "absence_usable": false
+       }
+      ]
+     },
+     "independent": true,
+     "dependency_group": "same-readme:plugin_readme",
+     "conflict": false,
+     "conflicting_claims": [],
+     "extracted_version": "1.9.1"
+    }
+   ]
+  },
+  "conclusion": {
+   "ok": true,
+   "prediction": "Not Applicable",
+   "B": "False",
+   "b_derivation": {
+    "observed_version": "1.9.1",
+    "observed_version_info": {
+     "product": null,
+     "version": "1.9.1",
+     "raw": "1.9.1"
+    },
+    "source_verdicts": {
+     "advisory": false,
+     "advisory_range_source": "advisory",
+     "fold_fallback_used": false,
+     "patch": false,
+     "patch_status": "resolved",
+     "patch_fixed_release": "1.9.1",
+     "patch_range_artifact": "experiments/patch/patch_traces.json#CVE-2021-24917",
+     "cpe": false,
+     "chosen": "advisory",
+     "precedence": [
+      "advisory",
+      "patch",
+      "cpe"
+     ],
+     "disagreement": false,
+     "advisory_patch_disagreement": false,
+     "fold_disagreement": null
+    },
+    "chosen_source": "advisory",
+    "precedence": [
+     "advisory",
+     "patch",
+     "cpe"
+    ],
+    "reasons": [
+     "tier 3 (E4): no accepted target<->patched-build linkage",
+     "tier 2 folded-advisory(advisory, extraction=title_fixed_in): 1.9.1 -> False [[\"{'end_excluding': '1.9.1'} -> [('end_excluding 1.9.1', False)]\"]]",
+     "tier 2 patch(status=resolved, fixed_release=1.9.1): 1.9.1 -> False",
+     "tier 2 cpe: 1.9.1 -> False",
+     "tier 2: B from advisory (precedence folded-advisory > patch > cpe for the same assertion+scope)"
+    ],
+    "gate_note": null
+   },
+   "P_i": [
+    {
+     "path_id": "path_referer_disclosure",
+     "value": "Unknown",
+     "conditions": [
+      {
+       "condition": "p_secret_login_configured",
+       "value": "Unknown"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tools": {
+  "enabled": true,
+  "requested": "on",
+  "transport": "http",
+  "allow_native_tools": true,
+  "note": "tool overlays loaded; the planner may choose nuclei/WPScan candidates",
+  "wpscan": {
+   "runner": "wpscan-subprocess",
+   "is_live": true,
+   "version": "3.8.28",
+   "fixture": false,
+   "eligibility": {
+    "eligible": true,
+    "reason": "WordPress plugin product with a known identity token",
+    "plugin_tokens": [
+     "wps-hide-login"
+    ],
+    "target_assertion": "p_version_observed",
+    "check_id": "wpscan_24917_version",
+    "rule": [
+     "the readme probe is blocked, 404/403, truncated or coverage-incomplete",
+     "the readme probe returns an ambiguous or unparseable Stable tag",
+     "the readme-derived version conflicts with another observation and a second channel is needed to adjudicate",
+     "the readme probe's plugin token does not match the CVE product"
+    ]
+   },
+   "run_eligible": true
+  },
+  "nuclei": {
+   "runner": "nuclei-subprocess",
+   "is_live": true,
+   "version": "v3.11.1",
+   "template_id": "CVE-2021-24917",
+   "template_rel": "http/cves/2021/CVE-2021-24917.yaml",
+   "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+   "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251"
+  },
+  "decision_policy": {
+   "version": "assess-tool-policy-2026-11-06",
+   "eligible_when": [
+    "recon identified the platform as WordPress",
+    "the CVE product is a WordPress plugin with a known plugin token/slug",
+    "the missing assertion is the plugin version/identity (p_version_observed)"
+   ],
+   "use_wpscan_when": [
+    "the readme probe is blocked, 404/403, truncated or coverage-incomplete",
+    "the readme probe returns an ambiguous or unparseable Stable tag",
+    "the readme-derived version conflicts with another observation and a second channel is needed to adjudicate",
+    "the readme probe's plugin token does not match the CVE product"
+   ],
+   "prefer_readme_when": [
+    "the plugin readme is reachable and yields a parseable Stable tag version",
+    "WPScan would read the same readme source (same-readme dependency), so it adds no independent confirmation"
+   ],
+   "no_match_semantics": "passive WPScan with no plugin version -> claim Unknown with its own raw ref/reason.  The coordinator may then run the readme probe as a separate claim.  Absence in passive output is never evidence of absence, and no internal probe may be relabelled as WPScan evidence.",
+   "out_of_scope": [
+    "non-WordPress targets",
+    "unknown plugin slug",
+    "precondition or impact claims (WPScan observes version/identity only)",
+    "active enumeration, api-token or credential-attack profiles"
+   ]
+  }
+ },
+ "contracts": {
+  "live_v5_sha256": "bf2ddee0ce97035def8415d7726f5c9fae725587db68c1d3a6a7f756ab8fae22",
+  "nuclei_overlay": {
+   "path": "experiments/fusion-v2/config/evidence-contracts-nuclei.json",
+   "sha256": "27029d9edd8e1753eede016ae70f5d7994de48e9104e047f995cf36cde36dd7f",
+   "version": "fusion-v2/evidence-contracts-nuclei-1",
+   "n_checks": 1,
+   "n_probe_additions": 1,
+   "n_body_required_false": 1,
+   "notes": [
+    "Offline nuclei contract overlay for the FIRST adapter scope (D-073 PROPOSED, spec methodology/fusion-v2-nuclei-24917-adapter-spec-2026-11-06.md).",
+    "It is a SEPARATE document on purpose: the live contract config/evidence-contracts-live.json (v5, sha256 bf2ddee0…) and the replay contract config/evidence-contracts.json (d4f691c4…) are NOT amended. The runtime merges this overlay only when FUSION_V2_ENABLE_NUCLEI is on; flag off -> nothing from this file is loaded.",
+    "One check only: nuclei_24917 (CVE-2021-24917, WPS Hide Login < 1.9.1 referer bypass). The check never re-implements the template: request/true_when/ambiguity_when are transcribed from the pinned nuclei template http/cves/2021/CVE-2021-24917.yaml (sha256 284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21, templates commit ecfecad2…).",
+    "true_when = the template's matchers-condition: and — a 3xx whose Location does not contain wp-login.php AND whose header block contains redirect_to=%2Fwp-admin%2Fsomething&reauth=1 (the disclosed secret login slug).",
+    "false_when is null on purpose: a scanner that ran and did not match is NOT evidence that the precondition is absent (one-sided contract, spec §4.3/§6).",
+    "redirect = 'evidence' (D-070 v4): the 3xx + Location is the observation; the redirect target is never followed or contacted.",
+    "body_required = false: the decisive signal is the status line plus the Location header; the response body is not needed.",
+    "No predicate_value, label, B or prediction appears here."
+   ],
+   "pins": {
+    "template_id": "CVE-2021-24917",
+    "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+    "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+    "nuclei_version": "v3.11.1",
+    "templates_commit": "ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5"
+   }
+  },
+  "demo_overlay": {
+   "path": "experiments/fusion-v2/config/evidence-contracts-demo.json",
+   "sha256": "3f678384724d4a62f69b81fe31790b89106731e1b1446086796e9f122a0f05d4",
+   "version": "fusion-v2/evidence-contracts-demo-1",
+   "n_checks": 1,
+   "n_probe_additions": 1,
+   "n_body_required_false": 1,
+   "notes": [
+    "DEMO-ONLY contract overlay for CVE-2021-24917 (methodology/fusion-v2-demo-24917-spec-2026-11-06.md §4).",
+    "It is a SEPARATE document on purpose: config/evidence-contracts.json (replay, d4f691c4…), config/evidence-contracts-live.json (v5, bf2ddee0…) and config/evidence-contracts-nuclei.json (D-073) are NOT amended. The runtime merges this overlay only when FUSION_V2_ENABLE_DEMO (or an explicit enabled=True from cli.py demo) is on; flag off -> nothing from this file is loaded.",
+    "One check: wpscan_24917_version. It maps the WPScan-detected plugin version (plugins['wps-hide-login'].version.number) to p_version_observed, i.e. the same assertion as the frozen mapping probe observe_plugin_readme_version. WPScan reads the plugin readme Stable tag, so the two claims are the SAME source (config/source-dependencies.json -> same-readme:plugin_readme) and are never counted as independent.",
+    "G7 label: validation_status='verified' is a DEMO-scope validation of the INTERPRETATION, not of a captured WPScan run. The extract/true_when/ambiguity_when rules are checked against the D-042 captures-v4 readme pair (Stable tag: 1.9 / 1.9.1) and the WPScan JSON under experiments/fusion-v2/fixtures/wpscan-24917/ is SIMULATED and labelled as such (it is not a measurement). A live WPScan capture is still required before 'demo live' may be called ready (DEMO-24917.md preflight).",
+    "false_when is null: a WPScan run that reports no plugin version is NOT evidence that the plugin is unaffected (passive detection may simply not have found it). Missing version -> Unknown.",
+    "body_required=false: the decisive signal is the tool's JSON field, not an HTTP response body; the JSON document is read in full and hashed.",
+    "No predicate_value, label, B or prediction appears here."
+   ],
+   "pins": {
+    "wpscan_version": "3.8.28",
+    "plugin_slug": "wps-hide-login"
+   }
+  },
+  "draft_overlay": null,
+  "merged_n_checks": 15,
+  "note": "overlays are merged in memory only; the frozen replay/live-v5 documents are not edited"
+ },
+ "policy": {
+  "loopback_native_tools": true,
+  "redirect_followed": false,
+  "worker_mode": "evidence",
+  "cve_knowledge": "frozen mapping + public snapshot (no lab metadata sent to a model)",
+  "case_metadata": "evaluator-side label-free product/identity view only",
+  "tool_flags": [
+   "FUSION_V2_ENABLE_NUCLEI",
+   "FUSION_V2_ENABLE_DEMO"
+  ]
+ },
+ "case_id": "CVE-2021-24917__fixed",
+ "diagnostics": [],
+ "conflicts": [],
+ "status_note": "run_status: completed | partial | error. 'partial' means at least one tool_error/unavailable observation or an early stop (no-progress / conflict / planner stop); the verdict may still be Unknown. 'error' is an infrastructure/provider failure and is never converted into a verdict or into mock output.",
+ "provenance_note": "Version evidence is reported with the check/tool/raw artifact that actually produced it (version_claims). A WPScan no-match/no-version keeps its own Unknown claim and raw ref; it is never relabelled from an internal readme probe.",
+ "outputs": {
+  "ledger": "ledger.jsonl",
+  "decisions": "decisions.json",
+  "raw_manifest": "raw-manifest.json",
+  "api_attempts": "api-attempts.jsonl",
+  "assess_report": "assess-report.json",
+  "provenance": "provenance.json",
+  "manifest": "manifest.json"
+ },
+ "generated_at_utc": "2026-11-10T15:56:53Z",
+ "out_dir": "/home/walkzz/d075-out/scm",
+ "manifest": "manifest.json",
+ "assess_report": "assess-report.json",
+ "rc": 0
+}

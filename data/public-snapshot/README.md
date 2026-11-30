@@ -6,6 +6,31 @@ snapshotted as of this date; no live re-fetch during evaluation).
 This directory is a **frozen artifact**. Do not edit the files in place; regenerate
 with the tooling in `experiments/public-snapshot/` (see its `README.md`).
 
+## Amendment 2026-11-23 (D-106) — one CVE packet extended with pinned public docs
+
+`CVE-2019-6340/` gained four files (no existing file was edited):
+
+```
+CVE-2019-6340/
+├── public-docs.json            # fusion-v2/public-docs-1: 3 docs, URL/revision + sha256
+├── jsonapi.routing.yml         # sha256 5278e08b…
+└── src/
+    ├── Routing/Routes.php      # sha256 0d018b9a…
+    └── Controller/EntryPoint.php  # sha256 9e978cd0…
+```
+
+Source: the official contrib release `jsonapi-8.x-1.24`
+(`experiments/pilot-3cve/releases/jsonapi-8.x-1.24.tar.gz`, sha256 `141bcabf…`) — the
+module the lab deployed for Drupal 8.6 under D-014.  Purpose: give the D-106
+observation surface for `p_jsonapi_route_on` a documentable endpoint + response signal
+(D-097 §2).  The REST condition (`p_rest_module_on`) got **no** document and stays
+dropped (Drupal 8 has no `/rest/` route).
+
+**`manifest.json` / `manifest.md` were NOT regenerated** in that step:
+`verify_snapshot.py` now reports `92 artifacts / 0 hash mismatches / 0 missing /
+4 unlisted` (the four files above), exit 0.  Regenerating the manifest is a separate,
+recorded action.
+
 ## Contents
 
 ```

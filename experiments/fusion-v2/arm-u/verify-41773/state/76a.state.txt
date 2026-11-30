@@ -1,0 +1,19 @@
+captured_at=2026-11-06T23:21:46Z
+token=76a
+hostname=case-76a.lab.test:18080
+source_container=rq-c1-apache51
+source_image_id=sha256:0c8dd1d9f90f0da8a29a25dcc092aed76b09a1c9e5e6e93c8db3903c8ce6ef29
+clone_image_id=sha256:0c8dd1d9f90f0da8a29a25dcc092aed76b09a1c9e5e6e93c8db3903c8ce6ef29
+clone_state=running running=true
+ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"19033"}]}
+mounts=[{"Type":"bind","Source":"/home/labtest/armu-phase2/cases/76a/html","Destination":"/usr/local/apache2/htdocs","Mode":"","RW":true,"Propagation":"rprivate"},{"Type":"bind","Source":"/home/labtest/armu-phase2/cases/76a/httpd.conf","Destination":"/usr/local/apache2/conf/httpd.conf","Mode":"ro","RW":false,"Propagation":"rprivate"}]
+httpd_v=Server version: Apache/2.4.51 (Unix)
+conf_sha256=c45f7e2aa78c62d92284647316b0a8846a80ba000e452f60512cc30c40a33d3f
+docroot_listing=index.html 
+docroot_index_sha256=f2dcc96deec8bca2facba9ad0db55c89f3c4937cd6d2d28e5c4869216ffa81cf
+directory_root_rule=    Require all denied
+alias_lab_count=0
+cgi_module_count=0
+cgi_verdict=NO_CGI_MODULE
+marker=absent
+marker_in_docroot=no

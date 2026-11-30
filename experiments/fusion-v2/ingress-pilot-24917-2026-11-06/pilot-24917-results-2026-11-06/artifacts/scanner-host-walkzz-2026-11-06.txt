@@ -1,0 +1,36 @@
+# Pilot 24917 — scanner host verification (walkzz@192.168.153.136), 2026-11-06T16:31:40Z
+== host
+ubuntu22
+Ubuntu 22.04.5 LTS
+Python 3.10.12
+== tunnel
+LISTEN 0      128        127.0.0.1:18030      0.0.0.0:*    users:(("ssh",pid=4827,fd=7))
+LISTEN 0      128        127.0.0.1:18029      0.0.0.0:*    users:(("ssh",pid=4827,fd=5))
+LISTEN 0      128            [::1]:18029         [::]:*    users:(("ssh",pid=4827,fd=4))
+LISTEN 0      128            [::1]:18030         [::]:*    users:(("ssh",pid=4827,fd=6))
+== ingress reachability (through tunnel)
+18029 200
+18030 200
+== nuclei
+[[34mINF[0m] Nuclei Engine Version: v3.11.1
+== nuclei binary sha256 (pin c4958814…)
+c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251
+== template sha256 (pin 28425602…)
+284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21
+== wpscan
+Current Version: 3.8.28
+== wpscan real binary
+/usr/local/bin/wpscan
+-rwxr-xr-x 1 root root 542 Thg 11  6 23:20 /usr/local/bin/wpscan
+== wpscan local DB
+/home/walkzz/.wpscan
+== internet: api.deepseek.com
+401
+== fusion code tree (synced)
+data
+experiments
+methodology
+notes
+validate-config ok= True mapping= 02eede519ef1
+== .env present (values not printed)
+.env present non-empty

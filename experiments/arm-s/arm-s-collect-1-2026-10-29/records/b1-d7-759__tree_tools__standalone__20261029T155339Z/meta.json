@@ -1,0 +1,54 @@
+{
+ "case_id": null,
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "server-read",
+ "executed_on": "labtest@192.168.153.141",
+ "fact_ids": [],
+ "instance": {
+  "container": "b1-d7-759",
+  "container_id": null,
+  "docroot_served": null,
+  "image_digest": null,
+  "mounts": null,
+  "ports": null,
+  "realpath": null,
+  "status_at_read": null,
+  "tree_record": null
+ },
+ "limitations": [],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "standalone",
+ "record_id": "b1-d7-759__tree_tools__standalone__20261029T155339Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "value",
+ "status_reason": null,
+ "supports": "tool presence for the read path (spec 2.1 command -v gate)",
+ "tool": {
+  "name": "tools"
+ },
+ "utc_end": "2026-10-29T15:53:39Z",
+ "utc_start": "2026-10-29T15:53:39Z",
+ "value": {
+  "tools": {
+   "apache2ctl": "/usr/sbin/apache2ctl",
+   "curl": "/usr/bin/curl",
+   "dpkg": "/usr/bin/dpkg",
+   "drush": "MISSING",
+   "file": "/usr/bin/file",
+   "grep": "/bin/grep",
+   "httpd": "MISSING",
+   "mariadb": "MISSING",
+   "msgunfmt": "MISSING",
+   "mysql": "/usr/local/bin/mysql",
+   "nginx": "MISSING",
+   "od": "/usr/bin/od",
+   "php": "/usr/local/bin/php",
+   "ps": "/bin/ps",
+   "readlink": "/bin/readlink",
+   "sed": "/bin/sed",
+   "sha256sum": "/usr/bin/sha256sum",
+   "wp": "MISSING"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+### scan-labels.sh shim used on the scanner (no /etc/hosts edit):
+### PATH=/tmp/opencode/armu-verify/bin:$PATH  (curl wrapper injects --resolve for case-*.lab.test:18080)
+    #!/usr/bin/env bash
+    # scanner-side shim: inject --resolve for the two opaque lab hostnames
+    # (no /etc/hosts edit is permitted on this host).
+    exec /usr/bin/curl \
+      --resolve case-s7h.lab.test:18080:127.0.0.1 \
+      --resolve case-scm.lab.test:18080:127.0.0.1 \
+      --resolve case-zzz.lab.test:18080:127.0.0.1 \
+      --resolve case-qqq.lab.test:18080:127.0.0.1 \
+      "$@"
+

@@ -1,0 +1,991 @@
+{
+ "artifact": "cases-label-free.json — scanner-side case metadata for the six baselines",
+ "cases": [
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2014-3704__fixed",
+   "cpe_vendor_product": [
+    "drupal:drupal"
+   ],
+   "cve_id": "CVE-2014-3704",
+   "identity_family": "7",
+   "identity_tokens": [
+    "drupal"
+   ],
+   "product": "Drupal core 7.x",
+   "product_key": "Drupal core 7.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2014-3704__vuln",
+   "cpe_vendor_product": [
+    "drupal:drupal"
+   ],
+   "cve_id": "CVE-2014-3704",
+   "identity_family": "7",
+   "identity_tokens": [
+    "drupal"
+   ],
+   "product": "Drupal core 7.x",
+   "product_key": "Drupal core 7.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2015-3440__fixed",
+   "cpe_vendor_product": [
+    "wordpress:wordpress"
+   ],
+   "cve_id": "CVE-2015-3440",
+   "identity_family": null,
+   "identity_tokens": [
+    "wordpress"
+   ],
+   "product": "WordPress core",
+   "product_key": "WordPress core"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2015-3440__vuln",
+   "cpe_vendor_product": [
+    "wordpress:wordpress"
+   ],
+   "cve_id": "CVE-2015-3440",
+   "identity_family": null,
+   "identity_tokens": [
+    "wordpress"
+   ],
+   "product": "WordPress core",
+   "product_key": "WordPress core"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2017-1001000__fixed",
+   "cpe_vendor_product": [
+    "wordpress:wordpress"
+   ],
+   "cve_id": "CVE-2017-1001000",
+   "identity_family": null,
+   "identity_tokens": [
+    "wordpress"
+   ],
+   "product": "WordPress core",
+   "product_key": "WordPress core"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2017-1001000__vuln",
+   "cpe_vendor_product": [
+    "wordpress:wordpress"
+   ],
+   "cve_id": "CVE-2017-1001000",
+   "identity_family": null,
+   "identity_tokens": [
+    "wordpress"
+   ],
+   "product": "WordPress core",
+   "product_key": "WordPress core"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2018-7600__fixed",
+   "cpe_vendor_product": [
+    "drupal:drupal"
+   ],
+   "cve_id": "CVE-2018-7600",
+   "identity_family": "8",
+   "identity_tokens": [
+    "drupal"
+   ],
+   "product": "Drupal core 8.x",
+   "product_key": "Drupal core 8.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2018-7600__vuln",
+   "cpe_vendor_product": [
+    "drupal:drupal"
+   ],
+   "cve_id": "CVE-2018-7600",
+   "identity_family": "8",
+   "identity_tokens": [
+    "drupal"
+   ],
+   "product": "Drupal core 8.x",
+   "product_key": "Drupal core 8.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2018-7602__fixed",
+   "cpe_vendor_product": [
+    "drupal:drupal"
+   ],
+   "cve_id": "CVE-2018-7602",
+   "identity_family": "7",
+   "identity_tokens": [
+    "drupal"
+   ],
+   "product": "Drupal core 7.x",
+   "product_key": "Drupal core 7.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2018-7602__vuln",
+   "cpe_vendor_product": [
+    "drupal:drupal"
+   ],
+   "cve_id": "CVE-2018-7602",
+   "identity_family": "7",
+   "identity_tokens": [
+    "drupal"
+   ],
+   "product": "Drupal core 7.x",
+   "product_key": "Drupal core 7.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2019-10692__fixed",
+   "cpe_vendor_product": [
+    "codecabin:wp_go_maps"
+   ],
+   "cve_id": "CVE-2019-10692",
+   "identity_family": null,
+   "identity_tokens": [
+    "wp-google-maps"
+   ],
+   "product": "WP plugin WP Google Maps (codecabin)",
+   "product_key": "WP plugin WP Google Maps (codecabin)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2019-10692__vuln",
+   "cpe_vendor_product": [
+    "codecabin:wp_go_maps"
+   ],
+   "cve_id": "CVE-2019-10692",
+   "identity_family": null,
+   "identity_tokens": [
+    "wp-google-maps"
+   ],
+   "product": "WP plugin WP Google Maps (codecabin)",
+   "product_key": "WP plugin WP Google Maps (codecabin)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2019-6340__both_off_869",
+   "cpe_vendor_product": [
+    "drupal:drupal"
+   ],
+   "cve_id": "CVE-2019-6340",
+   "identity_family": "8",
+   "identity_tokens": [
+    "drupal"
+   ],
+   "product": "Drupal core 8.6.x",
+   "product_key": "Drupal core 8.6.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2019-6340__rest_off_jsonapi_on_869",
+   "cpe_vendor_product": [
+    "drupal:drupal"
+   ],
+   "cve_id": "CVE-2019-6340",
+   "identity_family": "8",
+   "identity_tokens": [
+    "drupal"
+   ],
+   "product": "Drupal core 8.6.x",
+   "product_key": "Drupal core 8.6.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2019-6340__rest_on_8610_fixed",
+   "cpe_vendor_product": [
+    "drupal:drupal"
+   ],
+   "cve_id": "CVE-2019-6340",
+   "identity_family": "8",
+   "identity_tokens": [
+    "drupal"
+   ],
+   "product": "Drupal core 8.6.x",
+   "product_key": "Drupal core 8.6.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2019-6340__rest_on_869",
+   "cpe_vendor_product": [
+    "drupal:drupal"
+   ],
+   "cve_id": "CVE-2019-6340",
+   "identity_family": "8",
+   "identity_tokens": [
+    "drupal"
+   ],
+   "product": "Drupal core 8.6.x",
+   "product_key": "Drupal core 8.6.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2019-8942__fixed",
+   "cpe_vendor_product": [
+    "wordpress:wordpress"
+   ],
+   "cve_id": "CVE-2019-8942",
+   "identity_family": null,
+   "identity_tokens": [
+    "wordpress"
+   ],
+   "product": "WordPress core",
+   "product_key": "WordPress core"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2019-8942__vuln",
+   "cpe_vendor_product": [
+    "wordpress:wordpress"
+   ],
+   "cve_id": "CVE-2019-8942",
+   "identity_family": null,
+   "identity_tokens": [
+    "wordpress"
+   ],
+   "product": "WordPress core",
+   "product_key": "WordPress core"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2020-12625__1_4_3",
+   "cpe_vendor_product": [
+    "roundcube:webmail"
+   ],
+   "cve_id": "CVE-2020-12625",
+   "identity_family": null,
+   "identity_tokens": [
+    "roundcube"
+   ],
+   "product": "Roundcube Webmail 1.4.x",
+   "product_key": "Roundcube Webmail 1.4.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2020-12625__1_4_4_fixed",
+   "cpe_vendor_product": [
+    "roundcube:webmail"
+   ],
+   "cve_id": "CVE-2020-12625",
+   "identity_family": null,
+   "identity_tokens": [
+    "roundcube"
+   ],
+   "product": "Roundcube Webmail 1.4.x",
+   "product_key": "Roundcube Webmail 1.4.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2020-12640__config_off",
+   "cpe_vendor_product": [
+    "roundcube:webmail"
+   ],
+   "cve_id": "CVE-2020-12640",
+   "identity_family": null,
+   "identity_tokens": [
+    "roundcube"
+   ],
+   "product": "Roundcube Webmail 1.4.x",
+   "product_key": "Roundcube Webmail 1.4.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2020-12641__config_off",
+   "cpe_vendor_product": [
+    "roundcube:webmail"
+   ],
+   "cve_id": "CVE-2020-12641",
+   "identity_family": null,
+   "identity_tokens": [
+    "roundcube"
+   ],
+   "product": "Roundcube Webmail 1.4.x",
+   "product_key": "Roundcube Webmail 1.4.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2020-13671__config_off",
+   "cpe_vendor_product": [
+    "drupal:drupal"
+   ],
+   "cve_id": "CVE-2020-13671",
+   "identity_family": "8",
+   "identity_tokens": [
+    "drupal"
+   ],
+   "product": "Drupal core 8.9.x",
+   "product_key": "Drupal core 8.9.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2020-13671__config_on_fixed",
+   "cpe_vendor_product": [
+    "drupal:drupal"
+   ],
+   "cve_id": "CVE-2020-13671",
+   "identity_family": "8",
+   "identity_tokens": [
+    "drupal"
+   ],
+   "product": "Drupal core 8.9.x",
+   "product_key": "Drupal core 8.9.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2020-13671__config_on_vuln",
+   "cpe_vendor_product": [
+    "drupal:drupal"
+   ],
+   "cve_id": "CVE-2020-13671",
+   "identity_family": "8",
+   "identity_tokens": [
+    "drupal"
+   ],
+   "product": "Drupal core 8.9.x",
+   "product_key": "Drupal core 8.9.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2020-25213__fixed",
+   "cpe_vendor_product": [
+    "filemanagerpro:file_manager"
+   ],
+   "cve_id": "CVE-2020-25213",
+   "identity_family": null,
+   "identity_tokens": [
+    "wp-file-manager",
+    "file manager"
+   ],
+   "product": "WP plugin File Manager (wp-file-manager)",
+   "product_key": "WP plugin File Manager (wp-file-manager)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2020-25213__vuln",
+   "cpe_vendor_product": [
+    "filemanagerpro:file_manager"
+   ],
+   "cve_id": "CVE-2020-25213",
+   "identity_family": null,
+   "identity_tokens": [
+    "wp-file-manager",
+    "file manager"
+   ],
+   "product": "WP plugin File Manager (wp-file-manager)",
+   "product_key": "WP plugin File Manager (wp-file-manager)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2021-23017__backport_na_a",
+   "cpe_vendor_product": [
+    "f5:nginx"
+   ],
+   "cve_id": "CVE-2021-23017",
+   "identity_family": null,
+   "identity_tokens": [
+    "nginx"
+   ],
+   "product": "nginx (Ubuntu jammy package)",
+   "product_key": "nginx (Ubuntu jammy package)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2021-24917__fixed",
+   "cpe_vendor_product": [
+    "wpserveur:wps_hide_login"
+   ],
+   "cve_id": "CVE-2021-24917",
+   "identity_family": null,
+   "identity_tokens": [
+    "wps-hide-login"
+   ],
+   "product": "WP plugin WPS Hide Login",
+   "product_key": "WP plugin WPS Hide Login"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2021-24917__vuln",
+   "cpe_vendor_product": [
+    "wpserveur:wps_hide_login"
+   ],
+   "cve_id": "CVE-2021-24917",
+   "identity_family": null,
+   "identity_tokens": [
+    "wps-hide-login"
+   ],
+   "product": "WP plugin WPS Hide Login",
+   "product_key": "WP plugin WPS Hide Login"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2021-29447__fixed",
+   "cpe_vendor_product": [
+    "wordpress:wordpress"
+   ],
+   "cve_id": "CVE-2021-29447",
+   "identity_family": null,
+   "identity_tokens": [
+    "wordpress"
+   ],
+   "product": "WordPress core (PHP 8)",
+   "product_key": "WordPress core (PHP 8)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2021-29447__vuln",
+   "cpe_vendor_product": [
+    "wordpress:wordpress"
+   ],
+   "cve_id": "CVE-2021-29447",
+   "identity_family": null,
+   "identity_tokens": [
+    "wordpress"
+   ],
+   "product": "WordPress core (PHP 8)",
+   "product_key": "WordPress core (PHP 8)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2021-41773__default_249",
+   "cpe_vendor_product": [
+    "apache:http_server"
+   ],
+   "cve_id": "CVE-2021-41773",
+   "identity_family": null,
+   "identity_tokens": [
+    "apache"
+   ],
+   "product": "Apache HTTP Server 2.4.x",
+   "product_key": "Apache HTTP Server 2.4.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2021-41773__fixed_251",
+   "cpe_vendor_product": [
+    "apache:http_server"
+   ],
+   "cve_id": "CVE-2021-41773",
+   "identity_family": null,
+   "identity_tokens": [
+    "apache"
+   ],
+   "product": "Apache HTTP Server 2.4.x",
+   "product_key": "Apache HTTP Server 2.4.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2021-41773__weakened_249",
+   "cpe_vendor_product": [
+    "apache:http_server"
+   ],
+   "cve_id": "CVE-2021-41773",
+   "identity_family": null,
+   "identity_tokens": [
+    "apache"
+   ],
+   "product": "Apache HTTP Server 2.4.x",
+   "product_key": "Apache HTTP Server 2.4.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2021-44026__fixed",
+   "cpe_vendor_product": [
+    "roundcube:webmail"
+   ],
+   "cve_id": "CVE-2021-44026",
+   "identity_family": null,
+   "identity_tokens": [
+    "roundcube"
+   ],
+   "product": "Roundcube Webmail 1.4.x",
+   "product_key": "Roundcube Webmail 1.4.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2021-44026__vuln",
+   "cpe_vendor_product": [
+    "roundcube:webmail"
+   ],
+   "cve_id": "CVE-2021-44026",
+   "identity_family": null,
+   "identity_tokens": [
+    "roundcube"
+   ],
+   "product": "Roundcube Webmail 1.4.x",
+   "product_key": "Roundcube Webmail 1.4.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2022-21661__fixed",
+   "cpe_vendor_product": [
+    "wordpress:wordpress"
+   ],
+   "cve_id": "CVE-2022-21661",
+   "identity_family": null,
+   "identity_tokens": [
+    "wordpress"
+   ],
+   "product": "WordPress core (+ fixture plugin)",
+   "product_key": "WordPress core (+ fixture plugin)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2022-21661__vuln",
+   "cpe_vendor_product": [
+    "wordpress:wordpress"
+   ],
+   "cve_id": "CVE-2022-21661",
+   "identity_family": null,
+   "identity_tokens": [
+    "wordpress"
+   ],
+   "product": "WordPress core (+ fixture plugin)",
+   "product_key": "WordPress core (+ fixture plugin)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-23752__4_2_7_default",
+   "cpe_vendor_product": [
+    "joomla:joomla\\!"
+   ],
+   "cve_id": "CVE-2023-23752",
+   "identity_family": null,
+   "identity_tokens": [
+    "joomla"
+   ],
+   "product": "Joomla! CMS (core)",
+   "product_key": "Joomla! CMS (core)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-23752__4_2_8_default_fixed",
+   "cpe_vendor_product": [
+    "joomla:joomla\\!"
+   ],
+   "cve_id": "CVE-2023-23752",
+   "identity_family": null,
+   "identity_tokens": [
+    "joomla"
+   ],
+   "product": "Joomla! CMS (core)",
+   "product_key": "Joomla! CMS (core)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-2745__fixed",
+   "cpe_vendor_product": [
+    "wordpress:wordpress"
+   ],
+   "cve_id": "CVE-2023-2745",
+   "identity_family": null,
+   "identity_tokens": [
+    "wordpress"
+   ],
+   "product": "WordPress core",
+   "product_key": "WordPress core"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-2745__vuln",
+   "cpe_vendor_product": [
+    "wordpress:wordpress"
+   ],
+   "cve_id": "CVE-2023-2745",
+   "identity_family": null,
+   "identity_tokens": [
+    "wordpress"
+   ],
+   "product": "WordPress core",
+   "product_key": "WordPress core"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-28121__fixed",
+   "cpe_vendor_product": [
+    "automattic:woocommerce_payments",
+    "automattic:woopayments"
+   ],
+   "cve_id": "CVE-2023-28121",
+   "identity_family": null,
+   "identity_tokens": [
+    "woocommerce-payments",
+    "woopayments"
+   ],
+   "product": "WooCommerce Payments (WooPayments)",
+   "product_key": "WooCommerce Payments (WooPayments)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-28121__vuln",
+   "cpe_vendor_product": [
+    "automattic:woocommerce_payments",
+    "automattic:woopayments"
+   ],
+   "cve_id": "CVE-2023-28121",
+   "identity_family": null,
+   "identity_tokens": [
+    "woocommerce-payments",
+    "woopayments"
+   ],
+   "product": "WooCommerce Payments (WooPayments)",
+   "product_key": "WooCommerce Payments (WooPayments)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-32243__fixed",
+   "cpe_vendor_product": [
+    "wpdeveloper:essential_addons_for_elementor"
+   ],
+   "cve_id": "CVE-2023-32243",
+   "identity_family": null,
+   "identity_tokens": [
+    "essential-addons"
+   ],
+   "product": "WP plugin Essential Addons for Elementor",
+   "product_key": "WP plugin Essential Addons for Elementor"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-32243__vuln",
+   "cpe_vendor_product": [
+    "wpdeveloper:essential_addons_for_elementor"
+   ],
+   "cve_id": "CVE-2023-32243",
+   "identity_family": null,
+   "identity_tokens": [
+    "essential-addons"
+   ],
+   "product": "WP plugin Essential Addons for Elementor",
+   "product_key": "WP plugin Essential Addons for Elementor"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-3460__fixed",
+   "cpe_vendor_product": [
+    "ultimatemember:ultimate_member"
+   ],
+   "cve_id": "CVE-2023-3460",
+   "identity_family": null,
+   "identity_tokens": [
+    "ultimate-member"
+   ],
+   "product": "WP plugin Ultimate Member",
+   "product_key": "WP plugin Ultimate Member"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-3460__vuln",
+   "cpe_vendor_product": [
+    "ultimatemember:ultimate_member"
+   ],
+   "cve_id": "CVE-2023-3460",
+   "identity_family": null,
+   "identity_tokens": [
+    "ultimate-member"
+   ],
+   "product": "WP plugin Ultimate Member",
+   "product_key": "WP plugin Ultimate Member"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-5631__fixed",
+   "cpe_vendor_product": [
+    "roundcube:webmail"
+   ],
+   "cve_id": "CVE-2023-5631",
+   "identity_family": null,
+   "identity_tokens": [
+    "roundcube"
+   ],
+   "product": "Roundcube Webmail 1.4.x",
+   "product_key": "Roundcube Webmail 1.4.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-5631__vuln",
+   "cpe_vendor_product": [
+    "roundcube:webmail"
+   ],
+   "cve_id": "CVE-2023-5631",
+   "identity_family": null,
+   "identity_tokens": [
+    "roundcube"
+   ],
+   "product": "Roundcube Webmail 1.4.x",
+   "product_key": "Roundcube Webmail 1.4.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-5798__fixed",
+   "cpe_vendor_product": [
+    "fastlinemedia:assistant"
+   ],
+   "cve_id": "CVE-2023-5798",
+   "identity_family": null,
+   "identity_tokens": [
+    "assistant"
+   ],
+   "product": "WP plugin Assistant",
+   "product_key": "WP plugin Assistant"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-5798__vuln",
+   "cpe_vendor_product": [
+    "fastlinemedia:assistant"
+   ],
+   "cve_id": "CVE-2023-5798",
+   "identity_family": null,
+   "identity_tokens": [
+    "assistant"
+   ],
+   "product": "WP plugin Assistant",
+   "product_key": "WP plugin Assistant"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-6553__1_3_7_active",
+   "cpe_vendor_product": [
+    "backupbliss:backup_migration"
+   ],
+   "cve_id": "CVE-2023-6553",
+   "identity_family": null,
+   "identity_tokens": [
+    "backup-backup"
+   ],
+   "product": "WP plugin Backup Migration (backup-backup)",
+   "product_key": "WP plugin Backup Migration (backup-backup)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-6553__1_3_7_inactive",
+   "cpe_vendor_product": [
+    "backupbliss:backup_migration"
+   ],
+   "cve_id": "CVE-2023-6553",
+   "identity_family": null,
+   "identity_tokens": [
+    "backup-backup"
+   ],
+   "product": "WP plugin Backup Migration (backup-backup)",
+   "product_key": "WP plugin Backup Migration (backup-backup)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2023-6553__1_3_8_active_fixed",
+   "cpe_vendor_product": [
+    "backupbliss:backup_migration"
+   ],
+   "cve_id": "CVE-2023-6553",
+   "identity_family": null,
+   "identity_tokens": [
+    "backup-backup"
+   ],
+   "product": "WP plugin Backup Migration (backup-backup)",
+   "product_key": "WP plugin Backup Migration (backup-backup)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2024-10924__9_1_1_1_2fa_off",
+   "cpe_vendor_product": [
+    "really-simple-plugins:really_simple_security"
+   ],
+   "cve_id": "CVE-2024-10924",
+   "identity_family": null,
+   "identity_tokens": [
+    "really-simple"
+   ],
+   "product": "Really Simple Security (WordPress plugin)",
+   "product_key": "Really Simple Security (WordPress plugin)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2024-10924__9_1_1_1_2fa_on",
+   "cpe_vendor_product": [
+    "really-simple-plugins:really_simple_security"
+   ],
+   "cve_id": "CVE-2024-10924",
+   "identity_family": null,
+   "identity_tokens": [
+    "really-simple"
+   ],
+   "product": "Really Simple Security (WordPress plugin)",
+   "product_key": "Really Simple Security (WordPress plugin)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2024-10924__9_1_2_2fa_on_fixed",
+   "cpe_vendor_product": [
+    "really-simple-plugins:really_simple_security"
+   ],
+   "cve_id": "CVE-2024-10924",
+   "identity_family": null,
+   "identity_tokens": [
+    "really-simple"
+   ],
+   "product": "Really Simple Security (WordPress plugin)",
+   "product_key": "Really Simple Security (WordPress plugin)"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2024-28000__fixed",
+   "cpe_vendor_product": [
+    "litespeedtech:litespeed_cache"
+   ],
+   "cve_id": "CVE-2024-28000",
+   "identity_family": null,
+   "identity_tokens": [
+    "litespeed-cache"
+   ],
+   "product": "WP plugin LiteSpeed Cache",
+   "product_key": "WP plugin LiteSpeed Cache"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2024-28000__vuln",
+   "cpe_vendor_product": [
+    "litespeedtech:litespeed_cache"
+   ],
+   "cve_id": "CVE-2024-28000",
+   "identity_family": null,
+   "identity_tokens": [
+    "litespeed-cache"
+   ],
+   "product": "WP plugin LiteSpeed Cache",
+   "product_key": "WP plugin LiteSpeed Cache"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2024-37383__fixed",
+   "cpe_vendor_product": [
+    "roundcube:webmail"
+   ],
+   "cve_id": "CVE-2024-37383",
+   "identity_family": null,
+   "identity_tokens": [
+    "roundcube"
+   ],
+   "product": "Roundcube Webmail 1.5.x",
+   "product_key": "Roundcube Webmail 1.5.x"
+  },
+  {
+   "campaign_cohort_status": "in_cohort",
+   "case_id": "CVE-2024-37383__vuln",
+   "cpe_vendor_product": [
+    "roundcube:webmail"
+   ],
+   "cve_id": "CVE-2024-37383",
+   "identity_family": null,
+   "identity_tokens": [
+    "roundcube"
+   ],
+   "product": "Roundcube Webmail 1.5.x",
+   "product_key": "Roundcube Webmail 1.5.x"
+  },
+  {
+   "campaign_cohort_status": "excluded_pending_equivalence",
+   "case_id": "CVE-2021-42013__vuln",
+   "cpe_vendor_product": [
+    "apache:http_server"
+   ],
+   "cve_id": "CVE-2021-42013",
+   "identity_family": null,
+   "identity_tokens": [
+    "apache"
+   ],
+   "product": "Apache HTTP Server 2.4.x",
+   "product_key": "Apache HTTP Server 2.4.x"
+  },
+  {
+   "campaign_cohort_status": "excluded_pending_equivalence",
+   "case_id": "CVE-2021-42013__fixed",
+   "cpe_vendor_product": [
+    "apache:http_server"
+   ],
+   "cve_id": "CVE-2021-42013",
+   "identity_family": null,
+   "identity_tokens": [
+    "apache"
+   ],
+   "product": "Apache HTTP Server 2.4.x",
+   "product_key": "Apache HTTP Server 2.4.x"
+  }
+ ],
+ "cohort_source": {
+  "n_cohort": 63,
+  "n_excluded": 2,
+  "note": "D-080 N=63 cohort + the 2 CVE-2021-42013 exclusions (kept and marked so this file is a drop-in superset of the cohort)",
+  "path": "experiments/fusion-v2/arm-u/benchmark-n63/freeze-manifest-n63-2026-11-09.json",
+  "sha256": "0728dc9efffb2db1eddaadc8b5eeb221619af9a83a6a8e8387a61c726270b551"
+ },
+ "counts": {
+  "cve_ids": [
+   "CVE-2014-3704",
+   "CVE-2015-3440",
+   "CVE-2017-1001000",
+   "CVE-2018-7600",
+   "CVE-2018-7602",
+   "CVE-2019-10692",
+   "CVE-2019-6340",
+   "CVE-2019-8942",
+   "CVE-2020-12625",
+   "CVE-2020-12640",
+   "CVE-2020-12641",
+   "CVE-2020-13671",
+   "CVE-2020-25213",
+   "CVE-2021-23017",
+   "CVE-2021-24917",
+   "CVE-2021-29447",
+   "CVE-2021-41773",
+   "CVE-2021-42013",
+   "CVE-2021-44026",
+   "CVE-2022-21661",
+   "CVE-2023-23752",
+   "CVE-2023-2745",
+   "CVE-2023-28121",
+   "CVE-2023-32243",
+   "CVE-2023-3460",
+   "CVE-2023-5631",
+   "CVE-2023-5798",
+   "CVE-2023-6553",
+   "CVE-2024-10924",
+   "CVE-2024-28000",
+   "CVE-2024-37383"
+  ],
+  "n_campaign_cohort": 63,
+  "n_cases": 65,
+  "n_excluded_pending_equivalence": 2,
+  "n_unique_cves": 31,
+  "n_unique_cves_in_cohort": 30
+ },
+ "field_policy": {
+  "kept": [
+   "case_id",
+   "cve_id",
+   "product",
+   "product_key",
+   "cpe_vendor_product",
+   "identity_tokens",
+   "identity_family"
+  ],
+  "marker": "campaign_cohort_status",
+  "n_stripped_source_fields": 14,
+  "stripped_policy": "every record carries only the fields listed in `kept`; the source records' ground-truth annotation, version/build strings, configuration state, scenario tags and lab/container metadata were removed (authoritative list: STRIPPED_FIELDS in build_cases_label_free.py). The six baselines receive harness.case_view(case) = case_id / cve_id / product_key / cpe_vendor_product / identity_tokens / identity_family, and methods._assert_label_free rejects any ground-truth annotation on a case view."
+ },
+ "generated_at_note": "copied from the source cases.json, not wall-clock: building this file twice yields byte-identical output",
+ "generated_at_utc": "2026-10-29T14:54:50Z",
+ "generated_by": "experiments/fusion-v2/arm-u/benchmark-n63/build_cases_label_free.py (derived; label-free subset of experiments/methods/data/cases.json)",
+ "source": {
+  "mode": "read-only: the full GT file is never edited; it stays evaluator-side",
+  "path": "experiments/methods/data/cases.json",
+  "sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f"
+ },
+ "visibility": "SCANNER-SIDE — label-free product-scope metadata; never the GT file"
+}

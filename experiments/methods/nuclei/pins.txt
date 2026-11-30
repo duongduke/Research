@@ -1,0 +1,8 @@
+# pinned nuclei + templates (D-044 step 3, 2026-10-27)
+nuclei_version=v3.11.1
+nuclei_binary_sha256=c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251
+release_zip=nuclei_3.11.1_linux_amd64.zip
+release_zip_sha256=ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6
+templates_commit=ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5
+templates_tarball_sha256=155ba263819ec51121b724c0e8c7858bd180f3d05a64a23e080c1b1b030124f4
+templates_source=https://codeload.github.com/projectdiscovery/nuclei-templates/tar.gz/ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5

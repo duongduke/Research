@@ -1,0 +1,12 @@
+### b4-rc-1443
+installer_dir=ABSENT
+3ce89e5d001988337a16c7802254059af20cfc9b58f5dc977023b42a7ac30198  /var/www/html/config/config.inc.php
+### b4-rc-1444
+installer_dir=ABSENT
+e88272c16ea75691143b5fecb97876bb7848c52cdf1155956cbf37d497f906d4  /var/www/html/config/config.inc.php
+### pilot-roundcube-vuln
+installer_dir=ABSENT
+d2a343594d992b641a3c4c2c713f2fa3d3f9728886927d76175d9023f7c1b8cc  /var/www/html/config/config.inc.php
+### pilot-roundcube-fixed
+installer_dir=ABSENT
+2cb3070e9351b2484b9ef21450abf8910d21e1432e88d2fc327aef3ec34d6ee8  /var/www/html/config/config.inc.php

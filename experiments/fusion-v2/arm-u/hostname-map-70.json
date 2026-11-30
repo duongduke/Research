@@ -1,0 +1,537 @@
+{
+  "artifact": "fusion-v2-arm-u-hostname-map",
+  "revision": "2026-11-07",
+  "spec": "methodology/fusion-v2-arm-u-phase1-spec-2026-11-07.md",
+  "decision": "D-076",
+  "visibility": "EVALUATOR-SIDE ONLY - do not give to the scanner",
+  "generated_by": "experiments/fusion-v2/arm-u/build_hostname_map.py",
+  "anchors": {
+    "experiments/methods/data/cases.json": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+    "experiments/fusion-v2/config/benchmark-eligibility.json": "89f565dc6ce8d2cb050caacffcf9220f09bae4a901e1413a70ebf069c62c89d0",
+    "experiments/fusion-v2/design-65-case-map-2026-11-06.csv": "f32aee29a1aa721df2dfa69208acb8f8448117249fba3da7e8028335681e48b8"
+  },
+  "scheme": {
+    "hostname_template": "case-{token}.lab.test",
+    "token_alphabet": "23456789abcdefghjkmnpqrstvwxyz",
+    "token_alphabet_size": 30,
+    "token_alphabet_note": "Crockford base32 minus the ambiguous 0/1 and minus I/L/O/U (30 symbols); lowercased because DNS is case-insensitive",
+    "token_length": 3,
+    "token_length_extended": false,
+    "token_space": 27000,
+    "collisions_resolved": 1,
+    "filtered_candidates": 1,
+    "anti_leak_filter": "a candidate is rejected when it is a substring of that case's case_id, its cve_id, or one of vuln, fixed, applicable, unknown, scored, pending, ready (removes coincidences; never derives the token from the case)",
+    "derivation": "token = base30(HMAC-SHA256(seed, 'v1|<case_id>|<attempt>')) truncated to token_length; attempt increments on a collision (deterministic)",
+    "seed_sha256": "234a61c4fdc907b86439a6e48be877b8a7c2dba021c1ee741f793aab6b4cb7d0",
+    "seed_location": "literal lives only in build_hostname_map.py (evaluator-side)",
+    "not_derived_from": [
+      "case_id",
+      "cve_id",
+      "version/build",
+      "vuln/fixed",
+      "ground_truth_label",
+      "port order",
+      "case_id sort order"
+    ]
+  },
+  "counts": {
+    "total": 70,
+    "scored": 65,
+    "non_scored": 5,
+    "tokens_unique": 70,
+    "ready": 2,
+    "pending": 68
+  },
+  "entries": [
+    {
+      "case_id": "CVE-2014-3704__fixed",
+      "cve_id": "CVE-2014-3704",
+      "hostname": "case-bth.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2014-3704__vuln",
+      "cve_id": "CVE-2014-3704",
+      "hostname": "case-j33.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2015-3440__fixed",
+      "cve_id": "CVE-2015-3440",
+      "hostname": "case-8r5.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2015-3440__vuln",
+      "cve_id": "CVE-2015-3440",
+      "hostname": "case-dkg.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2017-1001000__fixed",
+      "cve_id": "CVE-2017-1001000",
+      "hostname": "case-vrs.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2017-1001000__vuln",
+      "cve_id": "CVE-2017-1001000",
+      "hostname": "case-q7r.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2018-7600__fixed",
+      "cve_id": "CVE-2018-7600",
+      "hostname": "case-tp8.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2018-7600__vuln",
+      "cve_id": "CVE-2018-7600",
+      "hostname": "case-bpv.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2018-7602__fixed",
+      "cve_id": "CVE-2018-7602",
+      "hostname": "case-8wr.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2018-7602__vuln",
+      "cve_id": "CVE-2018-7602",
+      "hostname": "case-zm4.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2019-10692__fixed",
+      "cve_id": "CVE-2019-10692",
+      "hostname": "case-w33.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2019-10692__vuln",
+      "cve_id": "CVE-2019-10692",
+      "hostname": "case-w8p.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2019-6340__both_off_869",
+      "cve_id": "CVE-2019-6340",
+      "hostname": "case-gc9.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2019-6340__rest_off_jsonapi_on_869",
+      "cve_id": "CVE-2019-6340",
+      "hostname": "case-dnw.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2019-6340__rest_on_8610_fixed",
+      "cve_id": "CVE-2019-6340",
+      "hostname": "case-9j6.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2019-6340__rest_on_869",
+      "cve_id": "CVE-2019-6340",
+      "hostname": "case-7fq.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2019-6341__unresolved",
+      "cve_id": "CVE-2019-6341",
+      "hostname": "case-9k3.lab.test",
+      "scored": false,
+      "note": "non-scored — no GT (D-024)"
+    },
+    {
+      "case_id": "CVE-2019-8942__fixed",
+      "cve_id": "CVE-2019-8942",
+      "hostname": "case-ycj.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2019-8942__vuln",
+      "cve_id": "CVE-2019-8942",
+      "hostname": "case-3mk.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2020-12625__1_4_3",
+      "cve_id": "CVE-2020-12625",
+      "hostname": "case-8a9.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2020-12625__1_4_4_fixed",
+      "cve_id": "CVE-2020-12625",
+      "hostname": "case-e5d.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2020-12640__config_off",
+      "cve_id": "CVE-2020-12640",
+      "hostname": "case-fpf.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2020-12640__config_on_fixed",
+      "cve_id": "CVE-2020-12640",
+      "hostname": "case-xdk.lab.test",
+      "scored": false,
+      "note": "non-scored — excluded by D-068 (config_on không tái lập)"
+    },
+    {
+      "case_id": "CVE-2020-12640__config_on_vuln",
+      "cve_id": "CVE-2020-12640",
+      "hostname": "case-5ag.lab.test",
+      "scored": false,
+      "note": "non-scored — excluded by D-068 (config_on không tái lập)"
+    },
+    {
+      "case_id": "CVE-2020-12641__config_off",
+      "cve_id": "CVE-2020-12641",
+      "hostname": "case-m89.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2020-12641__config_on_fixed",
+      "cve_id": "CVE-2020-12641",
+      "hostname": "case-yvm.lab.test",
+      "scored": false,
+      "note": "non-scored — excluded by D-068 (config_on không tái lập)"
+    },
+    {
+      "case_id": "CVE-2020-12641__config_on_vuln",
+      "cve_id": "CVE-2020-12641",
+      "hostname": "case-jxn.lab.test",
+      "scored": false,
+      "note": "non-scored — excluded by D-068 (config_on không tái lập)"
+    },
+    {
+      "case_id": "CVE-2020-13671__config_off",
+      "cve_id": "CVE-2020-13671",
+      "hostname": "case-epb.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2020-13671__config_on_fixed",
+      "cve_id": "CVE-2020-13671",
+      "hostname": "case-mcv.lab.test",
+      "scored": true,
+      "note": "scored — pending: fixture cần dựng lại"
+    },
+    {
+      "case_id": "CVE-2020-13671__config_on_vuln",
+      "cve_id": "CVE-2020-13671",
+      "hostname": "case-38d.lab.test",
+      "scored": true,
+      "note": "scored — pending: fixture cần dựng lại"
+    },
+    {
+      "case_id": "CVE-2020-25213__fixed",
+      "cve_id": "CVE-2020-25213",
+      "hostname": "case-m3s.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2020-25213__vuln",
+      "cve_id": "CVE-2020-25213",
+      "hostname": "case-285.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2021-23017__backport_na_a",
+      "cve_id": "CVE-2021-23017",
+      "hostname": "case-xem.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2021-24917__fixed",
+      "cve_id": "CVE-2021-24917",
+      "hostname": "case-scm.lab.test",
+      "scored": true,
+      "note": "ready — pilot Phase-1 clone 24917 (backend 127.0.0.1:18831, DB wp_pilot24917_f)"
+    },
+    {
+      "case_id": "CVE-2021-24917__vuln",
+      "cve_id": "CVE-2021-24917",
+      "hostname": "case-s7h.lab.test",
+      "scored": true,
+      "note": "ready — pilot Phase-1 clone 24917 (backend 127.0.0.1:18830, DB wp_pilot24917_v)"
+    },
+    {
+      "case_id": "CVE-2021-29447__fixed",
+      "cve_id": "CVE-2021-29447",
+      "hostname": "case-83x.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2021-29447__vuln",
+      "cve_id": "CVE-2021-29447",
+      "hostname": "case-qv8.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2021-41773__default_249",
+      "cve_id": "CVE-2021-41773",
+      "hostname": "case-83w.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2021-41773__fixed_251",
+      "cve_id": "CVE-2021-41773",
+      "hostname": "case-76a.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2021-41773__weakened_249",
+      "cve_id": "CVE-2021-41773",
+      "hostname": "case-5tm.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2021-42013__fixed",
+      "cve_id": "CVE-2021-42013",
+      "hostname": "case-8am.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2021-42013__vuln",
+      "cve_id": "CVE-2021-42013",
+      "hostname": "case-acb.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2021-44026__fixed",
+      "cve_id": "CVE-2021-44026",
+      "hostname": "case-g6p.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2021-44026__vuln",
+      "cve_id": "CVE-2021-44026",
+      "hostname": "case-a4g.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2022-21661__fixed",
+      "cve_id": "CVE-2022-21661",
+      "hostname": "case-ctq.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2022-21661__vuln",
+      "cve_id": "CVE-2022-21661",
+      "hostname": "case-w44.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2023-23752__4_2_7_default",
+      "cve_id": "CVE-2023-23752",
+      "hostname": "case-jt4.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2023-23752__4_2_8_default_fixed",
+      "cve_id": "CVE-2023-23752",
+      "hostname": "case-8t9.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2023-2745__fixed",
+      "cve_id": "CVE-2023-2745",
+      "hostname": "case-4ss.lab.test",
+      "scored": true,
+      "note": "scored — pending: fixture cần dựng lại"
+    },
+    {
+      "case_id": "CVE-2023-2745__vuln",
+      "cve_id": "CVE-2023-2745",
+      "hostname": "case-4ta.lab.test",
+      "scored": true,
+      "note": "scored — pending: fixture cần dựng lại"
+    },
+    {
+      "case_id": "CVE-2023-28121__fixed",
+      "cve_id": "CVE-2023-28121",
+      "hostname": "case-ezf.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2023-28121__vuln",
+      "cve_id": "CVE-2023-28121",
+      "hostname": "case-2sv.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2023-32243__fixed",
+      "cve_id": "CVE-2023-32243",
+      "hostname": "case-ay4.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2023-32243__vuln",
+      "cve_id": "CVE-2023-32243",
+      "hostname": "case-kwf.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2023-3460__fixed",
+      "cve_id": "CVE-2023-3460",
+      "hostname": "case-xfw.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2023-3460__vuln",
+      "cve_id": "CVE-2023-3460",
+      "hostname": "case-3sd.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2023-5631__fixed",
+      "cve_id": "CVE-2023-5631",
+      "hostname": "case-s75.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2023-5631__vuln",
+      "cve_id": "CVE-2023-5631",
+      "hostname": "case-v5c.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2023-5798__fixed",
+      "cve_id": "CVE-2023-5798",
+      "hostname": "case-gqv.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2023-5798__vuln",
+      "cve_id": "CVE-2023-5798",
+      "hostname": "case-mvz.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2023-6553__1_3_7_active",
+      "cve_id": "CVE-2023-6553",
+      "hostname": "case-amh.lab.test",
+      "scored": true,
+      "note": "scored — pending: fixture cần dựng lại"
+    },
+    {
+      "case_id": "CVE-2023-6553__1_3_7_inactive",
+      "cve_id": "CVE-2023-6553",
+      "hostname": "case-s8k.lab.test",
+      "scored": true,
+      "note": "scored — pending: fixture cần dựng lại"
+    },
+    {
+      "case_id": "CVE-2023-6553__1_3_8_active_fixed",
+      "cve_id": "CVE-2023-6553",
+      "hostname": "case-24w.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2024-10924__9_1_1_1_2fa_off",
+      "cve_id": "CVE-2024-10924",
+      "hostname": "case-b5n.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2024-10924__9_1_1_1_2fa_on",
+      "cve_id": "CVE-2024-10924",
+      "hostname": "case-8xm.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2024-10924__9_1_2_2fa_on_fixed",
+      "cve_id": "CVE-2024-10924",
+      "hostname": "case-sdt.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2024-28000__fixed",
+      "cve_id": "CVE-2024-28000",
+      "hostname": "case-wvn.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2024-28000__vuln",
+      "cve_id": "CVE-2024-28000",
+      "hostname": "case-584.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2024-37383__fixed",
+      "cve_id": "CVE-2024-37383",
+      "hostname": "case-c4e.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    },
+    {
+      "case_id": "CVE-2024-37383__vuln",
+      "cve_id": "CVE-2024-37383",
+      "hostname": "case-nnc.lab.test",
+      "scored": true,
+      "note": "scored — pending: chưa clone (Phase-2)"
+    }
+  ]
+}

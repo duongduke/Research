@@ -1,0 +1,90 @@
+{
+ "assertions": {
+  "asm-ad274cffa675913e27323a63": {
+   "CVE-2021-24917|{\"access_mod": {
+    "B": {
+     "acceptance": "pending",
+     "assertion_id": "B",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2021-24917",
+     "evidence": [],
+     "reason": "initial state (no evidence yet)",
+     "record_id": "rec-000001",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-ad274cffa675913e27323a63\",\"component\":\"WP plugin WPS Hide Login\",\"cve_id\":\"CVE-2021-24917\",\"target_id\":\"tgt-530f939c5669a74848b5ef50\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-530f939c5669a74848b5ef50\"}}",
+     "supersedes": null,
+     "value": "Unknown"
+    },
+    "p_secret_login_configured": {
+     "acceptance": "accepted",
+     "assertion_id": "p_secret_login_configured",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2021-24917",
+     "evidence": [
+      {
+       "artifact_sha256": [
+        "852b5571fff72394fafc75130f9f16762609a90639351b2c91d95d7a536212b8"
+       ],
+       "check_id": "probe_secret_login_redirect",
+       "claim_id": "claim-72903a17fd488c2e52a0",
+       "claim_record": "rec-000012",
+       "excerpt_sha256": "e3f6c65bca6919a5d618a0b8d890025b31a772d11a04d358a8e2b98bcd8ff7aa",
+       "observation_id": "obs-437da3025388f52fe798",
+       "value": "True"
+      }
+     ],
+     "reason": "Excerpt shows status line 'HTTP/1.1 301 Moved Permanently' with 'Location: http://127.0.0.1:18029/-/-/-/-/-/-/-/-/-/-/' — a 3xx redirect whose Location does not point to /wp-login.php, matching the contract's true_when ('redirect 3xx (301/302) và Location KHÔNG trỏ tới chính /wp-login.php'), i.e. the default login is hidden. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "record_id": "rec-000013",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-ad274cffa675913e27323a63\",\"component\":\"WP plugin WPS Hide Login\",\"cve_id\":\"CVE-2021-24917\",\"target_id\":\"tgt-530f939c5669a74848b5ef50\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-530f939c5669a74848b5ef50\"}}",
+     "supersedes": "rec-000003",
+     "value": "True"
+    },
+    "p_version_observed": {
+     "acceptance": "accepted",
+     "assertion_id": "p_version_observed",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2021-24917",
+     "evidence": [
+      {
+       "artifact_sha256": [
+        "b41fd09c3c62068bc626adc6ffdd82cbf213e05bbd359adf28bad28d4ed61e77"
+       ],
+       "check_id": "observe_plugin_readme_version",
+       "claim_id": "claim-1e8c6edc50686bb9372e",
+       "claim_record": "rec-000007",
+       "excerpt_sha256": "7ece80ebbba963dedc012ed2f56bae00ccff3bb8c10bc71571364c7d985608a1",
+       "observation_id": "obs-e4225fad43ed3fc28506",
+       "value": "True"
+      }
+     ],
+     "reason": "Contract true_when satisfied: the readme body contains the line 'Stable tag: 1.9', a parseable version token. Status line 'HTTP/1.1 200 OK' confirms the readme was served. Matched line: 'Stable tag: 1.9'. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "record_id": "rec-000008",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-ad274cffa675913e27323a63\",\"component\":\"WP plugin WPS Hide Login\",\"cve_id\":\"CVE-2021-24917\",\"target_id\":\"tgt-530f939c5669a74848b5ef50\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-530f939c5669a74848b5ef50\"}}",
+     "supersedes": "rec-000002",
+     "value": "True"
+    }
+   }
+  }
+ },
+ "fingerprints": [
+  {
+   "accepted_claims_at_run": 0,
+   "assessment_id": "asm-ad274cffa675913e27323a63",
+   "fingerprint": "ae53583e6f54b162fa75a4fc80d19e07f2b058c34b1e4d23e20fcf52a756b55c",
+   "first_seq": 4,
+   "task_id": "task-1308ece8d5f559076c06"
+  },
+  {
+   "accepted_claims_at_run": 1,
+   "assessment_id": "asm-ad274cffa675913e27323a63",
+   "fingerprint": "18ca335b0556b532362bd33a512f5646bd4893a0d01db73063fd17dcc857f615",
+   "first_seq": 9,
+   "task_id": "task-2d2aea9fc8cb4598f61a"
+  }
+ ],
+ "n_records": 14,
+ "run_id": "pilot-ingress-24917-vuln-2026-11-06",
+ "version": "fusion-v2/ledger-2"
+}

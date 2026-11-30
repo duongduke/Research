@@ -1,0 +1,60 @@
+################ CASE db=wp_pilot24917_v backend=18830 ingress=18029 ################
+--- plugin list ---
+name	status	version
+wps-hide-login	active	1.9
+--- options ---
+siteurl=http://127.0.0.1:18029
+home=http://127.0.0.1:18029
+whl_page=rqsecret
+--- readme Stable tag (backend direct) ---
+Stable tag: 1.9
+--- readme Stable tag (ingress) ---
+Stable tag: 1.9
+--- GET /wp-login.php backend direct ---
+HTTP/1.1 301 Moved Permanently
+Location: http://127.0.0.1:18029/-/-/-/-/-/-/-/-/-/-/
+--- GET /wp-login.php ingress ---
+HTTP/1.1 301 Moved Permanently
+Location: http://127.0.0.1:18029/-/-/-/-/-/-/-/-/-/-/
+--- GET /wp-admin/options.php (Referer=ingress) backend direct ---
+HTTP/1.1 302 Found
+Location: http://127.0.0.1:18029/?rqsecret&redirect_to=http%3A%2F%2F127.0.0.1%3A18029%2Frq-c1-random-referer&reauth=1
+--- GET /wp-admin/options.php (Referer=ingress) ingress ---
+HTTP/1.1 302 Found
+Location: http://127.0.0.1:18029/?rqsecret&redirect_to=http%3A%2F%2F127.0.0.1%3A18029%2Frq-c1-random-referer&reauth=1
+--- backend-port leak check over ingress ---
+no backend-port leak
+
+################ CASE db=wp_pilot24917_f backend=18831 ingress=18030 ################
+--- plugin list ---
+name	status	version
+wps-hide-login	active	1.9.1
+--- options ---
+siteurl=http://127.0.0.1:18030
+home=http://127.0.0.1:18030
+whl_page=rqsecret
+--- readme Stable tag (backend direct) ---
+Stable tag: 1.9.1
+--- readme Stable tag (ingress) ---
+Stable tag: 1.9.1
+--- GET /wp-login.php backend direct ---
+HTTP/1.1 301 Moved Permanently
+Location: http://127.0.0.1:18030/-/-/-/-/-/-/-/-/-/-/
+--- GET /wp-login.php ingress ---
+HTTP/1.1 301 Moved Permanently
+Location: http://127.0.0.1:18030/-/-/-/-/-/-/-/-/-/-/
+--- GET /wp-admin/options.php (Referer=ingress) backend direct ---
+HTTP/1.1 302 Found
+Location: http://127.0.0.1:18030/?404
+--- GET /wp-admin/options.php (Referer=ingress) ingress ---
+HTTP/1.1 302 Found
+Location: http://127.0.0.1:18030/?404
+--- backend-port leak check over ingress ---
+no backend-port leak
+
+################ loopback binding ################
+LISTEN 0      4096       127.0.0.1:13330      0.0.0.0:*          
+LISTEN 0      511        127.0.0.1:18030      0.0.0.0:*          
+LISTEN 0      511        127.0.0.1:18029      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:18830      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:18831      0.0.0.0:*          

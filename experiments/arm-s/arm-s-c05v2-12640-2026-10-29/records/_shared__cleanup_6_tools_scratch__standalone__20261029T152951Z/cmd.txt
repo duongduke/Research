@@ -1,0 +1,22 @@
+# record_id: _shared__cleanup_6_tools_scratch__standalone__20261029T152951Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'echo -n '"'"'tools scratch dir: '"'"'; ls -d /tmp/arm-s-c05v2-tools
+echo -n '"'"'contains (scripts only, no credentials): '"'"'; ls /tmp/arm-s-c05v2-tools | tr '"'"'\n'"'"' '"'"' '"'"'; echo
+sha256sum /tmp/arm-s-c05v2-tools/*.py
+rm -rf -- /tmp/arm-s-c05v2-tools; echo "rm_tools_rc=$?"
+echo -n '"'"'still exists: '"'"'; test -e /tmp/arm-s-c05v2-tools; echo "test_rc=$?"
+echo '"'"'--- retained run artefacts left on the host'"'"'
+ls -d /home/labtest/rc12640-v2-source/arm-s-c05v2-12640-2026-10-29'
+
+# executed command string:
+echo -n 'tools scratch dir: '; ls -d /tmp/arm-s-c05v2-tools
+echo -n 'contains (scripts only, no credentials): '; ls /tmp/arm-s-c05v2-tools | tr '\n' ' '; echo
+sha256sum /tmp/arm-s-c05v2-tools/*.py
+rm -rf -- /tmp/arm-s-c05v2-tools; echo "rm_tools_rc=$?"
+echo -n 'still exists: '; test -e /tmp/arm-s-c05v2-tools; echo "test_rc=$?"
+echo '--- retained run artefacts left on the host'
+ls -d /home/labtest/rc12640-v2-source/arm-s-c05v2-12640-2026-10-29

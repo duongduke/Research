@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "sh",
+  "-c",
+  "docker ps -a --format \"{{.Names}}|{{.Status}}|{{.Image}}\" | grep -E \"^(b0-|brepl-|b2-|rq-topup-)\" ; echo \"--- helper containers left:\"; docker ps -a --filter name=rq-topup- --format \"{{.Names}}\" | wc -l ; echo \"--- ss -tlnp (loopback listeners)\"; ss -tlnp | grep -E \"127\\.0\\.0\\.1|\\[::\\]\" | awk '{print $1, $4}'"
+ ],
+ "helper": null,
+ "kind": "host",
+ "note": "container + listener state after the run; helper containers must be gone",
+ "rc": 0,
+ "record_id": "topup__final_state__standalone__20261029T164043Z",
+ "state_effect": null,
+ "stderr_bytes": 0,
+ "stdout_bytes": 1879,
+ "target": "HOST",
+ "utc_end": "2026-10-29T16:40:43Z",
+ "utc_start": "2026-10-29T16:40:43Z"
+}

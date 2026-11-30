@@ -1,0 +1,8 @@
+### backend-port leak scan over every captured scanner response
+### forbidden strings: 18830 18831 13330
+
+RESULT: no backend-port leak (18830/18831/13330 absent from all captures)
+
+### negative control (the leak scan can fire):
+x 18830 y
+(control matched -> scan is live)

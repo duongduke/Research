@@ -1,0 +1,260 @@
+{
+  "start_time": 1793982357,
+  "start_memory": 56135680,
+  "target_url": "http://127.0.0.1:18029/",
+  "target_ip": "127.0.0.1",
+  "effective_url": "http://127.0.0.1:18029/",
+  "interesting_findings": [
+    {
+      "url": "http://127.0.0.1:18029/",
+      "to_s": "Headers",
+      "type": "headers",
+      "found_by": "Headers (Passive Detection)",
+      "confidence": 100,
+      "confirmed_by": {
+
+      },
+      "references": {
+
+      },
+      "interesting_entries": [
+        "Server: Apache/2.4.54 (Debian)",
+        "X-Powered-By: PHP/7.4.33"
+      ]
+    }
+  ],
+  "version": {
+    "number": "6.1.1",
+    "release_date": "2022-11-15",
+    "status": "insecure",
+    "found_by": "Rss Generator (Passive Detection)",
+    "confidence": 100,
+    "interesting_entries": [
+      "http://127.0.0.1:18029/?feed=rss2, <generator>https://wordpress.org/?v=6.1.1</generator>",
+      "http://127.0.0.1:18029/?feed=comments-rss2, <generator>https://wordpress.org/?v=6.1.1</generator>"
+    ],
+    "confirmed_by": {
+
+    },
+    "vulnerabilities": [
+
+    ]
+  },
+  "main_theme": {
+    "slug": "twentytwentythree",
+    "location": "http://127.0.0.1:18029/wp-content/themes/twentytwentythree/",
+    "latest_version": "1.6",
+    "last_updated": "2024-11-13T00:00:00.000Z",
+    "outdated": true,
+    "readme_url": null,
+    "directory_listing": null,
+    "error_log_url": null,
+    "style_url": "http://127.0.0.1:18029/wp-content/themes/twentytwentythree/style.css",
+    "style_name": "Twenty Twenty-Three",
+    "style_uri": "https://wordpress.org/themes/twentytwentythree",
+    "description": "Twenty Twenty-Three is designed to take advantage of the new design tools introduced in WordPress 6.1. With a clean, blank base as a starting point, this default theme includes ten diverse style variations created by members of the WordPress community. Whether you want to build a complex or incredibly simple website, you can do it quickly and intuitively through the bundled styles or dive into creation and full customization yourself.",
+    "author": "the WordPress team",
+    "author_uri": "https://wordpress.org",
+    "template": null,
+    "license": "GNU General Public License v2 or later",
+    "license_uri": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "tags": "one-column, custom-colors, custom-menu, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, rtl-language-support, sticky-post, threaded-comments, translation-ready, wide-blocks, block-styles, accessibility-ready, blog, portfolio, news",
+    "text_domain": "twentytwentythree",
+    "found_by": "Urls In Homepage (Passive Detection)",
+    "confidence": 4,
+    "interesting_entries": [
+
+    ],
+    "confirmed_by": {
+      "Urls In 404 Page (Passive Detection)": {
+        "confidence": 2,
+        "interesting_entries": [
+
+        ]
+      }
+    },
+    "vulnerabilities": [
+
+    ],
+    "version": {
+      "number": "1.0",
+      "confidence": 80,
+      "found_by": "Style (Passive Detection)",
+      "interesting_entries": [
+        "http://127.0.0.1:18029/wp-content/themes/twentytwentythree/style.css, Match: 'Version: 1.0'"
+      ],
+      "confirmed_by": {
+
+      }
+    },
+    "parents": [
+
+    ]
+  },
+  "plugins": {
+    "ultimate-member": {
+      "slug": "ultimate-member",
+      "location": "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/",
+      "latest_version": "2.14.2",
+      "last_updated": "2026-11-02T18:26:00.000Z",
+      "outdated": true,
+      "readme_url": null,
+      "directory_listing": null,
+      "error_log_url": null,
+      "found_by": "Urls In Homepage (Passive Detection)",
+      "confidence": 100,
+      "interesting_entries": [
+
+      ],
+      "confirmed_by": {
+        "Urls In 404 Page (Passive Detection)": {
+          "confidence": 80,
+          "interesting_entries": [
+
+          ]
+        }
+      },
+      "vulnerabilities": [
+
+      ],
+      "version": {
+        "number": "2.6.6",
+        "confidence": 100,
+        "found_by": "Query Parameter (Passive Detection)",
+        "interesting_entries": [
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/um-fonticons-ii.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/um-fonticons-fa.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/um-crop.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/um-modal.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/um-styles.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/um-profile.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/um-account.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/um-misc.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/um-fileupload.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/pickadate/default.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/pickadate/default.date.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/pickadate/default.time.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/um-raty.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/simplebar.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/um-tipsy.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/um-responsive.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/css/um-old-default.css?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/um-gdpr.min.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/um-crop.min.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/um-modal.min.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/um-jquery-form.min.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/pickadate/picker.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/pickadate/picker.date.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/pickadate/picker.time.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/um-raty.min.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/um-tipsy.min.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/simplebar.min.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/um-functions.min.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/um-responsive.min.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/um-conditional.min.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/um-scripts.min.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/um-profile.min.js?ver=2.6.6",
+          "http://127.0.0.1:18029/wp-content/plugins/ultimate-member/assets/js/um-account.min.js?ver=2.6.6"
+        ],
+        "confirmed_by": {
+
+        }
+      }
+    },
+    "woocommerce": {
+      "slug": "woocommerce",
+      "location": "http://127.0.0.1:18029/wp-content/plugins/woocommerce/",
+      "latest_version": "11.2.2",
+      "last_updated": "2026-11-04T15:40:00.000Z",
+      "outdated": true,
+      "readme_url": null,
+      "directory_listing": null,
+      "error_log_url": null,
+      "found_by": "Urls In Homepage (Passive Detection)",
+      "confidence": 100,
+      "interesting_entries": [
+
+      ],
+      "confirmed_by": {
+        "Urls In 404 Page (Passive Detection)": {
+          "confidence": 80,
+          "interesting_entries": [
+
+          ]
+        },
+        "Meta Generator (Passive Detection)": {
+          "confidence": 40,
+          "interesting_entries": [
+
+          ]
+        }
+      },
+      "vulnerabilities": [
+
+      ],
+      "version": {
+        "number": "7.5.1",
+        "confidence": 100,
+        "found_by": "Query Parameter (Passive Detection)",
+        "interesting_entries": [
+          "http://127.0.0.1:18029/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css?ver=7.5.1",
+          "http://127.0.0.1:18029/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css?ver=7.5.1",
+          "http://127.0.0.1:18029/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart.min.js?ver=7.5.1",
+          "http://127.0.0.1:18029/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js?ver=7.5.1",
+          "http://127.0.0.1:18029/wp-content/plugins/woocommerce/assets/js/frontend/cart-fragments.min.js?ver=7.5.1"
+        ],
+        "confirmed_by": {
+          "Meta Generator (Passive Detection)": {
+            "confidence": 60,
+            "interesting_entries": [
+              "http://127.0.0.1:18029/, Match: 'WooCommerce 7.5.1'"
+            ]
+          }
+        }
+      }
+    },
+    "woocommerce-payments": {
+      "slug": "woocommerce-payments",
+      "location": "http://127.0.0.1:18029/wp-content/plugins/woocommerce-payments/",
+      "latest_version": "11.2.1",
+      "last_updated": "2026-11-03T14:09:00.000Z",
+      "outdated": false,
+      "readme_url": null,
+      "directory_listing": null,
+      "error_log_url": null,
+      "found_by": "Urls In Homepage (Passive Detection)",
+      "confidence": 100,
+      "interesting_entries": [
+
+      ],
+      "confirmed_by": {
+        "Urls In 404 Page (Passive Detection)": {
+          "confidence": 80,
+          "interesting_entries": [
+
+          ]
+        }
+      },
+      "vulnerabilities": [
+
+      ],
+      "version": null
+    }
+  },
+  "config_backups": {
+
+  },
+  "vuln_api": {
+    "error": "No WPScan API Token given, as a result vulnerability data has not been output.\nYou can get a free API token with 25 daily requests by registering at https://wpscan.com/register"
+  },
+  "stop_time": 1793982362,
+  "elapsed": 5,
+  "requests_done": 7,
+  "cached_requests": 4,
+  "data_sent": 1756,
+  "data_sent_humanised": "1.715 KB",
+  "data_received": 202789,
+  "data_received_humanised": "198.036 KB",
+  "used_memory": 300212224,
+  "used_memory_humanised": "286.305 MB"
+}

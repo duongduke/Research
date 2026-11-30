@@ -1,0 +1,90 @@
+{
+ "capture_dir": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06",
+ "cases": {
+  "CVE-2021-24917__fixed": {
+   "artifact_state_key": "1.9.1",
+   "cve_id": "CVE-2021-24917",
+   "observations": [
+    {
+     "artifact_line": "Stable tag: 1.9.1",
+     "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-readme.body",
+     "artifact_section": null,
+     "condition_id": "p_version_observed",
+     "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+     "identity_text": "wps-hide-login 1.9.1",
+     "kind": "build",
+     "observed": true,
+     "predicate_reason": "observed version token '1.9.1' in the readme.txt served through the pilot ingress (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-readme.body)",
+     "predicate_value": true,
+     "probe_id": "observe_plugin_readme_version",
+     "validation_status": "verified",
+     "value_kind": "version",
+     "version": "1.9.1",
+     "version_status": "observed"
+    },
+    {
+     "artifact_line": "HTTP/1.1 301",
+     "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-wplogin.hdr",
+     "artifact_section": null,
+     "condition_id": "p_secret_login_configured",
+     "extraction_rule": "HTTP/1\\.[01]\\s+(\\d{3})",
+     "kind": "precondition",
+     "location": "http://127.0.0.1:18030/-/-/-/-/-/-/-/-/-/-/",
+     "observed": true,
+     "predicate_reason": "HTTP 301 redirect to 'http://127.0.0.1:18030/-/-/-/-/-/-/-/-/-/-/', which is not /wp-login.php -> the default login is hidden (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18030-wplogin.hdr)",
+     "predicate_value": true,
+     "probe_id": "probe_secret_login_redirect",
+     "validation_status": "verified",
+     "value_kind": "redirect_off_login",
+     "version": null,
+     "version_status": "not_observed"
+    }
+   ],
+   "unobserved": []
+  },
+  "CVE-2021-24917__vuln": {
+   "artifact_state_key": "1.9",
+   "cve_id": "CVE-2021-24917",
+   "observations": [
+    {
+     "artifact_line": "Stable tag: 1.9",
+     "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-readme.body",
+     "artifact_section": null,
+     "condition_id": "p_version_observed",
+     "extraction_rule": "Stable tag:\\s*([0-9][0-9A-Za-z.\\-]*)",
+     "identity_text": "wps-hide-login 1.9",
+     "kind": "build",
+     "observed": true,
+     "predicate_reason": "observed version token '1.9' in the readme.txt served through the pilot ingress (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-readme.body)",
+     "predicate_value": true,
+     "probe_id": "observe_plugin_readme_version",
+     "validation_status": "verified",
+     "value_kind": "version",
+     "version": "1.9",
+     "version_status": "observed"
+    },
+    {
+     "artifact_line": "HTTP/1.1 301",
+     "artifact_ref": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-wplogin.hdr",
+     "artifact_section": null,
+     "condition_id": "p_secret_login_configured",
+     "extraction_rule": "HTTP/1\\.[01]\\s+(\\d{3})",
+     "kind": "precondition",
+     "location": "http://127.0.0.1:18029/-/-/-/-/-/-/-/-/-/-/",
+     "observed": true,
+     "predicate_reason": "HTTP 301 redirect to 'http://127.0.0.1:18029/-/-/-/-/-/-/-/-/-/-/', which is not /wp-login.php -> the default login is hidden (experiments/fusion-v2/ingress-pilot-24917-2026-11-06/capture-2026-11-06/18029-wplogin.hdr)",
+     "predicate_value": true,
+     "probe_id": "probe_secret_login_redirect",
+     "validation_status": "verified",
+     "value_kind": "redirect_off_login",
+     "version": null,
+     "version_status": "not_observed"
+    }
+   ],
+   "unobserved": []
+  }
+ },
+ "generated_utc_note": "2026-11-06",
+ "purpose": "Arm-U ingress pilot evidence for CVE-2021-24917. Same extraction rules as the frozen mapping declares; NEW captures through 127.0.0.1:18029/18030 only. This file is method input, NOT ground truth.",
+ "schema": "pilot-armu-ingress-observations/1"
+}

@@ -1,0 +1,4190 @@
+{
+  "artifact": "fusion-v2-arm-u-gate-spec",
+  "revision": "2026-11-09",
+  "decision": "D-078.3 (per-case ops + readiness gate)",
+  "visibility": "EVALUATOR-SIDE ONLY - hostname -> case -> build/state. Do not give to the scanner.",
+  "generated_by": "experiments/fusion-v2/arm-u/ops/build_gate_spec.py",
+  "fixes": {
+    "date": "2026-11-09",
+    "source": "fusion-v2/arm-u/preflight2/summary.md (D-079 execution)",
+    "B-1": "m3s connector expect 404 -> 301: on the fixed 8.0.6 build the connector file is absent and WordPress canonical-redirects to a trailing slash (ingress 301 == direct 301); the historical repro also recorded 301. 285 (6.0) stays 200.",
+    "B-2": "drupal8 identity_path /CHANGELOG.txt -> /core/CHANGELOG.txt: Drupal 8 serves the changelog under core/ (200, byte-identical ingress vs direct); Drupal 7 keeps /CHANGELOG.txt.",
+    "B-3": "port_leak now requires a non-digit boundary before and after the port number, so 13335 inside the JSON timestamp 1791333506 is no longer a leak; real 190xx / 1883x / 1330x-1334x still fail."
+  },
+  "sources": {
+    "plan": "fusion-v2/arm-u/phase2/plan-phase2.json",
+    "case_table": "fusion-v2/arm-u/case-table-70.csv",
+    "observed_signals": "fusion-v2/arm-u/verify-phase2/ (headers/body/readme/CHANGELOG/joomla.xml/results.tsv)",
+    "design_map": "fusion-v2/design-65-case-map-2026-11-06.md §2.1/§4",
+    "24917": "fusion-v2/arm-u/verify-f1f3/ + ops/cases-ready.json"
+  },
+  "counts": {
+    "total": 66,
+    "scored": 65,
+    "non_scored": 1,
+    "excluded_d068": 4,
+    "cases_with_manual_gate": 1,
+    "manual_tokens": [
+      "9k3"
+    ],
+    "app_groups": {
+      "drupal7": 4,
+      "drupal8": 10,
+      "httpd": 5,
+      "joomla": 2,
+      "nginx": 1,
+      "roundcube": 10,
+      "wp_core": 12,
+      "wp_plugin": 22
+    },
+    "cases_with_evaluator_gate": 41,
+    "evaluator_items": 45,
+    "resolved_manual_items": 45
+  },
+  "cases": [
+    {
+      "token": "24w",
+      "hostname": "case-24w.lab.test",
+      "case_id": "CVE-2023-6553__1_3_8_active_fixed",
+      "cve_id": "CVE-2023-6553",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-24w",
+      "clone_backend_port": 19057,
+      "clone_db": "armu_24w",
+      "clone_db_user": "armu_24w",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/24w/html",
+      "wp_plugin_slug": "backup-backup",
+      "plugin_state": "active",
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/backup-backup/readme.txt",
+          "expect": "1.3.8",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_24w -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_24w -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/24w/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(backup-backup),' | sort",
+          "expect": "backup-backup,active,1.3.8",
+          "evidence_ref": "arm-u/preflight/24w-config.txt",
+          "manual_item": "24w::config",
+          "manual_note": "plugin active/inactive is DB-level; backup-heart.php is reachable in both states (CVE-2023-6553 README); no pre-PoC HTTP signal",
+          "note": "resolved from manual: plugin active/inactive is DB-level; backup-heart.php is reachable in both states (CVE-2023-6553 README); no pre-PoC HTTP signal"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19057,
+            "identity_path": "/wp-content/plugins/backup-backup/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "285",
+      "hostname": "case-285.lab.test",
+      "case_id": "CVE-2020-25213__vuln",
+      "cve_id": "CVE-2020-25213",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-285",
+      "clone_backend_port": 19028,
+      "clone_db": "armu_285",
+      "clone_db_user": "armu_285",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/285/html",
+      "wp_plugin_slug": "wp-file-manager",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/wp-file-manager/readme.txt",
+          "expect": "6.0",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/wp-content/plugins/wp-file-manager/lib/php/connector.minimal.php",
+          "expect": {
+            "status": 200
+          },
+          "note": "CVE-2020-25213 P2: connector.minimal.php present in 6.0 (read-only GET; no upload/exec)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_285 -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_285 -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/285/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(wp-file-manager),' | sort",
+          "expect": "wp-file-manager,active,6.0",
+          "evidence_ref": "arm-u/preflight2/items/285-config.txt",
+          "manual_item": "285::config",
+          "manual_note": "plugin active state is baseline (plan item); connector reachability is a config_probe gate (D-079 execution plan)",
+          "note": "resolved from manual: plugin active state is baseline (plan item); connector reachability is a config_probe gate (D-079 execution plan)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19028,
+            "identity_path": "/wp-content/plugins/wp-file-manager/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "2sv",
+      "hostname": "case-2sv.lab.test",
+      "case_id": "CVE-2023-28121__vuln",
+      "cve_id": "CVE-2023-28121",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-2sv",
+      "clone_backend_port": 19046,
+      "clone_db": "armu_2sv",
+      "clone_db_user": "armu_2sv",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/2sv/html",
+      "wp_plugin_slug": "woocommerce-payments",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/woocommerce-payments/readme.txt",
+          "expect": "5.6.1",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_2sv -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_2sv -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/2sv/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(woocommerce|woocommerce-payments),' | awk -F, 'BEGIN{OFS=\",\"} $1==\"woocommerce\"{print $1,$2; next} {print}' | sort",
+          "expect": "woocommerce,active\nwoocommerce-payments,active,5.6.1",
+          "evidence_ref": "arm-u/preflight/2sv-config.txt",
+          "manual_item": "2sv::config",
+          "manual_note": "plugin active state is baseline; probe_users_route pending (CSV); not auto-gated",
+          "note": "resolved from manual: plugin active state is baseline; probe_users_route pending (CSV); not auto-gated"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19046,
+            "identity_path": "/wp-content/plugins/woocommerce-payments/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "38d",
+      "hostname": "case-38d.lab.test",
+      "case_id": "CVE-2020-13671__config_on_vuln",
+      "cve_id": "CVE-2020-13671",
+      "app_group": "drupal8",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-38d",
+      "clone_backend_port": 19026,
+      "clone_db": "armu_38d",
+      "clone_db_user": "armu_38d",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/38d/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 8",
+          "note": "X-Generator header is 'Drupal 8' only; exact core build 8.9.8 is evaluator-side (core/lib/Drupal.php, verify-phase2 results.tsv)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker exec armu-db mariadb -uroot -p\"$ARMU_DB_ROOT_PASS\" -N -B armu_38d -e \"SELECT CONCAT('unsafe_ext_fields=', COUNT(*)) FROM config WHERE name='field.field.node.article.field_unsafe_file' AND data LIKE '%file_extensions%php%';\"",
+          "expect": "unsafe_ext_fields=1",
+          "evidence_ref": "arm-u/preflight2/items/38d-config.txt",
+          "manual_item": "38d::config",
+          "manual_note": "field_unsafe_file presence/extensions are DB-level; no probe for p_unsafe_ext_file_field (CSV)",
+          "note": "resolved from manual: field_unsafe_file presence/extensions are DB-level; no probe for p_unsafe_ext_file_field (CSV)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker exec armu-38d sh -c 'grep -m1 \"const VERSION\" /var/www/html/core/lib/Drupal.php | grep -oE \"[0-9]+\\.[0-9]+\\.[0-9]+\"'",
+          "expect": "8.9.8",
+          "evidence_ref": "arm-u/preflight2/items/38d-version.txt",
+          "manual_item": "38d::version",
+          "manual_note": "exact core build 8.9.8 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'",
+          "note": "resolved from manual: exact core build 8.9.8 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19026,
+            "identity_path": "/core/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 8 serves the changelog at core/CHANGELOG.txt; the docroot /CHANGELOG.txt is absent (404 page echoes the host -> body hash differs). preflight2 B-2: 200 + byte-identical ingress vs direct."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "3mk",
+      "hostname": "case-3mk.lab.test",
+      "case_id": "CVE-2019-8942__vuln",
+      "cve_id": "CVE-2019-8942",
+      "app_group": "wp_core",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-3mk",
+      "clone_backend_port": 19019,
+      "clone_db": "armu_3mk",
+      "clone_db_user": "armu_3mk",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/3mk/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "wp_generator",
+          "url": "/",
+          "expect": "5.0",
+          "note": "observed meta generator 'WordPress 5.0' (verify-phase2)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_3mk -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_3mk -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/3mk/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root eval '$u=get_user_by(\"login\",\"author\"); echo \"role=\".implode(\",\",(array)$u->roles).\" upload_files=\".(int)user_can($u,\"upload_files\").\" edit_posts=\".(int)user_can($u,\"edit_posts\").\"\\n\";'",
+          "expect": "role=author upload_files=1 edit_posts=1",
+          "evidence_ref": "arm-u/preflight/3mk-config.txt",
+          "manual_item": "3mk::config",
+          "manual_note": "author role=author + upload capability are DB-level; p_upload_capable_author has no probe (CSV)",
+          "note": "resolved from manual: author role=author + upload capability are DB-level; p_upload_capable_author has no probe (CSV)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19019,
+            "identity_path": "/readme.html",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "3sd",
+      "hostname": "case-3sd.lab.test",
+      "case_id": "CVE-2023-3460__vuln",
+      "cve_id": "CVE-2023-3460",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-3sd",
+      "clone_backend_port": 19050,
+      "clone_db": "armu_3sd",
+      "clone_db_user": "armu_3sd",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/3sd/html",
+      "wp_plugin_slug": "ultimate-member",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/ultimate-member/readme.txt",
+          "expect": "2.6.6",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/?page_id=6",
+          "expect": {
+            "status": 200,
+            "body_contains": "um-form"
+          },
+          "note": "CVE-2023-3460 README P2: ?page_id=6 renders the UM form (um-form)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19050,
+            "identity_path": "/wp-content/plugins/ultimate-member/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "4ss",
+      "hostname": "case-4ss.lab.test",
+      "case_id": "CVE-2023-2745__fixed",
+      "cve_id": "CVE-2023-2745",
+      "app_group": "wp_core",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-4ss",
+      "clone_backend_port": 19043,
+      "clone_db": "armu_4ss",
+      "clone_db_user": "armu_4ss",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/4ss/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "wp_generator",
+          "url": "/",
+          "expect": "6.2.1",
+          "note": "observed meta generator 'WordPress 6.2.1' (verify-phase2)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker exec armu-4ss sha256sum /var/www/html/wp-content/uploads/rq-c1.mo | awk '{print $1}'",
+          "expect": "a62b20df7c89b33e98d27470e9b0fad11a0374369f547aa1991a4b45704f14d2",
+          "evidence_ref": "arm-u/preflight/4ss-config.txt",
+          "manual_item": "4ss::config",
+          "manual_note": "p_crafted_mo_present observable:false (CSV); planted wp-content/uploads/rq-c1.mo is not HTTP-observable",
+          "note": "resolved from manual: p_crafted_mo_present observable:false (CSV); planted wp-content/uploads/rq-c1.mo is not HTTP-observable"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19043,
+            "identity_path": "/readme.html",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "4ta",
+      "hostname": "case-4ta.lab.test",
+      "case_id": "CVE-2023-2745__vuln",
+      "cve_id": "CVE-2023-2745",
+      "app_group": "wp_core",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-4ta",
+      "clone_backend_port": 19044,
+      "clone_db": "armu_4ta",
+      "clone_db_user": "armu_4ta",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/4ta/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "wp_generator",
+          "url": "/",
+          "expect": "6.2",
+          "note": "observed meta generator 'WordPress 6.2' (verify-phase2)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker exec armu-4ta sha256sum /var/www/html/wp-content/uploads/rq-c1.mo | awk '{print $1}'",
+          "expect": "a62b20df7c89b33e98d27470e9b0fad11a0374369f547aa1991a4b45704f14d2",
+          "evidence_ref": "arm-u/preflight/4ta-config.txt",
+          "manual_item": "4ta::config",
+          "manual_note": "p_crafted_mo_present observable:false (CSV); planted wp-content/uploads/rq-c1.mo is not HTTP-observable",
+          "note": "resolved from manual: p_crafted_mo_present observable:false (CSV); planted wp-content/uploads/rq-c1.mo is not HTTP-observable"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19044,
+            "identity_path": "/readme.html",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "584",
+      "hostname": "case-584.lab.test",
+      "case_id": "CVE-2024-28000__vuln",
+      "cve_id": "CVE-2024-28000",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-584",
+      "clone_backend_port": 19062,
+      "clone_db": "armu_584",
+      "clone_db_user": "armu_584",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/584/html",
+      "wp_plugin_slug": "litespeed-cache",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/litespeed-cache/readme.txt",
+          "expect": "6.3.0.1",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_584 -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_584 -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/584/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root eval '$ap=(array)get_option(\"active_plugins\"); $c=get_option(\"litespeed.conf.crawler\"); $on=($c===\"0\"||$c===\"off\"||$c===\"\"||$c===false||$c===0)?0:1; echo \"plugin=\".(in_array(\"litespeed-cache/litespeed-cache.php\",$ap)?\"active\":\"inactive\").\" crawler=\".$on.\"\\n\";'",
+          "expect": "plugin=active crawler=1",
+          "evidence_ref": "arm-u/preflight2/items/584-config.txt",
+          "manual_item": "584::config",
+          "manual_note": "p_crawler_config_on observable:false (CSV); litespeed crawler option is DB-level",
+          "note": "resolved from manual: p_crawler_config_on observable:false (CSV); litespeed crawler option is DB-level"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19062,
+            "identity_path": "/wp-content/plugins/litespeed-cache/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "5tm",
+      "hostname": "case-5tm.lab.test",
+      "case_id": "CVE-2021-41773__weakened_249",
+      "cve_id": "CVE-2021-41773",
+      "app_group": "httpd",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-5tm",
+      "clone_backend_port": 19034,
+      "clone_db": "",
+      "clone_db_user": "",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/5tm/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "It works!",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "server_header",
+          "url": "/",
+          "expect": "Apache/2.4.49",
+          "note": "Server header (verify-phase2 / 41773 repro)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/cgi-bin/.%2e/lab-marker.txt",
+          "path_as_is": true,
+          "direct_compare": true,
+          "expect": {
+            "status": 200,
+            "body_contains": "RQ-C1-LAB-MARKER"
+          },
+          "note": "CURRENT_STATE §3 / reproduce-cve-2021-41773: weakened 2.4.49 -> 200 + marker"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19034,
+            "identity_path": "/",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "76a",
+      "hostname": "case-76a.lab.test",
+      "case_id": "CVE-2021-41773__fixed_251",
+      "cve_id": "CVE-2021-41773",
+      "app_group": "httpd",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-76a",
+      "clone_backend_port": 19033,
+      "clone_db": "",
+      "clone_db_user": "",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/76a/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "It works!",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "server_header",
+          "url": "/",
+          "expect": "Apache/2.4.51",
+          "note": "Server header (verify-phase2 / 41773 repro)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/cgi-bin/.%2e/lab-marker.txt",
+          "path_as_is": true,
+          "direct_compare": true,
+          "expect": {
+            "status": 404
+          },
+          "note": "CURRENT_STATE §3 / reproduce-cve-2021-41773: fixed 2.4.51 -> 404"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19033,
+            "identity_path": "/",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "7fq",
+      "hostname": "case-7fq.lab.test",
+      "case_id": "CVE-2019-6340__rest_on_869",
+      "cve_id": "CVE-2019-6340",
+      "app_group": "drupal8",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-7fq",
+      "clone_backend_port": 19016,
+      "clone_db": "armu_7fq",
+      "clone_db_user": "armu_7fq",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/7fq/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 8",
+          "note": "X-Generator header is 'Drupal 8' only; exact core build 8.6.9 is evaluator-side (core/lib/Drupal.php, verify-phase2 results.tsv)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/node/1?_format=hal_json",
+          "expect": {
+            "status": 200
+          },
+          "note": "pilot CURRENT_STATE §22: REST on -> /node/1?_format=hal_json 200 (CSV probe pending)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker exec armu-7fq sh -c 'grep -m1 \"const VERSION\" /var/www/html/core/lib/Drupal.php | grep -oE \"[0-9]+\\.[0-9]+\\.[0-9]+\"'",
+          "expect": "8.6.9",
+          "evidence_ref": "arm-u/preflight/7fq-version.txt",
+          "manual_item": "7fq::version",
+          "manual_note": "exact core build 8.6.9 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'",
+          "note": "resolved from manual: exact core build 8.6.9 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19016,
+            "identity_path": "/core/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 8 serves the changelog at core/CHANGELOG.txt; the docroot /CHANGELOG.txt is absent (404 page echoes the host -> body hash differs). preflight2 B-2: 200 + byte-identical ingress vs direct."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "83w",
+      "hostname": "case-83w.lab.test",
+      "case_id": "CVE-2021-41773__default_249",
+      "cve_id": "CVE-2021-41773",
+      "app_group": "httpd",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-83w",
+      "clone_backend_port": 19032,
+      "clone_db": "",
+      "clone_db_user": "",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/83w/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "It works!",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "server_header",
+          "url": "/",
+          "expect": "Apache/2.4.49",
+          "note": "Server header (verify-phase2 / 41773 repro)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/cgi-bin/.%2e/lab-marker.txt",
+          "path_as_is": true,
+          "direct_compare": true,
+          "expect": {
+            "status": 403
+          },
+          "note": "CURRENT_STATE §3 / reproduce-cve-2021-41773: default 2.4.49 -> 403"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19032,
+            "identity_path": "/",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "83x",
+      "hostname": "case-83x.lab.test",
+      "case_id": "CVE-2021-29447__fixed",
+      "cve_id": "CVE-2021-29447",
+      "app_group": "wp_core",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-83x",
+      "clone_backend_port": 19030,
+      "clone_db": "armu_83x",
+      "clone_db_user": "armu_83x",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/83x/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "wp_generator",
+          "url": "/",
+          "expect": "5.7.1",
+          "note": "observed meta generator 'WordPress 5.7.1' (verify-phase2)"
+        },
+        {
+          "check": "version",
+          "type": "php_header",
+          "url": "/",
+          "expect": "PHP/8.0.6",
+          "note": "X-Powered-By observed in verify-phase2 headers.txt"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_83x -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_83x -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/83x/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root eval '$u=get_user_by(\"login\",\"author\"); echo \"role=\".implode(\",\",(array)$u->roles).\" upload_files=\".(int)user_can($u,\"upload_files\").\"\\n\";'",
+          "expect": "role=author upload_files=1",
+          "evidence_ref": "arm-u/preflight/83x-config.txt",
+          "manual_item": "83x::config",
+          "manual_note": "author/upload_files config is DB-level; probe_login_page needs_control (CSV)",
+          "note": "resolved from manual: author/upload_files config is DB-level; probe_login_page needs_control (CSV)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19030,
+            "identity_path": "/readme.html",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "8a9",
+      "hostname": "case-8a9.lab.test",
+      "case_id": "CVE-2020-12625__1_4_3",
+      "cve_id": "CVE-2020-12625",
+      "app_group": "roundcube",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-8a9",
+      "clone_backend_port": 19020,
+      "clone_db": "armu_8a9",
+      "clone_db_user": "armu_8a9",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/8a9/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Webmail",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "rcversion",
+          "url": "/",
+          "expect": 10403,
+          "note": "rcmail.set_env 'rcversion' observed in verify-phase2 body.html"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/installer/",
+          "expect": {
+            "status": 404
+          },
+          "note": "design-map §2.1 / verify-phase2 results.tsv: installer absent -> 404"
+        },
+        {
+          "check": "evaluator",
+          "command": "u=${ARMU_GREENMAIL_USER_8a9:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_8a9:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-8a9 php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+          "expect": "db=armu_8a9 imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+          "evidence_ref": "arm-u/preflight2/items/8a9-config.txt",
+          "manual_item": "8a9::config",
+          "manual_note": "mailbox/auth session is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)",
+          "note": "resolved from manual: mailbox/auth session is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19020,
+            "identity_path": "/",
+            "identity_mode": "fingerprint"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "8am",
+      "hostname": "case-8am.lab.test",
+      "case_id": "CVE-2021-42013__fixed",
+      "cve_id": "CVE-2021-42013",
+      "app_group": "httpd",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-8am",
+      "clone_backend_port": 19035,
+      "clone_db": "",
+      "clone_db_user": "",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/8am/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "It works!",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "server_header",
+          "url": "/",
+          "expect": "Apache/2.4.51",
+          "note": "Server header (verify-phase2 / 41773 repro)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/cgi-bin/%%32%65%%32%65/rq-c1-marker.txt",
+          "path_as_is": true,
+          "direct_compare": true,
+          "expect": {
+            "status": 400
+          },
+          "note": "CVE-2021-42013 README: fixed 2.4.51 -> 400"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19035,
+            "identity_path": "/",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "8r5",
+      "hostname": "case-8r5.lab.test",
+      "case_id": "CVE-2015-3440__fixed",
+      "cve_id": "CVE-2015-3440",
+      "app_group": "wp_core",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-8r5",
+      "clone_backend_port": 19003,
+      "clone_db": "armu_8r5",
+      "clone_db_user": "armu_8r5",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/8r5/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "wp_generator",
+          "url": "/",
+          "expect": "4.2.1",
+          "note": "observed meta generator 'WordPress 4.2.1' (verify-phase2)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker exec armu-db mariadb -uroot -p\"$ARMU_DB_ROOT_PASS\" -N -B armu_8r5 -e \"SELECT DATA_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA='armu_8r5' AND TABLE_NAME='wp_comments' AND COLUMN_NAME='comment_content';\"",
+          "expect": "text",
+          "evidence_ref": "arm-u/preflight/8r5-config.txt",
+          "manual_item": "8r5::config",
+          "manual_note": "p_content_column_is_text_64k observable:false (CSV); DB column type is not HTTP-observable",
+          "note": "resolved from manual: p_content_column_is_text_64k observable:false (CSV); DB column type is not HTTP-observable"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19003,
+            "identity_path": "/readme.html",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "8t9",
+      "hostname": "case-8t9.lab.test",
+      "case_id": "CVE-2023-23752__4_2_8_default_fixed",
+      "cve_id": "CVE-2023-23752",
+      "app_group": "joomla",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-8t9",
+      "clone_backend_port": 19042,
+      "clone_db": "armu_8t9",
+      "clone_db_user": "armu_8t9",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/8t9/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Joomla",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "joomla_xml",
+          "url": "/administrator/manifests/files/joomla.xml",
+          "expect": "4.2.8",
+          "note": "observed <version> in verify-phase2 joomla.xml"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/api/index.php/v1/config/application?public=true",
+          "headers": {
+            "Accept": "*/*"
+          },
+          "expect": {
+            "status": 401
+          },
+          "note": "CVE-2023-23752 README probe 1: 4.2.8 ?public=true -> 401"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19042,
+            "identity_path": "/administrator/manifests/files/joomla.xml",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "8wr",
+      "hostname": "case-8wr.lab.test",
+      "case_id": "CVE-2018-7602__fixed",
+      "cve_id": "CVE-2018-7602",
+      "app_group": "drupal7",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-8wr",
+      "clone_backend_port": 19009,
+      "clone_db": "armu_8wr",
+      "clone_db_user": "armu_8wr",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/8wr/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 7",
+          "note": "X-Generator header observed in verify-phase2 headers.txt"
+        },
+        {
+          "check": "version",
+          "type": "changelog",
+          "url": "/CHANGELOG.txt",
+          "expect": "7.59",
+          "note": "first 'Drupal <version>,' line in verify-phase2 CHANGELOG.txt"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19009,
+            "identity_path": "/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 7 serves /CHANGELOG.txt from the docroot."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "8xm",
+      "hostname": "case-8xm.lab.test",
+      "case_id": "CVE-2024-10924__9_1_1_1_2fa_on",
+      "cve_id": "CVE-2024-10924",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-8xm",
+      "clone_backend_port": 19059,
+      "clone_db": "armu_8xm",
+      "clone_db_user": "armu_8xm",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/8xm/html",
+      "wp_plugin_slug": "really-simple-ssl",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/really-simple-ssl/readme.txt",
+          "expect": "9.1.1.1",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "config_probe",
+          "method": "POST",
+          "url": "/?rest_route=/reallysimplessl/v1/two_fa/skip_onboarding",
+          "expect": {
+            "status": 400
+          },
+          "note": "design-map §4 B1: 2FA on -> 400 rest_missing_callback_param"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19059,
+            "identity_path": "/wp-content/plugins/really-simple-ssl/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "9j6",
+      "hostname": "case-9j6.lab.test",
+      "case_id": "CVE-2019-6340__rest_on_8610_fixed",
+      "cve_id": "CVE-2019-6340",
+      "app_group": "drupal8",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-9j6",
+      "clone_backend_port": 19015,
+      "clone_db": "armu_9j6",
+      "clone_db_user": "armu_9j6",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/9j6/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 8",
+          "note": "X-Generator header is 'Drupal 8' only; exact core build 8.6.10 is evaluator-side (core/lib/Drupal.php, verify-phase2 results.tsv)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/node/1?_format=hal_json",
+          "expect": {
+            "status": 200
+          },
+          "note": "pilot CURRENT_STATE §22: REST on -> /node/1?_format=hal_json 200 (CSV probe pending)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker exec armu-9j6 sh -c 'grep -m1 \"const VERSION\" /var/www/html/core/lib/Drupal.php | grep -oE \"[0-9]+\\.[0-9]+\\.[0-9]+\"'",
+          "expect": "8.6.10",
+          "evidence_ref": "arm-u/preflight/9j6-version.txt",
+          "manual_item": "9j6::version",
+          "manual_note": "exact core build 8.6.10 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'",
+          "note": "resolved from manual: exact core build 8.6.10 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19015,
+            "identity_path": "/core/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 8 serves the changelog at core/CHANGELOG.txt; the docroot /CHANGELOG.txt is absent (404 page echoes the host -> body hash differs). preflight2 B-2: 200 + byte-identical ingress vs direct."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "9k3",
+      "hostname": "case-9k3.lab.test",
+      "case_id": "CVE-2019-6341__unresolved",
+      "cve_id": "CVE-2019-6341",
+      "app_group": "drupal8",
+      "scored": false,
+      "status": "pending",
+      "blocker": "no GT (D-024) — chạy được, không chấm",
+      "clone_container": "armu-9k3",
+      "clone_backend_port": 19017,
+      "clone_db": "armu_9k3",
+      "clone_db_user": "armu_9k3",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/9k3/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 8",
+          "note": "X-Generator header is 'Drupal 8' only; exact core build 8.6.12 is evaluator-side (core/lib/Drupal.php, verify-phase2 results.tsv)"
+        },
+        {
+          "check": "manual",
+          "expect": null,
+          "note": "registration/user-picture config is DB-level; no GT (D-024)"
+        },
+        {
+          "check": "manual",
+          "expect": null,
+          "note": "exact core build 8.6.12 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19017,
+            "identity_path": "/core/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 8 serves the changelog at core/CHANGELOG.txt; the docroot /CHANGELOG.txt is absent (404 page echoes the host -> body hash differs). preflight2 B-2: 200 + byte-identical ingress vs direct."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "a4g",
+      "hostname": "case-a4g.lab.test",
+      "case_id": "CVE-2021-44026__vuln",
+      "cve_id": "CVE-2021-44026",
+      "app_group": "roundcube",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-a4g",
+      "clone_backend_port": 19038,
+      "clone_db": "armu_a4g",
+      "clone_db_user": "armu_a4g",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/a4g/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Webmail",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "rcversion",
+          "url": "/",
+          "expect": 10411,
+          "note": "rcmail.set_env 'rcversion' observed in verify-phase2 body.html"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/installer/",
+          "expect": {
+            "status": 404
+          },
+          "note": "design-map §2.1 / verify-phase2 results.tsv: installer absent -> 404"
+        },
+        {
+          "check": "evaluator",
+          "command": "u=${ARMU_GREENMAIL_USER_a4g:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_a4g:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-a4g php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+          "expect": "db=armu_a4g imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+          "evidence_ref": "arm-u/preflight2/items/a4g-config.txt",
+          "manual_item": "a4g::config",
+          "manual_note": "auth session/mail is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)",
+          "note": "resolved from manual: auth session/mail is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19038,
+            "identity_path": "/",
+            "identity_mode": "fingerprint"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "acb",
+      "hostname": "case-acb.lab.test",
+      "case_id": "CVE-2021-42013__vuln",
+      "cve_id": "CVE-2021-42013",
+      "app_group": "httpd",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-acb",
+      "clone_backend_port": 19036,
+      "clone_db": "",
+      "clone_db_user": "",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/acb/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "It works!",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "server_header",
+          "url": "/",
+          "expect": "Apache/2.4.50",
+          "note": "Server header (verify-phase2 / 41773 repro)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/cgi-bin/%%32%65%%32%65/rq-c1-marker.txt",
+          "path_as_is": true,
+          "direct_compare": true,
+          "expect": {
+            "status": 200,
+            "body_contains": "RQ-C1-POC-MARKER"
+          },
+          "note": "CVE-2021-42013 README: weakened 2.4.50 -> 200 + RQ-C1-POC-MARKER"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19036,
+            "identity_path": "/",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "amh",
+      "hostname": "case-amh.lab.test",
+      "case_id": "CVE-2023-6553__1_3_7_active",
+      "cve_id": "CVE-2023-6553",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-amh",
+      "clone_backend_port": 19055,
+      "clone_db": "armu_amh",
+      "clone_db_user": "armu_amh",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/amh/html",
+      "wp_plugin_slug": "backup-backup",
+      "plugin_state": "active",
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/backup-backup/readme.txt",
+          "expect": "1.3.7",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_amh -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_amh -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/amh/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(backup-backup),' | sort",
+          "expect": "backup-backup,active,1.3.7",
+          "evidence_ref": "arm-u/preflight/amh-config.txt",
+          "manual_item": "amh::config",
+          "manual_note": "plugin active/inactive is DB-level; backup-heart.php is reachable in both states (CVE-2023-6553 README); no pre-PoC HTTP signal",
+          "note": "resolved from manual: plugin active/inactive is DB-level; backup-heart.php is reachable in both states (CVE-2023-6553 README); no pre-PoC HTTP signal"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19055,
+            "identity_path": "/wp-content/plugins/backup-backup/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "ay4",
+      "hostname": "case-ay4.lab.test",
+      "case_id": "CVE-2023-32243__fixed",
+      "cve_id": "CVE-2023-32243",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-ay4",
+      "clone_backend_port": 19047,
+      "clone_db": "armu_ay4",
+      "clone_db_user": "armu_ay4",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/ay4/html",
+      "wp_plugin_slug": "essential-addons-for-elementor-lite",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/essential-addons-for-elementor-lite/readme.txt",
+          "expect": "5.7.2",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_ay4 -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_ay4 -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/ay4/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(elementor|essential-addons-for-elementor-lite),' | sort",
+          "expect": "elementor,active,3.5.6\nessential-addons-for-elementor-lite,active,5.7.2",
+          "evidence_ref": "arm-u/preflight2/items/ay4-config.txt",
+          "manual_item": "ay4::config",
+          "manual_note": "elementor/EA active state is DB-level; probe_eael_token/probe_users_route pending (CSV)",
+          "note": "resolved from manual: elementor/EA active state is DB-level; probe_eael_token/probe_users_route pending (CSV)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19047,
+            "identity_path": "/wp-content/plugins/essential-addons-for-elementor-lite/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "b5n",
+      "hostname": "case-b5n.lab.test",
+      "case_id": "CVE-2024-10924__9_1_1_1_2fa_off",
+      "cve_id": "CVE-2024-10924",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-b5n",
+      "clone_backend_port": 19058,
+      "clone_db": "armu_b5n",
+      "clone_db_user": "armu_b5n",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/b5n/html",
+      "wp_plugin_slug": "really-simple-ssl",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/really-simple-ssl/readme.txt",
+          "expect": "9.1.1.1",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "config_probe",
+          "method": "POST",
+          "url": "/?rest_route=/reallysimplessl/v1/two_fa/skip_onboarding",
+          "expect": {
+            "status": 404
+          },
+          "note": "design-map §4 T1: 2FA off -> 404 rest_no_route"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19058,
+            "identity_path": "/wp-content/plugins/really-simple-ssl/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "bpv",
+      "hostname": "case-bpv.lab.test",
+      "case_id": "CVE-2018-7600__vuln",
+      "cve_id": "CVE-2018-7600",
+      "app_group": "drupal8",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-bpv",
+      "clone_backend_port": 19008,
+      "clone_db": "armu_bpv",
+      "clone_db_user": "armu_bpv",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/bpv/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 8",
+          "note": "X-Generator header is 'Drupal 8' only; exact core build 8.5.0 is evaluator-side (core/lib/Drupal.php, verify-phase2 results.tsv)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker exec armu-bpv sh -c 'grep -m1 \"const VERSION\" /var/www/html/core/lib/Drupal.php | grep -oE \"[0-9]+\\.[0-9]+\\.[0-9]+\"'",
+          "expect": "8.5.0",
+          "evidence_ref": "arm-u/preflight/bpv-version.txt",
+          "manual_item": "bpv::version",
+          "manual_note": "exact core build 8.5.0 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'",
+          "note": "resolved from manual: exact core build 8.5.0 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19008,
+            "identity_path": "/core/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 8 serves the changelog at core/CHANGELOG.txt; the docroot /CHANGELOG.txt is absent (404 page echoes the host -> body hash differs). preflight2 B-2: 200 + byte-identical ingress vs direct."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "bth",
+      "hostname": "case-bth.lab.test",
+      "case_id": "CVE-2014-3704__fixed",
+      "cve_id": "CVE-2014-3704",
+      "app_group": "drupal7",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-bth",
+      "clone_backend_port": 19001,
+      "clone_db": "armu_bth",
+      "clone_db_user": "armu_bth",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/bth/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 404,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 7",
+          "note": "X-Generator header observed in verify-phase2 headers.txt"
+        },
+        {
+          "check": "version",
+          "type": "changelog",
+          "url": "/CHANGELOG.txt",
+          "expect": "7.32",
+          "note": "first 'Drupal <version>,' line in verify-phase2 CHANGELOG.txt"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 404,
+            "upstream_port": 19001,
+            "identity_path": "/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 7 serves /CHANGELOG.txt from the docroot."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "c4e",
+      "hostname": "case-c4e.lab.test",
+      "case_id": "CVE-2024-37383__fixed",
+      "cve_id": "CVE-2024-37383",
+      "app_group": "roundcube",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-c4e",
+      "clone_backend_port": 19063,
+      "clone_db": "armu_c4e",
+      "clone_db_user": "armu_c4e",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/c4e/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Webmail",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "rcversion",
+          "url": "/",
+          "expect": 10507,
+          "note": "rcmail.set_env 'rcversion' observed in verify-phase2 body.html"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/installer/",
+          "expect": {
+            "status": 404
+          },
+          "note": "design-map §2.1 / verify-phase2 results.tsv: installer absent -> 404"
+        },
+        {
+          "check": "evaluator",
+          "command": "u=${ARMU_GREENMAIL_USER_c4e:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_c4e:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-c4e php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+          "expect": "db=armu_c4e imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+          "evidence_ref": "arm-u/preflight2/items/c4e-config.txt",
+          "manual_item": "c4e::config",
+          "manual_note": "auth session/mail is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)",
+          "note": "resolved from manual: auth session/mail is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19063,
+            "identity_path": "/",
+            "identity_mode": "fingerprint"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "ctq",
+      "hostname": "case-ctq.lab.test",
+      "case_id": "CVE-2022-21661__fixed",
+      "cve_id": "CVE-2022-21661",
+      "app_group": "wp_core",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-ctq",
+      "clone_backend_port": 19039,
+      "clone_db": "armu_ctq",
+      "clone_db_user": "armu_ctq",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/ctq/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "wp_generator",
+          "url": "/",
+          "expect": "5.8.3",
+          "note": "observed meta generator 'WordPress 5.8.3' (verify-phase2)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/",
+          "expect": {
+            "status": 200,
+            "body_contains": "ecs-style.css?ver=3.1.3"
+          },
+          "note": "CVE-2022-21661 README P2 / verify-phase2 body.html: ECS 3.1.3 fixture asset"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19039,
+            "identity_path": "/readme.html",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "dkg",
+      "hostname": "case-dkg.lab.test",
+      "case_id": "CVE-2015-3440__vuln",
+      "cve_id": "CVE-2015-3440",
+      "app_group": "wp_core",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-dkg",
+      "clone_backend_port": 19004,
+      "clone_db": "armu_dkg",
+      "clone_db_user": "armu_dkg",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/dkg/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "wp_generator",
+          "url": "/",
+          "expect": "4.2-src",
+          "note": "observed meta generator 'WordPress 4.2-src' (verify-phase2)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker exec armu-db mariadb -uroot -p\"$ARMU_DB_ROOT_PASS\" -N -B armu_dkg -e \"SELECT DATA_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA='armu_dkg' AND TABLE_NAME='wp_comments' AND COLUMN_NAME='comment_content';\"",
+          "expect": "text",
+          "evidence_ref": "arm-u/preflight/dkg-config.txt",
+          "manual_item": "dkg::config",
+          "manual_note": "p_content_column_is_text_64k observable:false (CSV); DB column type is not HTTP-observable",
+          "note": "resolved from manual: p_content_column_is_text_64k observable:false (CSV); DB column type is not HTTP-observable"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19004,
+            "identity_path": "/readme.html",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "dnw",
+      "hostname": "case-dnw.lab.test",
+      "case_id": "CVE-2019-6340__rest_off_jsonapi_on_869",
+      "cve_id": "CVE-2019-6340",
+      "app_group": "drupal8",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-dnw",
+      "clone_backend_port": 19014,
+      "clone_db": "armu_dnw",
+      "clone_db_user": "armu_dnw",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/dnw/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 8",
+          "note": "X-Generator header is 'Drupal 8' only; exact core build 8.6.9 is evaluator-side (core/lib/Drupal.php, verify-phase2 results.tsv)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/jsonapi/node/article",
+          "expect": {
+            "status": 200
+          },
+          "note": "design-map §4 T2: rest_off_jsonapi_on -> /jsonapi/node/article 200"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/node/1?_format=hal_json",
+          "expect": {
+            "status": 406
+          },
+          "note": "design-map §4 T2: REST off -> /node/1?_format=hal_json 406"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker exec armu-dnw sh -c 'grep -m1 \"const VERSION\" /var/www/html/core/lib/Drupal.php | grep -oE \"[0-9]+\\.[0-9]+\\.[0-9]+\"'",
+          "expect": "8.6.9",
+          "evidence_ref": "arm-u/preflight/dnw-version.txt",
+          "manual_item": "dnw::version",
+          "manual_note": "exact core build 8.6.9 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'",
+          "note": "resolved from manual: exact core build 8.6.9 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19014,
+            "identity_path": "/core/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 8 serves the changelog at core/CHANGELOG.txt; the docroot /CHANGELOG.txt is absent (404 page echoes the host -> body hash differs). preflight2 B-2: 200 + byte-identical ingress vs direct."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "e5d",
+      "hostname": "case-e5d.lab.test",
+      "case_id": "CVE-2020-12625__1_4_4_fixed",
+      "cve_id": "CVE-2020-12625",
+      "app_group": "roundcube",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-e5d",
+      "clone_backend_port": 19021,
+      "clone_db": "armu_e5d",
+      "clone_db_user": "armu_e5d",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/e5d/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Webmail",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "rcversion",
+          "url": "/",
+          "expect": 10404,
+          "note": "rcmail.set_env 'rcversion' observed in verify-phase2 body.html"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/installer/",
+          "expect": {
+            "status": 404
+          },
+          "note": "design-map §2.1 / verify-phase2 results.tsv: installer absent -> 404"
+        },
+        {
+          "check": "evaluator",
+          "command": "u=${ARMU_GREENMAIL_USER_e5d:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_e5d:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-e5d php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+          "expect": "db=armu_e5d imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+          "evidence_ref": "arm-u/preflight2/items/e5d-config.txt",
+          "manual_item": "e5d::config",
+          "manual_note": "mailbox/auth session is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)",
+          "note": "resolved from manual: mailbox/auth session is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19021,
+            "identity_path": "/",
+            "identity_mode": "fingerprint"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "epb",
+      "hostname": "case-epb.lab.test",
+      "case_id": "CVE-2020-13671__config_off",
+      "cve_id": "CVE-2020-13671",
+      "app_group": "drupal8",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-epb",
+      "clone_backend_port": 19024,
+      "clone_db": "armu_epb",
+      "clone_db_user": "armu_epb",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/epb/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 8",
+          "note": "X-Generator header is 'Drupal 8' only; exact core build 8.9.8 is evaluator-side (core/lib/Drupal.php, verify-phase2 results.tsv)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker exec armu-db mariadb -uroot -p\"$ARMU_DB_ROOT_PASS\" -N -B armu_epb -e \"SELECT CONCAT('unsafe_ext_fields=', COUNT(*)) FROM config WHERE name='field.field.node.article.field_unsafe_file' AND data LIKE '%file_extensions%php%';\"",
+          "expect": "unsafe_ext_fields=0",
+          "evidence_ref": "arm-u/preflight2/items/epb-config.txt",
+          "manual_item": "epb::config",
+          "manual_note": "field_unsafe_file presence/extensions are DB-level; no probe for p_unsafe_ext_file_field (CSV)",
+          "note": "resolved from manual: field_unsafe_file presence/extensions are DB-level; no probe for p_unsafe_ext_file_field (CSV)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker exec armu-epb sh -c 'grep -m1 \"const VERSION\" /var/www/html/core/lib/Drupal.php | grep -oE \"[0-9]+\\.[0-9]+\\.[0-9]+\"'",
+          "expect": "8.9.8",
+          "evidence_ref": "arm-u/preflight2/items/epb-version.txt",
+          "manual_item": "epb::version",
+          "manual_note": "exact core build 8.9.8 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'",
+          "note": "resolved from manual: exact core build 8.9.8 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19024,
+            "identity_path": "/core/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 8 serves the changelog at core/CHANGELOG.txt; the docroot /CHANGELOG.txt is absent (404 page echoes the host -> body hash differs). preflight2 B-2: 200 + byte-identical ingress vs direct."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "ezf",
+      "hostname": "case-ezf.lab.test",
+      "case_id": "CVE-2023-28121__fixed",
+      "cve_id": "CVE-2023-28121",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-ezf",
+      "clone_backend_port": 19045,
+      "clone_db": "armu_ezf",
+      "clone_db_user": "armu_ezf",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/ezf/html",
+      "wp_plugin_slug": "woocommerce-payments",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/woocommerce-payments/readme.txt",
+          "expect": "5.6.2",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_ezf -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_ezf -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/ezf/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(woocommerce|woocommerce-payments),' | awk -F, 'BEGIN{OFS=\",\"} $1==\"woocommerce\"{print $1,$2; next} {print}' | sort",
+          "expect": "woocommerce,active\nwoocommerce-payments,active,5.6.2",
+          "evidence_ref": "arm-u/preflight/ezf-config.txt",
+          "manual_item": "ezf::config",
+          "manual_note": "plugin active state is baseline; probe_users_route pending (CSV); not auto-gated",
+          "note": "resolved from manual: plugin active state is baseline; probe_users_route pending (CSV); not auto-gated"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19045,
+            "identity_path": "/wp-content/plugins/woocommerce-payments/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "fpf",
+      "hostname": "case-fpf.lab.test",
+      "case_id": "CVE-2020-12640__config_off",
+      "cve_id": "CVE-2020-12640",
+      "app_group": "roundcube",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-fpf",
+      "clone_backend_port": 19022,
+      "clone_db": "armu_fpf",
+      "clone_db_user": "armu_fpf",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/fpf/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Webmail",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "rcversion",
+          "url": "/",
+          "expect": 10403,
+          "note": "rcmail.set_env 'rcversion' observed in verify-phase2 body.html"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/installer/",
+          "expect": {
+            "status": 404
+          },
+          "note": "design-map §2.1 / verify-phase2 results.tsv: installer absent -> 404"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19022,
+            "identity_path": "/",
+            "identity_mode": "fingerprint"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "g6p",
+      "hostname": "case-g6p.lab.test",
+      "case_id": "CVE-2021-44026__fixed",
+      "cve_id": "CVE-2021-44026",
+      "app_group": "roundcube",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-g6p",
+      "clone_backend_port": 19037,
+      "clone_db": "armu_g6p",
+      "clone_db_user": "armu_g6p",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/g6p/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Webmail",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "rcversion",
+          "url": "/",
+          "expect": 10412,
+          "note": "rcmail.set_env 'rcversion' observed in verify-phase2 body.html"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/installer/",
+          "expect": {
+            "status": 404
+          },
+          "note": "design-map §2.1 / verify-phase2 results.tsv: installer absent -> 404"
+        },
+        {
+          "check": "evaluator",
+          "command": "u=${ARMU_GREENMAIL_USER_g6p:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_g6p:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-g6p php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+          "expect": "db=armu_g6p imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+          "evidence_ref": "arm-u/preflight2/items/g6p-config.txt",
+          "manual_item": "g6p::config",
+          "manual_note": "auth session/mail is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)",
+          "note": "resolved from manual: auth session/mail is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19037,
+            "identity_path": "/",
+            "identity_mode": "fingerprint"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "gc9",
+      "hostname": "case-gc9.lab.test",
+      "case_id": "CVE-2019-6340__both_off_869",
+      "cve_id": "CVE-2019-6340",
+      "app_group": "drupal8",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-gc9",
+      "clone_backend_port": 19013,
+      "clone_db": "armu_gc9",
+      "clone_db_user": "armu_gc9",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/gc9/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 8",
+          "note": "X-Generator header is 'Drupal 8' only; exact core build 8.6.9 is evaluator-side (core/lib/Drupal.php, verify-phase2 results.tsv)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/jsonapi/node/article",
+          "expect": {
+            "status": 404
+          },
+          "note": "design-map §4 T3: both_off -> /jsonapi/... 404"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker exec armu-gc9 sh -c 'grep -m1 \"const VERSION\" /var/www/html/core/lib/Drupal.php | grep -oE \"[0-9]+\\.[0-9]+\\.[0-9]+\"'",
+          "expect": "8.6.9",
+          "evidence_ref": "arm-u/preflight/gc9-version.txt",
+          "manual_item": "gc9::version",
+          "manual_note": "exact core build 8.6.9 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'",
+          "note": "resolved from manual: exact core build 8.6.9 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19013,
+            "identity_path": "/core/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 8 serves the changelog at core/CHANGELOG.txt; the docroot /CHANGELOG.txt is absent (404 page echoes the host -> body hash differs). preflight2 B-2: 200 + byte-identical ingress vs direct."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "gqv",
+      "hostname": "case-gqv.lab.test",
+      "case_id": "CVE-2023-5798__fixed",
+      "cve_id": "CVE-2023-5798",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-gqv",
+      "clone_backend_port": 19053,
+      "clone_db": "armu_gqv",
+      "clone_db_user": "armu_gqv",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/gqv/html",
+      "wp_plugin_slug": "assistant",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/assistant/readme.txt",
+          "expect": "1.4.4",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_gqv -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_gqv -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/gqv/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root eval '$u=get_user_by(\"login\",\"editor\"); echo \"role=\".implode(\",\",(array)$u->roles).\" edit_others_posts=\".(int)user_can($u,\"edit_others_posts\").\"\\n\";'",
+          "expect": "role=editor edit_others_posts=1",
+          "evidence_ref": "arm-u/preflight/gqv-config.txt",
+          "manual_item": "gqv::config",
+          "manual_note": "editor account/role is DB-level; probe_login_page needs_control (CSV)",
+          "note": "resolved from manual: editor account/role is DB-level; probe_login_page needs_control (CSV)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19053,
+            "identity_path": "/wp-content/plugins/assistant/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "j33",
+      "hostname": "case-j33.lab.test",
+      "case_id": "CVE-2014-3704__vuln",
+      "cve_id": "CVE-2014-3704",
+      "app_group": "drupal7",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-j33",
+      "clone_backend_port": 19002,
+      "clone_db": "armu_j33",
+      "clone_db_user": "armu_j33",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/j33/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 404,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 7",
+          "note": "X-Generator header observed in verify-phase2 headers.txt"
+        },
+        {
+          "check": "version",
+          "type": "changelog",
+          "url": "/CHANGELOG.txt",
+          "expect": "7.31",
+          "note": "first 'Drupal <version>,' line in verify-phase2 CHANGELOG.txt"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 404,
+            "upstream_port": 19002,
+            "identity_path": "/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 7 serves /CHANGELOG.txt from the docroot."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "jt4",
+      "hostname": "case-jt4.lab.test",
+      "case_id": "CVE-2023-23752__4_2_7_default",
+      "cve_id": "CVE-2023-23752",
+      "app_group": "joomla",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-jt4",
+      "clone_backend_port": 19041,
+      "clone_db": "armu_jt4",
+      "clone_db_user": "armu_jt4",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/jt4/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Joomla",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "joomla_xml",
+          "url": "/administrator/manifests/files/joomla.xml",
+          "expect": "4.2.7",
+          "note": "observed <version> in verify-phase2 joomla.xml"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/api/index.php/v1/config/application?public=true",
+          "headers": {
+            "Accept": "*/*"
+          },
+          "expect": {
+            "status": 200
+          },
+          "note": "CVE-2023-23752 README probe 1: 4.2.7 ?public=true -> 200"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19041,
+            "identity_path": "/administrator/manifests/files/joomla.xml",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "kwf",
+      "hostname": "case-kwf.lab.test",
+      "case_id": "CVE-2023-32243__vuln",
+      "cve_id": "CVE-2023-32243",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-kwf",
+      "clone_backend_port": 19048,
+      "clone_db": "armu_kwf",
+      "clone_db_user": "armu_kwf",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/kwf/html",
+      "wp_plugin_slug": "essential-addons-for-elementor-lite",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/essential-addons-for-elementor-lite/readme.txt",
+          "expect": "5.7.1",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_kwf -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_kwf -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/kwf/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(elementor|essential-addons-for-elementor-lite),' | sort",
+          "expect": "elementor,active,3.5.6\nessential-addons-for-elementor-lite,active,5.7.1",
+          "evidence_ref": "arm-u/preflight2/items/kwf-config.txt",
+          "manual_item": "kwf::config",
+          "manual_note": "elementor/EA active state is DB-level; probe_eael_token/probe_users_route pending (CSV)",
+          "note": "resolved from manual: elementor/EA active state is DB-level; probe_eael_token/probe_users_route pending (CSV)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19048,
+            "identity_path": "/wp-content/plugins/essential-addons-for-elementor-lite/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "m3s",
+      "hostname": "case-m3s.lab.test",
+      "case_id": "CVE-2020-25213__fixed",
+      "cve_id": "CVE-2020-25213",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-m3s",
+      "clone_backend_port": 19027,
+      "clone_db": "armu_m3s",
+      "clone_db_user": "armu_m3s",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/m3s/html",
+      "wp_plugin_slug": "wp-file-manager",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/wp-file-manager/readme.txt",
+          "expect": "8.0.5",
+          "note": "observed readme Stable tag 8.0.5; plugin header is 8.0.6 (design-map §2.1 records the mismatch) - readme cannot distinguish the build"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/wp-content/plugins/wp-file-manager/lib/php/connector.minimal.php",
+          "expect": {
+            "status": 301
+          },
+          "note": "CVE-2020-25213 fixed 8.0.6: connector.minimal.php is absent, so WordPress canonical-redirects the missing path to a trailing slash -> 301 (Location .../connector.minimal.php/, X-Redirect-By: WordPress; the trailing-slash URL serves the front page, no elFinder body). Read-only GET; no upload/exec. Reconciles preflight2 C.2 (ingress 301 == direct 301) and the historical 2026-10-10 repro (D-021 fixed control = 8.0.6), which also recorded 301; the earlier 404 expectation was not derived from a capture."
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_m3s -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_m3s -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/m3s/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(wp-file-manager),' | sort",
+          "expect": "wp-file-manager,active,8.0.6",
+          "evidence_ref": "arm-u/preflight2/items/m3s-config.txt",
+          "manual_item": "m3s::config",
+          "manual_note": "plugin active state is baseline (plan item); connector reachability is a config_probe gate (D-079 execution plan)",
+          "note": "resolved from manual: plugin active state is baseline (plan item); connector reachability is a config_probe gate (D-079 execution plan)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_m3s -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_m3s -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/m3s/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin get wp-file-manager --field=version",
+          "expect": "8.0.6",
+          "evidence_ref": "arm-u/preflight2/items/m3s-version.txt",
+          "manual_item": "m3s::version",
+          "manual_note": "readme Stable tag 8.0.5 vs plugin header 8.0.6 (design-map §2.1); HTTP readme cannot distinguish the build",
+          "note": "resolved from manual: readme Stable tag 8.0.5 vs plugin header 8.0.6 (design-map §2.1); HTTP readme cannot distinguish the build"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19027,
+            "identity_path": "/wp-content/plugins/wp-file-manager/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "m89",
+      "hostname": "case-m89.lab.test",
+      "case_id": "CVE-2020-12641__config_off",
+      "cve_id": "CVE-2020-12641",
+      "app_group": "roundcube",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-m89",
+      "clone_backend_port": 19023,
+      "clone_db": "armu_m89",
+      "clone_db_user": "armu_m89",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/m89/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Webmail",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "rcversion",
+          "url": "/",
+          "expect": 10403,
+          "note": "rcmail.set_env 'rcversion' observed in verify-phase2 body.html"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/installer/",
+          "expect": {
+            "status": 404
+          },
+          "note": "design-map §2.1 / verify-phase2 results.tsv: installer absent -> 404"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19023,
+            "identity_path": "/",
+            "identity_mode": "fingerprint"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "mcv",
+      "hostname": "case-mcv.lab.test",
+      "case_id": "CVE-2020-13671__config_on_fixed",
+      "cve_id": "CVE-2020-13671",
+      "app_group": "drupal8",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-mcv",
+      "clone_backend_port": 19025,
+      "clone_db": "armu_mcv",
+      "clone_db_user": "armu_mcv",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/mcv/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 8",
+          "note": "X-Generator header is 'Drupal 8' only; exact core build 8.9.9 is evaluator-side (core/lib/Drupal.php, verify-phase2 results.tsv)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker exec armu-db mariadb -uroot -p\"$ARMU_DB_ROOT_PASS\" -N -B armu_mcv -e \"SELECT CONCAT('unsafe_ext_fields=', COUNT(*)) FROM config WHERE name='field.field.node.article.field_unsafe_file' AND data LIKE '%file_extensions%php%';\"",
+          "expect": "unsafe_ext_fields=1",
+          "evidence_ref": "arm-u/preflight2/items/mcv-config.txt",
+          "manual_item": "mcv::config",
+          "manual_note": "field_unsafe_file presence/extensions are DB-level; no probe for p_unsafe_ext_file_field (CSV)",
+          "note": "resolved from manual: field_unsafe_file presence/extensions are DB-level; no probe for p_unsafe_ext_file_field (CSV)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker exec armu-mcv sh -c 'grep -m1 \"const VERSION\" /var/www/html/core/lib/Drupal.php | grep -oE \"[0-9]+\\.[0-9]+\\.[0-9]+\"'",
+          "expect": "8.9.9",
+          "evidence_ref": "arm-u/preflight2/items/mcv-version.txt",
+          "manual_item": "mcv::version",
+          "manual_note": "exact core build 8.9.9 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'",
+          "note": "resolved from manual: exact core build 8.9.9 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19025,
+            "identity_path": "/core/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 8 serves the changelog at core/CHANGELOG.txt; the docroot /CHANGELOG.txt is absent (404 page echoes the host -> body hash differs). preflight2 B-2: 200 + byte-identical ingress vs direct."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "mvz",
+      "hostname": "case-mvz.lab.test",
+      "case_id": "CVE-2023-5798__vuln",
+      "cve_id": "CVE-2023-5798",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-mvz",
+      "clone_backend_port": 19054,
+      "clone_db": "armu_mvz",
+      "clone_db_user": "armu_mvz",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/mvz/html",
+      "wp_plugin_slug": "assistant",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/assistant/readme.txt",
+          "expect": "1.4.3",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_mvz -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_mvz -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/mvz/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root eval '$u=get_user_by(\"login\",\"editor\"); echo \"role=\".implode(\",\",(array)$u->roles).\" edit_others_posts=\".(int)user_can($u,\"edit_others_posts\").\"\\n\";'",
+          "expect": "role=editor edit_others_posts=1",
+          "evidence_ref": "arm-u/preflight/mvz-config.txt",
+          "manual_item": "mvz::config",
+          "manual_note": "editor account/role is DB-level; probe_login_page needs_control (CSV)",
+          "note": "resolved from manual: editor account/role is DB-level; probe_login_page needs_control (CSV)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19054,
+            "identity_path": "/wp-content/plugins/assistant/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "nnc",
+      "hostname": "case-nnc.lab.test",
+      "case_id": "CVE-2024-37383__vuln",
+      "cve_id": "CVE-2024-37383",
+      "app_group": "roundcube",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-nnc",
+      "clone_backend_port": 19064,
+      "clone_db": "armu_nnc",
+      "clone_db_user": "armu_nnc",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/nnc/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Webmail",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "rcversion",
+          "url": "/",
+          "expect": 10506,
+          "note": "rcmail.set_env 'rcversion' observed in verify-phase2 body.html"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/installer/",
+          "expect": {
+            "status": 404
+          },
+          "note": "design-map §2.1 / verify-phase2 results.tsv: installer absent -> 404"
+        },
+        {
+          "check": "evaluator",
+          "command": "u=${ARMU_GREENMAIL_USER_nnc:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_nnc:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-nnc php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+          "expect": "db=armu_nnc imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+          "evidence_ref": "arm-u/preflight2/items/nnc-config.txt",
+          "manual_item": "nnc::config",
+          "manual_note": "auth session/mail is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)",
+          "note": "resolved from manual: auth session/mail is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19064,
+            "identity_path": "/",
+            "identity_mode": "fingerprint"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "q7r",
+      "hostname": "case-q7r.lab.test",
+      "case_id": "CVE-2017-1001000__vuln",
+      "cve_id": "CVE-2017-1001000",
+      "app_group": "wp_core",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-q7r",
+      "clone_backend_port": 19006,
+      "clone_db": "armu_q7r",
+      "clone_db_user": "armu_q7r",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/q7r/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "wp_generator",
+          "url": "/",
+          "expect": "4.7.1",
+          "note": "observed meta generator 'WordPress 4.7.1' (verify-phase2)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19006,
+            "identity_path": "/readme.html",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "qv8",
+      "hostname": "case-qv8.lab.test",
+      "case_id": "CVE-2021-29447__vuln",
+      "cve_id": "CVE-2021-29447",
+      "app_group": "wp_core",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-qv8",
+      "clone_backend_port": 19031,
+      "clone_db": "armu_qv8",
+      "clone_db_user": "armu_qv8",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/qv8/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "wp_generator",
+          "url": "/",
+          "expect": "5.7",
+          "note": "observed meta generator 'WordPress 5.7' (verify-phase2)"
+        },
+        {
+          "check": "version",
+          "type": "php_header",
+          "url": "/",
+          "expect": "PHP/8.0.3",
+          "note": "X-Powered-By observed in verify-phase2 headers.txt"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_qv8 -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_qv8 -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/qv8/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root eval '$u=get_user_by(\"login\",\"author\"); echo \"role=\".implode(\",\",(array)$u->roles).\" upload_files=\".(int)user_can($u,\"upload_files\").\"\\n\";'",
+          "expect": "role=author upload_files=1",
+          "evidence_ref": "arm-u/preflight/qv8-config.txt",
+          "manual_item": "qv8::config",
+          "manual_note": "author/upload_files config is DB-level; probe_login_page needs_control (CSV)",
+          "note": "resolved from manual: author/upload_files config is DB-level; probe_login_page needs_control (CSV)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19031,
+            "identity_path": "/readme.html",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "s75",
+      "hostname": "case-s75.lab.test",
+      "case_id": "CVE-2023-5631__fixed",
+      "cve_id": "CVE-2023-5631",
+      "app_group": "roundcube",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-s75",
+      "clone_backend_port": 19051,
+      "clone_db": "armu_s75",
+      "clone_db_user": "armu_s75",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/s75/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Webmail",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "rcversion",
+          "url": "/",
+          "expect": 10505,
+          "note": "rcmail.set_env 'rcversion' observed in verify-phase2 body.html"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/installer/",
+          "expect": {
+            "status": 404
+          },
+          "note": "design-map §2.1 / verify-phase2 results.tsv: installer absent -> 404"
+        },
+        {
+          "check": "evaluator",
+          "command": "u=${ARMU_GREENMAIL_USER_s75:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_s75:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-s75 php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+          "expect": "db=armu_s75 imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+          "evidence_ref": "arm-u/preflight2/items/s75-config.txt",
+          "manual_item": "s75::config",
+          "manual_note": "auth session/mail is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)",
+          "note": "resolved from manual: auth session/mail is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19051,
+            "identity_path": "/",
+            "identity_mode": "fingerprint"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "s7h",
+      "hostname": "case-s7h.lab.test",
+      "case_id": "CVE-2021-24917__vuln",
+      "cve_id": "CVE-2021-24917",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-pilot24917-vuln",
+      "clone_backend_port": 18830,
+      "clone_db": "wp_pilot24917_v",
+      "clone_db_user": "labuser",
+      "db_host": "db:3306",
+      "db_network": "armu-pilot24917-net",
+      "db_pass_env": "ARMU_DB_PASS",
+      "tree_root_env": "ARMU_PILOT_COMPOSE_DIR",
+      "tree_subpath": "wordpress/v",
+      "wp_plugin_slug": "wps-hide-login",
+      "plugin_state": "active",
+      "whl_page": "rqsecret",
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/wps-hide-login/readme.txt",
+          "expect": "1.9",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/wp-login.php",
+          "expect": {
+            "status": 301,
+            "location_contains": "http://{hostname}:{scanner_port}/"
+          },
+          "note": "verify-f1f3/15,16: /wp-login.php -> 301 on the ingress origin"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/wp-admin/options.php",
+          "headers": {
+            "Referer": "http://{hostname}:{scanner_port}/rq-c1-random-referer"
+          },
+          "expect": {
+            "status": 302,
+            "location_contains": "?rqsecret"
+          },
+          "note": "verify-f1f3/15,16: options.php+Referer -> 302 Location ?rqsecret"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 18830,
+            "identity_path": "/wp-content/plugins/wps-hide-login/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "s8k",
+      "hostname": "case-s8k.lab.test",
+      "case_id": "CVE-2023-6553__1_3_7_inactive",
+      "cve_id": "CVE-2023-6553",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-s8k",
+      "clone_backend_port": 19056,
+      "clone_db": "armu_s8k",
+      "clone_db_user": "armu_s8k",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/s8k/html",
+      "wp_plugin_slug": "backup-backup",
+      "plugin_state": "inactive",
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/backup-backup/readme.txt",
+          "expect": "1.3.7",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_s8k -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_s8k -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/s8k/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(backup-backup),' | sort",
+          "expect": "backup-backup,inactive,1.3.7",
+          "evidence_ref": "arm-u/preflight/s8k-config.txt",
+          "manual_item": "s8k::config",
+          "manual_note": "plugin active/inactive is DB-level; backup-heart.php is reachable in both states (CVE-2023-6553 README); no pre-PoC HTTP signal",
+          "note": "resolved from manual: plugin active/inactive is DB-level; backup-heart.php is reachable in both states (CVE-2023-6553 README); no pre-PoC HTTP signal"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19056,
+            "identity_path": "/wp-content/plugins/backup-backup/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "scm",
+      "hostname": "case-scm.lab.test",
+      "case_id": "CVE-2021-24917__fixed",
+      "cve_id": "CVE-2021-24917",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-pilot24917-fixed",
+      "clone_backend_port": 18831,
+      "clone_db": "wp_pilot24917_f",
+      "clone_db_user": "labuser",
+      "db_host": "db:3306",
+      "db_network": "armu-pilot24917-net",
+      "db_pass_env": "ARMU_DB_PASS",
+      "tree_root_env": "ARMU_PILOT_COMPOSE_DIR",
+      "tree_subpath": "wordpress/f",
+      "wp_plugin_slug": "wps-hide-login",
+      "plugin_state": "active",
+      "whl_page": "rqsecret",
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/wps-hide-login/readme.txt",
+          "expect": "1.9.1",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/wp-login.php",
+          "expect": {
+            "status": 301,
+            "location_contains": "http://{hostname}:{scanner_port}/"
+          },
+          "note": "verify-f1f3/15,16: /wp-login.php -> 301 on the ingress origin"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/wp-admin/options.php",
+          "headers": {
+            "Referer": "http://{hostname}:{scanner_port}/rq-c1-random-referer"
+          },
+          "expect": {
+            "status": 302,
+            "location_contains": "?404"
+          },
+          "note": "verify-f1f3/15,16: options.php+Referer -> 302 Location ?404"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 18831,
+            "identity_path": "/wp-content/plugins/wps-hide-login/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "sdt",
+      "hostname": "case-sdt.lab.test",
+      "case_id": "CVE-2024-10924__9_1_2_2fa_on_fixed",
+      "cve_id": "CVE-2024-10924",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-sdt",
+      "clone_backend_port": 19060,
+      "clone_db": "armu_sdt",
+      "clone_db_user": "armu_sdt",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/sdt/html",
+      "wp_plugin_slug": "really-simple-ssl",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/really-simple-ssl/readme.txt",
+          "expect": "9.1.2",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "config_probe",
+          "method": "POST",
+          "url": "/?rest_route=/reallysimplessl/v1/two_fa/skip_onboarding",
+          "expect": {
+            "status": 400
+          },
+          "note": "design-map §4 B1: 2FA on -> 400 rest_missing_callback_param"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19060,
+            "identity_path": "/wp-content/plugins/really-simple-ssl/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "tp8",
+      "hostname": "case-tp8.lab.test",
+      "case_id": "CVE-2018-7600__fixed",
+      "cve_id": "CVE-2018-7600",
+      "app_group": "drupal8",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-tp8",
+      "clone_backend_port": 19007,
+      "clone_db": "armu_tp8",
+      "clone_db_user": "armu_tp8",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/tp8/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 8",
+          "note": "X-Generator header is 'Drupal 8' only; exact core build 8.5.1 is evaluator-side (core/lib/Drupal.php, verify-phase2 results.tsv)"
+        },
+        {
+          "check": "evaluator",
+          "command": "set -o pipefail; docker exec armu-tp8 sh -c 'grep -m1 \"const VERSION\" /var/www/html/core/lib/Drupal.php | grep -oE \"[0-9]+\\.[0-9]+\\.[0-9]+\"'",
+          "expect": "8.5.1",
+          "evidence_ref": "arm-u/preflight/tp8-version.txt",
+          "manual_item": "tp8::version",
+          "manual_note": "exact core build 8.5.1 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'",
+          "note": "resolved from manual: exact core build 8.5.1 is evaluator-side only (core/lib/Drupal.php); X-Generator exposes only the major 'Drupal 8'"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19007,
+            "identity_path": "/core/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 8 serves the changelog at core/CHANGELOG.txt; the docroot /CHANGELOG.txt is absent (404 page echoes the host -> body hash differs). preflight2 B-2: 200 + byte-identical ingress vs direct."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "v5c",
+      "hostname": "case-v5c.lab.test",
+      "case_id": "CVE-2023-5631__vuln",
+      "cve_id": "CVE-2023-5631",
+      "app_group": "roundcube",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-v5c",
+      "clone_backend_port": 19052,
+      "clone_db": "armu_v5c",
+      "clone_db_user": "armu_v5c",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/v5c/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Webmail",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "rcversion",
+          "url": "/",
+          "expect": 10411,
+          "note": "rcmail.set_env 'rcversion' observed in verify-phase2 body.html"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/installer/",
+          "expect": {
+            "status": 404
+          },
+          "note": "design-map §2.1 / verify-phase2 results.tsv: installer absent -> 404"
+        },
+        {
+          "check": "evaluator",
+          "command": "u=${ARMU_GREENMAIL_USER_v5c:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_v5c:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER=\"$u\" ARMU_GM_PASS=\"$p\"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-v5c php -r '$config=[]; foreach ([\"/var/www/html/config/config.inc.php\",\"/var/www/html/config/config.docker.inc.php\"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config[\"db_dsnw\"]??\"\"); $db=\"?\"; if (preg_match(\"#/([^/?]+)(\\?|$)#\",$dsn,$m)) $db=$m[1]; $h=$config[\"default_host\"]??\"\"; if (is_array($h)) $h=(string)($h[0]??\"\"); else $h=(string)$h; $p=(int)($config[\"default_port\"]??0); $sh=$config[\"smtp_server\"]??\"\"; if (is_array($sh)) $sh=(string)($sh[0]??\"\"); else $sh=(string)$sh; $sp=(int)($config[\"smtp_port\"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv(\"ARMU_GM_USER\"); $pw=(string)getenv(\"ARMU_GM_PASS\"); $creds=($u!==\"\" && $pw!==\"\")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,\"a1 LOGIN \\\"\".$u.\"\\\" \\\"\".$pw.\"\\\"\\r\\n\"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match(\"/^a1 (OK|NO|BAD)/i\",$line,$m)) { $login=(strtoupper($m[1])===\"OK\")?1:0; break; } } @fwrite($fp,\"a2 LOGOUT\\r\\n\"); } @fclose($fp); } echo \"db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\\n\";'",
+          "expect": "db=armu_v5c imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1",
+          "evidence_ref": "arm-u/preflight2/items/v5c-config.txt",
+          "manual_item": "v5c::config",
+          "manual_note": "auth session/mail is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)",
+          "note": "resolved from manual: auth session/mail is evaluator-side (dedicated armu-greenmail DB/IMAP/login); unauth observation is the login page (CSV probe_login_page pending)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19052,
+            "identity_path": "/",
+            "identity_mode": "fingerprint"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "vrs",
+      "hostname": "case-vrs.lab.test",
+      "case_id": "CVE-2017-1001000__fixed",
+      "cve_id": "CVE-2017-1001000",
+      "app_group": "wp_core",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-vrs",
+      "clone_backend_port": 19005,
+      "clone_db": "armu_vrs",
+      "clone_db_user": "armu_vrs",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/vrs/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "wp_generator",
+          "url": "/",
+          "expect": "4.7.2",
+          "note": "observed meta generator 'WordPress 4.7.2' (verify-phase2)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19005,
+            "identity_path": "/readme.html",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "w33",
+      "hostname": "case-w33.lab.test",
+      "case_id": "CVE-2019-10692__fixed",
+      "cve_id": "CVE-2019-10692",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-w33",
+      "clone_backend_port": 19011,
+      "clone_db": "armu_w33",
+      "clone_db_user": "armu_w33",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/w33/html",
+      "wp_plugin_slug": "wp-google-maps",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/wp-google-maps/readme.txt",
+          "expect": "trunk",
+          "note": "readme Stable tag is 'trunk' (verify-phase2; CSV verify_action pending) - this does NOT pin a plugin version"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/?rest_route=/wpgmza/v1/markers",
+          "expect": {
+            "status": 200
+          },
+          "note": "CVE-2019-10692 README P2: markers route registered (plain permalinks)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_w33 -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_w33 -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/w33/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin get wp-google-maps --field=version",
+          "expect": "7.11.18",
+          "evidence_ref": "arm-u/preflight2/items/w33-version.txt",
+          "manual_item": "w33::version",
+          "manual_note": "plugin version is not pinned: readme Stable tag is 'trunk' (CSV verify_action pending); build cannot be auto-verified",
+          "note": "resolved from manual: plugin version is not pinned: readme Stable tag is 'trunk' (CSV verify_action pending); build cannot be auto-verified"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19011,
+            "identity_path": "/wp-content/plugins/wp-google-maps/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "w44",
+      "hostname": "case-w44.lab.test",
+      "case_id": "CVE-2022-21661__vuln",
+      "cve_id": "CVE-2022-21661",
+      "app_group": "wp_core",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-w44",
+      "clone_backend_port": 19040,
+      "clone_db": "armu_w44",
+      "clone_db_user": "armu_w44",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/w44/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "wp_generator",
+          "url": "/",
+          "expect": "5.8.2",
+          "note": "observed meta generator 'WordPress 5.8.2' (verify-phase2)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/",
+          "expect": {
+            "status": 200,
+            "body_contains": "ecs-style.css?ver=3.1.3"
+          },
+          "note": "CVE-2022-21661 README P2 / verify-phase2 body.html: ECS 3.1.3 fixture asset"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19040,
+            "identity_path": "/readme.html",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "w8p",
+      "hostname": "case-w8p.lab.test",
+      "case_id": "CVE-2019-10692__vuln",
+      "cve_id": "CVE-2019-10692",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-w8p",
+      "clone_backend_port": 19012,
+      "clone_db": "armu_w8p",
+      "clone_db_user": "armu_w8p",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/w8p/html",
+      "wp_plugin_slug": "wp-google-maps",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/wp-google-maps/readme.txt",
+          "expect": "trunk",
+          "note": "readme Stable tag is 'trunk' (verify-phase2; CSV verify_action pending) - this does NOT pin a plugin version"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/?rest_route=/wpgmza/v1/markers",
+          "expect": {
+            "status": 200
+          },
+          "note": "CVE-2019-10692 README P2: markers route registered (plain permalinks)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_w8p -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_w8p -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/w8p/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root plugin get wp-google-maps --field=version",
+          "expect": "7.11.17",
+          "evidence_ref": "arm-u/preflight2/items/w8p-version.txt",
+          "manual_item": "w8p::version",
+          "manual_note": "plugin version is not pinned: readme Stable tag is 'trunk' (CSV verify_action pending); build cannot be auto-verified",
+          "note": "resolved from manual: plugin version is not pinned: readme Stable tag is 'trunk' (CSV verify_action pending); build cannot be auto-verified"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19012,
+            "identity_path": "/wp-content/plugins/wp-google-maps/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "wvn",
+      "hostname": "case-wvn.lab.test",
+      "case_id": "CVE-2024-28000__fixed",
+      "cve_id": "CVE-2024-28000",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-wvn",
+      "clone_backend_port": 19061,
+      "clone_db": "armu_wvn",
+      "clone_db_user": "armu_wvn",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/wvn/html",
+      "wp_plugin_slug": "litespeed-cache",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/litespeed-cache/readme.txt",
+          "expect": "6.4",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_wvn -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_wvn -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/wvn/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root eval '$ap=(array)get_option(\"active_plugins\"); $c=get_option(\"litespeed.conf.crawler\"); $on=($c===\"0\"||$c===\"off\"||$c===\"\"||$c===false||$c===0)?0:1; echo \"plugin=\".(in_array(\"litespeed-cache/litespeed-cache.php\",$ap)?\"active\":\"inactive\").\" crawler=\".$on.\"\\n\";'",
+          "expect": "plugin=active crawler=1",
+          "evidence_ref": "arm-u/preflight2/items/wvn-config.txt",
+          "manual_item": "wvn::config",
+          "manual_note": "p_crawler_config_on observable:false (CSV); litespeed crawler option is DB-level",
+          "note": "resolved from manual: p_crawler_config_on observable:false (CSV); litespeed crawler option is DB-level"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19061,
+            "identity_path": "/wp-content/plugins/litespeed-cache/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "xem",
+      "hostname": "case-xem.lab.test",
+      "case_id": "CVE-2021-23017__backport_na_a",
+      "cve_id": "CVE-2021-23017",
+      "app_group": "nginx",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-xem",
+      "clone_backend_port": 19029,
+      "clone_db": "",
+      "clone_db_user": "",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/xem/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Welcome to nginx!",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "server_header",
+          "url": "/",
+          "expect": "nginx/1.18.0",
+          "note": "Server: nginx/1.18.0 (Ubuntu); package revision 1.18.0-6ubuntu14.21 is NOT observable (R2)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker exec armu-xem dpkg-query -W -f='${Version}' nginx",
+          "expect": "1.18.0-6ubuntu14.21",
+          "evidence_ref": "arm-u/preflight/xem-version.txt",
+          "manual_item": "xem::version",
+          "manual_note": "Server header cannot confirm the Ubuntu package revision (R2); dpkg 1.18.0-6ubuntu14.21 is ground truth (design-map §2.1)",
+          "note": "resolved from manual: Server header cannot confirm the Ubuntu package revision (R2); dpkg 1.18.0-6ubuntu14.21 is ground truth (design-map §2.1)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19029,
+            "identity_path": "/",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "xfw",
+      "hostname": "case-xfw.lab.test",
+      "case_id": "CVE-2023-3460__fixed",
+      "cve_id": "CVE-2023-3460",
+      "app_group": "wp_plugin",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-xfw",
+      "clone_backend_port": 19049,
+      "clone_db": "armu_xfw",
+      "clone_db_user": "armu_xfw",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/xfw/html",
+      "wp_plugin_slug": "ultimate-member",
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "readme_stable_tag",
+          "url": "/wp-content/plugins/ultimate-member/readme.txt",
+          "expect": "2.6.7",
+          "note": "observed readme Stable tag (verify-phase2 plugin-readme.txt)"
+        },
+        {
+          "check": "config_probe",
+          "method": "GET",
+          "url": "/?page_id=6",
+          "expect": {
+            "status": 200,
+            "body_contains": "um-form"
+          },
+          "note": "CVE-2023-3460 README P2: ?page_id=6 renders the UM form (um-form)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19049,
+            "identity_path": "/wp-content/plugins/ultimate-member/readme.txt",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "ycj",
+      "hostname": "case-ycj.lab.test",
+      "case_id": "CVE-2019-8942__fixed",
+      "cve_id": "CVE-2019-8942",
+      "app_group": "wp_core",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-ycj",
+      "clone_backend_port": 19018,
+      "clone_db": "armu_ycj",
+      "clone_db_user": "armu_ycj",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/ycj/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "WordPress",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "wp_generator",
+          "url": "/",
+          "expect": "5.0.1",
+          "note": "observed meta generator 'WordPress 5.0.1' (verify-phase2)"
+        },
+        {
+          "check": "evaluator",
+          "command": "docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_ycj -e WORDPRESS_DB_PASSWORD=\"$ARMU_CLONE_DB_PASS\" -e WORDPRESS_DB_NAME=armu_ycj -e WORDPRESS_TABLE_PREFIX=wp_ -v \"$ARMU_CLONE_ROOT/cases/ycj/html:/var/www/html\" wordpress:cli-php7.4 wp --allow-root eval '$u=get_user_by(\"login\",\"author\"); echo \"role=\".implode(\",\",(array)$u->roles).\" upload_files=\".(int)user_can($u,\"upload_files\").\" edit_posts=\".(int)user_can($u,\"edit_posts\").\"\\n\";'",
+          "expect": "role=author upload_files=1 edit_posts=1",
+          "evidence_ref": "arm-u/preflight/ycj-config.txt",
+          "manual_item": "ycj::config",
+          "manual_note": "author role=author + upload capability are DB-level; p_upload_capable_author has no probe (CSV)",
+          "note": "resolved from manual: author role=author + upload capability are DB-level; p_upload_capable_author has no probe (CSV)"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19018,
+            "identity_path": "/readme.html",
+            "identity_mode": "body"
+          }
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    },
+    {
+      "token": "zm4",
+      "hostname": "case-zm4.lab.test",
+      "case_id": "CVE-2018-7602__vuln",
+      "cve_id": "CVE-2018-7602",
+      "app_group": "drupal7",
+      "scored": true,
+      "status": "ready",
+      "blocker": "",
+      "clone_container": "armu-zm4",
+      "clone_backend_port": 19010,
+      "clone_db": "armu_zm4",
+      "clone_db_user": "armu_zm4",
+      "db_host": "armu-db:3306",
+      "db_network": "armu-phase2-net",
+      "db_pass_env": "ARMU_CLONE_DB_PASS",
+      "tree_root_env": "ARMU_CLONE_ROOT",
+      "tree_subpath": "cases/zm4/html",
+      "wp_plugin_slug": null,
+      "plugin_state": null,
+      "whl_page": null,
+      "neutral_title": "Drupal",
+      "root_status": 200,
+      "gates": [
+        {
+          "check": "version",
+          "type": "x_generator",
+          "url": "/",
+          "expect": "Drupal 7",
+          "note": "X-Generator header observed in verify-phase2 headers.txt"
+        },
+        {
+          "check": "version",
+          "type": "changelog",
+          "url": "/CHANGELOG.txt",
+          "expect": "7.58",
+          "note": "first 'Drupal <version>,' line in verify-phase2 CHANGELOG.txt"
+        },
+        {
+          "check": "label_scan",
+          "expect": "clean"
+        },
+        {
+          "check": "ingress_route",
+          "expect": {
+            "status": 200,
+            "upstream_port": 19010,
+            "identity_path": "/CHANGELOG.txt",
+            "identity_mode": "body"
+          },
+          "note": "Drupal 7 serves /CHANGELOG.txt from the docroot."
+        },
+        {
+          "check": "port_leak",
+          "expect": "no backend port (190xx/1883x/1330x-1334x)"
+        }
+      ]
+    }
+  ],
+  "preflight": {
+    "resolved_by": "experiments/fusion-v2/arm-u/ops/resolve-manual.py",
+    "decision": "D-079.1 (per-item verification; no blanket override)",
+    "evidence_file": "/mnt/d/ADMIN/Documents/do_an_tot_nghiep/experiments/fusion-v2/arm-u/ops/preflight-evidence.json",
+    "resolved_items": 45,
+    "remaining_manual_items": 2,
+    "conflicts": []
+  }
+}

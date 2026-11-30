@@ -1,0 +1,2 @@
+target=HOST
+argv=["sh", "-c", "readlink -f /home/labtest/batch0-lab/wordpress/8942-fixed"]

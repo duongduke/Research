@@ -1,0 +1,58 @@
+# SOURCE SNAPSHOT — walkzz (192.168.153.136), captured 2026-11-06T23:20:47Z
+# Read-only: docker inspect / docker cp / docker diff / one-off container from the same image.
+
+== rq-c1-apache49 ==
+state=exited running=false started=2026-11-03T11:58:19.915467869Z finished=2026-11-03T11:59:13.493483402Z restarts=0 image=sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc
+ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8081"}]} mounts=[]
+docker_diff=
+conf_sha256=50c86e0b0920550d7c393f49578bdde43f646085ce8a0229cad632be6ae76b5d
+conf_source=image default (no bind mount)
+docroot_index_sha256=f2dcc96deec8bca2facba9ad0db55c89f3c4937cd6d2d28e5c4869216ffa81cf
+directory_root_rule=Require all denied
+alias_lab_count=0
+cgi_loadmodule_active=0
+== rq-c1-apache51 ==
+state=exited running=false started=2026-11-03T11:58:22.333585881Z finished=2026-11-03T11:59:14.71866998Z restarts=0 image=sha256:0c8dd1d9f90f0da8a29a25dcc092aed76b09a1c9e5e6e93c8db3903c8ce6ef29
+ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8082"}]} mounts=[]
+docker_diff=
+conf_sha256=c45f7e2aa78c62d92284647316b0a8846a80ba000e452f60512cc30c40a33d3f
+conf_source=image default (no bind mount)
+docroot_index_sha256=f2dcc96deec8bca2facba9ad0db55c89f3c4937cd6d2d28e5c4869216ffa81cf
+directory_root_rule=Require all denied
+alias_lab_count=0
+cgi_loadmodule_active=0
+== rq-c1-apache49-lab ==
+state=exited running=false started=2026-11-03T11:58:17.37618769Z finished=2026-11-03T11:59:12.264956316Z restarts=0 image=sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc
+ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8083"}]} mounts=[{"Type":"bind","Source":"/home/walkzz/lab/rq-c1-web/apache49-lab.conf","Destination":"/usr/local/apache2/conf/httpd.conf","Mode":"ro","RW":false,"Propagation":"rprivate"}]
+docker_diff=C /usr;C /usr/local;C /usr/local/apache2;A /usr/local/apache2/lab-marker.txt;
+conf_sha256=ea0c63561d71312979f47f0ec84eb552cb7216149762c5b090eb7262bccee14d
+conf_source=bind:/home/walkzz/lab/rq-c1-web/apache49-lab.conf (sha ea0c63561d71312979f47f0ec84eb552cb7216149762c5b090eb7262bccee14d)
+docroot_index_sha256=f2dcc96deec8bca2facba9ad0db55c89f3c4937cd6d2d28e5c4869216ffa81cf
+directory_root_rule=Require all granted
+alias_lab_count=1
+cgi_loadmodule_active=0
+== marker (only rq-c1-apache49-lab) ==
+path=/usr/local/apache2/lab-marker.txt
+sha256=7f842c7761bf40994cfa22c2f830455a299939983696d2ae3eaacb1dfcd0ef04
+body=RQ-C1-LAB-MARKER
+== image digests ==
+2.4.49 id=sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc tags=["httpd:2.4.49"] digests=["httpd@sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc"] size=54574759
+2.4.51 id=sha256:0c8dd1d9f90f0da8a29a25dcc092aed76b09a1c9e5e6e93c8db3903c8ce6ef29 tags=["httpd:2.4.51"] digests=["httpd@sha256:0c8dd1d9f90f0da8a29a25dcc092aed76b09a1c9e5e6e93c8db3903c8ce6ef29"] size=56407219
+== httpd -M (one-off container, same image; source containers never started) ==
+-- 2.4.49 (default 83w config = image default) --
+0
+-- 2.4.51 (76a) --
+0
+-- 2.4.49 weakened conf (5tm) --
+0
+
+== image-default config sha (proof that the 83w/76a source config IS the image default) ==
+2.4.49 image-default httpd.conf sha256 = 50c86e0b0920550d7c393f49578bdde43f646085ce8a0229cad632be6ae76b5d  == source config  OK
+2.4.51 image-default httpd.conf sha256 = c45f7e2aa78c62d92284647316b0a8846a80ba000e452f60512cc30c40a33d3f  == source config  OK
+
+== POST-RUN source check (walkzz) — 2026-11-06T23:32:13Z ==
+/rq-c1-apache49 state=exited running=false started=2026-11-03T11:58:19.915467869Z finished=2026-11-03T11:59:13.493483402Z restarts=0 image=sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc
+/rq-c1-apache51 state=exited running=false started=2026-11-03T11:58:22.333585881Z finished=2026-11-03T11:59:14.71866998Z restarts=0 image=sha256:0c8dd1d9f90f0da8a29a25dcc092aed76b09a1c9e5e6e93c8db3903c8ce6ef29
+/rq-c1-apache49-lab state=exited running=false started=2026-11-03T11:58:17.37618769Z finished=2026-11-03T11:59:12.264956316Z restarts=0 image=sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc
+images: 2 matching ids still present
+staging dir (walkzz /tmp, not a fixture): /tmp/rq41773-stage /tmp/rq41773-stage.tgz /tmp/httpd-2449.tar.gz

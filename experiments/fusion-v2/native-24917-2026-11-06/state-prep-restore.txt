@@ -1,0 +1,57 @@
+# CVE-2021-24917 native demo — state prep / restore log (2026-11-06)
+# VM: labtest@192.168.153.141, stack ~/batch2-lab (b2-wp-v:8830, b2-wp-f:8831)
+# Credentials are NOT recorded here (SSH password auth; see ssh_vm.txt, gitignored).
+
+## 0. Pre-run observed state (before any change)
+docker ps: b2-wp-v Up (127.0.0.1:8830->80), b2-wp-f Up (127.0.0.1:8831->80)
+ss -tlnp: 127.0.0.1:8830 and 127.0.0.1:8831 only
+
+b2-wp-v  plugin: wps-hide-login/wps-hide-login.php header Version: 1.9   readme Stable tag: 1.9   active=no
+b2-wp-f  plugin: wps-hide-login/wps-hide-login.php header Version: 1.9.1 readme Stable tag: 1.9.1 active=no
+whl_page (both): rqsecret
+
+active_plugins (both, identical):
+  ["ultimate-member/ultimate-member.php","woocommerce-payments/woocommerce-payments.php","woocommerce/woocommerce.php"]
+  sha256(json_encode(option)) = fd4b53899f8f208839fc44f0133270e11118c3a59a385276598b397d7c9dd50e
+
+HTTP pre-run (plugin inactive, stock WordPress):
+  8830 /wp-login.php -> 200
+  8831 /wp-login.php -> 200
+  both /wp-admin/options.php + Referer -> 302 Location .../wp-login.php?redirect_to=%2Fwp-admin%2Fsomething&reauth=1
+  (identical on both builds -> the demo would be meaningless without the toggle)
+
+## 1. Prep (documented readiness toggle: activate wps-hide-login, keep option)
+php -r 'require "/var/www/html/wp-load.php"; $a=get_option("active_plugins");
+        $a[]="wps-hide-login/wps-hide-login.php"; update_option("active_plugins", array_values($a));'
+(both containers; wp-cli not present in the image)
+
+active_plugins after prep (both):
+  [...,"wps-hide-login/wps-hide-login.php"]
+  sha256(json_encode(option)) = 457a5b9d7195574bd76495b99136148faedc01d61ce3ff98fc971ece8bebf300
+
+HTTP with plugin active (the demo state):
+  8830 /wp-login.php -> 301 Location: http://127.0.0.1:8830/-/-/-/-/-/-/-/-/-/-/
+  8830 /wp-admin/options.php + Referer: something -> 302
+       Location: http://127.0.0.1:8830/?rqsecret&redirect_to=%2Fwp-admin%2Fsomething&reauth=1
+  8831 /wp-login.php -> 301 Location: http://127.0.0.1:8831/-/-/-/-/-/-/-/-/-/-/
+  8831 /wp-admin/options.php + Referer: something -> 302 Location: http://127.0.0.1:8831/?404
+
+## 2. Runs
+(see ../runs/demo-24917-live-vuln, ../runs/demo-24917-live-fixed)
+vuln : prediction Applicable, B=True, P_i=True, run_status=completed, any_partial=false, n_tool_errors=0
+fixed: prediction Not Applicable, B=False (branch a, version 1.9.1), P_i=Unknown, run_status=completed, n_tool_errors=0
+
+## 3. Restore (exact pre-run state)
+php -r 'require "/var/www/html/wp-load.php";
+        update_option("active_plugins", array_values(array_diff(get_option("active_plugins"),
+          ["wps-hide-login/wps-hide-login.php"])));'
+
+active_plugins after restore (both):
+  ["ultimate-member/ultimate-member.php","woocommerce-payments/woocommerce-payments.php","woocommerce/woocommerce.php"]
+  sha256(json_encode(option)) = fd4b53899f8f208839fc44f0133270e11118c3a59a385276598b397d7c9dd50e
+  -> equals the pre-run sha exactly
+
+whl_page (both): rqsecret (never written)
+plugin files: still installed, header/readme 1.9 / 1.9.1 (unchanged)
+HTTP after restore: 8830 /wp-login.php -> 200; 8831 /wp-login.php -> 200 (pre-run behaviour)
+No container was recreated; no volume/DB row other than the toggled option was touched.

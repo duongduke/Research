@@ -1,0 +1,35 @@
+{
+ "case_id": null,
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "deployment-definition",
+ "executed_on": "labtest@192.168.153.141",
+ "fact_ids": [],
+ "instance": {
+  "container": "pilot-drupal-vuln",
+  "container_id": null,
+  "docroot_served": null,
+  "image_digest": null,
+  "mounts": null,
+  "ports": null,
+  "realpath": null,
+  "status_at_read": null,
+  "tree_record": null
+ },
+ "limitations": [],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "standalone",
+ "record_id": "pilot-drupal-vuln__tree_inspect__standalone__20261029T155341Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "value",
+ "status_reason": null,
+ "supports": "instance identity: container id, image, state, mounts, published ports",
+ "tool": {
+  "name": "inspect"
+ },
+ "utc_end": "2026-10-29T15:53:41Z",
+ "utc_start": "2026-10-29T15:53:41Z",
+ "value": {
+  "raw": "a661ae3dae73ebad4ff5530adfb10fd711f9798ff0e1898aeba34ece343b4a49|sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0|running|2026-10-29T14:19:26.338036686Z|[{\"Destination\":\"/var/www/html\",\"Mode\":\"rw\",\"Propagation\":\"rprivate\",\"RW\":true,\"Source\":\"/home/labtest/pilot-lab/drupal/vuln/html\",\"Type\":\"bind\"}]|{\"80/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"8083\"}]}"
+ }
+}

@@ -1,0 +1,17 @@
+### STEP-3 BASELINE (scanner, via tunnel 18080)
+--- s7h (case-s7h.lab.test) ---
+readme Stable tag: Stable tag: 1.9
+/wp-login.php:
+HTTP/1.1 301 Moved Permanently
+Location: http://case-s7h.lab.test:18080/-/-/-/-/-/-/-/-/-/-/
+/wp-admin/options.php (+Referer):
+HTTP/1.1 302 Found
+Location: http://case-s7h.lab.test:18080/?rqsecret&redirect_to=http%3A%2F%2Fcase-s7h.lab.test%3A18080%2Frq-c1-random-referer&reauth=1
+--- scm (case-scm.lab.test) ---
+readme Stable tag: Stable tag: 1.9.1
+/wp-login.php:
+HTTP/1.1 301 Moved Permanently
+Location: http://case-scm.lab.test:18080/-/-/-/-/-/-/-/-/-/-/
+/wp-admin/options.php (+Referer):
+HTTP/1.1 302 Found
+Location: http://case-scm.lab.test:18080/?404

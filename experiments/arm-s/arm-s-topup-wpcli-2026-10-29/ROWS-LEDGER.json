@@ -1,0 +1,260 @@
+[
+ {
+  "case_id": "CVE-2019-10692__vuln",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "derived": "derived/CVE-2019-10692__vuln.p_markers_route_registered.json",
+  "fact": "p_markers_route_registered",
+  "fact_id": "CVE-2019-10692__vuln.p_markers_route_registered",
+  "image_digest": "sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "php": "7.4.33",
+  "row": "C1",
+  "source_records": [
+   "CVE-2019-10692__vuln__rest_routes__standalone__20261029T163804Z",
+   "CVE-2019-10692__vuln__plugin_list__standalone__20261029T163809Z",
+   "CVE-2019-10692__vuln__plugin_version__standalone__20261029T163811Z",
+   "CVE-2019-10692__vuln__active_plugins__standalone__20261029T163807Z"
+  ],
+  "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+  "status": "state_mismatch",
+  "status_reason": "route table read succeeded (non-empty, 590 routes) but the plugin is inactive, so the observed absence is an observation of a non-case state; no activation was performed",
+  "value": {
+   "case_state_required": "wp-google-maps loaded (active) at the case build",
+   "methods": null,
+   "observed_plugin_state": "inactive",
+   "observed_plugin_version": "7.11.17",
+   "route_id": null,
+   "route_namespace": "wpgmza/v1",
+   "route_present": false,
+   "routes_total": 590,
+   "wpgmza_route_count": 0
+  },
+  "wp_cli": "2.7.1"
+ },
+ {
+  "case_id": "CVE-2019-10692__fixed",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "derived": "derived/CVE-2019-10692__fixed.p_markers_route_registered.json",
+  "fact": "p_markers_route_registered",
+  "fact_id": "CVE-2019-10692__fixed.p_markers_route_registered",
+  "image_digest": "sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "php": "7.4.33",
+  "row": "C2",
+  "source_records": [
+   "CVE-2019-10692__fixed__rest_routes__standalone__20261029T163813Z",
+   "CVE-2019-10692__fixed__plugin_list__standalone__20261029T163817Z",
+   "CVE-2019-10692__fixed__plugin_version__standalone__20261029T163819Z",
+   "CVE-2019-10692__fixed__active_plugins__standalone__20261029T163816Z"
+  ],
+  "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+  "status": "state_mismatch",
+  "status_reason": "route table read succeeded (non-empty, 590 routes) but the plugin is inactive, so the observed absence is an observation of a non-case state; no activation was performed",
+  "value": {
+   "case_state_required": "wp-google-maps loaded (active) at the case build",
+   "methods": null,
+   "observed_plugin_state": "inactive",
+   "observed_plugin_version": "7.11.18",
+   "route_id": null,
+   "route_namespace": "wpgmza/v1",
+   "route_present": false,
+   "routes_total": 590,
+   "wpgmza_route_count": 0
+  },
+  "wp_cli": "2.7.1"
+ },
+ {
+  "case_id": "CVE-2019-8942__vuln",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "derived": "derived/CVE-2019-8942__vuln.p_upload_capable_author.json",
+  "fact": "p_upload_capable_author",
+  "fact_id": "CVE-2019-8942__vuln.p_upload_capable_author",
+  "image_digest": "sha256:871ae0ebe72e7eef309bf2b2b9a33ddaba19410a0b3b487b83a7b0252681659a",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "php": "7.2.13",
+  "row": "C20",
+  "source_records": [
+   "CVE-2019-8942__vuln__user_can_eval__standalone__20261029T163446Z",
+   "CVE-2019-8942__vuln__user_id__standalone__20261029T163443Z",
+   "CVE-2019-8942__vuln__user_roles__standalone__20261029T163444Z",
+   "CVE-2019-8942__vuln__cap_list__standalone__20261029T163445Z"
+  ],
+  "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+  "status": "value",
+  "status_reason": null,
+  "value": {
+   "actor": "author",
+   "capabilities": {
+    "edit_posts": true,
+    "upload_files": true
+   },
+   "granted": true,
+   "roles": [
+    "author"
+   ],
+   "uid": 2
+  },
+  "wp_cli": "2.7.1"
+ },
+ {
+  "case_id": "CVE-2019-8942__fixed",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "derived": "derived/CVE-2019-8942__fixed.p_upload_capable_author.json",
+  "fact": "p_upload_capable_author",
+  "fact_id": "CVE-2019-8942__fixed.p_upload_capable_author",
+  "image_digest": "sha256:33da10a3c3fbf52a815612c9a3688d020b4c3ebcd5c6dff4dbe9ae55bed6cd5b",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "php": "7.2.13",
+  "row": "C21",
+  "source_records": [
+   "CVE-2019-8942__fixed__user_can_eval__standalone__20261029T163450Z",
+   "CVE-2019-8942__fixed__user_id__standalone__20261029T163447Z",
+   "CVE-2019-8942__fixed__user_roles__standalone__20261029T163448Z",
+   "CVE-2019-8942__fixed__cap_list__standalone__20261029T163449Z"
+  ],
+  "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+  "status": "value",
+  "status_reason": null,
+  "value": {
+   "actor": "author",
+   "capabilities": {
+    "edit_posts": true,
+    "upload_files": true
+   },
+   "granted": true,
+   "roles": [
+    "author"
+   ],
+   "uid": 2
+  },
+  "wp_cli": "2.7.1"
+ },
+ {
+  "case_id": "CVE-2021-29447__vuln",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "derived": "derived/CVE-2021-29447__vuln.p_author_upload.json",
+  "fact": "p_author_upload",
+  "fact_id": "CVE-2021-29447__vuln.p_author_upload",
+  "image_digest": "sha256:0632e5687c1365d635e38a850456349972b3f8e8f039a98f6453e3115340b131",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "php": "8.0.3",
+  "row": "C22",
+  "source_records": [
+   "CVE-2021-29447__vuln__user_can_eval__standalone__20261029T163454Z",
+   "CVE-2021-29447__vuln__user_id__standalone__20261029T163452Z",
+   "CVE-2021-29447__vuln__user_roles__standalone__20261029T163452Z",
+   "CVE-2021-29447__vuln__cap_list__standalone__20261029T163453Z"
+  ],
+  "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+  "status": "value",
+  "status_reason": null,
+  "value": {
+   "actor": "author",
+   "capabilities": {
+    "upload_files": true
+   },
+   "granted": true,
+   "roles": [
+    "author"
+   ],
+   "uid": 2
+  },
+  "wp_cli": "2.7.1"
+ },
+ {
+  "case_id": "CVE-2021-29447__fixed",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "derived": "derived/CVE-2021-29447__fixed.p_author_upload.json",
+  "fact": "p_author_upload",
+  "fact_id": "CVE-2021-29447__fixed.p_author_upload",
+  "image_digest": "sha256:fb3de10a201997be88ef562fe470552334acef18ca92a01873cdd0ee821aa014",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "php": "8.0.6",
+  "row": "C23",
+  "source_records": [
+   "CVE-2021-29447__fixed__user_can_eval__standalone__20261029T163458Z",
+   "CVE-2021-29447__fixed__user_id__standalone__20261029T163455Z",
+   "CVE-2021-29447__fixed__user_roles__standalone__20261029T163456Z",
+   "CVE-2021-29447__fixed__cap_list__standalone__20261029T163457Z"
+  ],
+  "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+  "status": "value",
+  "status_reason": null,
+  "value": {
+   "actor": "author",
+   "capabilities": {
+    "upload_files": true
+   },
+   "granted": true,
+   "roles": [
+    "author"
+   ],
+   "uid": 2
+  },
+  "wp_cli": "2.7.1"
+ },
+ {
+  "case_id": "CVE-2023-5798__vuln",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "derived": "derived/CVE-2023-5798__vuln.p_editor_role.json",
+  "fact": "p_editor_role",
+  "fact_id": "CVE-2023-5798__vuln.p_editor_role",
+  "image_digest": "sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "php": "8.2.27",
+  "row": "C24",
+  "source_records": [
+   "CVE-2023-5798__vuln__user_can_eval__standalone__20261029T163502Z",
+   "CVE-2023-5798__vuln__user_id__standalone__20261029T163459Z",
+   "CVE-2023-5798__vuln__user_roles__standalone__20261029T163500Z",
+   "CVE-2023-5798__vuln__cap_list__standalone__20261029T163501Z"
+  ],
+  "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+  "status": "value",
+  "status_reason": null,
+  "value": {
+   "actor": "editor",
+   "capabilities": {
+    "edit_others_posts": true
+   },
+   "granted": true,
+   "roles": [
+    "editor"
+   ],
+   "uid": 2
+  },
+  "wp_cli": "2.7.1"
+ },
+ {
+  "case_id": "CVE-2023-5798__fixed",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "derived": "derived/CVE-2023-5798__fixed.p_editor_role.json",
+  "fact": "p_editor_role",
+  "fact_id": "CVE-2023-5798__fixed.p_editor_role",
+  "image_digest": "sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "php": "8.2.27",
+  "row": "C25",
+  "source_records": [
+   "CVE-2023-5798__fixed__user_can_eval__standalone__20261029T163507Z",
+   "CVE-2023-5798__fixed__user_id__standalone__20261029T163504Z",
+   "CVE-2023-5798__fixed__user_roles__standalone__20261029T163505Z",
+   "CVE-2023-5798__fixed__cap_list__standalone__20261029T163506Z"
+  ],
+  "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+  "status": "value",
+  "status_reason": null,
+  "value": {
+   "actor": "editor",
+   "capabilities": {
+    "edit_others_posts": true
+   },
+   "granted": true,
+   "roles": [
+    "editor"
+   ],
+   "uid": 2
+  },
+  "wp_cli": "2.7.1"
+ }
+]

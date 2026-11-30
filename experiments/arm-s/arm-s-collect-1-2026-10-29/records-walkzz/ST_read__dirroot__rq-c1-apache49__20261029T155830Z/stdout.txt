@@ -1,0 +1,6 @@
+247-#
+248:<Directory />
+249-    AllowOverride none
+250-    Require all denied
+251-</Directory>
+252-

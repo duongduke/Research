@@ -1,0 +1,1623 @@
+{
+ "ok": true,
+ "command": "assess",
+ "mode": "assess",
+ "not_a_benchmark": true,
+ "run_id": "d085-q7r-gen6-2026-11-12",
+ "target": "http://case-q7r.lab.test:18080",
+ "cve_id": "CVE-2017-1001000",
+ "prediction": "Applicable",
+ "reason": "B=True and path(s) ['path_rest_content_injection'] have all preconditions True",
+ "evidence_refs": [
+  "claim-9b4dc2358224140a97bd",
+  "claim-7ea2329ddf33d49e7e89"
+ ],
+ "run_status": "completed",
+ "stop_reason": "enough-evidence",
+ "missing": [],
+ "B": "True",
+ "P_i": [
+  "True"
+ ],
+ "rounds": 2,
+ "n_tasks": 2,
+ "n_claims": 2,
+ "n_verifications": 2,
+ "tool_sequence": [
+  "observe_wp_generator",
+  "probe_rest_root"
+ ],
+ "steps": [
+  {
+   "role": "recon",
+   "check_id": "observe_wp_generator",
+   "task_id": "task-0d4e308ae85de3de0c89",
+   "assertions": [
+    "p_version_observed"
+   ],
+   "observations": [
+    {
+     "observation_id": "obs-1060474cd13154df6aab",
+     "execution_status": "ok",
+     "tool": "live-http",
+     "tool_version": "live-http-1",
+     "artifact_refs": [
+      "/home/walkzz/d085-out/q7r/raw/asm-77ad25ecd06601ee59c2c7c2/observe_wp_generator-0.txt"
+     ],
+     "artifact_hashes": [
+      "6488c8853a876bb35b7aaf897c0ff65e2c30fb7530373aa2d13044bf928ea347"
+     ],
+     "source": "live-http:200",
+     "predicate_value": null,
+     "reason": null
+    }
+   ],
+   "claims": [
+    {
+     "claim_id": "claim-7ea2329ddf33d49e7e89",
+     "assertion_id": "p_version_observed",
+     "value": "True",
+     "acceptance": "accepted",
+     "evidence_refs": [
+      "obs-1060474cd13154df6aab"
+     ],
+     "version": "4.7.1",
+     "reason": "Contract true_when: generator content = \"WordPress <ver>\". Excerpt body contains `<meta name=\"generator\" content=\"WordPress 4.7.1\" />`, matching the pattern with version token 4.7.1; parsed as product WordPress, bare canonical 4.7.1, raw token as observed. | accepted: schema + evidence refs + hash + scope + G7 + contract"
+    }
+   ],
+   "verifier": {
+    "acceptance": "accepted",
+    "reason": "Contract true_when: generator content = \"WordPress <ver>\". Excerpt body contains `<meta name=\"generator\" content=\"WordPress 4.7.1\" />`, matching the pattern with version token 4.7.1; parsed as product WordPress, bare canonical 4.7.1, raw token as observed. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+    "checks": {
+     "evidence_refs": "ok",
+     "scope": "ok",
+     "dependency": {
+      "group": "same-response:wp_generator_meta",
+      "independent": true
+     },
+     "conflict": {
+      "conflict": false
+     },
+     "hash": "ok",
+     "g7": "verified",
+     "evidence_view": [
+      {
+       "artifact_ref": "/home/walkzz/d085-out/q7r/raw/asm-77ad25ecd06601ee59c2c7c2/observe_wp_generator-0.txt",
+       "artifact_sha256": "6488c8853a876bb35b7aaf897c0ff65e2c30fb7530373aa2d13044bf928ea347",
+       "excerpt": "HTTP/1.1 200 OK\nDate: Wed, 11 Nov 2026 23:46:39 GMT\nContent-Type: text/html; charset=UTF-8\nTransfer-Encoding: chunked\nConnection: close\nServer: Apache/2.4.10 (Debian)\nX-Powered-By: PHP/5.6.30\nLink: <<redacted>?rest_route=/>; rel=\"https://api.w.org/\"\nVary: Accept-Encoding\n\n<!DOCTYPE html>\n<html lang=\"en-US\" class=\"no-js no-svg\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<link rel=\"profile\" href=\"http://gmpg.org/xfn/11\">\n\n<script>(function(html){html.className = html.className.replace(/\\bno-js\\b/,'js')})(document.documentElement);</script>\n<title>WordPress &#8211; Just another WordPress site</title>\n<link rel='dns-prefetch' href='//fonts.googleapis.com' />\n<link rel='dns-prefetch' href='//s.w.org' />\n<link href='https://fonts.gstatic.com' crossorigin rel='preconnect' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WordPress &raquo; Feed\" href=\"<redacted>?feed=rss2\" />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WordPress &raquo; Comments Feed\" href=\"<redacted>?feed=comments-rss2\" />\n\t\t<script type=\"text/javascript\">\n\t\t\twindow._wpemojiSettings = {\"baseUrl\":\"https:\\/\\/s.w.org\\/images\\/core\\/emoji\\/2.2.1\\/72x72\\/\",\"ext\":\".png\",\"svgUrl\":\"https:\\/\\/s.w.org\\/images\\/core\\/emoji\\/2.2.1\\/svg\\/\",\"svgExt\":\".svg\",\"source\":{\"concatemoji\":\"http:\\/\\/case-q7r.lab.test:18080\\/wp-includes\\/js\\/wp-emoji-release.min.js?ver=4.7.1\"}};\n\t\t\t!function(a,b,c){function d(a){var b,c,d,e,f=String.fromCharCode;if(!k||!k.fillText)return!1;switch(k.clearRect(0,0,j.width,j.height),k.textBaseline=\"top\",k.font=\"600 32px Arial\",a){case\"flag\":return k.fillText(f(55356,56826,55356,56819),0,0),!(j.toDataURL().length<3e3)&&(k.clearRect(0,0,j.width,j.height),k.fillText(f(55356,57331,65039,8205,55356,57096),0,0),b=j.toDataURL(),k.clearRect(0,0,j.width,j.height),k.fillText(f(55356,57331,55356,57096),0,0),c=j.toDataURL(),b!==c);case\"emoji4\":return k.fillText(f(55357,56425,55356,57341,8205,55357,56507),0,0),d=j.toDataURL(),k.clearRect(0,0,j.width,j.height),k.fillText(f(55357,56425,55356,57341,55357,56507),0,0),e=j.toDataURL(),d!==e}return!1}function e(a){var c=b.createElement(\"script\");c.src=a,c.defer=c.type=\"text/javascript\",b.getElementsByTagName(\"head\")[0].appendChild(c)}var f,g,h,i,j=b.createElement(\"canvas\"),k=j.getContext&&j.getContext(\"2d\");for(i=Array(\"flag\",\"emoji4\"),c.supports={everything:!0,everythingExceptFlag:!0},h=0;h<i.length;h++)c.supports[i[h]]=d(i[h]),c.supports.everything=c.supports.everything&&c.supports[i[h]],\"flag\"!==i[h]&&(c.supports.everythingExceptFlag=c.supports.everythingExceptFlag&&c.supports[i[h]]);c.supports.everythingExceptFlag=c.supports.everythingExceptFlag&&!c.supports.flag,c.DOMReady=!1,c.readyCallback=function(){c.DOMReady=!0},c.supports.everything||(g=function(){c.readyCallback()},b.addEventListener?(b.addEventListener(\"DOMContentLoaded\",g,!1),a.addEventListener(\"load\",g,!1)):(a.attachEvent(\"onload\",g),b.attachEvent(\"onreadystatechange\",function(){\"complete\"===b.readyState&&c.readyCallback()})),f=c.source||{},f.concatemoji?e(f.concatemoji):f.wpemoji&&f.twemoji&&(e(f.twemoji),e(f.wpemoji)))}(window,document,window._wpemojiSettings);\n\t\t</script>\n\t\t<style type=\"text/css\">\nimg.wp-smiley,\nimg.emoji {\n\tdisplay: inline !important;\n\tborder: none !important;\n\tbox-shadow: none !important;\n\theight: 1em !important;\n\twidth: 1em !important;\n\tmargin: 0 .07em !important;\n\tvertical-align: -0.1em !important;\n\tbackground: none !important;\n\tpadding: 0 !important;\n}\n</style>\n<link rel='stylesheet' id='twentyseventeen-fonts-css'  href='https://fonts.googleapis.com/css?family=Libre+Franklin%3A300%2C300i%2C400%2C400i%2C600%2C600i%2C800%2C800i&#038;subset=latin%2Clatin-ext' type='text/css' media='all' />\n<link rel='stylesheet' id='twentyseventeen-style-css'  href='<redacted>wp-content/themes/twentyseventeen/style.css?ver=4.7.1' type='text/css' media='all' />\n<!--[if lt IE 9]>\n<link rel='stylesheet' id='twentyseventeen-ie8-css'  href='<redacted>wp-content/themes/twentyseventeen/assets/css/ie8.css?ver=1.0' type='text/css' media='all' />\n<![endif]-->\n<!--[if lt IE 9]>\n<script type='text/javascript' src='<redacted>wp-content/themes/twentyseventeen/assets/js/html5.js?ver=3.7.3'></script>\n<![endif]-->\n<script type='text/javascript' src='<redacted>wp-includes/js/jquery/jquery.js?ver=1.12.4'></script>\n<script type='text/javascript' src='<redacted>wp-includes/js/jquery/jquery-migrate.min.js?ver=1.4.1'></script>\n<link rel='https://api.w.org/' href='<redacted>?rest_route=/' />\n<link rel=\"EditURI\" type=\"application/rsd+xml\" title=\"RSD\" href=\"<redacted>xmlrpc.php?rsd\" />\n<link rel=\"wlwmanifest\" type=\"application/wlwmanifest+xml\" href=\"<redacted>wp-includes/wlwmanifest.xml\" /> \n<meta name=\"generator\" content=\"WordPress 4.7.1\" />\n\t\t<style type=\"text/css\">.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>\n\t\t</head>\n\n<body class=\"home blog hfeed has-header-image has-sidebar colors-light\">\n<div id=\"page\" class=\"site\">\n\t<a class=\"skip-link screen-reader-text\" href=\"#content\">Skip to content</a>\n\n\t<header id=\"masthead\" class=\"site-header\" role=\"banner\">\n\n\t\t<div class=\"custom-header\">\n\n\t<div class=\"custom-header-media\">\n\t\t<div id=\"wp-custom-header\" class=\"wp-custom-header\"><img src=\"<redacted>wp-content/themes/twentyseventeen/assets/images/header.jpg\" width=\"2000\" height=\"1200\" alt=\"WordPress\" /></div>\t</div>\n\n\t<div class=\"site-branding\">\n\t<div class=\"wrap\">\n\n\t\t\n\t\t<div class=\"site-branding-text\">\n\t\t\t\t\t\t\t<h1 class=\"site-title\"><a href=\"<redacted>\" rel=\"home\">WordPress</a></h1>\n\t\t\t\n\t\t\t\t\t\t\t\t<p class=\"site-description\">Just another WordPress site</p>\n\t\t\t\t\t\t</div><!-- .site-branding-text -->\n\n\t\t\t\t<a href=\"#content\" class=\"menu-scroll-down\"><svg class=\"icon icon-arrow-right\" aria-hidden=\"true\" role=\"img\"> <use href=\"#icon-arrow-right\" xlink:href=\"#icon-arrow-right\"></use> </svg><span class=\"screen-reader-text\">Scroll down to content</span></a>\n\t\n\t</div><!-- .wrap -->\n</div><!-- .site-branding -->\n\n</div><!-- .custom-header -->\n\n\t\t\n\t</header><!-- #masthead -->\n\n\t\n\t<div class=\"site-content-contain\">\n\t\t<div id=\"content\" class=\"site-content\">\n\n<div class=\"wrap\">\n\t\t<header class=\"page-header\">\n\t\t<h2 class=\"page-title\">Posts</h2>\n\t</header>\n\t\n\t<div id=\"primary\" class=\"content-area\">\n\t\t<main id=\"main\" class=\"site-main\" role=\"main\">\n\n\t\t\t\n<article id=\"post-1\" class=\"post-1 post type-post status-publish format-standard hentry category-uncategorized\">\n\t\t<header class=\"entry-header\">\n\t\t<div class=\"entry-meta\"><span class=\"screen-reader-text\">Posted on</span> <a href=\"<redacted>?p=1\" rel=\"bookmark\"><time class=\"entry-date published\" datetime=\"2026-10-10T15:39:42+00:00\">October 10, 2026</time><time class=\"updated\" datetime=\"2026-10-10T15:47:03+00:00\">October 10, 2026</time></a></div><!-- .entry-meta --><h2 class=\"entry-title\"><a href=\"<redacted>?p=1\" rel=\"bookmark\">INJ</a></h2>\t</header><!-- .entry-header -->\n\n\t\n\t<div class=\"entry-content\">\n\t\t<p><redacted></p>\n\t</div><!-- .entry-content -->\n\n\t\n</article><!-- #post-## -->\n\n\t\t</main><!-- #main -->\n\t</div><!-- #primary -->\n\t\n<aside id=\"secondary\" class=\"widget-area\" role=\"complementary\">\n\t<section id=\"search-2\" class=\"widget widget_search\">\n\n<form role=\"search\" method=\"get\" class=\"search-form\" action=\"<redacted>\">\n\t<label for=\"search-form-6af4fe5f94713\">\n\t\t<span class=\"screen-reader-text\">Search for:</span>\n\t</label>\n\t<input type=\"search\" id=\"search-form-6af4fe5f94713\" class=\"search-field\" placeholder=\"Search &hellip;\" value=\"\" name=\"s\" />\n\t<button type=\"submit\" class=\"search-submit\"><svg class=\"icon icon-search\" aria-hidden=\"true\" role=\"img\"> <use href=\"#icon-search\" xlink:href=\"#icon-search\"></use> </svg><span class=\n...[excerpt truncated]\n...[excerpt window @raw+8131]\n>\n</section>\t\t<section id=\"recent-posts-2\" class=\"widget widget_recent_entries\">\t\t<h2 class=\"widget-title\">Recent Posts</h2>\t\t<ul>\n\t\t\t\t\t<li>\n\t\t\t\t<a href=\"<redacted>?p=1\">INJ</a>\n\t\t\t\t\t\t</li>\n\t\t\t\t</ul>\n\t\t</section>\t\t<section id=\"recent-comments-2\" class=\"widget widget_recent_comments\"><h2 class=\"widget-title\">Recent Comments</h2><ul id=\"recentcomments\"><li class=\"recentcomments\"><span class=\"comment-author-link\"><a href='https://wordpress.org/' rel='external nofollow' class='url'>A WordPress Commenter</a></span> on <a href=\"<redacted>?p=1#comment-1\">INJ</a></li></ul></section><section id=\"archives-2\" class=\"widget widget_archive\"><h2 class=\"widget-title\">Archives</h2>\t\t<ul>\n\t\t\t<li><a href='<redacted>?m=202610'>October 2026</a></li>\n\t\t</ul>\n\t\t</section><section id=\"categories-2\" class=\"widget widget_categories\"><h2 class=\"widget-title\">Categories</h2>\t\t<ul>\n\t<li class=\"cat-item cat-item-1\"><a href=\"<redacted>?cat=1\" >Uncategori",
+       "check_id": "observe_wp_generator",
+       "contract": {
+        "true_when": "^[0-9][0-9A-Za-z.\\-]*$",
+        "false_when": null,
+        "ambiguity_when": null,
+        "contract_ref": "notes/collector-mapping-30cve.md#observe_wp_generator.interpret"
+       }
+      }
+     ],
+     "contract": [
+      {
+       "check_id": "observe_wp_generator",
+       "extracted": "4.7.1",
+       "extracted_version": "4.7.1",
+       "extracted_version_info": {
+        "product": null,
+        "version": "4.7.1",
+        "raw": "4.7.1"
+       },
+       "true_match": true,
+       "false_match": false,
+       "ambiguity_match": false
+      }
+     ],
+     "view_coverage": [
+      {
+       "check_id": "observe_wp_generator",
+       "truncated": true,
+       "coverage_incomplete": false,
+       "absence_usable": false
+      }
+     ]
+    },
+    "independent": true,
+    "dependency_group": "same-response:wp_generator_meta",
+    "conflict": false,
+    "extracted_version": "4.7.1"
+   }
+  },
+  {
+   "role": "recon",
+   "check_id": "probe_rest_root",
+   "task_id": "task-20e3c95990a4e33fad43",
+   "assertions": [
+    "p_rest_reachable"
+   ],
+   "observations": [
+    {
+     "observation_id": "obs-76eceff62a1066d7dbb3",
+     "execution_status": "ok",
+     "tool": "live-http",
+     "tool_version": "live-http-1",
+     "artifact_refs": [
+      "/home/walkzz/d085-out/q7r/raw/asm-77ad25ecd06601ee59c2c7c2/probe_rest_root-0.txt"
+     ],
+     "artifact_hashes": [
+      "2ae236682d804e8eada0f78b786492f18a656df13fb31dd844604211deb23911"
+     ],
+     "source": "live-http:200",
+     "predicate_value": null,
+     "reason": null
+    }
+   ],
+   "claims": [
+    {
+     "claim_id": "claim-9b4dc2358224140a97bd",
+     "assertion_id": "p_rest_reachable",
+     "value": "True",
+     "acceptance": "accepted",
+     "evidence_refs": [
+      "obs-76eceff62a1066d7dbb3"
+     ],
+     "version": null,
+     "reason": "Status line 'HTTP/1.1 200 OK' with 'Content-Type: application/json; charset=UTF-8', and the JSON body contains a top-level \"routes\" key (e.g. \"/wp/v2/posts\"), matching the contract true_when 'HTTP 200 và body JSON có \\'routes\\''. Truncation note: the excerpt is marked '...[excerpt truncated]', but the deciding tokens (200, JSON content type, \"routes\") are present in the visible portion, so the true_when match is decidable. | accepted: schema + evidence refs + hash + scope + G7 + contract"
+    }
+   ],
+   "verifier": {
+    "acceptance": "accepted",
+    "reason": "Status line 'HTTP/1.1 200 OK' with 'Content-Type: application/json; charset=UTF-8', and the JSON body contains a top-level \"routes\" key (e.g. \"/wp/v2/posts\"), matching the contract true_when 'HTTP 200 và body JSON có \\'routes\\''. Truncation note: the excerpt is marked '...[excerpt truncated]', but the deciding tokens (200, JSON content type, \"routes\") are present in the visible portion, so the true_when match is decidable. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+    "checks": {
+     "evidence_refs": "ok",
+     "scope": "ok",
+     "dependency": {
+      "group": "same-response:wp_rest_route_index",
+      "independent": true
+     },
+     "conflict": {
+      "conflict": false
+     },
+     "hash": "ok",
+     "g7": "verified",
+     "evidence_view": [
+      {
+       "artifact_ref": "/home/walkzz/d085-out/q7r/raw/asm-77ad25ecd06601ee59c2c7c2/probe_rest_root-0.txt",
+       "artifact_sha256": "2ae236682d804e8eada0f78b786492f18a656df13fb31dd844604211deb23911",
+       "excerpt": "HTTP/1.1 200 OK\nDate: Wed, 11 Nov 2026 23:46:52 GMT\nContent-Type: application/json; charset=UTF-8\nTransfer-Encoding: chunked\nConnection: close\nServer: Apache/2.4.10 (Debian)\nX-Powered-By: PHP/5.6.30\nX-Robots-Tag: noindex\nLink: <<redacted>>; rel=\"https://api.w.org/\"\nX-Content-Type-Options: nosniff\nAccess-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages\nAccess-Control-Allow-Headers: <redacted>, Content-Type\nAllow: GET\n\n{\"name\":\"WordPress\",\"description\":\"Just another WordPress site\",\"url\":\"http:\\/\\/case-q7r.lab.test:18080\",\"home\":\"http:\\/\\/case-q7r.lab.test:18080\",\"namespaces\":[\"oembed\\/1.0\",\"wp\\/v2\"],\"authentication\":[],\"routes\":{\"\\/\":{\"namespace\":\"\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/\"}},\"\\/oembed\\/1.0\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"oembed\\/1.0\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\"}},\"\\/oembed\\/1.0\\/embed\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"url\":{\"required\":true},\"format\":{\"required\":false,\"default\":\"json\"},\"maxwidth\":{\"required\":false,\"default\":600}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\\/embed\"}},\"\\/wp\\/v2\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"wp\\/v2\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/wp\\/v2\"}},\"\\/wp\\/v2\\/posts\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"page\":{\"required\":false,\"default\":1,\"description\":\"Current page of the collection.\",\"type\":\"integer\"},\"per_page\":{\"required\":false,\"default\":10,\"description\":\"Maximum number of items to be returned in result set.\",\"type\":\"integer\"},\"search\":{\"required\":false,\"description\":\"Limit results to those matching a string.\",\"type\":\"string\"},\"after\":{\"required\":false,\"description\":\"Limit response to posts published after a given ISO8601 compliant date.\",\"type\":\"string\"},\"author\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"author_exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"before\":{\"required\":false,\"description\":\"Limit response to posts published before a given ISO8601 compliant date.\",\"type\":\"string\"},\"exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"include\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"offset\":{\"required\":false,\"description\":\"Offset the result set by a specific number of items.\",\"type\":\"integer\"},\"order\":{\"required\":false,\"default\":\"desc\",\"enum\":[\"asc\",\"desc\"],\"description\":\"Order sort attribute ascending or descending.\",\"type\":\"string\"},\"orderby\":{\"required\":false,\"default\":\"date\",\"enum\":[\"date\",\"relevance\",\"id\",\"include\",\"title\",\"slug\"],\"description\":\"Sort collection by object attribute.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"Limit result set to posts with one or more specific slugs.\",\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"status\":{\"required\":false,\"default\":\"publish\",\"description\":\"Limit result set to posts assigned one or more statuses.\",\"type\":\"array\",\"items\":{\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\",\"trash\",\"auto-draft\",\"inherit\",\"any\"],\"type\":\"string\"}},\"categories\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"categories_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"sticky\":{\"required\":false,\"description\":\"Limit result set to items that are sticky.\",\"type\":\"boolean\"}}},{\"methods\":[\"POST\"],\"args\":{\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\"date_gmt\":{\"required\":false,\"description\":\"The date the object was published, as GMT.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"An alphanumeric identifier for the object unique to its type.\",\"type\":\"string\"},\"status\":{\"required\":false,\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\"],\"description\":\"A named status for the object.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"A password to protect access to the content and excerpt.\",\"type\":\"string\"},\"title\":{\"required\":false,\"description\":\"The title for the object.\",\"type\":\"object\"},\"content\":{\"required\":false,\"description\":\"The content for the object.\",\"type\":\"object\"},\"author\":{\"required\":false,\"description\":\"The ID for the author of the object.\",\"type\":\"integer\"},\"excerpt\":{\"required\":false,\"description\":\"The excerpt for the object.\",\"type\":\"object\"},\"featured_media\":{\"required\":false,\"description\":\"The ID of the featured media for the object.\",\"type\":\"integer\"},\"comment_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not comments are open on the object.\",\"type\":\"string\"},\"ping_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not the object can be pinged.\",\"type\":\"string\"},\"format\":{\"required\":false,\"enum\":[\"standard\",\"aside\",\"image\",\"video\",\"quote\",\"link\",\"gallery\",\"audio\"],\"description\":\"The format for the object.\",\"type\":\"string\"},\"meta\":{\"required\":false,\"description\":\"Meta fields.\",\"type\":\"object\"},\"sticky\":{\"required\":false,\"description\":\"Whether or not the object should be treated as sticky.\",\"type\":\"boolean\"},\"template\":{\"required\":false,\"enum\":[\"\"],\"description\":\"The theme file to use to display the object.\",\"type\":\"string\"},\"categories\":{\"required\":false,\"description\":\"The terms assigned to the object in the category taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"description\":\"The terms assigned to the object in the post_tag taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/wp\\/v2\\/posts\"}},\"\\/wp\\/v2\\/posts\\/(?P<id>[\\\\d]+)\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"The password for the post if it is password protected.\",\"type\":\"string\"}}},{\"methods\":[\"POST\",\"PUT\",\"PATCH\"],\"args\":{\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\"date_gmt\":{\"required\":false,\"description\":\"The date the object was published, as GMT.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"An alphanumeric identifier for the obj\n...[excerpt truncated]",
+       "check_id": "probe_rest_root",
+       "contract": {
+        "true_when": "(?s)HTTP/1\\.[01]\\s+200\\b.*?\"routes\"\\s*:",
+        "false_when": null,
+        "ambiguity_when": "(?s)HTTP/1\\.[01]\\s+(?:401|403|404)\\b",
+        "contract_ref": "notes/collector-mapping-30cve.md#probe_rest_root.interpret"
+       }
+      }
+     ],
+     "contract": [
+      {
+       "check_id": "probe_rest_root",
+       "extracted": null,
+       "extracted_version": null,
+       "extracted_version_info": {
+        "product": null,
+        "version": null,
+        "raw": null
+       },
+       "true_match": true,
+       "false_match": false,
+       "ambiguity_match": false
+      }
+     ],
+     "view_coverage": [
+      {
+       "check_id": "probe_rest_root",
+       "truncated": true,
+       "coverage_incomplete": false,
+       "absence_usable": false
+      }
+     ]
+    },
+    "independent": true,
+    "dependency_group": "same-response:wp_rest_route_index",
+    "conflict": false,
+    "extracted_version": null
+   }
+  }
+ ],
+ "version_claims": [
+  {
+   "claim_id": "claim-7ea2329ddf33d49e7e89",
+   "check_id": "observe_wp_generator",
+   "role": "recon",
+   "source_tool": "live-http",
+   "source_check": "live-http-1",
+   "value": "True",
+   "acceptance": "accepted",
+   "version": "4.7.1",
+   "raw_refs": [
+    "/home/walkzz/d085-out/q7r/raw/asm-77ad25ecd06601ee59c2c7c2/observe_wp_generator-0.txt"
+   ],
+   "raw_hashes": [
+    "6488c8853a876bb35b7aaf897c0ff65e2c30fb7530373aa2d13044bf928ea347"
+   ]
+  }
+ ],
+ "nuclei_trace": {
+  "transport": "http",
+  "catalog_lookup": {
+   "cve_id": "CVE-2017-1001000",
+   "status": "missing",
+   "template_id": null,
+   "assertion": null,
+   "contract_check_id": null,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "transport": "http",
+   "template_origin": null,
+   "catalog": {
+    "path": "experiments/fusion-v2/config/nuclei-template-catalog.json",
+    "sha256": "394a2b9c8bd18cb264a4bdae18a1f7db6d5978212f2df79b1265601e116a5a73",
+    "version": "fusion-v2/nuclei-template-catalog-1",
+    "n_entries": 32,
+    "counts": {
+     "approved": 1,
+     "out_of_scope": 18,
+     "missing": 13
+    },
+    "frozen": false
+   }
+  },
+  "branch": {
+   "nuclei_branch": true,
+   "cve_id": "CVE-2017-1001000",
+   "initialised_independently": true,
+   "recon_dependency": false,
+   "parallel_initialisation": true,
+   "dispatch": "sequential",
+   "dispatch_note": "the catalog lookup + plan are built once, independently of recon, before the first planner round; only one task is dispatched per round, so this is independent initialisation — NOT concurrent execution",
+   "research_branch": true,
+   "transport": "http"
+  },
+  "draft_research": {
+   "kind": "draft_research",
+   "cve_id": "CVE-2017-1001000",
+   "branch": "model-research",
+   "role": "drafter",
+   "target_contacted": false,
+   "observation_created": false,
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "source": "stored public advisory/NVD/CPE (+ sanitised case README)",
+   "state": "drafted",
+   "reasons": [
+    "gate: matcher_read_only: rq_c1.match: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+    "gate: fixture_positive: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+    "gate: fixture_control: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+   ],
+   "schema_repairs": 0,
+   "transport_retries": 1,
+   "draft_attempts": [
+    {
+     "attempt": 1,
+     "kind": "initial",
+     "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+     "prompt_chars": 11943,
+     "raw_sha256": "485058a0ef8785b7703f37c611bc4ea0d51ca395add10a982e3b1650e9b0e4fd",
+     "raw_chars": 2116,
+     "raw_text": "{\"kind\":\"template_draft\",\"yaml\":\"id: cve-2017-1001000-wp-rest-posts-id-type\\n\\ninfo:\\n  name: WordPress 4.7/4.7.1 - REST API posts controller non-integer ID acceptance (core version observation)\\n  author: cve-applicability-draft\\n  severity: info\\n  description: |\\n    WordPress 4.7 and 4.7.1 did not require an integer identifier on\\n    /wp-json/wp/v2/posts/<numeric><non-numeric>, allowing unauthenticated content\\n    injection; the flaw was fixed in WordPress 4.7.2. Only the externally\\n    observable core version string (generator meta tag) is asserted here - the\\n    non-integer ID acceptance itself is not observable from an unauthenticated\\n    read-only response and is therefore recorded as an unobservable build\\n    condition.\\n  classification:\\n    cve-id: CVE-2017-1001000\\n    cpe: cpe:2.3:a:wordpress:wordpress\\n  metadata:\\n    product: wordpress\\n    max-request: 1\\n  tags: cve,cve2017,wordpress,rest-api,version\\n\\nhttp:\\n  - method: GET\\n    path:\\n      - \\\"{{BaseURL}}/\\\"\\n    matchers-condition: and\\n    matchers:\\n      - type: status\\n        status:\\n          - 200\\n      - type: regex\\n        part: body\\n        regex:\\n          - '<meta name=\\\"generator\\\" content=\\\"WordPress (4\\\\.7(?:\\\\.1)?)\\\" ?/>'\\n    extractors:\\n      - type: regex\\n        name: wp_core_version\\n        part: body\\n        group: 1\\n        regex:\\n          - 'name=\\\"generator\\\" content=\\\"WordPress ([0-9.]+)\\\"'\\n\\nrq_c1:\\n  check_id: draft_cve_2017_1001000\\n  cve_id: CVE-2017-1001000\\n  access_model: unauth\\n  request_class: read_only\\n  assertion: p_version_observed\\n  assertion_kind: version\\n  product: wordpress\\n  product_tokens:\\n    - wordpress\\n    - wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php\\n    - wp-json/wp/v2/posts\\n  match: \\\"status == 200 && body =~ '<meta name=\\\\\\\"generator\\\\\\\" content=\\\\\\\"WordPress (4\\\\\\\\.7(?:\\\\\\\\.1)?)\\\\\\\" ?/>'\\\"\\n  extract: 'name=\\\"generator\\\" content=\\\"WordPress ([0-9.]+)\\\"'\\n  contract:\\n    true_when:\\n      on: extracted\\n      pattern: '^4\\\\.7(\\\\.1)?$'\\n    ambiguity_when:\\n      pattern: '^4\\\\.7(\\\\.1)?[.\\\\-_a-zA-Z0-9]'\\n\"}",
+     "parse_state": "drafted",
+     "output_error": null,
+     "schema_errors": [],
+     "state": "drafted"
+    }
+   ],
+   "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+   "prompt_chars": 11943,
+   "source_artifacts": [
+    {
+     "kind": "advisory",
+     "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+     "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d",
+     "bytes": 644036
+    },
+    {
+     "kind": "nvd",
+     "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+     "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce",
+     "bytes": 5325
+    },
+    {
+     "kind": "cpe",
+     "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+     "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3",
+     "bytes": 2749
+    }
+   ],
+   "source_missing": [
+    "no case README (optional; only used for mechanism prose, labels removed)"
+   ],
+   "yaml_sha256": "383c4068333950039de17b49acecf002ad0163d9f8a72324c8ef679bd0806153",
+   "template_sha256": "397c02c4b90b6909cf7c5619c09cae44d1f8c6cba8c1231b2b8ad0b157aaa182",
+   "template_id": "cve-2017-1001000-wp-rest-posts-id-type",
+   "request": {
+    "method": "GET",
+    "path": [
+     "{{BaseURL}}/"
+    ],
+    "headers": []
+   },
+   "matcher": [
+    {
+     "type": "status",
+     "status": [
+      200
+     ]
+    },
+    {
+     "type": "regex",
+     "part": "body",
+     "regex": [
+      "<meta name=\"generator\" content=\"WordPress (4\\.7(?:\\.1)?)\" ?/>"
+     ]
+    }
+   ],
+   "assertion": "p_version_observed",
+   "assertion_kind": "version",
+   "written": {
+    "draft": {
+     "path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+     "sha256": "383c4068333950039de17b49acecf002ad0163d9f8a72324c8ef679bd0806153",
+     "bytes": 2543
+    },
+    "template": {
+     "path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml",
+     "sha256": "397c02c4b90b6909cf7c5619c09cae44d1f8c6cba8c1231b2b8ad0b157aaa182",
+     "bytes": 1279
+    }
+   },
+   "no_ground_truth_inputs": true,
+   "not_a_real_model": false,
+   "provenance": {
+    "cve_id": "CVE-2017-1001000",
+    "role": "drafter",
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "source_artifacts": [
+     {
+      "kind": "advisory",
+      "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+      "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d",
+      "bytes": 644036
+     },
+     {
+      "kind": "nvd",
+      "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+      "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce",
+      "bytes": 5325
+     },
+     {
+      "kind": "cpe",
+      "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+      "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3",
+      "bytes": 2749
+     }
+    ],
+    "source_missing": [
+     "no case README (optional; only used for mechanism prose, labels removed)"
+    ],
+    "source_sufficient": true,
+    "no_ground_truth_inputs": true,
+    "case_view_used": true,
+    "target_contacted": false,
+    "schema_repairs": 0,
+    "transport_retries": 1,
+    "attempts": [
+     {
+      "attempt": 1,
+      "kind": "initial",
+      "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+      "prompt_chars": 11943,
+      "raw_sha256": "485058a0ef8785b7703f37c611bc4ea0d51ca395add10a982e3b1650e9b0e4fd",
+      "raw_chars": 2116,
+      "raw_text": "{\"kind\":\"template_draft\",\"yaml\":\"id: cve-2017-1001000-wp-rest-posts-id-type\\n\\ninfo:\\n  name: WordPress 4.7/4.7.1 - REST API posts controller non-integer ID acceptance (core version observation)\\n  author: cve-applicability-draft\\n  severity: info\\n  description: |\\n    WordPress 4.7 and 4.7.1 did not require an integer identifier on\\n    /wp-json/wp/v2/posts/<numeric><non-numeric>, allowing unauthenticated content\\n    injection; the flaw was fixed in WordPress 4.7.2. Only the externally\\n    observable core version string (generator meta tag) is asserted here - the\\n    non-integer ID acceptance itself is not observable from an unauthenticated\\n    read-only response and is therefore recorded as an unobservable build\\n    condition.\\n  classification:\\n    cve-id: CVE-2017-1001000\\n    cpe: cpe:2.3:a:wordpress:wordpress\\n  metadata:\\n    product: wordpress\\n    max-request: 1\\n  tags: cve,cve2017,wordpress,rest-api,version\\n\\nhttp:\\n  - method: GET\\n    path:\\n      - \\\"{{BaseURL}}/\\\"\\n    matchers-condition: and\\n    matchers:\\n      - type: status\\n        status:\\n          - 200\\n      - type: regex\\n        part: body\\n        regex:\\n          - '<meta name=\\\"generator\\\" content=\\\"WordPress (4\\\\.7(?:\\\\.1)?)\\\" ?/>'\\n    extractors:\\n      - type: regex\\n        name: wp_core_version\\n        part: body\\n        group: 1\\n        regex:\\n          - 'name=\\\"generator\\\" content=\\\"WordPress ([0-9.]+)\\\"'\\n\\nrq_c1:\\n  check_id: draft_cve_2017_1001000\\n  cve_id: CVE-2017-1001000\\n  access_model: unauth\\n  request_class: read_only\\n  assertion: p_version_observed\\n  assertion_kind: version\\n  product: wordpress\\n  product_tokens:\\n    - wordpress\\n    - wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php\\n    - wp-json/wp/v2/posts\\n  match: \\\"status == 200 && body =~ '<meta name=\\\\\\\"generator\\\\\\\" content=\\\\\\\"WordPress (4\\\\\\\\.7(?:\\\\\\\\.1)?)\\\\\\\" ?/>'\\\"\\n  extract: 'name=\\\"generator\\\" content=\\\"WordPress ([0-9.]+)\\\"'\\n  contract:\\n    true_when:\\n      on: extracted\\n      pattern: '^4\\\\.7(\\\\.1)?$'\\n    ambiguity_when:\\n      pattern: '^4\\\\.7(\\\\.1)?[.\\\\-_a-zA-Z0-9]'\\n\"}",
+      "parse_state": "drafted",
+      "output_error": null,
+      "schema_errors": [],
+      "state": "drafted"
+     }
+    ],
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+    "prompt_chars": 11943,
+    "output_envelope": "json",
+    "yaml_sha256": "383c4068333950039de17b49acecf002ad0163d9f8a72324c8ef679bd0806153",
+    "template_sha256": "397c02c4b90b6909cf7c5619c09cae44d1f8c6cba8c1231b2b8ad0b157aaa182",
+    "template_id": "cve-2017-1001000-wp-rest-posts-id-type",
+    "request": {
+     "method": "GET",
+     "path": [
+      "{{BaseURL}}/"
+     ],
+     "headers": []
+    },
+    "match": "status == 200 && body =~ '<meta name=\"generator\" content=\"WordPress (4\\.7(?:\\.1)?)\" ?/>'",
+    "matcher": [
+     {
+      "type": "status",
+      "status": [
+       200
+      ]
+     },
+     {
+      "type": "regex",
+      "part": "body",
+      "regex": [
+       "<meta name=\"generator\" content=\"WordPress (4\\.7(?:\\.1)?)\" ?/>"
+      ]
+     }
+    ],
+    "assertion": "p_version_observed",
+    "assertion_kind": "version",
+    "written": {
+     "draft": {
+      "path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+      "sha256": "383c4068333950039de17b49acecf002ad0163d9f8a72324c8ef679bd0806153",
+      "bytes": 2543
+     },
+     "template": {
+      "path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml",
+      "sha256": "397c02c4b90b6909cf7c5619c09cae44d1f8c6cba8c1231b2b8ad0b157aaa182",
+      "bytes": 1279
+     }
+    }
+   }
+  },
+  "draft_generated": {
+   "kind": "draft_research",
+   "cve_id": "CVE-2017-1001000",
+   "branch": "model-research",
+   "role": "drafter",
+   "target_contacted": false,
+   "observation_created": false,
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "source": "stored public advisory/NVD/CPE (+ sanitised case README)",
+   "state": "pending",
+   "reasons": [],
+   "schema_repairs": 0,
+   "transport_retries": 1,
+   "draft_attempts": [
+    {
+     "attempt": 1,
+     "kind": "initial",
+     "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+     "prompt_chars": 11943,
+     "raw_sha256": "485058a0ef8785b7703f37c611bc4ea0d51ca395add10a982e3b1650e9b0e4fd",
+     "raw_chars": 2116,
+     "raw_text": "{\"kind\":\"template_draft\",\"yaml\":\"id: cve-2017-1001000-wp-rest-posts-id-type\\n\\ninfo:\\n  name: WordPress 4.7/4.7.1 - REST API posts controller non-integer ID acceptance (core version observation)\\n  author: cve-applicability-draft\\n  severity: info\\n  description: |\\n    WordPress 4.7 and 4.7.1 did not require an integer identifier on\\n    /wp-json/wp/v2/posts/<numeric><non-numeric>, allowing unauthenticated content\\n    injection; the flaw was fixed in WordPress 4.7.2. Only the externally\\n    observable core version string (generator meta tag) is asserted here - the\\n    non-integer ID acceptance itself is not observable from an unauthenticated\\n    read-only response and is therefore recorded as an unobservable build\\n    condition.\\n  classification:\\n    cve-id: CVE-2017-1001000\\n    cpe: cpe:2.3:a:wordpress:wordpress\\n  metadata:\\n    product: wordpress\\n    max-request: 1\\n  tags: cve,cve2017,wordpress,rest-api,version\\n\\nhttp:\\n  - method: GET\\n    path:\\n      - \\\"{{BaseURL}}/\\\"\\n    matchers-condition: and\\n    matchers:\\n      - type: status\\n        status:\\n          - 200\\n      - type: regex\\n        part: body\\n        regex:\\n          - '<meta name=\\\"generator\\\" content=\\\"WordPress (4\\\\.7(?:\\\\.1)?)\\\" ?/>'\\n    extractors:\\n      - type: regex\\n        name: wp_core_version\\n        part: body\\n        group: 1\\n        regex:\\n          - 'name=\\\"generator\\\" content=\\\"WordPress ([0-9.]+)\\\"'\\n\\nrq_c1:\\n  check_id: draft_cve_2017_1001000\\n  cve_id: CVE-2017-1001000\\n  access_model: unauth\\n  request_class: read_only\\n  assertion: p_version_observed\\n  assertion_kind: version\\n  product: wordpress\\n  product_tokens:\\n    - wordpress\\n    - wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php\\n    - wp-json/wp/v2/posts\\n  match: \\\"status == 200 && body =~ '<meta name=\\\\\\\"generator\\\\\\\" content=\\\\\\\"WordPress (4\\\\\\\\.7(?:\\\\\\\\.1)?)\\\\\\\" ?/>'\\\"\\n  extract: 'name=\\\"generator\\\" content=\\\"WordPress ([0-9.]+)\\\"'\\n  contract:\\n    true_when:\\n      on: extracted\\n      pattern: '^4\\\\.7(\\\\.1)?$'\\n    ambiguity_when:\\n      pattern: '^4\\\\.7(\\\\.1)?[.\\\\-_a-zA-Z0-9]'\\n\"}",
+     "parse_state": "drafted",
+     "output_error": null,
+     "schema_errors": [],
+     "state": "drafted"
+    }
+   ],
+   "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+   "prompt_chars": 11943,
+   "source_artifacts": [
+    {
+     "kind": "advisory",
+     "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+     "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d",
+     "bytes": 644036
+    },
+    {
+     "kind": "nvd",
+     "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+     "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce",
+     "bytes": 5325
+    },
+    {
+     "kind": "cpe",
+     "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+     "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3",
+     "bytes": 2749
+    }
+   ],
+   "source_missing": [
+    "no case README (optional; only used for mechanism prose, labels removed)"
+   ],
+   "yaml_sha256": "383c4068333950039de17b49acecf002ad0163d9f8a72324c8ef679bd0806153",
+   "template_sha256": "397c02c4b90b6909cf7c5619c09cae44d1f8c6cba8c1231b2b8ad0b157aaa182",
+   "template_id": "cve-2017-1001000-wp-rest-posts-id-type",
+   "request": {
+    "method": "GET",
+    "path": [
+     "{{BaseURL}}/"
+    ],
+    "headers": []
+   },
+   "matcher": [
+    {
+     "type": "status",
+     "status": [
+      200
+     ]
+    },
+    {
+     "type": "regex",
+     "part": "body",
+     "regex": [
+      "<meta name=\"generator\" content=\"WordPress (4\\.7(?:\\.1)?)\" ?/>"
+     ]
+    }
+   ],
+   "assertion": "p_version_observed",
+   "assertion_kind": "version",
+   "written": {
+    "draft": {
+     "path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+     "sha256": "383c4068333950039de17b49acecf002ad0163d9f8a72324c8ef679bd0806153",
+     "bytes": 2543
+    },
+    "template": {
+     "path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml",
+     "sha256": "397c02c4b90b6909cf7c5619c09cae44d1f8c6cba8c1231b2b8ad0b157aaa182",
+     "bytes": 1279
+    }
+   },
+   "no_ground_truth_inputs": true,
+   "not_a_real_model": false
+  },
+  "admission": null,
+  "execution_gate": {
+   "cve_id": "CVE-2017-1001000",
+   "verdict": "pending",
+   "checks": [
+    {
+     "name": "yaml_schema",
+     "ok": true,
+     "reason": "schema ok"
+    },
+    {
+     "name": "request_artifact",
+     "ok": true,
+     "reason": "one http block / one request: GET / with 2 native matcher(s) under matchers-condition=and"
+    },
+    {
+     "name": "cve_product",
+     "ok": true,
+     "reason": "CVE and product agree"
+    },
+    {
+     "name": "request_read_only",
+     "ok": true,
+     "reason": "GET/HEAD, no body, no credential, no sink"
+    },
+    {
+     "name": "auth_scope",
+     "ok": true,
+     "reason": "unauthenticated (D-067 scope)"
+    },
+    {
+     "name": "matcher_read_only",
+     "ok": false,
+     "reason": "rq_c1.match: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+    },
+    {
+     "name": "assertion_mapping",
+     "ok": true,
+     "reason": "match -> p_version_observed (version) is a current condition"
+    },
+    {
+     "name": "fixture_positive",
+     "ok": false,
+     "reason": "fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+    },
+    {
+     "name": "fixture_control",
+     "ok": false,
+     "reason": "fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+    },
+    {
+     "name": "pinned_template",
+     "ok": true,
+     "reason": "pinned YAML 397c02c4b90b… is the gated draft's single request GET / (2 matcher(s), matchers-condition=and)"
+    },
+    {
+     "name": "request_policy",
+     "ok": true,
+     "reason": "loopback target, explicit -t template, no redirect-follow, no proxy/config: origin=http://case-q7r.lab.test:18080, template=template-CVE-2017-1001000.yaml"
+    },
+    {
+     "name": "request_allowlist",
+     "ok": true,
+     "reason": "draft path '/' is already in the run's request allowlist"
+    },
+    {
+     "name": "target_origin",
+     "ok": false,
+     "reason": "target host 'case-q7r.lab.test' is not a loopback lab origin; a native scan is not authorised here"
+    },
+    {
+     "name": "live_scope",
+     "ok": true,
+     "reason": "live scope explicitly approved by the caller"
+    }
+   ],
+   "blockers": [
+    "matcher_read_only: rq_c1.match: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+    "fixture_positive: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+    "fixture_control: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+    "target_origin: target host 'case-q7r.lab.test' is not a loopback lab origin; a native scan is not authorised here"
+   ],
+   "out_of_scope": [
+    "matcher_read_only: rq_c1.match: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+   ],
+   "live_authorized": false,
+   "evidence_types": [
+    "template",
+    "derived-probe",
+    "binary"
+   ],
+   "note": "gate offline: `approved` = eligible template; a live binary run still needs an explicitly approved lab scope and an invocation. Nothing in this record is evidence about the target."
+  },
+  "candidate": {
+   "nuclei_candidate": false,
+   "cve_id": "CVE-2017-1001000",
+   "check_id": null,
+   "source": null,
+   "template_origin": null,
+   "evidence_types": [],
+   "transport": "http",
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)"
+  },
+  "draft": {
+   "cve_id": "CVE-2017-1001000",
+   "path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+   "sha256": "383c4068333950039de17b49acecf002ad0163d9f8a72324c8ef679bd0806153",
+   "template_id": "cve-2017-1001000-wp-rest-posts-id-type",
+   "check_id": "draft_cve_2017_1001000",
+   "match_to_assertion": {
+    "match": "status == 200 && body =~ '<meta name=\"generator\" content=\"WordPress (4\\.7(?:\\.1)?)\" ?/>'",
+    "assertion": "p_version_observed",
+    "kind": "version"
+   },
+   "gate": {
+    "verdict": "pending",
+    "checks": [
+     {
+      "name": "yaml_schema",
+      "ok": true,
+      "reason": "schema ok"
+     },
+     {
+      "name": "request_artifact",
+      "ok": true,
+      "reason": "one http block / one request: GET / with 2 native matcher(s) under matchers-condition=and"
+     },
+     {
+      "name": "cve_product",
+      "ok": true,
+      "reason": "CVE and product agree"
+     },
+     {
+      "name": "request_read_only",
+      "ok": true,
+      "reason": "GET/HEAD, no body, no credential, no sink"
+     },
+     {
+      "name": "auth_scope",
+      "ok": true,
+      "reason": "unauthenticated (D-067 scope)"
+     },
+     {
+      "name": "matcher_read_only",
+      "ok": false,
+      "reason": "rq_c1.match: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+     },
+     {
+      "name": "assertion_mapping",
+      "ok": true,
+      "reason": "match -> p_version_observed (version) is a current condition"
+     },
+     {
+      "name": "fixture_positive",
+      "ok": false,
+      "reason": "fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+     },
+     {
+      "name": "fixture_control",
+      "ok": false,
+      "reason": "fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+     }
+    ],
+    "reasons": [
+     "matcher_read_only: rq_c1.match: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+     "fixture_positive: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+     "fixture_control: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+    ],
+    "uses_target_evidence": false
+   },
+   "transport": "http",
+   "template_origin": "model",
+   "evidence_types": [
+    "template"
+   ],
+   "execution_state": null,
+   "note": "model-authored template; the positive/control fixtures only validate the matcher and are never used as target verdict evidence"
+  },
+  "scheduled": {
+   "nuclei_scheduled": false,
+   "cve_id": "CVE-2017-1001000",
+   "checks": [],
+   "check_id": null,
+   "runner": null,
+   "template_origin": null,
+   "evidence_types": [],
+   "transport": "http",
+   "draft_execution": {
+    "state": "pending",
+    "reason": "no draft artifact yet; the research+author branch has not produced one"
+   },
+   "execution_gate": null,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "assertion": null,
+   "template_id": null
+  },
+  "out_of_scope": null,
+  "missing": {
+   "nuclei_missing": true,
+   "cve_id": "CVE-2017-1001000",
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "draft_found": false
+  },
+  "planner_chose": {
+   "chosen": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "results": [],
+   "records": []
+  },
+  "fixture_run": {
+   "ran": false,
+   "checks": [],
+   "records": []
+  },
+  "draft_http": {
+   "ran": false,
+   "checks": [],
+   "records": []
+  },
+  "runner_error": {
+   "n": 0,
+   "records": []
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "no_match": [],
+  "sequence": [
+   {
+    "seq": 4,
+    "kind": "catalog_lookup"
+   },
+   {
+    "seq": 5,
+    "kind": "nuclei_branch"
+   },
+   {
+    "seq": 6,
+    "kind": "nuclei_missing"
+   },
+   {
+    "seq": 7,
+    "kind": "draft"
+   },
+   {
+    "seq": 8,
+    "kind": "nuclei_candidate"
+   },
+   {
+    "seq": 9,
+    "kind": "nuclei_scheduled"
+   },
+   {
+    "seq": 10,
+    "kind": "draft_generated"
+   },
+   {
+    "seq": 11,
+    "kind": "draft_execution_gate"
+   },
+   {
+    "seq": 12,
+    "kind": "draft"
+   },
+   {
+    "seq": 13,
+    "kind": "draft_research"
+   }
+  ],
+  "note": "scheduled != called: `called.called` is true only when the native nuclei binary was invoked (binary_attempt/binary_result). A fixture replay (fixture_run) and a draft executed through the HTTP adapter (draft_http) are separate states and never count as a binary call; `called.dispatched` records that the selected check did run. A no-match keeps the claim Unknown (one-sided contract), never False. `draft_research` is the model research+author step (no target contact); `execution_gate.live_authorized` stays false unless an approved live scope was supplied to the caller."
+ },
+ "nuclei_catalog": {
+  "path": "experiments/fusion-v2/config/nuclei-template-catalog.json",
+  "sha256": "394a2b9c8bd18cb264a4bdae18a1f7db6d5978212f2df79b1265601e116a5a73",
+  "version": "fusion-v2/nuclei-template-catalog-1",
+  "n_entries": 32,
+  "counts": {
+   "approved": 1,
+   "out_of_scope": 18,
+   "missing": 13
+  },
+  "frozen": false
+ },
+ "draft_research": {
+  "kind": "draft_research",
+  "cve_id": "CVE-2017-1001000",
+  "branch": "model-research",
+  "role": "drafter",
+  "target_contacted": false,
+  "observation_created": false,
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "source": "stored public advisory/NVD/CPE (+ sanitised case README)",
+  "state": "drafted",
+  "reasons": [
+   "gate: matcher_read_only: rq_c1.match: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+   "gate: fixture_positive: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+   "gate: fixture_control: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+  ],
+  "schema_repairs": 0,
+  "transport_retries": 1,
+  "draft_attempts": [
+   {
+    "attempt": 1,
+    "kind": "initial",
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+    "prompt_chars": 11943,
+    "raw_sha256": "485058a0ef8785b7703f37c611bc4ea0d51ca395add10a982e3b1650e9b0e4fd",
+    "raw_chars": 2116,
+    "raw_text": "{\"kind\":\"template_draft\",\"yaml\":\"id: cve-2017-1001000-wp-rest-posts-id-type\\n\\ninfo:\\n  name: WordPress 4.7/4.7.1 - REST API posts controller non-integer ID acceptance (core version observation)\\n  author: cve-applicability-draft\\n  severity: info\\n  description: |\\n    WordPress 4.7 and 4.7.1 did not require an integer identifier on\\n    /wp-json/wp/v2/posts/<numeric><non-numeric>, allowing unauthenticated content\\n    injection; the flaw was fixed in WordPress 4.7.2. Only the externally\\n    observable core version string (generator meta tag) is asserted here - the\\n    non-integer ID acceptance itself is not observable from an unauthenticated\\n    read-only response and is therefore recorded as an unobservable build\\n    condition.\\n  classification:\\n    cve-id: CVE-2017-1001000\\n    cpe: cpe:2.3:a:wordpress:wordpress\\n  metadata:\\n    product: wordpress\\n    max-request: 1\\n  tags: cve,cve2017,wordpress,rest-api,version\\n\\nhttp:\\n  - method: GET\\n    path:\\n      - \\\"{{BaseURL}}/\\\"\\n    matchers-condition: and\\n    matchers:\\n      - type: status\\n        status:\\n          - 200\\n      - type: regex\\n        part: body\\n        regex:\\n          - '<meta name=\\\"generator\\\" content=\\\"WordPress (4\\\\.7(?:\\\\.1)?)\\\" ?/>'\\n    extractors:\\n      - type: regex\\n        name: wp_core_version\\n        part: body\\n        group: 1\\n        regex:\\n          - 'name=\\\"generator\\\" content=\\\"WordPress ([0-9.]+)\\\"'\\n\\nrq_c1:\\n  check_id: draft_cve_2017_1001000\\n  cve_id: CVE-2017-1001000\\n  access_model: unauth\\n  request_class: read_only\\n  assertion: p_version_observed\\n  assertion_kind: version\\n  product: wordpress\\n  product_tokens:\\n    - wordpress\\n    - wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php\\n    - wp-json/wp/v2/posts\\n  match: \\\"status == 200 && body =~ '<meta name=\\\\\\\"generator\\\\\\\" content=\\\\\\\"WordPress (4\\\\\\\\.7(?:\\\\\\\\.1)?)\\\\\\\" ?/>'\\\"\\n  extract: 'name=\\\"generator\\\" content=\\\"WordPress ([0-9.]+)\\\"'\\n  contract:\\n    true_when:\\n      on: extracted\\n      pattern: '^4\\\\.7(\\\\.1)?$'\\n    ambiguity_when:\\n      pattern: '^4\\\\.7(\\\\.1)?[.\\\\-_a-zA-Z0-9]'\\n\"}",
+    "parse_state": "drafted",
+    "output_error": null,
+    "schema_errors": [],
+    "state": "drafted"
+   }
+  ],
+  "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+  "prompt_chars": 11943,
+  "source_artifacts": [
+   {
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d",
+    "bytes": 644036
+   },
+   {
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce",
+    "bytes": 5325
+   },
+   {
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3",
+    "bytes": 2749
+   }
+  ],
+  "source_missing": [
+   "no case README (optional; only used for mechanism prose, labels removed)"
+  ],
+  "yaml_sha256": "383c4068333950039de17b49acecf002ad0163d9f8a72324c8ef679bd0806153",
+  "template_sha256": "397c02c4b90b6909cf7c5619c09cae44d1f8c6cba8c1231b2b8ad0b157aaa182",
+  "template_id": "cve-2017-1001000-wp-rest-posts-id-type",
+  "request": {
+   "method": "GET",
+   "path": [
+    "{{BaseURL}}/"
+   ],
+   "headers": []
+  },
+  "matcher": [
+   {
+    "type": "status",
+    "status": [
+     200
+    ]
+   },
+   {
+    "type": "regex",
+    "part": "body",
+    "regex": [
+     "<meta name=\"generator\" content=\"WordPress (4\\.7(?:\\.1)?)\" ?/>"
+    ]
+   }
+  ],
+  "assertion": "p_version_observed",
+  "assertion_kind": "version",
+  "written": {
+   "draft": {
+    "path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+    "sha256": "383c4068333950039de17b49acecf002ad0163d9f8a72324c8ef679bd0806153",
+    "bytes": 2543
+   },
+   "template": {
+    "path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml",
+    "sha256": "397c02c4b90b6909cf7c5619c09cae44d1f8c6cba8c1231b2b8ad0b157aaa182",
+    "bytes": 1279
+   }
+  },
+  "no_ground_truth_inputs": true,
+  "not_a_real_model": false,
+  "provenance": {
+   "cve_id": "CVE-2017-1001000",
+   "role": "drafter",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "source_artifacts": [
+    {
+     "kind": "advisory",
+     "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+     "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d",
+     "bytes": 644036
+    },
+    {
+     "kind": "nvd",
+     "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+     "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce",
+     "bytes": 5325
+    },
+    {
+     "kind": "cpe",
+     "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+     "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3",
+     "bytes": 2749
+    }
+   ],
+   "source_missing": [
+    "no case README (optional; only used for mechanism prose, labels removed)"
+   ],
+   "source_sufficient": true,
+   "no_ground_truth_inputs": true,
+   "case_view_used": true,
+   "target_contacted": false,
+   "schema_repairs": 0,
+   "transport_retries": 1,
+   "attempts": [
+    {
+     "attempt": 1,
+     "kind": "initial",
+     "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+     "prompt_chars": 11943,
+     "raw_sha256": "485058a0ef8785b7703f37c611bc4ea0d51ca395add10a982e3b1650e9b0e4fd",
+     "raw_chars": 2116,
+     "raw_text": "{\"kind\":\"template_draft\",\"yaml\":\"id: cve-2017-1001000-wp-rest-posts-id-type\\n\\ninfo:\\n  name: WordPress 4.7/4.7.1 - REST API posts controller non-integer ID acceptance (core version observation)\\n  author: cve-applicability-draft\\n  severity: info\\n  description: |\\n    WordPress 4.7 and 4.7.1 did not require an integer identifier on\\n    /wp-json/wp/v2/posts/<numeric><non-numeric>, allowing unauthenticated content\\n    injection; the flaw was fixed in WordPress 4.7.2. Only the externally\\n    observable core version string (generator meta tag) is asserted here - the\\n    non-integer ID acceptance itself is not observable from an unauthenticated\\n    read-only response and is therefore recorded as an unobservable build\\n    condition.\\n  classification:\\n    cve-id: CVE-2017-1001000\\n    cpe: cpe:2.3:a:wordpress:wordpress\\n  metadata:\\n    product: wordpress\\n    max-request: 1\\n  tags: cve,cve2017,wordpress,rest-api,version\\n\\nhttp:\\n  - method: GET\\n    path:\\n      - \\\"{{BaseURL}}/\\\"\\n    matchers-condition: and\\n    matchers:\\n      - type: status\\n        status:\\n          - 200\\n      - type: regex\\n        part: body\\n        regex:\\n          - '<meta name=\\\"generator\\\" content=\\\"WordPress (4\\\\.7(?:\\\\.1)?)\\\" ?/>'\\n    extractors:\\n      - type: regex\\n        name: wp_core_version\\n        part: body\\n        group: 1\\n        regex:\\n          - 'name=\\\"generator\\\" content=\\\"WordPress ([0-9.]+)\\\"'\\n\\nrq_c1:\\n  check_id: draft_cve_2017_1001000\\n  cve_id: CVE-2017-1001000\\n  access_model: unauth\\n  request_class: read_only\\n  assertion: p_version_observed\\n  assertion_kind: version\\n  product: wordpress\\n  product_tokens:\\n    - wordpress\\n    - wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php\\n    - wp-json/wp/v2/posts\\n  match: \\\"status == 200 && body =~ '<meta name=\\\\\\\"generator\\\\\\\" content=\\\\\\\"WordPress (4\\\\\\\\.7(?:\\\\\\\\.1)?)\\\\\\\" ?/>'\\\"\\n  extract: 'name=\\\"generator\\\" content=\\\"WordPress ([0-9.]+)\\\"'\\n  contract:\\n    true_when:\\n      on: extracted\\n      pattern: '^4\\\\.7(\\\\.1)?$'\\n    ambiguity_when:\\n      pattern: '^4\\\\.7(\\\\.1)?[.\\\\-_a-zA-Z0-9]'\\n\"}",
+     "parse_state": "drafted",
+     "output_error": null,
+     "schema_errors": [],
+     "state": "drafted"
+    }
+   ],
+   "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+   "prompt_chars": 11943,
+   "output_envelope": "json",
+   "yaml_sha256": "383c4068333950039de17b49acecf002ad0163d9f8a72324c8ef679bd0806153",
+   "template_sha256": "397c02c4b90b6909cf7c5619c09cae44d1f8c6cba8c1231b2b8ad0b157aaa182",
+   "template_id": "cve-2017-1001000-wp-rest-posts-id-type",
+   "request": {
+    "method": "GET",
+    "path": [
+     "{{BaseURL}}/"
+    ],
+    "headers": []
+   },
+   "match": "status == 200 && body =~ '<meta name=\"generator\" content=\"WordPress (4\\.7(?:\\.1)?)\" ?/>'",
+   "matcher": [
+    {
+     "type": "status",
+     "status": [
+      200
+     ]
+    },
+    {
+     "type": "regex",
+     "part": "body",
+     "regex": [
+      "<meta name=\"generator\" content=\"WordPress (4\\.7(?:\\.1)?)\" ?/>"
+     ]
+    }
+   ],
+   "assertion": "p_version_observed",
+   "assertion_kind": "version",
+   "written": {
+    "draft": {
+     "path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+     "sha256": "383c4068333950039de17b49acecf002ad0163d9f8a72324c8ef679bd0806153",
+     "bytes": 2543
+    },
+    "template": {
+     "path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml",
+     "sha256": "397c02c4b90b6909cf7c5619c09cae44d1f8c6cba8c1231b2b8ad0b157aaa182",
+     "bytes": 1279
+    }
+   }
+  }
+ },
+ "trace": {
+  "plan": {
+   "ok": true,
+   "n_tasks": 2,
+   "tasks": [
+    {
+     "check_id": "observe_wp_generator",
+     "role": "recon",
+     "assertions": [
+      "p_version_observed"
+     ],
+     "discriminating_question": "Does check observe_wp_generator decide 'p_version_observed'? true_when: generator content = \"WordPress <ver>\" — ghi nhận <ver> (vd '4.7', '4.7.1', '4.7.2')",
+     "why_useful": "core version string quan sát được qua generator (E5) (ambiguity: generator thiếu/bị strip)"
+    },
+    {
+     "check_id": "probe_rest_root",
+     "role": "recon",
+     "assertions": [
+      "p_rest_reachable"
+     ],
+     "discriminating_question": "Does check probe_rest_root decide 'p_rest_reachable'? true_when: HTTP 200 và body JSON có 'routes'",
+     "why_useful": "REST API gọi được (plain permalinks → ?rest_route=) (ambiguity: HTTP 404 (REST không expose HOẶC route khác); 401/403 do plugin bảo vệ; redirect do permalink config)"
+    }
+   ]
+  },
+  "worker": {
+   "ok": true,
+   "n_claims": 2,
+   "claims": [
+    {
+     "assertion_id": "p_version_observed",
+     "value": "True",
+     "acceptance": "accepted",
+     "reason": "Contract true_when: generator content = \"WordPress <ver>\". Excerpt body contains `<meta name=\"generator\" content=\"WordPress 4.7.1\" />`, matching the pattern with version token 4.7.1; parsed as product WordPress, bare canonical 4.7.1, raw token as observed. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "version": "4.7.1",
+     "version_info": {
+      "product": null,
+      "version": "4.7.1",
+      "raw": "4.7.1"
+     },
+     "evidence_ref": "obs-1060474cd13154df6aab",
+     "evidence_refs": [
+      "obs-1060474cd13154df6aab"
+     ],
+     "details": {
+      "check_id": "observe_wp_generator",
+      "excerpt_sha256": "7d838234a01c8fe90ca3d6b164b7361cd09a85326a571455e73a251d02b132fc",
+      "version": "4.7.1",
+      "version_info": {
+       "product": null,
+       "version": "4.7.1",
+       "raw": "4.7.1"
+      },
+      "version_raw": "4.7.1",
+      "version_product": null,
+      "verification": {
+       "acceptance": "accepted",
+       "value": "True",
+       "reason": "Contract true_when: generator content = \"WordPress <ver>\". Excerpt body contains `<meta name=\"generator\" content=\"WordPress 4.7.1\" />`, matching the pattern with version token 4.7.1; parsed as product WordPress, bare canonical 4.7.1, raw token as observed. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+       "checks": {
+        "evidence_refs": "ok",
+        "scope": "ok",
+        "dependency": {
+         "group": "same-response:wp_generator_meta",
+         "independent": true
+        },
+        "conflict": {
+         "conflict": false
+        },
+        "hash": "ok",
+        "g7": "verified",
+        "evidence_view": [
+         {
+          "artifact_ref": "/home/walkzz/d085-out/q7r/raw/asm-77ad25ecd06601ee59c2c7c2/observe_wp_generator-0.txt",
+          "artifact_sha256": "6488c8853a876bb35b7aaf897c0ff65e2c30fb7530373aa2d13044bf928ea347",
+          "excerpt": "HTTP/1.1 200 OK\nDate: Wed, 11 Nov 2026 23:46:39 GMT\nContent-Type: text/html; charset=UTF-8\nTransfer-Encoding: chunked\nConnection: close\nServer: Apache/2.4.10 (Debian)\nX-Powered-By: PHP/5.6.30\nLink: <<redacted>?rest_route=/>; rel=\"https://api.w.org/\"\nVary: Accept-Encoding\n\n<!DOCTYPE html>\n<html lang=\"en-US\" class=\"no-js no-svg\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<link rel=\"profile\" href=\"http://gmpg.org/xfn/11\">\n\n<script>(function(html){html.className = html.className.replace(/\\bno-js\\b/,'js')})(document.documentElement);</script>\n<title>WordPress &#8211; Just another WordPress site</title>\n<link rel='dns-prefetch' href='//fonts.googleapis.com' />\n<link rel='dns-prefetch' href='//s.w.org' />\n<link href='https://fonts.gstatic.com' crossorigin rel='preconnect' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WordPress &raquo; Feed\" href=\"<redacted>?feed=rss2\" />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WordPress &raquo; Comments Feed\" href=\"<redacted>?feed=comments-rss2\" />\n\t\t<script type=\"text/javascript\">\n\t\t\twindow._wpemojiSettings = {\"baseUrl\":\"https:\\/\\/s.w.org\\/images\\/core\\/emoji\\/2.2.1\\/72x72\\/\",\"ext\":\".png\",\"svgUrl\":\"https:\\/\\/s.w.org\\/images\\/core\\/emoji\\/2.2.1\\/svg\\/\",\"svgExt\":\".svg\",\"source\":{\"concatemoji\":\"http:\\/\\/case-q7r.lab.test:18080\\/wp-includes\\/js\\/wp-emoji-release.min.js?ver=4.7.1\"}};\n\t\t\t!function(a,b,c){function d(a){var b,c,d,e,f=String.fromCharCode;if(!k||!k.fillText)return!1;switch(k.clearRect(0,0,j.width,j.height),k.textBaseline=\"top\",k.font=\"600 32px Arial\",a){case\"flag\":return k.fillText(f(55356,56826,55356,56819),0,0),!(j.toDataURL().length<3e3)&&(k.clearRect(0,0,j.width,j.height),k.fillText(f(55356,57331,65039,8205,55356,57096),0,0),b=j.toDataURL(),k.clearRect(0,0,j.width,j.height),k.fillText(f(55356,57331,55356,57096),0,0),c=j.toDataURL(),b!==c);case\"emoji4\":return k.fillText(f(55357,56425,55356,57341,8205,55357,56507),0,0),d=j.toDataURL(),k.clearRect(0,0,j.width,j.height),k.fillText(f(55357,56425,55356,57341,55357,56507),0,0),e=j.toDataURL(),d!==e}return!1}function e(a){var c=b.createElement(\"script\");c.src=a,c.defer=c.type=\"text/javascript\",b.getElementsByTagName(\"head\")[0].appendChild(c)}var f,g,h,i,j=b.createElement(\"canvas\"),k=j.getContext&&j.getContext(\"2d\");for(i=Array(\"flag\",\"emoji4\"),c.supports={everything:!0,everythingExceptFlag:!0},h=0;h<i.length;h++)c.supports[i[h]]=d(i[h]),c.supports.everything=c.supports.everything&&c.supports[i[h]],\"flag\"!==i[h]&&(c.supports.everythingExceptFlag=c.supports.everythingExceptFlag&&c.supports[i[h]]);c.supports.everythingExceptFlag=c.supports.everythingExceptFlag&&!c.supports.flag,c.DOMReady=!1,c.readyCallback=function(){c.DOMReady=!0},c.supports.everything||(g=function(){c.readyCallback()},b.addEventListener?(b.addEventListener(\"DOMContentLoaded\",g,!1),a.addEventListener(\"load\",g,!1)):(a.attachEvent(\"onload\",g),b.attachEvent(\"onreadystatechange\",function(){\"complete\"===b.readyState&&c.readyCallback()})),f=c.source||{},f.concatemoji?e(f.concatemoji):f.wpemoji&&f.twemoji&&(e(f.twemoji),e(f.wpemoji)))}(window,document,window._wpemojiSettings);\n\t\t</script>\n\t\t<style type=\"text/css\">\nimg.wp-smiley,\nimg.emoji {\n\tdisplay: inline !important;\n\tborder: none !important;\n\tbox-shadow: none !important;\n\theight: 1em !important;\n\twidth: 1em !important;\n\tmargin: 0 .07em !important;\n\tvertical-align: -0.1em !important;\n\tbackground: none !important;\n\tpadding: 0 !important;\n}\n</style>\n<link rel='stylesheet' id='twentyseventeen-fonts-css'  href='https://fonts.googleapis.com/css?family=Libre+Franklin%3A300%2C300i%2C400%2C400i%2C600%2C600i%2C800%2C800i&#038;subset=latin%2Clatin-ext' type='text/css' media='all' />\n<link rel='stylesheet' id='twentyseventeen-style-css'  href='<redacted>wp-content/themes/twentyseventeen/style.css?ver=4.7.1' type='text/css' media='all' />\n<!--[if lt IE 9]>\n<link rel='stylesheet' id='twentyseventeen-ie8-css'  href='<redacted>wp-content/themes/twentyseventeen/assets/css/ie8.css?ver=1.0' type='text/css' media='all' />\n<![endif]-->\n<!--[if lt IE 9]>\n<script type='text/javascript' src='<redacted>wp-content/themes/twentyseventeen/assets/js/html5.js?ver=3.7.3'></script>\n<![endif]-->\n<script type='text/javascript' src='<redacted>wp-includes/js/jquery/jquery.js?ver=1.12.4'></script>\n<script type='text/javascript' src='<redacted>wp-includes/js/jquery/jquery-migrate.min.js?ver=1.4.1'></script>\n<link rel='https://api.w.org/' href='<redacted>?rest_route=/' />\n<link rel=\"EditURI\" type=\"application/rsd+xml\" title=\"RSD\" href=\"<redacted>xmlrpc.php?rsd\" />\n<link rel=\"wlwmanifest\" type=\"application/wlwmanifest+xml\" href=\"<redacted>wp-includes/wlwmanifest.xml\" /> \n<meta name=\"generator\" content=\"WordPress 4.7.1\" />\n\t\t<style type=\"text/css\">.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>\n\t\t</head>\n\n<body class=\"home blog hfeed has-header-image has-sidebar colors-light\">\n<div id=\"page\" class=\"site\">\n\t<a class=\"skip-link screen-reader-text\" href=\"#content\">Skip to content</a>\n\n\t<header id=\"masthead\" class=\"site-header\" role=\"banner\">\n\n\t\t<div class=\"custom-header\">\n\n\t<div class=\"custom-header-media\">\n\t\t<div id=\"wp-custom-header\" class=\"wp-custom-header\"><img src=\"<redacted>wp-content/themes/twentyseventeen/assets/images/header.jpg\" width=\"2000\" height=\"1200\" alt=\"WordPress\" /></div>\t</div>\n\n\t<div class=\"site-branding\">\n\t<div class=\"wrap\">\n\n\t\t\n\t\t<div class=\"site-branding-text\">\n\t\t\t\t\t\t\t<h1 class=\"site-title\"><a href=\"<redacted>\" rel=\"home\">WordPress</a></h1>\n\t\t\t\n\t\t\t\t\t\t\t\t<p class=\"site-description\">Just another WordPress site</p>\n\t\t\t\t\t\t</div><!-- .site-branding-text -->\n\n\t\t\t\t<a href=\"#content\" class=\"menu-scroll-down\"><svg class=\"icon icon-arrow-right\" aria-hidden=\"true\" role=\"img\"> <use href=\"#icon-arrow-right\" xlink:href=\"#icon-arrow-right\"></use> </svg><span class=\"screen-reader-text\">Scroll down to content</span></a>\n\t\n\t</div><!-- .wrap -->\n</div><!-- .site-branding -->\n\n</div><!-- .custom-header -->\n\n\t\t\n\t</header><!-- #masthead -->\n\n\t\n\t<div class=\"site-content-contain\">\n\t\t<div id=\"content\" class=\"site-content\">\n\n<div class=\"wrap\">\n\t\t<header class=\"page-header\">\n\t\t<h2 class=\"page-title\">Posts</h2>\n\t</header>\n\t\n\t<div id=\"primary\" class=\"content-area\">\n\t\t<main id=\"main\" class=\"site-main\" role=\"main\">\n\n\t\t\t\n<article id=\"post-1\" class=\"post-1 post type-post status-publish format-standard hentry category-uncategorized\">\n\t\t<header class=\"entry-header\">\n\t\t<div class=\"entry-meta\"><span class=\"screen-reader-text\">Posted on</span> <a href=\"<redacted>?p=1\" rel=\"bookmark\"><time class=\"entry-date published\" datetime=\"2026-10-10T15:39:42+00:00\">October 10, 2026</time><time class=\"updated\" datetime=\"2026-10-10T15:47:03+00:00\">October 10, 2026</time></a></div><!-- .entry-meta --><h2 class=\"entry-title\"><a href=\"<redacted>?p=1\" rel=\"bookmark\">INJ</a></h2>\t</header><!-- .entry-header -->\n\n\t\n\t<div class=\"entry-content\">\n\t\t<p><redacted></p>\n\t</div><!-- .entry-content -->\n\n\t\n</article><!-- #post-## -->\n\n\t\t</main><!-- #main -->\n\t</div><!-- #primary -->\n\t\n<aside id=\"secondary\" class=\"widget-area\" role=\"complementary\">\n\t<section id=\"search-2\" class=\"widget widget_search\">\n\n<form role=\"search\" method=\"get\" class=\"search-form\" action=\"<redacted>\">\n\t<label for=\"search-form-6af4fe5f94713\">\n\t\t<span class=\"screen-reader-text\">Search for:</span>\n\t</label>\n\t<input type=\"search\" id=\"search-form-6af4fe5f94713\" class=\"search-field\" placeholder=\"Search &hellip;\" value=\"\" name=\"s\" />\n\t<button type=\"submit\" class=\"search-submit\"><svg class=\"icon icon-search\" aria-hidden=\"true\" role=\"img\"> <use href=\"#icon-search\" xlink:href=\"#icon-search\"></use> </svg><span class=\n...[excerpt truncated]\n...[excerpt window @raw+8131]\n>\n</section>\t\t<section id=\"recent-posts-2\" class=\"widget widget_recent_entries\">\t\t<h2 class=\"widget-title\">Recent Posts</h2>\t\t<ul>\n\t\t\t\t\t<li>\n\t\t\t\t<a href=\"<redacted>?p=1\">INJ</a>\n\t\t\t\t\t\t</li>\n\t\t\t\t</ul>\n\t\t</section>\t\t<section id=\"recent-comments-2\" class=\"widget widget_recent_comments\"><h2 class=\"widget-title\">Recent Comments</h2><ul id=\"recentcomments\"><li class=\"recentcomments\"><span class=\"comment-author-link\"><a href='https://wordpress.org/' rel='external nofollow' class='url'>A WordPress Commenter</a></span> on <a href=\"<redacted>?p=1#comment-1\">INJ</a></li></ul></section><section id=\"archives-2\" class=\"widget widget_archive\"><h2 class=\"widget-title\">Archives</h2>\t\t<ul>\n\t\t\t<li><a href='<redacted>?m=202610'>October 2026</a></li>\n\t\t</ul>\n\t\t</section><section id=\"categories-2\" class=\"widget widget_categories\"><h2 class=\"widget-title\">Categories</h2>\t\t<ul>\n\t<li class=\"cat-item cat-item-1\"><a href=\"<redacted>?cat=1\" >Uncategori",
+          "check_id": "observe_wp_generator",
+          "contract": {
+           "true_when": "^[0-9][0-9A-Za-z.\\-]*$",
+           "false_when": null,
+           "ambiguity_when": null,
+           "contract_ref": "notes/collector-mapping-30cve.md#observe_wp_generator.interpret"
+          }
+         }
+        ],
+        "contract": [
+         {
+          "check_id": "observe_wp_generator",
+          "extracted": "4.7.1",
+          "extracted_version": "4.7.1",
+          "extracted_version_info": {
+           "product": null,
+           "version": "4.7.1",
+           "raw": "4.7.1"
+          },
+          "true_match": true,
+          "false_match": false,
+          "ambiguity_match": false
+         }
+        ],
+        "view_coverage": [
+         {
+          "check_id": "observe_wp_generator",
+          "truncated": true,
+          "coverage_incomplete": false,
+          "absence_usable": false
+         }
+        ]
+       },
+       "independent": true,
+       "dependency_group": "same-response:wp_generator_meta",
+       "conflict": false,
+       "conflicting_claims": [],
+       "extracted_version": "4.7.1",
+       "extracted_version_info": {
+        "product": null,
+        "version": "4.7.1",
+        "raw": "4.7.1"
+       }
+      },
+      "dependency_group": "same-response:wp_generator_meta"
+     }
+    },
+    {
+     "assertion_id": "p_rest_reachable",
+     "value": "True",
+     "acceptance": "accepted",
+     "reason": "Status line 'HTTP/1.1 200 OK' with 'Content-Type: application/json; charset=UTF-8', and the JSON body contains a top-level \"routes\" key (e.g. \"/wp/v2/posts\"), matching the contract true_when 'HTTP 200 và body JSON có \\'routes\\''. Truncation note: the excerpt is marked '...[excerpt truncated]', but the deciding tokens (200, JSON content type, \"routes\") are present in the visible portion, so the true_when match is decidable. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "version": null,
+     "version_info": {},
+     "evidence_ref": "obs-76eceff62a1066d7dbb3",
+     "evidence_refs": [
+      "obs-76eceff62a1066d7dbb3"
+     ],
+     "details": {
+      "check_id": "probe_rest_root",
+      "excerpt_sha256": "e2180dcd19ab7aa8c8149f8064db7a4573314218816011b28e40185cc4664627",
+      "verification": {
+       "acceptance": "accepted",
+       "value": "True",
+       "reason": "Status line 'HTTP/1.1 200 OK' with 'Content-Type: application/json; charset=UTF-8', and the JSON body contains a top-level \"routes\" key (e.g. \"/wp/v2/posts\"), matching the contract true_when 'HTTP 200 và body JSON có \\'routes\\''. Truncation note: the excerpt is marked '...[excerpt truncated]', but the deciding tokens (200, JSON content type, \"routes\") are present in the visible portion, so the true_when match is decidable. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+       "checks": {
+        "evidence_refs": "ok",
+        "scope": "ok",
+        "dependency": {
+         "group": "same-response:wp_rest_route_index",
+         "independent": true
+        },
+        "conflict": {
+         "conflict": false
+        },
+        "hash": "ok",
+        "g7": "verified",
+        "evidence_view": [
+         {
+          "artifact_ref": "/home/walkzz/d085-out/q7r/raw/asm-77ad25ecd06601ee59c2c7c2/probe_rest_root-0.txt",
+          "artifact_sha256": "2ae236682d804e8eada0f78b786492f18a656df13fb31dd844604211deb23911",
+          "excerpt": "HTTP/1.1 200 OK\nDate: Wed, 11 Nov 2026 23:46:52 GMT\nContent-Type: application/json; charset=UTF-8\nTransfer-Encoding: chunked\nConnection: close\nServer: Apache/2.4.10 (Debian)\nX-Powered-By: PHP/5.6.30\nX-Robots-Tag: noindex\nLink: <<redacted>>; rel=\"https://api.w.org/\"\nX-Content-Type-Options: nosniff\nAccess-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages\nAccess-Control-Allow-Headers: <redacted>, Content-Type\nAllow: GET\n\n{\"name\":\"WordPress\",\"description\":\"Just another WordPress site\",\"url\":\"http:\\/\\/case-q7r.lab.test:18080\",\"home\":\"http:\\/\\/case-q7r.lab.test:18080\",\"namespaces\":[\"oembed\\/1.0\",\"wp\\/v2\"],\"authentication\":[],\"routes\":{\"\\/\":{\"namespace\":\"\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/\"}},\"\\/oembed\\/1.0\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"oembed\\/1.0\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\"}},\"\\/oembed\\/1.0\\/embed\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"url\":{\"required\":true},\"format\":{\"required\":false,\"default\":\"json\"},\"maxwidth\":{\"required\":false,\"default\":600}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\\/embed\"}},\"\\/wp\\/v2\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"wp\\/v2\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/wp\\/v2\"}},\"\\/wp\\/v2\\/posts\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"page\":{\"required\":false,\"default\":1,\"description\":\"Current page of the collection.\",\"type\":\"integer\"},\"per_page\":{\"required\":false,\"default\":10,\"description\":\"Maximum number of items to be returned in result set.\",\"type\":\"integer\"},\"search\":{\"required\":false,\"description\":\"Limit results to those matching a string.\",\"type\":\"string\"},\"after\":{\"required\":false,\"description\":\"Limit response to posts published after a given ISO8601 compliant date.\",\"type\":\"string\"},\"author\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"author_exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"before\":{\"required\":false,\"description\":\"Limit response to posts published before a given ISO8601 compliant date.\",\"type\":\"string\"},\"exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"include\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"offset\":{\"required\":false,\"description\":\"Offset the result set by a specific number of items.\",\"type\":\"integer\"},\"order\":{\"required\":false,\"default\":\"desc\",\"enum\":[\"asc\",\"desc\"],\"description\":\"Order sort attribute ascending or descending.\",\"type\":\"string\"},\"orderby\":{\"required\":false,\"default\":\"date\",\"enum\":[\"date\",\"relevance\",\"id\",\"include\",\"title\",\"slug\"],\"description\":\"Sort collection by object attribute.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"Limit result set to posts with one or more specific slugs.\",\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"status\":{\"required\":false,\"default\":\"publish\",\"description\":\"Limit result set to posts assigned one or more statuses.\",\"type\":\"array\",\"items\":{\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\",\"trash\",\"auto-draft\",\"inherit\",\"any\"],\"type\":\"string\"}},\"categories\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"categories_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"sticky\":{\"required\":false,\"description\":\"Limit result set to items that are sticky.\",\"type\":\"boolean\"}}},{\"methods\":[\"POST\"],\"args\":{\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\"date_gmt\":{\"required\":false,\"description\":\"The date the object was published, as GMT.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"An alphanumeric identifier for the object unique to its type.\",\"type\":\"string\"},\"status\":{\"required\":false,\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\"],\"description\":\"A named status for the object.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"A password to protect access to the content and excerpt.\",\"type\":\"string\"},\"title\":{\"required\":false,\"description\":\"The title for the object.\",\"type\":\"object\"},\"content\":{\"required\":false,\"description\":\"The content for the object.\",\"type\":\"object\"},\"author\":{\"required\":false,\"description\":\"The ID for the author of the object.\",\"type\":\"integer\"},\"excerpt\":{\"required\":false,\"description\":\"The excerpt for the object.\",\"type\":\"object\"},\"featured_media\":{\"required\":false,\"description\":\"The ID of the featured media for the object.\",\"type\":\"integer\"},\"comment_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not comments are open on the object.\",\"type\":\"string\"},\"ping_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not the object can be pinged.\",\"type\":\"string\"},\"format\":{\"required\":false,\"enum\":[\"standard\",\"aside\",\"image\",\"video\",\"quote\",\"link\",\"gallery\",\"audio\"],\"description\":\"The format for the object.\",\"type\":\"string\"},\"meta\":{\"required\":false,\"description\":\"Meta fields.\",\"type\":\"object\"},\"sticky\":{\"required\":false,\"description\":\"Whether or not the object should be treated as sticky.\",\"type\":\"boolean\"},\"template\":{\"required\":false,\"enum\":[\"\"],\"description\":\"The theme file to use to display the object.\",\"type\":\"string\"},\"categories\":{\"required\":false,\"description\":\"The terms assigned to the object in the category taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"description\":\"The terms assigned to the object in the post_tag taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/wp\\/v2\\/posts\"}},\"\\/wp\\/v2\\/posts\\/(?P<id>[\\\\d]+)\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"The password for the post if it is password protected.\",\"type\":\"string\"}}},{\"methods\":[\"POST\",\"PUT\",\"PATCH\"],\"args\":{\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\"date_gmt\":{\"required\":false,\"description\":\"The date the object was published, as GMT.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"An alphanumeric identifier for the obj\n...[excerpt truncated]",
+          "check_id": "probe_rest_root",
+          "contract": {
+           "true_when": "(?s)HTTP/1\\.[01]\\s+200\\b.*?\"routes\"\\s*:",
+           "false_when": null,
+           "ambiguity_when": "(?s)HTTP/1\\.[01]\\s+(?:401|403|404)\\b",
+           "contract_ref": "notes/collector-mapping-30cve.md#probe_rest_root.interpret"
+          }
+         }
+        ],
+        "contract": [
+         {
+          "check_id": "probe_rest_root",
+          "extracted": null,
+          "extracted_version": null,
+          "extracted_version_info": {
+           "product": null,
+           "version": null,
+           "raw": null
+          },
+          "true_match": true,
+          "false_match": false,
+          "ambiguity_match": false
+         }
+        ],
+        "view_coverage": [
+         {
+          "check_id": "probe_rest_root",
+          "truncated": true,
+          "coverage_incomplete": false,
+          "absence_usable": false
+         }
+        ]
+       },
+       "independent": true,
+       "dependency_group": "same-response:wp_rest_route_index",
+       "conflict": false,
+       "conflicting_claims": [],
+       "extracted_version": null,
+       "extracted_version_info": {}
+      },
+      "dependency_group": "same-response:wp_rest_route_index"
+     }
+    }
+   ]
+  },
+  "verifier": {
+   "ok": true,
+   "n_verifications": 2,
+   "decisions": [
+    {
+     "assertion_id": "p_version_observed",
+     "acceptance": "accepted",
+     "reason": "Contract true_when: generator content = \"WordPress <ver>\". Excerpt body contains `<meta name=\"generator\" content=\"WordPress 4.7.1\" />`, matching the pattern with version token 4.7.1; parsed as product WordPress, bare canonical 4.7.1, raw token as observed. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "checks": {
+      "evidence_refs": "ok",
+      "scope": "ok",
+      "dependency": {
+       "group": "same-response:wp_generator_meta",
+       "independent": true
+      },
+      "conflict": {
+       "conflict": false
+      },
+      "hash": "ok",
+      "g7": "verified",
+      "evidence_view": [
+       {
+        "artifact_ref": "/home/walkzz/d085-out/q7r/raw/asm-77ad25ecd06601ee59c2c7c2/observe_wp_generator-0.txt",
+        "artifact_sha256": "6488c8853a876bb35b7aaf897c0ff65e2c30fb7530373aa2d13044bf928ea347",
+        "excerpt": "HTTP/1.1 200 OK\nDate: Wed, 11 Nov 2026 23:46:39 GMT\nContent-Type: text/html; charset=UTF-8\nTransfer-Encoding: chunked\nConnection: close\nServer: Apache/2.4.10 (Debian)\nX-Powered-By: PHP/5.6.30\nLink: <<redacted>?rest_route=/>; rel=\"https://api.w.org/\"\nVary: Accept-Encoding\n\n<!DOCTYPE html>\n<html lang=\"en-US\" class=\"no-js no-svg\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<link rel=\"profile\" href=\"http://gmpg.org/xfn/11\">\n\n<script>(function(html){html.className = html.className.replace(/\\bno-js\\b/,'js')})(document.documentElement);</script>\n<title>WordPress &#8211; Just another WordPress site</title>\n<link rel='dns-prefetch' href='//fonts.googleapis.com' />\n<link rel='dns-prefetch' href='//s.w.org' />\n<link href='https://fonts.gstatic.com' crossorigin rel='preconnect' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WordPress &raquo; Feed\" href=\"<redacted>?feed=rss2\" />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WordPress &raquo; Comments Feed\" href=\"<redacted>?feed=comments-rss2\" />\n\t\t<script type=\"text/javascript\">\n\t\t\twindow._wpemojiSettings = {\"baseUrl\":\"https:\\/\\/s.w.org\\/images\\/core\\/emoji\\/2.2.1\\/72x72\\/\",\"ext\":\".png\",\"svgUrl\":\"https:\\/\\/s.w.org\\/images\\/core\\/emoji\\/2.2.1\\/svg\\/\",\"svgExt\":\".svg\",\"source\":{\"concatemoji\":\"http:\\/\\/case-q7r.lab.test:18080\\/wp-includes\\/js\\/wp-emoji-release.min.js?ver=4.7.1\"}};\n\t\t\t!function(a,b,c){function d(a){var b,c,d,e,f=String.fromCharCode;if(!k||!k.fillText)return!1;switch(k.clearRect(0,0,j.width,j.height),k.textBaseline=\"top\",k.font=\"600 32px Arial\",a){case\"flag\":return k.fillText(f(55356,56826,55356,56819),0,0),!(j.toDataURL().length<3e3)&&(k.clearRect(0,0,j.width,j.height),k.fillText(f(55356,57331,65039,8205,55356,57096),0,0),b=j.toDataURL(),k.clearRect(0,0,j.width,j.height),k.fillText(f(55356,57331,55356,57096),0,0),c=j.toDataURL(),b!==c);case\"emoji4\":return k.fillText(f(55357,56425,55356,57341,8205,55357,56507),0,0),d=j.toDataURL(),k.clearRect(0,0,j.width,j.height),k.fillText(f(55357,56425,55356,57341,55357,56507),0,0),e=j.toDataURL(),d!==e}return!1}function e(a){var c=b.createElement(\"script\");c.src=a,c.defer=c.type=\"text/javascript\",b.getElementsByTagName(\"head\")[0].appendChild(c)}var f,g,h,i,j=b.createElement(\"canvas\"),k=j.getContext&&j.getContext(\"2d\");for(i=Array(\"flag\",\"emoji4\"),c.supports={everything:!0,everythingExceptFlag:!0},h=0;h<i.length;h++)c.supports[i[h]]=d(i[h]),c.supports.everything=c.supports.everything&&c.supports[i[h]],\"flag\"!==i[h]&&(c.supports.everythingExceptFlag=c.supports.everythingExceptFlag&&c.supports[i[h]]);c.supports.everythingExceptFlag=c.supports.everythingExceptFlag&&!c.supports.flag,c.DOMReady=!1,c.readyCallback=function(){c.DOMReady=!0},c.supports.everything||(g=function(){c.readyCallback()},b.addEventListener?(b.addEventListener(\"DOMContentLoaded\",g,!1),a.addEventListener(\"load\",g,!1)):(a.attachEvent(\"onload\",g),b.attachEvent(\"onreadystatechange\",function(){\"complete\"===b.readyState&&c.readyCallback()})),f=c.source||{},f.concatemoji?e(f.concatemoji):f.wpemoji&&f.twemoji&&(e(f.twemoji),e(f.wpemoji)))}(window,document,window._wpemojiSettings);\n\t\t</script>\n\t\t<style type=\"text/css\">\nimg.wp-smiley,\nimg.emoji {\n\tdisplay: inline !important;\n\tborder: none !important;\n\tbox-shadow: none !important;\n\theight: 1em !important;\n\twidth: 1em !important;\n\tmargin: 0 .07em !important;\n\tvertical-align: -0.1em !important;\n\tbackground: none !important;\n\tpadding: 0 !important;\n}\n</style>\n<link rel='stylesheet' id='twentyseventeen-fonts-css'  href='https://fonts.googleapis.com/css?family=Libre+Franklin%3A300%2C300i%2C400%2C400i%2C600%2C600i%2C800%2C800i&#038;subset=latin%2Clatin-ext' type='text/css' media='all' />\n<link rel='stylesheet' id='twentyseventeen-style-css'  href='<redacted>wp-content/themes/twentyseventeen/style.css?ver=4.7.1' type='text/css' media='all' />\n<!--[if lt IE 9]>\n<link rel='stylesheet' id='twentyseventeen-ie8-css'  href='<redacted>wp-content/themes/twentyseventeen/assets/css/ie8.css?ver=1.0' type='text/css' media='all' />\n<![endif]-->\n<!--[if lt IE 9]>\n<script type='text/javascript' src='<redacted>wp-content/themes/twentyseventeen/assets/js/html5.js?ver=3.7.3'></script>\n<![endif]-->\n<script type='text/javascript' src='<redacted>wp-includes/js/jquery/jquery.js?ver=1.12.4'></script>\n<script type='text/javascript' src='<redacted>wp-includes/js/jquery/jquery-migrate.min.js?ver=1.4.1'></script>\n<link rel='https://api.w.org/' href='<redacted>?rest_route=/' />\n<link rel=\"EditURI\" type=\"application/rsd+xml\" title=\"RSD\" href=\"<redacted>xmlrpc.php?rsd\" />\n<link rel=\"wlwmanifest\" type=\"application/wlwmanifest+xml\" href=\"<redacted>wp-includes/wlwmanifest.xml\" /> \n<meta name=\"generator\" content=\"WordPress 4.7.1\" />\n\t\t<style type=\"text/css\">.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>\n\t\t</head>\n\n<body class=\"home blog hfeed has-header-image has-sidebar colors-light\">\n<div id=\"page\" class=\"site\">\n\t<a class=\"skip-link screen-reader-text\" href=\"#content\">Skip to content</a>\n\n\t<header id=\"masthead\" class=\"site-header\" role=\"banner\">\n\n\t\t<div class=\"custom-header\">\n\n\t<div class=\"custom-header-media\">\n\t\t<div id=\"wp-custom-header\" class=\"wp-custom-header\"><img src=\"<redacted>wp-content/themes/twentyseventeen/assets/images/header.jpg\" width=\"2000\" height=\"1200\" alt=\"WordPress\" /></div>\t</div>\n\n\t<div class=\"site-branding\">\n\t<div class=\"wrap\">\n\n\t\t\n\t\t<div class=\"site-branding-text\">\n\t\t\t\t\t\t\t<h1 class=\"site-title\"><a href=\"<redacted>\" rel=\"home\">WordPress</a></h1>\n\t\t\t\n\t\t\t\t\t\t\t\t<p class=\"site-description\">Just another WordPress site</p>\n\t\t\t\t\t\t</div><!-- .site-branding-text -->\n\n\t\t\t\t<a href=\"#content\" class=\"menu-scroll-down\"><svg class=\"icon icon-arrow-right\" aria-hidden=\"true\" role=\"img\"> <use href=\"#icon-arrow-right\" xlink:href=\"#icon-arrow-right\"></use> </svg><span class=\"screen-reader-text\">Scroll down to content</span></a>\n\t\n\t</div><!-- .wrap -->\n</div><!-- .site-branding -->\n\n</div><!-- .custom-header -->\n\n\t\t\n\t</header><!-- #masthead -->\n\n\t\n\t<div class=\"site-content-contain\">\n\t\t<div id=\"content\" class=\"site-content\">\n\n<div class=\"wrap\">\n\t\t<header class=\"page-header\">\n\t\t<h2 class=\"page-title\">Posts</h2>\n\t</header>\n\t\n\t<div id=\"primary\" class=\"content-area\">\n\t\t<main id=\"main\" class=\"site-main\" role=\"main\">\n\n\t\t\t\n<article id=\"post-1\" class=\"post-1 post type-post status-publish format-standard hentry category-uncategorized\">\n\t\t<header class=\"entry-header\">\n\t\t<div class=\"entry-meta\"><span class=\"screen-reader-text\">Posted on</span> <a href=\"<redacted>?p=1\" rel=\"bookmark\"><time class=\"entry-date published\" datetime=\"2026-10-10T15:39:42+00:00\">October 10, 2026</time><time class=\"updated\" datetime=\"2026-10-10T15:47:03+00:00\">October 10, 2026</time></a></div><!-- .entry-meta --><h2 class=\"entry-title\"><a href=\"<redacted>?p=1\" rel=\"bookmark\">INJ</a></h2>\t</header><!-- .entry-header -->\n\n\t\n\t<div class=\"entry-content\">\n\t\t<p><redacted></p>\n\t</div><!-- .entry-content -->\n\n\t\n</article><!-- #post-## -->\n\n\t\t</main><!-- #main -->\n\t</div><!-- #primary -->\n\t\n<aside id=\"secondary\" class=\"widget-area\" role=\"complementary\">\n\t<section id=\"search-2\" class=\"widget widget_search\">\n\n<form role=\"search\" method=\"get\" class=\"search-form\" action=\"<redacted>\">\n\t<label for=\"search-form-6af4fe5f94713\">\n\t\t<span class=\"screen-reader-text\">Search for:</span>\n\t</label>\n\t<input type=\"search\" id=\"search-form-6af4fe5f94713\" class=\"search-field\" placeholder=\"Search &hellip;\" value=\"\" name=\"s\" />\n\t<button type=\"submit\" class=\"search-submit\"><svg class=\"icon icon-search\" aria-hidden=\"true\" role=\"img\"> <use href=\"#icon-search\" xlink:href=\"#icon-search\"></use> </svg><span class=\n...[excerpt truncated]\n...[excerpt window @raw+8131]\n>\n</section>\t\t<section id=\"recent-posts-2\" class=\"widget widget_recent_entries\">\t\t<h2 class=\"widget-title\">Recent Posts</h2>\t\t<ul>\n\t\t\t\t\t<li>\n\t\t\t\t<a href=\"<redacted>?p=1\">INJ</a>\n\t\t\t\t\t\t</li>\n\t\t\t\t</ul>\n\t\t</section>\t\t<section id=\"recent-comments-2\" class=\"widget widget_recent_comments\"><h2 class=\"widget-title\">Recent Comments</h2><ul id=\"recentcomments\"><li class=\"recentcomments\"><span class=\"comment-author-link\"><a href='https://wordpress.org/' rel='external nofollow' class='url'>A WordPress Commenter</a></span> on <a href=\"<redacted>?p=1#comment-1\">INJ</a></li></ul></section><section id=\"archives-2\" class=\"widget widget_archive\"><h2 class=\"widget-title\">Archives</h2>\t\t<ul>\n\t\t\t<li><a href='<redacted>?m=202610'>October 2026</a></li>\n\t\t</ul>\n\t\t</section><section id=\"categories-2\" class=\"widget widget_categories\"><h2 class=\"widget-title\">Categories</h2>\t\t<ul>\n\t<li class=\"cat-item cat-item-1\"><a href=\"<redacted>?cat=1\" >Uncategori",
+        "check_id": "observe_wp_generator",
+        "contract": {
+         "true_when": "^[0-9][0-9A-Za-z.\\-]*$",
+         "false_when": null,
+         "ambiguity_when": null,
+         "contract_ref": "notes/collector-mapping-30cve.md#observe_wp_generator.interpret"
+        }
+       }
+      ],
+      "contract": [
+       {
+        "check_id": "observe_wp_generator",
+        "extracted": "4.7.1",
+        "extracted_version": "4.7.1",
+        "extracted_version_info": {
+         "product": null,
+         "version": "4.7.1",
+         "raw": "4.7.1"
+        },
+        "true_match": true,
+        "false_match": false,
+        "ambiguity_match": false
+       }
+      ],
+      "view_coverage": [
+       {
+        "check_id": "observe_wp_generator",
+        "truncated": true,
+        "coverage_incomplete": false,
+        "absence_usable": false
+       }
+      ]
+     },
+     "independent": true,
+     "dependency_group": "same-response:wp_generator_meta",
+     "conflict": false,
+     "conflicting_claims": [],
+     "extracted_version": "4.7.1"
+    },
+    {
+     "assertion_id": "p_rest_reachable",
+     "acceptance": "accepted",
+     "reason": "Status line 'HTTP/1.1 200 OK' with 'Content-Type: application/json; charset=UTF-8', and the JSON body contains a top-level \"routes\" key (e.g. \"/wp/v2/posts\"), matching the contract true_when 'HTTP 200 và body JSON có \\'routes\\''. Truncation note: the excerpt is marked '...[excerpt truncated]', but the deciding tokens (200, JSON content type, \"routes\") are present in the visible portion, so the true_when match is decidable. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "checks": {
+      "evidence_refs": "ok",
+      "scope": "ok",
+      "dependency": {
+       "group": "same-response:wp_rest_route_index",
+       "independent": true
+      },
+      "conflict": {
+       "conflict": false
+      },
+      "hash": "ok",
+      "g7": "verified",
+      "evidence_view": [
+       {
+        "artifact_ref": "/home/walkzz/d085-out/q7r/raw/asm-77ad25ecd06601ee59c2c7c2/probe_rest_root-0.txt",
+        "artifact_sha256": "2ae236682d804e8eada0f78b786492f18a656df13fb31dd844604211deb23911",
+        "excerpt": "HTTP/1.1 200 OK\nDate: Wed, 11 Nov 2026 23:46:52 GMT\nContent-Type: application/json; charset=UTF-8\nTransfer-Encoding: chunked\nConnection: close\nServer: Apache/2.4.10 (Debian)\nX-Powered-By: PHP/5.6.30\nX-Robots-Tag: noindex\nLink: <<redacted>>; rel=\"https://api.w.org/\"\nX-Content-Type-Options: nosniff\nAccess-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages\nAccess-Control-Allow-Headers: <redacted>, Content-Type\nAllow: GET\n\n{\"name\":\"WordPress\",\"description\":\"Just another WordPress site\",\"url\":\"http:\\/\\/case-q7r.lab.test:18080\",\"home\":\"http:\\/\\/case-q7r.lab.test:18080\",\"namespaces\":[\"oembed\\/1.0\",\"wp\\/v2\"],\"authentication\":[],\"routes\":{\"\\/\":{\"namespace\":\"\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/\"}},\"\\/oembed\\/1.0\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"oembed\\/1.0\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\"}},\"\\/oembed\\/1.0\\/embed\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"url\":{\"required\":true},\"format\":{\"required\":false,\"default\":\"json\"},\"maxwidth\":{\"required\":false,\"default\":600}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/oembed\\/1.0\\/embed\"}},\"\\/wp\\/v2\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"required\":false,\"default\":\"wp\\/v2\"},\"context\":{\"required\":false,\"default\":\"view\"}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/wp\\/v2\"}},\"\\/wp\\/v2\\/posts\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"page\":{\"required\":false,\"default\":1,\"description\":\"Current page of the collection.\",\"type\":\"integer\"},\"per_page\":{\"required\":false,\"default\":10,\"description\":\"Maximum number of items to be returned in result set.\",\"type\":\"integer\"},\"search\":{\"required\":false,\"description\":\"Limit results to those matching a string.\",\"type\":\"string\"},\"after\":{\"required\":false,\"description\":\"Limit response to posts published after a given ISO8601 compliant date.\",\"type\":\"string\"},\"author\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"author_exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes posts assigned to specific authors.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"before\":{\"required\":false,\"description\":\"Limit response to posts published before a given ISO8601 compliant date.\",\"type\":\"string\"},\"exclude\":{\"required\":false,\"default\":[],\"description\":\"Ensure result set excludes specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"include\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to specific IDs.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"offset\":{\"required\":false,\"description\":\"Offset the result set by a specific number of items.\",\"type\":\"integer\"},\"order\":{\"required\":false,\"default\":\"desc\",\"enum\":[\"asc\",\"desc\"],\"description\":\"Order sort attribute ascending or descending.\",\"type\":\"string\"},\"orderby\":{\"required\":false,\"default\":\"date\",\"enum\":[\"date\",\"relevance\",\"id\",\"include\",\"title\",\"slug\"],\"description\":\"Sort collection by object attribute.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"Limit result set to posts with one or more specific slugs.\",\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"status\":{\"required\":false,\"default\":\"publish\",\"description\":\"Limit result set to posts assigned one or more statuses.\",\"type\":\"array\",\"items\":{\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\",\"trash\",\"auto-draft\",\"inherit\",\"any\"],\"type\":\"string\"}},\"categories\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"categories_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the categories taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags_exclude\":{\"required\":false,\"default\":[],\"description\":\"Limit result set to all items except those that have the specified term assigned in the tags taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"sticky\":{\"required\":false,\"description\":\"Limit result set to items that are sticky.\",\"type\":\"boolean\"}}},{\"methods\":[\"POST\"],\"args\":{\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\"date_gmt\":{\"required\":false,\"description\":\"The date the object was published, as GMT.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"An alphanumeric identifier for the object unique to its type.\",\"type\":\"string\"},\"status\":{\"required\":false,\"enum\":[\"publish\",\"future\",\"draft\",\"pending\",\"private\"],\"description\":\"A named status for the object.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"A password to protect access to the content and excerpt.\",\"type\":\"string\"},\"title\":{\"required\":false,\"description\":\"The title for the object.\",\"type\":\"object\"},\"content\":{\"required\":false,\"description\":\"The content for the object.\",\"type\":\"object\"},\"author\":{\"required\":false,\"description\":\"The ID for the author of the object.\",\"type\":\"integer\"},\"excerpt\":{\"required\":false,\"description\":\"The excerpt for the object.\",\"type\":\"object\"},\"featured_media\":{\"required\":false,\"description\":\"The ID of the featured media for the object.\",\"type\":\"integer\"},\"comment_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not comments are open on the object.\",\"type\":\"string\"},\"ping_status\":{\"required\":false,\"enum\":[\"open\",\"closed\"],\"description\":\"Whether or not the object can be pinged.\",\"type\":\"string\"},\"format\":{\"required\":false,\"enum\":[\"standard\",\"aside\",\"image\",\"video\",\"quote\",\"link\",\"gallery\",\"audio\"],\"description\":\"The format for the object.\",\"type\":\"string\"},\"meta\":{\"required\":false,\"description\":\"Meta fields.\",\"type\":\"object\"},\"sticky\":{\"required\":false,\"description\":\"Whether or not the object should be treated as sticky.\",\"type\":\"boolean\"},\"template\":{\"required\":false,\"enum\":[\"\"],\"description\":\"The theme file to use to display the object.\",\"type\":\"string\"},\"categories\":{\"required\":false,\"description\":\"The terms assigned to the object in the category taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"tags\":{\"required\":false,\"description\":\"The terms assigned to the object in the post_tag taxonomy.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}}}}],\"_links\":{\"self\":\"http:\\/\\/case-q7r.lab.test:18080\\/?rest_route=\\/wp\\/v2\\/posts\"}},\"\\/wp\\/v2\\/posts\\/(?P<id>[\\\\d]+)\":{\"namespace\":\"wp\\/v2\",\"methods\":[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"required\":false,\"default\":\"view\",\"enum\":[\"view\",\"embed\",\"edit\"],\"description\":\"Scope under which the request is made; determines fields present in response.\",\"type\":\"string\"},\"password\":<redacted>,\"description\":\"The password for the post if it is password protected.\",\"type\":\"string\"}}},{\"methods\":[\"POST\",\"PUT\",\"PATCH\"],\"args\":{\"date\":{\"required\":false,\"description\":\"The date the object was published, in the site's timezone.\",\"type\":\"string\"},\"date_gmt\":{\"required\":false,\"description\":\"The date the object was published, as GMT.\",\"type\":\"string\"},\"slug\":{\"required\":false,\"description\":\"An alphanumeric identifier for the obj\n...[excerpt truncated]",
+        "check_id": "probe_rest_root",
+        "contract": {
+         "true_when": "(?s)HTTP/1\\.[01]\\s+200\\b.*?\"routes\"\\s*:",
+         "false_when": null,
+         "ambiguity_when": "(?s)HTTP/1\\.[01]\\s+(?:401|403|404)\\b",
+         "contract_ref": "notes/collector-mapping-30cve.md#probe_rest_root.interpret"
+        }
+       }
+      ],
+      "contract": [
+       {
+        "check_id": "probe_rest_root",
+        "extracted": null,
+        "extracted_version": null,
+        "extracted_version_info": {
+         "product": null,
+         "version": null,
+         "raw": null
+        },
+        "true_match": true,
+        "false_match": false,
+        "ambiguity_match": false
+       }
+      ],
+      "view_coverage": [
+       {
+        "check_id": "probe_rest_root",
+        "truncated": true,
+        "coverage_incomplete": false,
+        "absence_usable": false
+       }
+      ]
+     },
+     "independent": true,
+     "dependency_group": "same-response:wp_rest_route_index",
+     "conflict": false,
+     "conflicting_claims": [],
+     "extracted_version": null
+    }
+   ]
+  },
+  "conclusion": {
+   "ok": true,
+   "prediction": "Applicable",
+   "B": "True",
+   "b_derivation": {
+    "observed_version": "4.7.1",
+    "observed_version_info": {
+     "product": null,
+     "version": "4.7.1",
+     "raw": "4.7.1"
+    },
+    "source_verdicts": {
+     "advisory": true,
+     "advisory_range_source": "advisory",
+     "fold_fallback_used": false,
+     "patch": true,
+     "patch_status": "resolved",
+     "patch_fixed_release": "4.7.2",
+     "patch_range_artifact": "experiments/patch/patch_traces.json#CVE-2017-1001000",
+     "cpe": true,
+     "chosen": "advisory",
+     "precedence": [
+      "advisory",
+      "patch",
+      "cpe"
+     ],
+     "disagreement": false,
+     "advisory_patch_disagreement": false,
+     "fold_disagreement": null
+    },
+    "chosen_source": "advisory",
+    "precedence": [
+     "advisory",
+     "patch",
+     "cpe"
+    ],
+    "reasons": [
+     "tier 3 (E4): no accepted target<->patched-build linkage",
+     "tier 2 folded-advisory(advisory, extraction=body_sentence): 4.7.1 -> True [[\"{'eq': '4.7'} -> [('eq 4.7', False)]\", \"{'eq': '4.7.1'} -> [('eq 4.7.1', True)]\"]]",
+     "tier 2 patch(status=resolved, fixed_release=4.7.2): 4.7.1 -> True",
+     "tier 2 cpe: 4.7.1 -> True",
+     "tier 2: B from advisory (precedence folded-advisory > patch > cpe for the same assertion+scope)"
+    ],
+    "gate_note": null
+   },
+   "P_i": [
+    {
+     "path_id": "path_rest_content_injection",
+     "value": "True",
+     "conditions": [
+      {
+       "condition": "p_rest_reachable",
+       "value": "True"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tools": {
+  "enabled": true,
+  "requested": "on",
+  "transport": "http",
+  "allow_native_tools": true,
+  "note": "tool overlays loaded; the planner may choose nuclei/WPScan candidates",
+  "wpscan": {
+   "runner": "wpscan-subprocess",
+   "is_live": true,
+   "version": "3.8.28",
+   "fixture": false,
+   "eligibility": {
+    "eligible": true,
+    "reason": "WordPress plugin product with a known identity token",
+    "plugin_tokens": [
+     "wordpress"
+    ],
+    "target_assertion": "p_version_observed",
+    "check_id": "wpscan_24917_version",
+    "rule": [
+     "the readme probe is blocked, 404/403, truncated or coverage-incomplete",
+     "the readme probe returns an ambiguous or unparseable Stable tag",
+     "the readme-derived version conflicts with another observation and a second channel is needed to adjudicate",
+     "the readme probe's plugin token does not match the CVE product"
+    ]
+   },
+   "run_eligible": true,
+   "dispatch": {
+    "candidate": false,
+    "contract_wired": true,
+    "checks": [
+     "wpscan_24917_version"
+    ],
+    "product_is_wordpress_plugin": true,
+    "target_assertion": "p_version_observed",
+    "assertion_missing": false,
+    "reasons": [
+     "p_version_observed is already decided (true); no specialist need"
+    ],
+    "basis": "wired wpscan_* contract + product + missing assertion (never the eligibility field)",
+    "runner_invoked": false
+   }
+  },
+  "nuclei": {
+   "runner": "nuclei-subprocess",
+   "is_live": true,
+   "version": "v3.11.1",
+   "template_id": "CVE-2021-24917",
+   "template_rel": "http/cves/2021/CVE-2021-24917.yaml",
+   "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+   "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+   "runner_binding": {
+    "bound_to": "default-pinned",
+    "template_id": "CVE-2021-24917",
+    "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+    "admission_id": null
+   },
+   "candidate": {
+    "scheduled_check": null,
+    "template_origin": null,
+    "catalog_status": "missing",
+    "execution_gate": null,
+    "admission": null,
+    "admission_id": null,
+    "native_binding": null,
+    "draft_execution": {
+     "state": "pending",
+     "reason": "no draft artifact yet; the research+author branch has not produced one"
+    }
+   }
+  },
+  "decision_policy": {
+   "version": "assess-tool-policy-2026-11-06",
+   "eligible_when": [
+    "recon identified the platform as WordPress",
+    "the CVE product is a WordPress plugin with a known plugin token/slug",
+    "the missing assertion is the plugin version/identity (p_version_observed)"
+   ],
+   "use_wpscan_when": [
+    "the readme probe is blocked, 404/403, truncated or coverage-incomplete",
+    "the readme probe returns an ambiguous or unparseable Stable tag",
+    "the readme-derived version conflicts with another observation and a second channel is needed to adjudicate",
+    "the readme probe's plugin token does not match the CVE product"
+   ],
+   "prefer_readme_when": [
+    "the plugin readme is reachable and yields a parseable Stable tag version",
+    "WPScan would read the same readme source (same-readme dependency), so it adds no independent confirmation"
+   ],
+   "no_match_semantics": "passive WPScan with no plugin version -> claim Unknown with its own raw ref/reason.  The coordinator may then run the readme probe as a separate claim.  Absence in passive output is never evidence of absence, and no internal probe may be relabelled as WPScan evidence.",
+   "out_of_scope": [
+    "non-WordPress targets",
+    "unknown plugin slug",
+    "precondition or impact claims (WPScan observes version/identity only)",
+    "active enumeration, api-token or credential-attack profiles"
+   ]
+  }
+ },
+ "contracts": {
+  "live_v5_sha256": "bf2ddee0ce97035def8415d7726f5c9fae725587db68c1d3a6a7f756ab8fae22",
+  "nuclei_overlay": {
+   "path": "experiments/fusion-v2/config/evidence-contracts-nuclei.json",
+   "sha256": "27029d9edd8e1753eede016ae70f5d7994de48e9104e047f995cf36cde36dd7f",
+   "version": "fusion-v2/evidence-contracts-nuclei-1",
+   "n_checks": 1,
+   "n_probe_additions": 1,
+   "n_body_required_false": 1,
+   "notes": [
+    "Offline nuclei contract overlay for the FIRST adapter scope (D-073 PROPOSED, spec methodology/fusion-v2-nuclei-24917-adapter-spec-2026-11-06.md).",
+    "It is a SEPARATE document on purpose: the live contract config/evidence-contracts-live.json (v5, sha256 bf2ddee0…) and the replay contract config/evidence-contracts.json (d4f691c4…) are NOT amended. The runtime merges this overlay only when FUSION_V2_ENABLE_NUCLEI is on; flag off -> nothing from this file is loaded.",
+    "One check only: nuclei_24917 (CVE-2021-24917, WPS Hide Login < 1.9.1 referer bypass). The check never re-implements the template: request/true_when/ambiguity_when are transcribed from the pinned nuclei template http/cves/2021/CVE-2021-24917.yaml (sha256 284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21, templates commit ecfecad2…).",
+    "true_when = the template's matchers-condition: and — a 3xx whose Location does not contain wp-login.php AND whose header block contains redirect_to=%2Fwp-admin%2Fsomething&reauth=1 (the disclosed secret login slug).",
+    "false_when is null on purpose: a scanner that ran and did not match is NOT evidence that the precondition is absent (one-sided contract, spec §4.3/§6).",
+    "redirect = 'evidence' (D-070 v4): the 3xx + Location is the observation; the redirect target is never followed or contacted.",
+    "body_required = false: the decisive signal is the status line plus the Location header; the response body is not needed.",
+    "No predicate_value, label, B or prediction appears here."
+   ],
+   "pins": {
+    "template_id": "CVE-2021-24917",
+    "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+    "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+    "nuclei_version": "v3.11.1",
+    "templates_commit": "ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5"
+   }
+  },
+  "demo_overlay": {
+   "path": "experiments/fusion-v2/config/evidence-contracts-demo.json",
+   "sha256": "3f678384724d4a62f69b81fe31790b89106731e1b1446086796e9f122a0f05d4",
+   "version": "fusion-v2/evidence-contracts-demo-1",
+   "n_checks": 1,
+   "n_probe_additions": 1,
+   "n_body_required_false": 1,
+   "notes": [
+    "DEMO-ONLY contract overlay for CVE-2021-24917 (methodology/fusion-v2-demo-24917-spec-2026-11-06.md §4).",
+    "It is a SEPARATE document on purpose: config/evidence-contracts.json (replay, d4f691c4…), config/evidence-contracts-live.json (v5, bf2ddee0…) and config/evidence-contracts-nuclei.json (D-073) are NOT amended. The runtime merges this overlay only when FUSION_V2_ENABLE_DEMO (or an explicit enabled=True from cli.py demo) is on; flag off -> nothing from this file is loaded.",
+    "One check: wpscan_24917_version. It maps the WPScan-detected plugin version (plugins['wps-hide-login'].version.number) to p_version_observed, i.e. the same assertion as the frozen mapping probe observe_plugin_readme_version. WPScan reads the plugin readme Stable tag, so the two claims are the SAME source (config/source-dependencies.json -> same-readme:plugin_readme) and are never counted as independent.",
+    "G7 label: validation_status='verified' is a DEMO-scope validation of the INTERPRETATION, not of a captured WPScan run. The extract/true_when/ambiguity_when rules are checked against the D-042 captures-v4 readme pair (Stable tag: 1.9 / 1.9.1) and the WPScan JSON under experiments/fusion-v2/fixtures/wpscan-24917/ is SIMULATED and labelled as such (it is not a measurement). A live WPScan capture is still required before 'demo live' may be called ready (DEMO-24917.md preflight).",
+    "false_when is null: a WPScan run that reports no plugin version is NOT evidence that the plugin is unaffected (passive detection may simply not have found it). Missing version -> Unknown.",
+    "body_required=false: the decisive signal is the tool's JSON field, not an HTTP response body; the JSON document is read in full and hashed.",
+    "No predicate_value, label, B or prediction appears here."
+   ],
+   "pins": {
+    "wpscan_version": "3.8.28",
+    "plugin_slug": "wps-hide-login"
+   }
+  },
+  "draft_overlay": null,
+  "merged_n_checks": 15,
+  "note": "overlays are merged in memory only; the frozen replay/live-v5 documents are not edited"
+ },
+ "policy": {
+  "loopback_native_tools": true,
+  "redirect_followed": false,
+  "worker_mode": "evidence",
+  "cve_knowledge": "frozen mapping + public snapshot (no lab metadata sent to a model)",
+  "case_metadata": "evaluator-side label-free product/identity view only",
+  "tool_flags": [
+   "FUSION_V2_ENABLE_NUCLEI",
+   "FUSION_V2_ENABLE_DEMO"
+  ]
+ },
+ "case_id": "input-3e751a999db4",
+ "case_metadata_source": "synthetic-url-cve",
+ "diagnostics": [],
+ "conflicts": [],
+ "status_note": "run_status: completed | partial | error. 'partial' means at least one tool_error/unavailable observation or an early stop (no-progress / conflict / planner stop); the verdict may still be Unknown. 'error' is an infrastructure/provider failure and is never converted into a verdict or into mock output.",
+ "provenance_note": "Version evidence is reported with the check/tool/raw artifact that actually produced it (version_claims). A WPScan no-match/no-version keeps its own Unknown claim and raw ref; it is never relabelled from an internal readme probe.",
+ "outputs": {
+  "ledger": "ledger.jsonl",
+  "decisions": "decisions.json",
+  "raw_manifest": "raw-manifest.json",
+  "api_attempts": "api-attempts.jsonl",
+  "assess_report": "assess-report.json",
+  "provenance": "provenance.json",
+  "manifest": "manifest.json"
+ },
+ "generated_at_utc": "2026-11-11T23:47:00Z",
+ "out_dir": "/home/walkzz/d085-out/q7r",
+ "manifest": "manifest.json",
+ "assess_report": "assess-report.json",
+ "rc": 0
+}

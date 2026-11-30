@@ -1,0 +1,8 @@
+# Frozen/anchored artifacts — re-hashed 2026-11-12 after the D-086 §4 runs (workspace)
+# All values equal the anchors pinned by D-026/D-037/D-080/D-082 (unchanged).
+02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3  notes/collector-mapping-30cve.md
+bf2ddee0ce97035def8415d7726f5c9fae725587db68c1d3a6a7f756ab8fae22  experiments/fusion-v2/config/evidence-contracts-live.json
+27029d9edd8e1753eede016ae70f5d7994de48e9104e047f995cf36cde36dd7f  experiments/fusion-v2/config/evidence-contracts-nuclei.json
+284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21  experiments/methods/nuclei/templates/CVE-2021-24917.yaml
+0728dc9efffb2db1eddaadc8b5eeb221619af9a83a6a8e8387a61c726270b551  experiments/fusion-v2/arm-u/benchmark-n63/freeze-manifest-n63-2026-11-09.json
+394a2b9c8bd18cb264a4bdae18a1f7db6d5978212f2df79b1265601e116a5a73  experiments/fusion-v2/config/nuclei-template-catalog.json

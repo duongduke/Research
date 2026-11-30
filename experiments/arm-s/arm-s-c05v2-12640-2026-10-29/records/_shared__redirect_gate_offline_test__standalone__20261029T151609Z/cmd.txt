@@ -1,0 +1,10 @@
+# record_id: _shared__redirect_gate_offline_test__standalone__20261029T151609Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'cd /tmp/arm-s-c05v2-tools && sha256sum redirect_gate.py redirect_gate_test.py && python3 redirect_gate_test.py'
+
+# executed command string:
+cd /tmp/arm-s-c05v2-tools && sha256sum redirect_gate.py redirect_gate_test.py && python3 redirect_gate_test.py

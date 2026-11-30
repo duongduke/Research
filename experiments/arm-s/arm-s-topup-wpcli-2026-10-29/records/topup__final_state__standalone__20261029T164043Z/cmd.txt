@@ -1,0 +1,3 @@
+target=HOST
+argv=["sh", "-c", "docker ps -a --format \"{{.Names}}|{{.Status}}|{{.Image}}\" | grep -E \"^(b0-|brepl-|b2-|rq-topup-)\" ; echo \"--- helper containers left:\"; docker ps -a --filter name=rq-topup- --format \"{{.Names}}\" | wc -l ; echo \"--- ss -tlnp (loopback listeners)\"; ss -tlnp | grep -E \"127\\.0\\.0\\.1|\\[::\\]\" | awk '{print $1, $4}'"]
+note=container + listener state after the run; helper containers must be gone

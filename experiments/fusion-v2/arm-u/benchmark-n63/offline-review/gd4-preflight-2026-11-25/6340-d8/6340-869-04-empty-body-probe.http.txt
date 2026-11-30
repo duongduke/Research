@@ -1,0 +1,23 @@
+### request
+POST /node?_format=hal_json with body {} (no gadget, no state change expected)
+Authorization: <redacted>
+
+### response
+HTTP/1.1 422 Unprocessable Entity
+Date: Wed, 25 Nov 2026 06:26:04 GMT
+Server: Apache/2.4.25 (Debian)
+X-Powered-By: PHP/7.2.15
+Cache-Control: must-revalidate, no-cache, private
+X-UA-Compatible: IE=edge
+Content-language: en
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Expires: Sun, 19 Nov 1978 05:00:00 GMT
+Vary: 
+X-Generator: Drupal 8 (https://www.drupal.org)
+Content-Length: 55
+Content-Type: application/hal+json
+
+
+{"message":"The type link relation must be specified."}
+### logs since 2026-11-25T06:26:04Z (uid= must be absent)

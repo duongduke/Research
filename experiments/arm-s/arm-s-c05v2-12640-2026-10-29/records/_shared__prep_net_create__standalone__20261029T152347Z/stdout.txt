@@ -1,0 +1,8 @@
+709cd74673ee3edf349c4415ff9444ed6ec315b9bc05f6cc769104cdc016847a
+net_create_rc=0
+Id=709cd74673ee3edf349c4415ff9444ed6ec315b9bc05f6cc769104cdc016847a
+Name=rc12640-v2-arm-s-c05v2-12640-2026-10-29-app
+Driver=bridge
+Subnet=172.28.0.0/16 
+Labels={"rc12640.run":"arm-s-c05v2-12640-2026-10-29"}
+Containers=

@@ -1,0 +1,45 @@
+{
+ "case_id": null,
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "server-read",
+ "executed_on": "labtest@192.168.153.141",
+ "fact_ids": [],
+ "instance": {
+  "container": "b1-httpd-2450",
+  "container_id": "4489ecb7727802c86e3ad5129315a9b2013891885fead11247858c062c65e41e",
+  "docroot_served": "/var/www/html",
+  "image_digest": "sha256:b73a8591d3f1f170568b501ce645dc900f8f1c4c697fbc2420cae3502ab5e02c",
+  "mounts": [
+   {
+    "Destination": "/usr/local/apache2/conf/httpd.conf",
+    "Mode": "ro",
+    "Propagation": "rprivate",
+    "RW": false,
+    "Source": "/home/labtest/batch1a-lab/httpd50.conf",
+    "Type": "bind"
+   }
+  ],
+  "ports": {},
+  "realpath": null,
+  "status_at_read": "exited",
+  "tree_record": "ST_before__inspect__b1-httpd-2450__20261029T155805Z"
+ },
+ "limitations": [],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "standalone",
+ "record_id": "ST_read__httpd_V__b1-httpd-2450__20261029T155810Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "value",
+ "status_reason": null,
+ "supports": "httpd -V: SERVER_CONFIG_FILE of the running server",
+ "tool": {
+  "name": "st_httpd_config"
+ },
+ "utc_end": "2026-10-29T15:58:10Z",
+ "utc_start": "2026-10-29T15:58:10Z",
+ "value": {
+  "raw": "Server version: Apache/2.4.50 (Unix)\nServer built:   Oct  5 2021 22:25:00\nServer's Module Magic Number: 20120211:117\nServer loaded:  APR 1.6.5, APR-UTIL 1.6.1\nCompiled using: APR 1.6.5, APR-UTIL 1.6.1\nArchitecture:   64-bit\nServer MPM:     event\n  threaded:     yes (fixed thread count)\n    forked:     yes (variable process count)\nServer compiled with....\n -D APR_HAS_SENDFILE\n -D APR_HAS_MMAP\n -D APR_HAVE_IPV6 (IPv4-mapped addresses enabled)\n -D APR_USE_SYSVSEM_SERIALIZE\n -D APR_USE_PTHREAD_SERIALIZE\n -D SINGLE_LISTEN_UNSERIALIZED_ACCEPT\n -D APR_HAS_OTHER_CHILD\n -D AP_HAVE_RELIABLE_PIPED_LOGS\n -D DYNAMIC_MODULE_LIMIT=256\n -D HTTPD_ROOT=\"/usr/local/apache2\"\n -D SUEXEC_BIN=\"/usr/local/apache2/bin/suexec\"\n -D DEFAULT_PIDLOG=\"logs/httpd.pid\"\n -D DEFAULT_SCOREBOARD=\"logs/apache_runtime_status\"\n -D DEFAULT_ERRORLOG=\"logs/error_log\"\n -D AP_TYPES_CONFIG_FILE=\"conf/mime.types\"\n -D SERVER_CONFIG_FILE=\"conf/httpd.conf\"",
+  "server_config_file": "conf/httpd.conf"
+ }
+}

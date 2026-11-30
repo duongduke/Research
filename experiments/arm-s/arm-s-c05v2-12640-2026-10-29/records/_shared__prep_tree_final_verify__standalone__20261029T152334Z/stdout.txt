@@ -1,0 +1,14 @@
+=== tree143 vs ref143
+installer dir present: test_d_rc=0
+installer tree-hash: 08d79bf3d919c1ed194e5a2b0209304d85255b264da9287e877a9cade0cfa1e7  -
+total files: 3014
+--- diff ref vs tree (expected: only config/config.inc.php is new)
+Only in tree143/config: config.inc.php
+diff_rc=1
+=== tree144 vs ref144
+installer dir present: test_d_rc=0
+installer tree-hash: 68096863f4b39e3965991a4408a1f65adc7dd90bebbdcd06d511e6e4a082ca9f  -
+total files: 3014
+--- diff ref vs tree (expected: only config/config.inc.php is new)
+Only in tree144/config: config.inc.php
+diff_rc=1

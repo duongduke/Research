@@ -1,0 +1,24 @@
+# record_id: _shared__g1_6_extract_ref__standalone__20261029T152013Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+for pair in '"'"'1.4.3 ref143'"'"' '"'"'1.4.4 ref144'"'"'; do
+  set -- $pair; v=$1; d=$2
+  echo "=== $v -> $d"
+  echo -n '"'"'dest empty before extract: '"'"'; ls -A "$d" | wc -l
+  tar xzf "src/roundcubemail-$v-complete.tar.gz" --strip-components=1 -C "$d"; echo "extract_rc=$?"
+  echo -n '"'"'files in ref tree: '"'"'; find "$d" -type f | wc -l
+done'
+
+# executed command string:
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+for pair in '1.4.3 ref143' '1.4.4 ref144'; do
+  set -- $pair; v=$1; d=$2
+  echo "=== $v -> $d"
+  echo -n 'dest empty before extract: '; ls -A "$d" | wc -l
+  tar xzf "src/roundcubemail-$v-complete.tar.gz" --strip-components=1 -C "$d"; echo "extract_rc=$?"
+  echo -n 'files in ref tree: '; find "$d" -type f | wc -l
+done

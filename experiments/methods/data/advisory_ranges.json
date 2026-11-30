@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-10-17T15:41:17Z",
+ "generated_at_utc": "2026-10-29T14:54:51Z",
  "generated_by": "experiments/methods/build_inputs.py (engineer, step 3 phase A)",
  "policy": {
   "source": "parsed from the frozen advisory artifact bytes only (D-026 cohort data/public-snapshot/ + D-035 cohort data/public-snapshot-2026-10-17/); no live re-fetch",

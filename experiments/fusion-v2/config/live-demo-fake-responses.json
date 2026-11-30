@@ -1,0 +1,32 @@
+{
+  "_README": [
+    "Deterministic fake-target fixture for `python3 cli.py live --transport fake --provider mock`.",
+    "Format: {'METHOD URL': {status, headers, body}}. No socket is opened; nothing here is a measurement.",
+    "The responses mirror the SHAPE of the real lab captures so the plumbing (raw file -> hash -> excerpt -> claim)",
+    "can be checked offline. Two known limitations of the frozen executable contracts (see live spec §7):",
+    "  - `observe_plugin_asset_version` / `observe_wp_generator` extract from a SUMMARY string",
+    "    ('plugin asset ver -> ver=...'), not from raw HTML, so the mock worker returns Unknown for those.",
+    "  - the real live run uses the LLM worker on the raw excerpt; the mock interpreter is only a stand-in.",
+    "Ports are the pilot-plan demo values; the .example target config uses placeholders instead."
+  ],
+  "HEAD http://127.0.0.1:8083/": {"status": 200, "reason": "OK", "headers": {"Server": "Apache/2.4.49", "Content-Type": "text/html"}, "body": ""},
+  "HEAD http://127.0.0.1:8081/": {"status": 200, "reason": "OK", "headers": {"Server": "Apache/2.4.49", "Content-Type": "text/html"}, "body": ""},
+  "HEAD http://127.0.0.1:8082/": {"status": 200, "reason": "OK", "headers": {"Server": "Apache/2.4.51", "Content-Type": "text/html"}, "body": ""},
+
+  "GET http://127.0.0.1:8091/wp-login.php": {"status": 200, "reason": "OK", "headers": {"Content-Type": "text/html; charset=UTF-8"}, "body": "<html><head><link rel='stylesheet' href='/wp-content/plugins/really-simple-ssl/assets/css/style.min.css?ver=9.1.1.1' /></head><body><form id='loginform'></form></body></html>"},
+  "GET http://127.0.0.1:8092/wp-login.php": {"status": 200, "reason": "OK", "headers": {"Content-Type": "text/html; charset=UTF-8"}, "body": "<html><head><link rel='stylesheet' href='/wp-content/plugins/really-simple-ssl/assets/css/style.min.css?ver=9.1.1.1' /></head><body><form id='loginform'></form></body></html>"},
+  "GET http://127.0.0.1:8093/wp-login.php": {"status": 200, "reason": "OK", "headers": {"Content-Type": "text/html; charset=UTF-8"}, "body": "<html><head><link rel='stylesheet' href='/wp-content/plugins/really-simple-ssl/assets/css/style.min.css?ver=9.1.2' /></head><body><form id='loginform'></form></body></html>"},
+  "POST http://127.0.0.1:8091/?rest_route=/reallysimplessl/v1/two_fa/skip_onboarding": {"status": 400, "reason": "Bad Request", "headers": {"Content-Type": "application/json"}, "body": "{\"code\":\"rest_missing_callback_param\",\"message\":\"Missing parameter(s): nonce, user_id\",\"data\":{\"status\":400}}"},
+  "POST http://127.0.0.1:8093/?rest_route=/reallysimplessl/v1/two_fa/skip_onboarding": {"status": 400, "reason": "Bad Request", "headers": {"Content-Type": "application/json"}, "body": "{\"code\":\"rest_missing_callback_param\",\"message\":\"Missing parameter(s): nonce, user_id\",\"data\":{\"status\":400}}"},
+  "POST http://127.0.0.1:8092/?rest_route=/reallysimplessl/v1/two_fa/skip_onboarding": {"status": 404, "reason": "Not Found", "headers": {"Content-Type": "application/json"}, "body": "{\"code\":\"rest_no_route\",\"message\":\"No route was found matching the URL and request method.\",\"data\":{\"status\":404}}"},
+
+  "GET http://127.0.0.1:8920/administrator/manifests/files/joomla.xml": {"status": 200, "reason": "OK", "headers": {"Content-Type": "application/xml"}, "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<extension type=\"file\" method=\"upgrade\" version=\"3.0\">\n\t<name>files_joomla</name>\n\t<version>4.2.7</version>\n</extension>"},
+  "GET http://127.0.0.1:8921/administrator/manifests/files/joomla.xml": {"status": 200, "reason": "OK", "headers": {"Content-Type": "application/xml"}, "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<extension type=\"file\" method=\"upgrade\" version=\"3.0\">\n\t<name>files_joomla</name>\n\t<version>4.2.8</version>\n</extension>"},
+  "GET http://127.0.0.1:8920/api/index.php/v1/config/application?public=true": {"status": 200, "reason": "OK", "headers": {"Content-Type": "application/vnd.api+json"}, "body": "{\"links\":{\"self\":\"/api/index.php/v1/config/application?public=true\"},\"data\":[{\"type\":\"application\",\"id\":\"1\",\"attributes\":{\"dbprefix\":\"jos_\",\"sitename\":\"demo\",\"host\":\"127.0.0.1\",\"user\":\"jl427\",\"password\":\"RQ-C1-CANARY-23752-DBPASS-427\",\"secret\":\"RQ-C1-CANARY-23752-SECRET-427\"}}]}"},
+  "GET http://127.0.0.1:8921/api/index.php/v1/config/application?public=true": {"status": 401, "reason": "Unauthorized", "headers": {"Content-Type": "application/vnd.api+json"}, "body": "{\"errors\":[{\"title\":\"Forbidden\",\"code\":401}]}"},
+
+  "GET http://127.0.0.1:8711/": {"status": 200, "reason": "OK", "headers": {"Content-Type": "text/html; charset=UTF-8"}, "body": "<html><head><meta name=\"generator\" content=\"WordPress 4.7.1\" /></head><body>index</body></html>"},
+  "GET http://127.0.0.1:8712/": {"status": 200, "reason": "OK", "headers": {"Content-Type": "text/html; charset=UTF-8"}, "body": "<html><head><meta name=\"generator\" content=\"WordPress 4.7.2\" /></head><body>index</body></html>"},
+  "GET http://127.0.0.1:8711/?rest_route=/": {"status": 200, "reason": "OK", "headers": {"Content-Type": "application/json"}, "body": "{\"namespace\":\"wp/v2\",\"routes\":{\"/\":{\"methods\":[\"GET\"]},\"/wp/v2/posts\":{\"methods\":[\"GET\"]}}}"},
+  "GET http://127.0.0.1:8712/?rest_route=/": {"status": 200, "reason": "OK", "headers": {"Content-Type": "application/json"}, "body": "{\"namespace\":\"wp/v2\",\"routes\":{\"/\":{\"methods\":[\"GET\"]},\"/wp/v2/posts\":{\"methods\":[\"GET\"]}}}"}
+}

@@ -1,0 +1,61 @@
+707c077146a5	topup-wp	43693c77589b	2026-10-17 14:27:50 +0000 UTC	Up 55 minutes
+0970b4e2f928	topup-db	7db29378d4fd	2026-10-17 14:27:50 +0000 UTC	Up 55 minutes (healthy)
+75598ab8dc13	topup-jl428	91c0b3c0c293	2026-10-17 14:27:50 +0000 UTC	Up 55 minutes
+ba9b903046df	topup-jl427	91c0b3c0c293	2026-10-17 14:27:50 +0000 UTC	Up 55 minutes
+a092794fe669	b1-d7-759	d6073e2f6c66	2026-10-10 17:08:36 +0000 UTC	Up 55 minutes
+2ad494095382	b1-d7-758	d6073e2f6c66	2026-10-10 17:08:36 +0000 UTC	Up 55 minutes
+bfa3e57c941f	b1-d8-852	d6073e2f6c66	2026-10-10 16:36:43 +0000 UTC	Up 55 minutes
+4e3561f80e2f	b1-d8-8612	d6073e2f6c66	2026-10-10 16:36:43 +0000 UTC	Up 55 minutes
+927bc082d2e7	b1-d8-853	d6073e2f6c66	2026-10-10 16:36:43 +0000 UTC	Up 55 minutes
+1ee347516944	b1-d7-731	d6073e2f6c66	2026-10-10 16:36:43 +0000 UTC	Up 55 minutes
+9929c7197069	b1-d8-899	d6073e2f6c66	2026-10-10 16:36:43 +0000 UTC	Up 55 minutes
+0fde2cffd253	b1-d7-732	d6073e2f6c66	2026-10-10 16:36:43 +0000 UTC	Up 55 minutes
+15fa42cea341	b1-d8-851	d6073e2f6c66	2026-10-10 16:36:43 +0000 UTC	Up 55 minutes
+0d7a41dd86ea	b1-d8-898	d6073e2f6c66	2026-10-10 16:36:43 +0000 UTC	Up 55 minutes
+503a258b66be	b1-d8-850	d6073e2f6c66	2026-10-10 16:36:43 +0000 UTC	Up 55 minutes
+c3fb2b04e2da	b1-d8-8613	d6073e2f6c66	2026-10-10 16:36:43 +0000 UTC	Up 55 minutes
+64b49e486b7f	b1-db	7db29378d4fd	2026-10-10 16:36:42 +0000 UTC	Up 55 minutes (healthy)
+4489ecb77278	b1-httpd-2450	b73a8591d3f1	2026-10-10 16:30:21 +0000 UTC	Exited (0) 39 hours ago
+e2b037794c31	b1-httpd-2451	0c8dd1d9f90f	2026-10-10 16:30:21 +0000 UTC	Exited (0) 39 hours ago
+205ca9cd544d	b4-rc-157	5b4d3f1979e6	2026-10-10 16:19:13 +0000 UTC	Up 55 minutes
+0154ecd2e555	b4-rc-1443	0ee2f1b7a008	2026-10-10 16:19:13 +0000 UTC	Up 55 minutes
+b5e950be0415	b4-rc-155	323c25b9bc28	2026-10-10 16:19:13 +0000 UTC	Up 55 minutes
+ece1474ffeb3	b4-rc-1444	de8facfa4558	2026-10-10 16:19:13 +0000 UTC	Up 55 minutes
+a335e531dc2f	b4-rc-1411	72d1ace3b200	2026-10-10 16:19:13 +0000 UTC	Up 55 minutes
+ede55e42a784	b4-rc-1412	8fbf7251c54a	2026-10-10 16:19:13 +0000 UTC	Up 55 minutes
+77dba4a3ce82	b4-rc-156	2a0da9d91765	2026-10-10 16:19:13 +0000 UTC	Up 55 minutes
+85cca544d545	b4-rc-153	a8ea6fd751dc	2026-10-10 16:19:13 +0000 UTC	Up 55 minutes
+cefcf2433caf	b4-db	7db29378d4fd	2026-10-10 16:19:12 +0000 UTC	Up 55 minutes (healthy)
+c49724666bc4	b4-imap	d6db42a4fc25	2026-10-10 16:19:12 +0000 UTC	Up 55 minutes
+d65b27bd1ef6	b2-wp-f	7e46cf337375	2026-10-10 15:57:16 +0000 UTC	Up 55 minutes
+b742f5b475ab	b2-wp-v	7e46cf337375	2026-10-10 15:57:16 +0000 UTC	Up 55 minutes
+b3753777fdef	b2-attacker	1b668429b351	2026-10-10 15:51:57 +0000 UTC	Exited (137) 2 weeks ago
+7a66d0e303f2	b2-db	7db29378d4fd	2026-10-10 15:51:57 +0000 UTC	Up 55 minutes (healthy)
+2ec8290ed6bc	b3-wp-2745-vuln	06b3c3b2fdc1	2026-10-10 15:42:25 +0000 UTC	Exited (0) 2 days ago
+dca7d42bc419	b3-wp-3440-vuln	9e397d900023	2026-10-10 15:39:18 +0000 UTC	Exited (0) 2 weeks ago
+42c51db485c4	b3-wp-2745-fixed	f3b8d54fe9b8	2026-10-10 15:38:47 +0000 UTC	Exited (0) 2 days ago
+2264fac0bcc4	b3-wp-1701-vuln	9e397d900023	2026-10-10 15:38:47 +0000 UTC	Up 55 minutes
+a965b6936a65	b3-wp-3440-fixed	9e397d900023	2026-10-10 15:38:47 +0000 UTC	Exited (0) 2 weeks ago
+e6e3d514f5dd	b3-wp-1701-fixed	498509cc3778	2026-10-10 15:38:47 +0000 UTC	Up 55 minutes
+d8b68f26bb74	b3-db	7db29378d4fd	2026-10-10 15:38:47 +0000 UTC	Up 55 minutes (healthy)
+f83e3fe1cd5c	brepl-wp-fixed	43693c77589b	2026-10-10 15:27:29 +0000 UTC	Exited (0) 2 weeks ago
+c7d6f29c4538	brepl-wp-vuln	43693c77589b	2026-10-10 15:27:29 +0000 UTC	Exited (0) 2 weeks ago
+aef76cbbe531	brepl-attacker	1b668429b351	2026-10-10 15:27:29 +0000 UTC	Exited (137) 2 weeks ago
+3afa695665e2	brepl-db	7db29378d4fd	2026-10-10 15:27:29 +0000 UTC	Exited (0) 2 weeks ago
+78f8a92d0bc0	b0-nginx-jammy	rq-c1/nginx-jammy-backport:1.18.0	2026-10-10 15:04:53 +0000 UTC	Up 55 minutes
+8a499dfe1876	b0-wp-8942-vuln	871ae0ebe72e	2026-10-10 15:02:32 +0000 UTC	Exited (0) 2 weeks ago
+b39c735a2122	b0-wp-8942-fixed	33da10a3c3fb	2026-10-10 15:02:32 +0000 UTC	Exited (0) 2 weeks ago
+991b999104c6	b0-wp-29447-vuln	0632e5687c13	2026-10-10 14:55:06 +0000 UTC	Exited (0) 2 weeks ago
+2d961f8b8cf1	b0-wp-21661-vuln	fc33b796b041	2026-10-10 14:55:06 +0000 UTC	Exited (0) 2 days ago
+64282ba5cc4f	b0-wp-21661-fixed	70246a8dc828	2026-10-10 14:55:06 +0000 UTC	Exited (0) 2 days ago
+6ff2880d1507	b0-wp-29447-fixed	fb3de10a2019	2026-10-10 14:55:06 +0000 UTC	Exited (0) 2 weeks ago
+886a7d711a24	b0-attacker	1b668429b351	2026-10-10 14:55:06 +0000 UTC	Exited (137) 2 weeks ago
+d0cb71df4512	b0-db	7db29378d4fd	2026-10-10 14:55:06 +0000 UTC	Exited (0) 2 days ago
+ed63f209250e	pilot-drupal-fixed	8eec19505eb7	2026-10-07 00:33:47 +0000 UTC	Up 55 minutes
+a661ae3dae73	pilot-drupal-vuln	d6073e2f6c66	2026-10-07 00:33:47 +0000 UTC	Up 55 minutes
+c5a26a88adb7	pilot-wp-fixed	43693c77589b	2026-10-07 00:30:58 +0000 UTC	Up 55 minutes
+5ae87929a00c	pilot-wp-vuln	43693c77589b	2026-10-07 00:30:58 +0000 UTC	Up 55 minutes
+39d45be9d6f5	pilot-roundcube-vuln	0ee2f1b7a008	2026-10-07 00:30:58 +0000 UTC	Up 55 minutes
+d974565caacd	pilot-roundcube-fixed	de8facfa4558	2026-10-07 00:30:58 +0000 UTC	Up 55 minutes
+eb3dc73a82de	pilot-db	7db29378d4fd	2026-10-07 00:30:58 +0000 UTC	Up 55 minutes (healthy)
+223027d463ce	pilot-imap	d6db42a4fc25	2026-10-07 00:30:58 +0000 UTC	Up 55 minutes

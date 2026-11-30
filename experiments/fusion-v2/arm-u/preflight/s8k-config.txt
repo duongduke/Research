@@ -1,0 +1,11 @@
+item: s8k::config
+check_type: wpcli_plugin_list
+command: set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_s8k -e WORDPRESS_DB_PASSWORD="$ARMU_CLONE_DB_PASS" -e WORDPRESS_DB_NAME=armu_s8k -e WORDPRESS_TABLE_PREFIX=wp_ -v "$ARMU_CLONE_ROOT/cases/s8k/html:/var/www/html" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(backup-backup),' | sort
+rc: 0
+
+--- stdout ---
+backup-backup,inactive,1.3.7
+
+--- stderr ---
+
+--- end ---

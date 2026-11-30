@@ -1,0 +1,49 @@
+{
+ "decisions": [
+  {
+   "B": "False",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_secret_login_configured",
+       "value": "Unknown"
+      }
+     ],
+     "path_id": "path_referer_disclosure",
+     "value": "Unknown"
+    }
+   ],
+   "assessment_id": "asm-c0d5c9b5e315b6080f751d4a",
+   "conflicts": [],
+   "cve_id": "CVE-2021-24917",
+   "decision_id": "dec-0389e22e8c823f475bbd",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "175a4fbd7face557177d8b8a5526c6e3b271321fc9bd883c6d8a68665633c17c"
+     ],
+     "assertion_id": "p_version_observed",
+     "claims": [
+      "claim-9864aa345e00ba2c5d87"
+     ],
+     "observations": [
+      "obs-63af17b69c362793925f"
+     ],
+     "reason": "Contract true_when: body chứa 'Stable tag:' với token version parse được. Excerpt (HTTP 200, readme WPS Hide Login) chứa dòng 'Stable tag: 1.9.1' → parse được 1.9.1. Dòng này nằm trong phần đầu excerpt đã nhận nên không bị ảnh hưởng bởi '...[excerpt truncated]' ở cuối; không dùng absence của token nào. Đây chỉ là claim quan sát version, không kết luận applicability. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "prediction": "Not Applicable",
+   "rounds": 1,
+   "run_id": "d075-scm-2026-11-10",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-10T15:56:53Z",
+   "unresolved_claims": []
+  }
+ ],
+ "mode": "assess",
+ "run_id": "d075-scm-2026-11-10"
+}

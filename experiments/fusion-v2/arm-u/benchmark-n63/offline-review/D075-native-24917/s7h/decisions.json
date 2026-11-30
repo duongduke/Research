@@ -1,0 +1,63 @@
+{
+ "decisions": [
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_secret_login_configured",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_referer_disclosure",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-ad274cffa675913e27323a63",
+   "conflicts": [],
+   "cve_id": "CVE-2021-24917",
+   "decision_id": "dec-b970cbb3b50c1611ed92",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "d61f490d905d343644a280f56a2b06fab1e7bda243c5a0135041ae12f5da8bef"
+     ],
+     "assertion_id": "p_secret_login_configured",
+     "claims": [
+      "claim-924fc0ff64f19e3a7629"
+     ],
+     "observations": [
+      "obs-153220697a0b007dcfd5"
+     ],
+     "reason": "Observation obs-153220697a0b007dcfd5 shows HTTP/1.1 302 with Location containing redirect_to=%2Fwp-admin%2Fsomething&reauth=1 and no wp-login.php, matching the contract true_when pattern; the ambiguity pattern does not apply because status is 302 and Location lacks wp-login.php. Template branch: nuclei check nuclei_24917. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True"
+    },
+    {
+     "artifact_sha256": [
+      "73b3a36159cd706c2670bebf0c8c47916d8f9bedbd78d618333a0f29598c2cc3"
+     ],
+     "assertion_id": "p_version_observed",
+     "claims": [
+      "claim-5a00bf9669ca696c112d"
+     ],
+     "observations": [
+      "obs-15848fdb6076f28a24fc"
+     ],
+     "reason": "Contract true_when satisfied: the readme body contains the line \"Stable tag: 1.9\", a parseable version token, so the observed plugin version is 1.9. The excerpt (truncated later in the body) already contains the deciding line, so truncation does not affect this claim. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_id": "d075-s7h-2026-11-10",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-10T15:56:16Z",
+   "unresolved_claims": []
+  }
+ ],
+ "mode": "assess",
+ "run_id": "d075-s7h-2026-11-10"
+}

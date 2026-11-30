@@ -1,0 +1,4 @@
+## post plugin list (armu-w33)
++ wp plugin list --fields=name,status,version --format=csv | grep -E '^(wp-google-maps),' | sort
+wp-google-maps,active,7.11.18
+rc=0

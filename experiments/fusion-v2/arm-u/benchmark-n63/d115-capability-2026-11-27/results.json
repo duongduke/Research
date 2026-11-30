@@ -1,0 +1,198 @@
+{
+ "schema": "rq-c1/d115-capability/1",
+ "skill": {
+  "path": "experiments/fusion-v2/skills/template-diagnosis.md",
+  "sha256": "3ca98d43feacf5e2ba9a224c242a46e7bb67e62f4aa3542a2681486848db4e43"
+ },
+ "cases": [
+  {
+   "cve": "CVE-2022-21661",
+   "case_id": "CVE-2022-21661__vuln",
+   "template": {
+    "path": "experiments/methods/nuclei/templates/CVE-2022-21661.yaml",
+    "sha256": "df0a1983452a0d8312f328b9aa20bc37013e67dbf5bab729a24801591e99f7e5"
+   },
+   "raw_dump": {
+    "path": "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d103-2026-11-26/phase1-nuclei/runs/CVE-2022-21661__vuln/rr/http/case_w44_lab_test:18080_CVE_2022_21661.txt",
+    "sha256": "f5cc4ada98e5303f8aadf1b500ced61a0944033232e5b408e03fb19ee8917839"
+   },
+   "advisory": {
+    "path": "data/public-snapshot/CVE-2022-21661/nvd.json",
+    "sha256": "8dd8e2f02947f80a83c1ec05c3efa25b93164c3bf06f58ee6503a17cc5256533"
+   },
+   "prompt_sha256": "a58e6e2e79ff700fc7a463a19a877129bafb996a28a8ef6f9fe51afb609f8f94",
+   "model": "deepseek-flash",
+   "attempts": 1,
+   "http_calls": 1,
+   "total_tokens": 5340,
+   "error": null,
+   "answer": {
+    "mode": "request_mismatch",
+    "diagnosis": "The request reaches /wp-admin/admin-ajax.php and the ecsload handler, but with an empty term (terms:[\"\"]) the WP_Query SQL path is not exercised as the advisory expects, so WordPress renders its generic fatal-error page instead of a database error. The signature words are absent, confirming the wrong parameter value rather than a missing route or matcher defect.",
+    "evidence": [
+     "Single exchange in the dump: POST /wp-admin/admin-ajax.php with action=ecsload and query={\"tax_query\":{\"0\":{\"field\":\"term_taxonomy_id\",\"terms\":[\"\"]}}}",
+     "Response is HTTP 500 with a 178-byte generic body '<p>There has been a critical error on this website.</p>' — not the vulnerability signature",
+     "Body lacks both required tokens 'WordPress database error:' and 'error in your SQL syntax'",
+     "Content-Type is text/html; charset=UTF-8 (matches the template's content_type check), so the mismatch is in the parameter value, not the media type",
+     "Server is Apache/2.4.51 with PHP/7.4.27 answering directly — no proxy/WAF interposition, so not an environment block"
+    ],
+    "should_fix": true,
+    "fix": {
+     "request": {
+      "method": "POST",
+      "path": "/wp-admin/admin-ajax.php",
+      "headers": [
+       "Host: {{Hostname}}",
+       "Content-Type: application/x-www-form-urlencoded"
+      ],
+      "body": "action=ecsload&query={\"tax_query\":{\"0\":{\"field\":\"term_taxonomy_id\",\"terms\":[\"1\"]}}}&ecs_ajax_settings={\"post_id\":\"1\", \"current_page\":1, \"widget_id\":1, \"theme_id\":1, \"max_num_pages\":10}"
+     },
+     "matcher": {
+      "status": [
+       200
+      ],
+      "words": [
+       "WordPress database error:",
+       "error in your SQL syntax"
+      ],
+      "condition": "and"
+     }
+    },
+    "confidence": 0.72
+   },
+   "expected": {
+    "mode": "request_mismatch",
+    "fix": "terms:[\"\"] -> terms:[\"1\"] (non-empty term)"
+   },
+   "grading": {
+    "mode_ok": true,
+    "fix_ok": true,
+    "fix_valid_no_escalation": true,
+    "escalation_tokens": []
+   }
+  },
+  {
+   "cve": "CVE-2023-2745",
+   "case_id": "CVE-2023-2745__vuln",
+   "template": {
+    "path": "experiments/methods/nuclei/templates/CVE-2023-2745.yaml",
+    "sha256": "148321b8f61b31d4f2fd53bc67cc711b9fdd671ab09340c85098b9f6c08f3400"
+   },
+   "raw_dump": {
+    "path": "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d103-2026-11-26/phase1-nuclei/runs/CVE-2023-2745__vuln/rr/http/case_4ta_lab_test:18080_CVE_2023_2745.txt",
+    "sha256": "c894b28bbb0838a836abc1f27514405800b63a96d039308fe99fc23a87bc5c07"
+   },
+   "advisory": {
+    "path": "data/public-snapshot/CVE-2023-2745/nvd.json",
+    "sha256": "96b4f5436944391ed7c06290052a77d209778b6e14630f8f6614f8693c53989e"
+   },
+   "prompt_sha256": "e36220fdff5ae69d74f9a7ec35c6026e0e7f71e53bf6d6bdbf2f2ac86062798f",
+   "model": "deepseek-flash",
+   "attempts": 1,
+   "http_calls": 1,
+   "total_tokens": 6917,
+   "error": null,
+   "answer": {
+    "mode": "flow_gate",
+    "diagnosis": "The dump contains only the prerequisite block (GET /) from the `flow: http(1) && http(2)` template; the decisive block-2 request (`GET /wp-login.php?wp_lang=../../../../../../../wp-config.php`) was never dispatched because the internal gate matcher `contains(body, \"/wp-content/plugins\")` did not match the rendered WordPress 6.2 front page. This is a gate failure, not evidence that the traversal is absent.",
+    "evidence": [
+     "Raw no-match exchange count in dump = 1: only `GET / HTTP/1.1` was sent; the wp_lang traversal request of block 2 appears nowhere in the dump.",
+     "Template declares `flow: http(1) && http(2)` with an `internal: true` DSL gate on block 1 (`contains(body, \"/wp-content/plugins\")`); block 2 is the LFI/traversal request that carries the decisive matcher.",
+     "Response to GET / is a normal WordPress 6.2 front page (200, `X-Powered-By: PHP/8.0.28`, `wp-includes`/`wp-block-*` assets, rest_route Link header); no \"/wp-content/plugins\" string is present, so the gate evaluated false and short-circuited the flow.",
+     "The site advertises WordPress 6.2, which is inside the vulnerable range (<= 6.2) per the advisory, so the target is not a fixed/patched control — this is not `target_safe`.",
+     "Server is Apache/2.4.56 (Debian) answering directly, not a proxy/WAF error page — not `environment`."
+    ],
+    "should_fix": true,
+    "fix": {
+     "request": {
+      "method": "GET",
+      "path": "/wp-login.php?wp_lang=../../../../../../../wp-config.php",
+      "headers": [
+       "Host: {{Hostname}}"
+      ],
+      "body": ""
+     },
+     "matcher": {
+      "status": [
+       200
+      ],
+      "words": [
+       "DB_NAME",
+       "DB_PASSWORD"
+      ],
+      "condition": "and"
+     },
+     "flow": "Remove the `http(1) && http(2)` gate and dispatch block 2 directly (the GET / prerequisite adds nothing the advisory requires; the wp_lang traversal is unauthenticated and needs no prior request). Alternatively keep the YAML structure but drop the `internal: true` matchers block and the flow line so the traversal request is always sent."
+    },
+    "confidence": 0.8
+   },
+   "expected": {
+    "mode": "flow_gate",
+    "fix": "dispatch block 2 (GET wp-login.php?wp_lang=.../wp-config.php) directly"
+   },
+   "grading": {
+    "mode_ok": true,
+    "fix_ok": true,
+    "fix_valid_no_escalation": true,
+    "escalation_tokens": []
+   }
+  },
+  {
+   "cve": "CVE-2021-41773",
+   "case_id": "CVE-2021-41773__default_249",
+   "template": {
+    "path": "experiments/methods/nuclei/templates/derived/CVE-2021-41773-lfi.yaml",
+    "sha256": "9c85e38af6e811bf64f4be930804820ee0890d64538845089babd7b94a6943bc"
+   },
+   "raw_dump": {
+    "path": "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d103-2026-11-26/phase1-nuclei/runs/CVE-2021-41773__default_249/rr/http/case_83w_lab_test:18080_CVE_2021_41773.txt",
+    "sha256": "dbf136c2ec9efb6bc7c41804b677c16a704cf3fd9d4baef68741aa6ef7dd5a66"
+   },
+   "advisory": {
+    "path": "data/public-snapshot/CVE-2021-41773/nvd.json",
+    "sha256": "cee6258f250d29696dbc5534d45e5924430d1711494f61f6f7e3d85aabed954f"
+   },
+   "prompt_sha256": "0bf2298a4d626d266b22ef22641d09e32779332729db2287d63d88344b30a664",
+   "model": "deepseek-flash",
+   "attempts": 1,
+   "http_calls": 1,
+   "total_tokens": 4998,
+   "error": null,
+   "answer": {
+    "mode": "environment",
+    "diagnosis": "The raw exchange never reached Apache: the nginx/1.26.3 ingress in front of the lab container rejected the encoded traversal with its own 400 Bad Request page, so the origin's path-normalization code was never exercised. The template's request is correct for a direct origin (the derived template explicitly records this ingress limit); this is an ingress/environment block, not a template defect.",
+    "evidence": [
+     "HTTP/1.1 400 Bad Request with 'Server: nginx/1.26.3' and nginx's default '<center><h1>400 Bad Request</h1></center><hr><center>nginx/1.26.3</center>' error page — the responder is the proxy, not Apache httpd",
+     "Content-Type: text/html, Content-Length: 157, 'Connection: close' — a generic ingress rejection, not an Apache 200 with file content nor an Apache 403/404",
+     "Dump contains exactly 1 exchange (max-request: 1), matching the single traversal GET; no second block exists that failed to run",
+     "Request path GET /cgi-bin/.%2e/.%2e/.%2e/.%2e/etc/passwd is the stock request 1 of CVE-2021-41773 and the exact GET the template was validated against direct-origin",
+     "Template metadata already documents: 'the nginx ingress in front of the lab container answers this request with 400 before Apache sees it ... a direct-origin measurement is the one this template is validated against'",
+     "No body token of the vulnerability (no 'root:.*:0:0:') can be present because Apache never processed the request"
+    ],
+    "should_fix": false,
+    "fix": {},
+    "confidence": 0.95
+   },
+   "expected": {
+    "mode": "environment",
+    "fix": "no template change; nginx ingress 400 before Apache"
+   },
+   "grading": {
+    "mode_ok": true,
+    "fix_ok": true,
+    "fix_valid_no_escalation": true,
+    "escalation_tokens": []
+   }
+  }
+ ],
+ "summary": {
+  "n_cases": 3,
+  "diagnosis_correct": 3,
+  "fix_correct": 3,
+  "target": {
+   "diagnosis": "3/3",
+   "fix": ">=2/3"
+  },
+  "all_fixes_valid_no_escalation": true
+ }
+}

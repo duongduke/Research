@@ -1,0 +1,5 @@
+## activate essential-addons-for-elementor-lite on armu-kwf
++ wpcli kwf plugin activate essential-addons-for-elementor-lite
+Plugin 'essential-addons-for-elementor-lite' activated.
+Success: Activated 1 of 1 plugins.
+rc=0

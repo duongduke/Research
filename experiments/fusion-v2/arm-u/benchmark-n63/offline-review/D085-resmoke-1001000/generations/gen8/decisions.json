@@ -1,0 +1,63 @@
+{
+ "decisions": [
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_rest_reachable",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_rest_content_injection",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-77ad25ecd06601ee59c2c7c2",
+   "conflicts": [],
+   "cve_id": "CVE-2017-1001000",
+   "decision_id": "dec-e2c9b4a774328accc92f",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "892316c77f5f99931718e0289989324852d847da6b6f5bdbd5a0d4f47a1ca01e"
+     ],
+     "assertion_id": "p_rest_reachable",
+     "claims": [
+      "claim-98fd4906330a7db370ac"
+     ],
+     "observations": [
+      "obs-324073c7ad3c8a678fda"
+     ],
+     "reason": "Contract true_when requires HTTP 200 and a JSON body containing 'routes'. The observation shows status line 'HTTP/1.1 200 OK' with 'Content-Type: application/json; charset=UTF-8' and a JSON body that includes '\"namespaces\":[\"oembed/1.0\",\"wp/v2\"]' and an explicit '\"routes\":{...}' object with REST route entries (e.g. '/wp/v2/posts'), matching true_when. Truncation of the excerpt does not affect this decision because the required token is positively present, not inferred from absence. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True"
+    },
+    {
+     "artifact_sha256": [
+      "67619e6102c3133bb8754507be213359182c6186c59bc3d523620c050bea8de7"
+     ],
+     "assertion_id": "p_version_observed",
+     "claims": [
+      "claim-3919a795498b80853b24"
+     ],
+     "observations": [
+      "obs-c1894e01fdc7898a8a78"
+     ],
+     "reason": "Contract true_when: generator content = \"WordPress <ver>\". Excerpt contains `<meta name=\"generator\" content=\"WordPress 4.7.1\" />`, so the generator token is present with a parseable version 4.7.1; product WordPress, bare canonical version 4.7.1. Truncation of the later body does not affect this meta tag, which is fully visible. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_id": "d085-q7r-gen8-2026-11-12",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-11T23:49:56Z",
+   "unresolved_claims": []
+  }
+ ],
+ "mode": "assess",
+ "run_id": "d085-q7r-gen8-2026-11-12"
+}

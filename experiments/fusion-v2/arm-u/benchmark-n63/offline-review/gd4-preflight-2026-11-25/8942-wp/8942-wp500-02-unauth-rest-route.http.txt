@@ -1,0 +1,22 @@
+### request
+unauth GET ?rest_route=/wp/v2/users/me&context=edit
+GET /?rest_route=/wp/v2/users/me&context=edit HTTP/1.1
+Host: 127.0.0.1:19181
+(no credential)
+
+### response
+HTTP/1.1 401 Unauthorized
+Date: Wed, 25 Nov 2026 06:51:06 GMT
+Server: Apache/2.4.25 (Debian)
+X-Powered-By: PHP/7.2.13
+X-Robots-Tag: noindex
+Link: <http://127.0.0.1:19181/index.php?rest_route=/>; rel="https://api.w.org/"
+X-Content-Type-Options: nosniff
+Access-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages
+Access-Control-Allow-Headers: Authorization, Content-Type
+Allow: GET
+Content-Length: 96
+Content-Type: application/json; charset=UTF-8
+
+
+{"code":"rest_not_logged_in","message":"You are not currently logged in.","data":{"status":401}}

@@ -1,0 +1,36 @@
+{
+  "record_id": "_shared__b0_1_containers_pre__standalone__20261029T151440Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T15:14:40Z",
+  "utc_end": "2026-10-29T15:14:40Z",
+  "tool": {
+    "name": "docker",
+    "version": "29.8.2",
+    "sha256": ""
+  },
+  "component": {},
+  "state_note": "pre-run baseline; nothing of this run exists yet",
+  "status": "value",
+  "status_reason": "rc=0; docker ps -a inventory captured (61 containers on the host at baseline, far more than the 6 assumed by the draft recipe)",
+  "state_effect": "observed",
+  "supports": "baseline inventory of host containers before creating any run resource",
+  "limitations": [],
+  "raw": {
+    "stdout_bytes": 5278,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  },
+  "run_id": "arm-s-c05v2-12640-2026-10-29",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "spec_d055_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540"
+}

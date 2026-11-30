@@ -1,0 +1,26 @@
+# record_id: _shared__g1_3b_gpg_key__standalone__20261029T151941Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'export GNUPGHOME=/tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/gnupg
+mkdir -p "$GNUPGHOME" && chmod 700 "$GNUPGHOME"
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/src
+curl -sS -4 --max-time 30 -o roundcube-devs-key.asc '"'"'https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xF3E4C04BB3DB5D4215C45F7F5AB2BAA141C4F7D5'"'"'
+echo "curl_rc=$?"
+ls -l roundcube-devs-key.asc; sha256sum roundcube-devs-key.asc
+gpg --batch --import roundcube-devs-key.asc; echo "import_rc=$?"
+echo '"'"'--- pinned fingerprint lookup (colon format; fpr line must equal pinned)'"'"'
+gpg --batch --with-colons --fingerprint F3E4C04BB3DB5D4215C45F7F5AB2BAA141C4F7D5; echo "list_rc=$?"'
+
+# executed command string:
+export GNUPGHOME=/tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/gnupg
+mkdir -p "$GNUPGHOME" && chmod 700 "$GNUPGHOME"
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/src
+curl -sS -4 --max-time 30 -o roundcube-devs-key.asc 'https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xF3E4C04BB3DB5D4215C45F7F5AB2BAA141C4F7D5'
+echo "curl_rc=$?"
+ls -l roundcube-devs-key.asc; sha256sum roundcube-devs-key.asc
+gpg --batch --import roundcube-devs-key.asc; echo "import_rc=$?"
+echo '--- pinned fingerprint lookup (colon format; fpr line must equal pinned)'
+gpg --batch --with-colons --fingerprint F3E4C04BB3DB5D4215C45F7F5AB2BAA141C4F7D5; echo "list_rc=$?"

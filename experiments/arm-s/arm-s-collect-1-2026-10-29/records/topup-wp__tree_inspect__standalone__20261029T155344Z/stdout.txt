@@ -1,0 +1,1 @@
+707c077146a587061350bdd5eae4ffd06fb71a4eb1906b8cdf00835ca9fa2ccb|sha256:43693c77589bcad6f6babe86fa14728a19224445ff883c4dbf8660d260dd547b|running|2026-10-29T14:19:27.046513079Z|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"/home/labtest/topup-lab/wordpress","Type":"bind"}]|{"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8930"}]}

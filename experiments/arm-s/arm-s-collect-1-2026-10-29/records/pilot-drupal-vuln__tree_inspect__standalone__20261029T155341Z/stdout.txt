@@ -1,0 +1,1 @@
+a661ae3dae73ebad4ff5530adfb10fd711f9798ff0e1898aeba34ece343b4a49|sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0|running|2026-10-29T14:19:26.338036686Z|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"/home/labtest/pilot-lab/drupal/vuln/html","Type":"bind"}]|{"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8083"}]}

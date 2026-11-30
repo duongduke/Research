@@ -1,0 +1,11 @@
+== s75 (new entrypoint: env -> regenerated config.docker.inc.php)
+4:  $config['default_host'] = 'armu-greenmail';
+5:  $config['default_port'] = '3143';
+6:  $config['smtp_server'] = 'armu-greenmail';
+7:  $config['smtp_port'] = '3025';
+-- container env:
+ROUNDCUBEMAIL_SMTP_PORT=3025
+ROUNDCUBEMAIL_DEFAULT_PORT=3143
+ROUNDCUBEMAIL_DEFAULT_HOST=armu-greenmail
+ROUNDCUBEMAIL_SMTP_SERVER=armu-greenmail
+-- port: {"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"19051"}]}

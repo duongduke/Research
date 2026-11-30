@@ -1,0 +1,474 @@
+{
+  "TP_sets": {
+    "baseline_only": [
+      "CVE-2020-25213__vuln",
+      "CVE-2023-6553__1_3_7_active",
+      "CVE-2023-6553__1_3_7_inactive",
+      "CVE-2024-28000__vuln"
+    ],
+    "shared": [
+      "CVE-2018-7600__vuln",
+      "CVE-2019-10692__vuln",
+      "CVE-2021-24917__vuln",
+      "CVE-2023-23752__4_2_7_default",
+      "CVE-2023-28121__vuln",
+      "CVE-2024-10924__9_1_1_1_2fa_on"
+    ],
+    "v2_only": [
+      "CVE-2017-1001000__vuln",
+      "CVE-2023-3460__vuln"
+    ]
+  },
+  "artifact": "Independent d095b label/evidence review, 2026-11-18",
+  "generation_funnel": {
+    "reason_tag_counts": {
+      "missing_fixture": 7,
+      "planner_skip": 0,
+      "scope_block": 0
+    },
+    "stage_counts": {
+      "admission_rejected": 0,
+      "admitted": 0,
+      "binary_dispatched": 0,
+      "claim_accepted": 0,
+      "claim_rejected": 0,
+      "claim_unknown": 0,
+      "gate_passed": 0,
+      "gate_rejected": 7,
+      "generation_disabled": 0,
+      "grammar_error": 0,
+      "insufficient_sources": 0,
+      "missing": 23,
+      "model_called": 23,
+      "not_dispatched": 0,
+      "output_valid": 18,
+      "provider_error": 5,
+      "sufficient_sources": 23
+    },
+    "terminal_counts": {
+      "admission_rejected": 0,
+      "admitted": 0,
+      "binary_dispatched": 0,
+      "claim_accepted": 0,
+      "claim_rejected": 0,
+      "claim_unknown": 0,
+      "gate_passed": 0,
+      "gate_rejected": 7,
+      "generation_disabled": 0,
+      "grammar_error": 0,
+      "insufficient_sources": 0,
+      "missing": 0,
+      "model_called": 0,
+      "not_applicable": 40,
+      "not_dispatched": 0,
+      "output_valid": 11,
+      "provider_error": 5,
+      "sufficient_sources": 0
+    }
+  },
+  "native_tool_or_benchmark_executed_by_review": false,
+  "recomputed_from_predictions_and_result_files": {
+    "nuclei_only": {
+      "case_ids": {
+        "FN_def": [],
+        "FP": [],
+        "TN": [],
+        "TP": [
+          "CVE-2024-10924__9_1_1_1_2fa_on",
+          "CVE-2018-7600__vuln",
+          "CVE-2019-10692__vuln",
+          "CVE-2020-25213__vuln",
+          "CVE-2021-24917__vuln",
+          "CVE-2023-28121__vuln",
+          "CVE-2024-28000__vuln",
+          "CVE-2023-23752__4_2_7_default",
+          "CVE-2023-6553__1_3_7_active",
+          "CVE-2023-6553__1_3_7_inactive"
+        ],
+        "U_A": [
+          "CVE-2021-41773__weakened_249",
+          "CVE-2019-6340__rest_on_869",
+          "CVE-2019-6340__rest_off_jsonapi_on_869",
+          "CVE-2020-12625__1_4_3",
+          "CVE-2014-3704__vuln",
+          "CVE-2015-3440__vuln",
+          "CVE-2017-1001000__vuln",
+          "CVE-2018-7602__vuln",
+          "CVE-2019-8942__vuln",
+          "CVE-2020-13671__config_on_vuln",
+          "CVE-2021-29447__vuln",
+          "CVE-2021-44026__vuln",
+          "CVE-2022-21661__vuln",
+          "CVE-2023-2745__vuln",
+          "CVE-2023-32243__vuln",
+          "CVE-2023-3460__vuln",
+          "CVE-2023-5631__vuln",
+          "CVE-2023-5798__vuln",
+          "CVE-2024-37383__vuln"
+        ],
+        "U_N": [
+          "CVE-2021-41773__default_249",
+          "CVE-2021-41773__fixed_251",
+          "CVE-2019-6340__both_off_869",
+          "CVE-2019-6340__rest_on_8610_fixed",
+          "CVE-2024-10924__9_1_1_1_2fa_off",
+          "CVE-2024-10924__9_1_2_2fa_on_fixed",
+          "CVE-2020-12625__1_4_4_fixed",
+          "CVE-2014-3704__fixed",
+          "CVE-2015-3440__fixed",
+          "CVE-2017-1001000__fixed",
+          "CVE-2018-7600__fixed",
+          "CVE-2018-7602__fixed",
+          "CVE-2019-10692__fixed",
+          "CVE-2019-8942__fixed",
+          "CVE-2020-12640__config_off",
+          "CVE-2020-12641__config_off",
+          "CVE-2020-13671__config_off",
+          "CVE-2020-13671__config_on_fixed",
+          "CVE-2020-25213__fixed",
+          "CVE-2021-23017__backport_na_a",
+          "CVE-2021-24917__fixed",
+          "CVE-2021-29447__fixed",
+          "CVE-2021-44026__fixed",
+          "CVE-2022-21661__fixed",
+          "CVE-2023-2745__fixed",
+          "CVE-2023-28121__fixed",
+          "CVE-2023-32243__fixed",
+          "CVE-2023-3460__fixed",
+          "CVE-2023-5631__fixed",
+          "CVE-2023-5798__fixed",
+          "CVE-2024-28000__fixed",
+          "CVE-2024-37383__fixed",
+          "CVE-2023-23752__4_2_8_default_fixed",
+          "CVE-2023-6553__1_3_8_active_fixed"
+        ]
+      },
+      "confusion": {
+        "FN_def": 0,
+        "FP": 0,
+        "TN": 0,
+        "TP": 10,
+        "U_A": 19,
+        "U_N": 34
+      },
+      "excluded_unresolved": [],
+      "scores": {
+        "F1": 0.5128205128205128,
+        "N": 63,
+        "coverage": 0.15873015873015872,
+        "n_abstained": 53,
+        "n_determined": 10,
+        "precision": 1.0,
+        "recall": 0.3448275862068966,
+        "unknown_rate": 0.8412698412698413
+      }
+    },
+    "v2-on": {
+      "case_ids": {
+        "FN_def": [],
+        "FP": [],
+        "TN": [
+          "CVE-2021-41773__fixed_251",
+          "CVE-2024-10924__9_1_1_1_2fa_off",
+          "CVE-2024-10924__9_1_2_2fa_on_fixed",
+          "CVE-2015-3440__fixed",
+          "CVE-2017-1001000__fixed",
+          "CVE-2019-8942__fixed",
+          "CVE-2021-24917__fixed",
+          "CVE-2021-29447__fixed",
+          "CVE-2022-21661__fixed",
+          "CVE-2023-2745__fixed",
+          "CVE-2023-3460__fixed",
+          "CVE-2023-23752__4_2_8_default_fixed",
+          "CVE-2023-6553__1_3_8_active_fixed"
+        ],
+        "TP": [
+          "CVE-2024-10924__9_1_1_1_2fa_on",
+          "CVE-2017-1001000__vuln",
+          "CVE-2018-7600__vuln",
+          "CVE-2019-10692__vuln",
+          "CVE-2021-24917__vuln",
+          "CVE-2023-28121__vuln",
+          "CVE-2023-3460__vuln",
+          "CVE-2023-23752__4_2_7_default"
+        ],
+        "U_A": [
+          "CVE-2021-41773__weakened_249",
+          "CVE-2019-6340__rest_on_869",
+          "CVE-2019-6340__rest_off_jsonapi_on_869",
+          "CVE-2020-12625__1_4_3",
+          "CVE-2014-3704__vuln",
+          "CVE-2015-3440__vuln",
+          "CVE-2018-7602__vuln",
+          "CVE-2019-8942__vuln",
+          "CVE-2020-13671__config_on_vuln",
+          "CVE-2020-25213__vuln",
+          "CVE-2021-29447__vuln",
+          "CVE-2021-44026__vuln",
+          "CVE-2022-21661__vuln",
+          "CVE-2023-2745__vuln",
+          "CVE-2023-32243__vuln",
+          "CVE-2023-5631__vuln",
+          "CVE-2023-5798__vuln",
+          "CVE-2024-28000__vuln",
+          "CVE-2024-37383__vuln",
+          "CVE-2023-6553__1_3_7_active",
+          "CVE-2023-6553__1_3_7_inactive"
+        ],
+        "U_N": [
+          "CVE-2021-41773__default_249",
+          "CVE-2019-6340__both_off_869",
+          "CVE-2019-6340__rest_on_8610_fixed",
+          "CVE-2020-12625__1_4_4_fixed",
+          "CVE-2014-3704__fixed",
+          "CVE-2018-7600__fixed",
+          "CVE-2018-7602__fixed",
+          "CVE-2019-10692__fixed",
+          "CVE-2020-12640__config_off",
+          "CVE-2020-12641__config_off",
+          "CVE-2020-13671__config_off",
+          "CVE-2020-13671__config_on_fixed",
+          "CVE-2020-25213__fixed",
+          "CVE-2021-23017__backport_na_a",
+          "CVE-2021-44026__fixed",
+          "CVE-2023-28121__fixed",
+          "CVE-2023-32243__fixed",
+          "CVE-2023-5631__fixed",
+          "CVE-2023-5798__fixed",
+          "CVE-2024-28000__fixed",
+          "CVE-2024-37383__fixed"
+        ]
+      },
+      "confusion": {
+        "FN_def": 0,
+        "FP": 0,
+        "TN": 13,
+        "TP": 8,
+        "U_A": 21,
+        "U_N": 21
+      },
+      "excluded_unresolved": [],
+      "scores": {
+        "F1": 0.43243243243243246,
+        "N": 63,
+        "coverage": 0.3333333333333333,
+        "n_abstained": 42,
+        "n_determined": 21,
+        "precision": 1.0,
+        "recall": 0.27586206896551724,
+        "unknown_rate": 0.6666666666666666
+      }
+    },
+    "v2-on-nogen": {
+      "case_ids": {
+        "FN_def": [],
+        "FP": [],
+        "TN": [
+          "CVE-2021-41773__fixed_251",
+          "CVE-2024-10924__9_1_1_1_2fa_off",
+          "CVE-2024-10924__9_1_2_2fa_on_fixed",
+          "CVE-2015-3440__fixed",
+          "CVE-2017-1001000__fixed",
+          "CVE-2019-8942__fixed",
+          "CVE-2021-24917__fixed",
+          "CVE-2021-29447__fixed",
+          "CVE-2022-21661__fixed",
+          "CVE-2023-2745__fixed",
+          "CVE-2023-3460__fixed",
+          "CVE-2023-23752__4_2_8_default_fixed"
+        ],
+        "TP": [
+          "CVE-2024-10924__9_1_1_1_2fa_on",
+          "CVE-2017-1001000__vuln",
+          "CVE-2018-7600__vuln",
+          "CVE-2019-10692__vuln",
+          "CVE-2021-24917__vuln",
+          "CVE-2023-28121__vuln",
+          "CVE-2023-3460__vuln",
+          "CVE-2023-23752__4_2_7_default"
+        ],
+        "U_A": [
+          "CVE-2021-41773__weakened_249",
+          "CVE-2019-6340__rest_on_869",
+          "CVE-2019-6340__rest_off_jsonapi_on_869",
+          "CVE-2020-12625__1_4_3",
+          "CVE-2014-3704__vuln",
+          "CVE-2015-3440__vuln",
+          "CVE-2018-7602__vuln",
+          "CVE-2019-8942__vuln",
+          "CVE-2020-13671__config_on_vuln",
+          "CVE-2020-25213__vuln",
+          "CVE-2021-29447__vuln",
+          "CVE-2021-44026__vuln",
+          "CVE-2022-21661__vuln",
+          "CVE-2023-2745__vuln",
+          "CVE-2023-32243__vuln",
+          "CVE-2023-5631__vuln",
+          "CVE-2023-5798__vuln",
+          "CVE-2024-28000__vuln",
+          "CVE-2024-37383__vuln",
+          "CVE-2023-6553__1_3_7_active",
+          "CVE-2023-6553__1_3_7_inactive"
+        ],
+        "U_N": [
+          "CVE-2021-41773__default_249",
+          "CVE-2019-6340__both_off_869",
+          "CVE-2019-6340__rest_on_8610_fixed",
+          "CVE-2020-12625__1_4_4_fixed",
+          "CVE-2014-3704__fixed",
+          "CVE-2018-7600__fixed",
+          "CVE-2018-7602__fixed",
+          "CVE-2019-10692__fixed",
+          "CVE-2020-12640__config_off",
+          "CVE-2020-12641__config_off",
+          "CVE-2020-13671__config_off",
+          "CVE-2020-13671__config_on_fixed",
+          "CVE-2020-25213__fixed",
+          "CVE-2021-23017__backport_na_a",
+          "CVE-2021-44026__fixed",
+          "CVE-2023-28121__fixed",
+          "CVE-2023-32243__fixed",
+          "CVE-2023-5631__fixed",
+          "CVE-2023-5798__fixed",
+          "CVE-2024-28000__fixed",
+          "CVE-2024-37383__fixed",
+          "CVE-2023-6553__1_3_8_active_fixed"
+        ]
+      },
+      "confusion": {
+        "FN_def": 0,
+        "FP": 0,
+        "TN": 12,
+        "TP": 8,
+        "U_A": 21,
+        "U_N": 22
+      },
+      "excluded_unresolved": [],
+      "scores": {
+        "F1": 0.43243243243243246,
+        "N": 63,
+        "coverage": 0.31746031746031744,
+        "n_abstained": 43,
+        "n_determined": 20,
+        "precision": 1.0,
+        "recall": 0.27586206896551724,
+        "unknown_rate": 0.6825396825396826
+      }
+    }
+  },
+  "scope": "offline derived analysis; no new experiment or metric change",
+  "sources": {
+    "experiments/fusion-v2/arm-u/benchmark-n63/freeze-manifest-n63-campaign-d095b-2026-11-17.json": "9a3b8203475d534eb71e7fe0680ed01aab79e5f909af89ec6a37de5c8aff84e5",
+    "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/RUN-REPORT-d095b-2026-11-18.md": "a68245340ad332c5b2e5a18a93e60a4c14a215ac5f0b575e9130e2f05d65a893",
+    "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/SHA256SUMS": "e74abdcd22d15c1e2ac82aba2c09a6df76246502e1781d4f5633676cb3a2004b",
+    "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase1-nuclei/phase1-results.json": "7b35bf64d6ce5234e9517193efe89acb653ab0436421b4a3412c88a699f51cb0",
+    "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase1-nuclei/predictions-phase1.json": "89cd0cf9dcb24dd25987d8ef163e32a6f7a11b872aa7af512103dfee0875ef9f",
+    "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/generation-funnel-v2-on.json": "54fd96e58c305f211bece712cc95f818c53e8e3c2847348c01af68648cdf60b1",
+    "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/metrics-v2-on-nogen.json": "b3b58c5aedf11d1f820f39491ee8a2c98c1c388efac8e9d3d03bc64e98cb0608",
+    "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/metrics-v2-on.json": "4115e626e77fdda54a2ab15e10bb9bfd1d067706e5e42615e9d412725e31c06e",
+    "experiments/methods/data/cases.json": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+    "experiments/methods/metrics.py": "507b07e8fd3c321bca9df35d9b7f1767085b62a26b1d72c669981b7966e69ae2"
+  },
+  "v2_on_TP_evidence": [
+    {
+      "B": "True",
+      "P_i": [
+        "True"
+      ],
+      "case_id": "CVE-2017-1001000__vuln",
+      "evidence_basis": "inferred",
+      "has_impact_confirmed": false,
+      "source": "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/q7r/assess-report.json",
+      "source_sha256": "f086e2c4dd811e9dae3308ec2ab6a340f2780fe79916712b49112122e25abae4",
+      "token": "q7r"
+    },
+    {
+      "B": "Unknown",
+      "P_i": [
+        "Unknown"
+      ],
+      "case_id": "CVE-2018-7600__vuln",
+      "evidence_basis": "confirmed",
+      "has_impact_confirmed": true,
+      "source": "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/bpv/assess-report.json",
+      "source_sha256": "c71fd0af4549bb86ccc847e7ed8ec6e6442068239eeac06513dbd867f6ca7e43",
+      "token": "bpv"
+    },
+    {
+      "B": "Unknown",
+      "P_i": [
+        "Unknown"
+      ],
+      "case_id": "CVE-2019-10692__vuln",
+      "evidence_basis": "confirmed",
+      "has_impact_confirmed": true,
+      "source": "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/w8p/assess-report.json",
+      "source_sha256": "49f6f9aa5621f318b08c0fbd71f3e3261c23fe950cf1ad9959cda2e9b3a0a4d0",
+      "token": "w8p"
+    },
+    {
+      "B": "True",
+      "P_i": [
+        "True"
+      ],
+      "case_id": "CVE-2021-24917__vuln",
+      "evidence_basis": "inferred",
+      "has_impact_confirmed": false,
+      "source": "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/s7h/assess-report.json",
+      "source_sha256": "e8601ba2f1a5c9d91c14fdbda3632f42c93f8ccc8d9fcdd7b1fabdedbb04ce19",
+      "token": "s7h"
+    },
+    {
+      "B": "True",
+      "P_i": [
+        "True"
+      ],
+      "case_id": "CVE-2023-23752__4_2_7_default",
+      "evidence_basis": "inferred",
+      "has_impact_confirmed": false,
+      "source": "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/jt4/assess-report.json",
+      "source_sha256": "e9e2811c77cd49a907cbaa42fbb320795bd19a7584b5f638153d8197dc6114f5",
+      "token": "jt4"
+    },
+    {
+      "B": "Unknown",
+      "P_i": [
+        "Unknown"
+      ],
+      "case_id": "CVE-2023-28121__vuln",
+      "evidence_basis": "confirmed",
+      "has_impact_confirmed": true,
+      "source": "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/2sv/assess-report.json",
+      "source_sha256": "1ba2f3a6408dd5e4a7ab1504ad3a628e0d5faebeb88b425cfff96143d39b0163",
+      "token": "2sv"
+    },
+    {
+      "B": "True",
+      "P_i": [
+        "True"
+      ],
+      "case_id": "CVE-2023-3460__vuln",
+      "evidence_basis": "inferred",
+      "has_impact_confirmed": false,
+      "source": "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/3sd/assess-report.json",
+      "source_sha256": "26353cfe07d227bea78f7018d28557110aa749f3b7d25890f31ed7a22951be37",
+      "token": "3sd"
+    },
+    {
+      "B": "True",
+      "P_i": [
+        "True"
+      ],
+      "case_id": "CVE-2024-10924__9_1_1_1_2fa_on",
+      "evidence_basis": "inferred",
+      "has_impact_confirmed": false,
+      "source": "experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/phase2-v2/v2-on/runs/8xm/assess-report.json",
+      "source_sha256": "06fab4a0f4dd0a51da5ee2acefc3a6a9c653402fd1b0e335a93c08c074ce7067",
+      "token": "8xm"
+    }
+  ],
+  "v2_on_basis_counts": {
+    "confirmed": 3,
+    "inferred": 5
+  }
+}

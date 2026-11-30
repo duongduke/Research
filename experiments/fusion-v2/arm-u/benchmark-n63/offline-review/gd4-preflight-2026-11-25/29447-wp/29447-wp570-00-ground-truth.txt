@@ -1,0 +1,16 @@
+== ground truth (WP 5.7.0 PHP 8.0.3) ==
+ID	user_login	roles	user_email
+1	admin	administrator	admin@lab.test
+2	author	author	author@lab.test
+3	subscriber	subscriber	subscriber@lab.test
+5.7
+permalink_structure=
+author capabilities (wp-cli user_can):
+  author upload_files   true
+  author edit_posts     true
+  author publish_posts  true
+  author read           true
+subscriber capabilities (wp-cli user_can):
+  subscriber upload_files false
+  subscriber edit_posts false
+  subscriber read       true

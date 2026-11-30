@@ -1,0 +1,40 @@
+{
+  "offline_only": true,
+  "no_network_or_binary": true,
+  "proves": "accepted version claim -> B/identity; no path claim or final Applicable in this reproduction",
+  "results": [
+    {
+      "body": "4.7.1",
+      "claim_acceptance": "accepted",
+      "claim_value": "True",
+      "version_product": null,
+      "identity_in_claim": null,
+      "g7": "verified",
+      "B": true,
+      "identified": true,
+      "identity_created_by_conclusion": "wordpress 4.7.1"
+    },
+    {
+      "body": "Drupal 4.7.1",
+      "claim_acceptance": "accepted",
+      "claim_value": "True",
+      "version_product": null,
+      "identity_in_claim": null,
+      "g7": "verified",
+      "B": true,
+      "identified": true,
+      "identity_created_by_conclusion": "wordpress 4.7.1"
+    },
+    {
+      "body": "WordPress 4.7.1",
+      "claim_acceptance": "accepted",
+      "claim_value": "True",
+      "version_product": null,
+      "identity_in_claim": null,
+      "g7": "verified",
+      "B": true,
+      "identified": true,
+      "identity_created_by_conclusion": "wordpress 4.7.1"
+    }
+  ]
+}

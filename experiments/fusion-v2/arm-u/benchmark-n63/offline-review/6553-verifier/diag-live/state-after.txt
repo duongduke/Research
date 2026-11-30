@@ -1,0 +1,22 @@
+=== build+state after (UTC 2026-11-10T14:04:21Z) ===
+armu-24w	Up 16 minutes	127.0.0.1:19057->80/tcp
+armu-amh	Up 16 minutes	127.0.0.1:19055->80/tcp
+armu-db	Up 16 minutes	127.0.0.1:13340->3306/tcp
+armu-ingress	Up 16 minutes	
+armu-s8k	Up 16 minutes	127.0.0.1:19056->80/tcp
+--- amh (armu-amh, backend 127.0.0.1:19055) ---
+readme Stable tag: Stable tag: 1.3.7
+8796fcf29979b8c714b03359e088e8e16dc0df99d3067d32472cfed88e74327f  /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php
+wp_options.active_plugins: a:1:{i:0;s:31:"backup-backup/backup-backup.php";}
+siteurl/home: home=http://case-amh.lab.test:18080 siteurl=http://case-amh.lab.test:18080 
+--- s8k (armu-s8k, backend 127.0.0.1:19056) ---
+readme Stable tag: Stable tag: 1.3.7
+8796fcf29979b8c714b03359e088e8e16dc0df99d3067d32472cfed88e74327f  /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php
+wp_options.active_plugins: a:0:{}
+siteurl/home: home=http://case-s8k.lab.test:18080 siteurl=http://case-s8k.lab.test:18080 
+--- 24w (armu-24w, backend 127.0.0.1:19057) ---
+readme Stable tag: Stable tag: 1.3.8
+31379471e1fcf3d83c89e8f502aa6aafecfa863ebee7d839946e8dbddec70ae3  /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php
+wp_options.active_plugins: a:1:{i:0;s:31:"backup-backup/backup-backup.php";}
+siteurl/home: home=http://case-24w.lab.test:18080 siteurl=http://case-24w.lab.test:18080 
+

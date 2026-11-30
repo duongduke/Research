@@ -1,0 +1,23 @@
+--- recorded run container ids
+6b8cf7caf02e72d776b9b345083f838c12708a1c9f3d991ad08a03d3ec33ad661d56ab0678b1244e7871037035333f53938c441c9aa05a1d0513835fecef2f2f--- containers carrying the run label
+1d56ab0678b1 rc12640-v2-arm-s-c05v2-12640-2026-10-29-c144 Up 4 minutes
+6b8cf7caf02e rc12640-v2-arm-s-c05v2-12640-2026-10-29-c143 Up 4 minutes
+--- identity + labels of the two app containers (id must match the recorded cidfiles)
+/rc12640-v2-arm-s-c05v2-12640-2026-10-29-c143 6b8cf7caf02e72d776b9b345083f838c12708a1c9f3d991ad08a03d3ec33ad66 run=arm-s-c05v2-12640-2026-10-29 state=rc143_config_on_v2
+/rc12640-v2-arm-s-c05v2-12640-2026-10-29-c144 1d56ab0678b1244e7871037035333f53938c441c9aa05a1d0513835fecef2f2f run=arm-s-c05v2-12640-2026-10-29 state=rc144_config_on_v2
+--- mounts per app container (bind source must be this RUN_ROOT; volume entries are anonymous and run-created)
+[{"Type":"volume","Name":"13447b48f914266a2e39a1f75c537ce89efa59ecfaacbb123ed169a21e8b5a51","Source":"/var/lib/docker/volumes/13447b48f914266a2e39a1f75c537ce89efa59ecfaacbb123ed169a21e8b5a51/_data","Destination":"/tmp/roundcube-temp","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"volume","Name":"921aaeb573629b2fed0f80cc2e635f7682b0ce074ca6c633c1fe6372ccab2de7","Source":"/var/lib/docker/volumes/921aaeb573629b2fed0f80cc2e635f7682b0ce074ca6c633c1fe6372ccab2de7/_data","Destination":"/var/roundcube/config","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"volume","Name":"469b4bb76c958c3c18eb4cfd4d4f7d34df1aff7aa433bc586782c59f3e6621f7","Source":"/var/lib/docker/volumes/469b4bb76c958c3c18eb4cfd4d4f7d34df1aff7aa433bc586782c59f3e6621f7/_data","Destination":"/var/roundcube/db","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"bind","Source":"/tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/tree143","Destination":"/var/www/html","Mode":"","RW":true,"Propagation":"rprivate"}]
+[{"Type":"volume","Name":"fbe08c697a6ec87b9acc5626723a5f41bb64763ce6acb82af825fa18fb6fd994","Source":"/var/lib/docker/volumes/fbe08c697a6ec87b9acc5626723a5f41bb64763ce6acb82af825fa18fb6fd994/_data","Destination":"/tmp/roundcube-temp","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"volume","Name":"13ff92b68ace4f495b28e5c5674693c5ee68b5c3d8027fc8c1993ad1e9c6f687","Source":"/var/lib/docker/volumes/13ff92b68ace4f495b28e5c5674693c5ee68b5c3d8027fc8c1993ad1e9c6f687/_data","Destination":"/var/roundcube/config","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"volume","Name":"f8162f468844e61fb8cb6ab55541f7e7de01ff4a233420ea7006b58473b965b8","Source":"/var/lib/docker/volumes/f8162f468844e61fb8cb6ab55541f7e7de01ff4a233420ea7006b58473b965b8/_data","Destination":"/var/roundcube/db","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"bind","Source":"/tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/tree144","Destination":"/var/www/html","Mode":"","RW":true,"Propagation":"rprivate"}]
+--- run network identity/labels/containers
+Id=709cd74673ee3edf349c4415ff9444ed6ec315b9bc05f6cc769104cdc016847a run=arm-s-c05v2-12640-2026-10-29 containers=rc12640-v2-arm-s-c05v2-12640-2026-10-29-c144 rc12640-v2-arm-s-c05v2-12640-2026-10-29-c143 
+--- helper containers from this run must already be gone (--rm)
+helper_lookup_rc=0
+--- any other resource whose name starts with the run prefix (must be the two apps + maint/helper if still present)
+1d56ab0678b1 rc12640-v2-arm-s-c05v2-12640-2026-10-29-c144
+6b8cf7caf02e rc12640-v2-arm-s-c05v2-12640-2026-10-29-c143
+--- volume count before removal
+38
+--- original lab DB/containers untouched (spot check of the six 12640-related originals)
+/b4-rc-1443 0154ecd2e555981a86bedd5b5a180bbf01ed066a3a761202fc0c3beadf82bc39 2026-10-29T14:19:26.914638294Z
+/b4-rc-1444 ece1474ffeb34f5e98ddeb855c2ee058dee98d3452cd40e653581ad9e94302ce 2026-10-29T14:19:26.984319653Z
+/b4-db cefcf2433caf4e14892311a691b10a79ca86fe3e1b4d0c7ee839a448424c2a47 2026-10-29T14:19:26.103568747Z

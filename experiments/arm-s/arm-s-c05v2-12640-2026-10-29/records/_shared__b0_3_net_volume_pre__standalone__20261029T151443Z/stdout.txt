@@ -1,0 +1,51 @@
+--- networks
+NETWORK ID     NAME                  DRIVER    SCOPE
+1f3e8d44942e   b1-net                bridge    local
+5f38d2db2af7   b1a-net               bridge    local
+cd471c1a116e   b2-net                bridge    local
+467b7be3bfa9   b3-net                bridge    local
+3dc808aca185   b4-net                bridge    local
+dfe691ebd2d9   batch0-net            bridge    local
+f2582eb5819f   brepl-net             bridge    local
+179dc9280604   bridge                bridge    local
+846badc9ba03   host                  host      local
+31729da0bcb9   nginx-23017_default   bridge    local
+176126686e45   none                  null      local
+459264fa8a39   pilot-net             bridge    local
+b55aa6cd4471   topup-net             bridge    local
+--- volumes
+DRIVER    VOLUME NAME
+local     0c8c84a90f0f39ca7ba54f152e28e5789e352e68ae67b4b4b4725997c7103593
+local     1c0f7538f697bbff2df9331edfc3173d570f5408663fe27671fda1b21609c8ad
+local     1e146d89a1c420beff38ecb501a724b594f30ef572272ad68f05dc313a74115f
+local     2df848023d3de1f3db58e6a6a20835d2f4a88867fffa9c56f397042d23de49db
+local     3f3dd8da669ba934cfb627059034ac4f70cfdc0da7e56a8424410aebcc9a3c1f
+local     6dc51200628dd3f574fa0675d2b318f8087889ad50ded20ee4b22e86b44d1c00
+local     6e7b99e8ec450d4308762d1c67800b30d5098c17645a55efa02d0ce07305894b
+local     8e9ad97a605df477a45a5aa6b112de399473cbf9310a3095bb262b5968ac7997
+local     08e3642dee1d438b9872449c7ebed57df22ebf1c1d7ef5d85fa825bc2639ad1e
+local     31b6514c9a28b4fdfc5772106a5127f94bf02a940ca7d9225f6e6afa7c420c90
+local     034ce71f3dce4f73202d58a964d83850216408ad8cfd462a08e7fcfb43642f61
+local     37e77e4af016e04e875359968b883d7c737b4cd7b974ea8a9093288cefef79ee
+local     50aeded6d966a140c550378647a56d048ab810db5c07dbff0feab6dd757f8683
+local     52dd158837bf52fb107d684be5007dbc6d430f119dcdac0d0d68840eb850d6b9
+local     0274b31969bef82d2562ff244f567c9447573234ed3978e530da2687a366d0e9
+local     03549a083c9bbfbbb8de8a47a9694764ffb3657e05cf20b8d2f73bbd8b8b7270
+local     90990f4ce6e88853caa45d2b2079c733667260202a995033e4e2e2845015746d
+local     09019895a1b2f042c663362d3c765d8bc736b21e49738b717521f49cb71a74dd
+local     575821411f51445e9d6cb43bde81bec36a17463d47157da8ea4103260b93c596
+local     a68c56167e198c13ab942388554e1681adf0c9d883af3597e1c6e21629fca2d1
+local     b6b7c8fbf46ebacc33766eb4fb241a76c060bd4e500f732f3808e02ec1e3b0c3
+local     batch0-lab_mariadb-data
+local     batch1-lab_mariadb-data
+local     batch2-lab_mariadb-data
+local     batch3-lab_mariadb-data
+local     batch4-lab_mariadb-data
+local     brepl-lab_mariadb-data
+local     c9ff160badeb3747dd921422938a47345eb94126f63ac6e09e0d3c882c7f9f42
+local     c33f1bc3e43ef57db82b6a6085b062710bf8f4bef37c75a22bd88180a2c54d54
+local     d1ea142d2edae283cf0e2d4c0372032d3adafe683672207f0e586737d4ad7913
+local     pilot-lab_mariadb-data
+local     topup-lab_mariadb-data
+--- volume count
+32

@@ -1,0 +1,1985 @@
+[
+ {
+  "generation": "gen0-oldsync",
+  "run_id": "d085-q7r-2026-11-12",
+  "generated_at_utc": "2026-11-11T23:34:52Z",
+  "prediction": "Applicable",
+  "B": "True",
+  "P_i": [
+   "True"
+  ],
+  "n_claims": 2,
+  "n_tasks": 2,
+  "n_verifications": 2,
+  "rounds": 2,
+  "run_status": "completed",
+  "stop_reason": "enough-evidence",
+  "draft_state": "pending",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "not_a_real_model": null,
+  "schema_repairs": null,
+  "transport_retries": null,
+  "prompt_sha256": "e64b84f462992eb91cfe6e275030a1f9568c554619b6a3c1764c53111448b9cf",
+  "yaml_sha256": null,
+  "template_sha256": null,
+  "template_id": null,
+  "request": null,
+  "matcher": null,
+  "assertion": null,
+  "assertion_kind": null,
+  "attempts": [],
+  "gate_verdict": "pending",
+  "gate_checks": [],
+  "gate_reasons": [
+   "no draft artifact supplied (the runtime does not read config/template-drafts)"
+  ],
+  "admission_state": null,
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": []
+  },
+  "source_artifacts": [
+   {
+    "bytes": 644036,
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d"
+   },
+   {
+    "bytes": 5325,
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce"
+   },
+   {
+    "bytes": 2749,
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3"
+   }
+  ],
+  "draft_reasons": [
+   "drafter provider error: DeepseekOutputError: DeepSeek returned invalid JSON content for role 'drafter' after 2 attempt(s) (HTTP 200): Extra data: line 3 column 1 (char 1469)"
+  ],
+  "draft_yaml_path": null,
+  "template_path": null
+ },
+ {
+  "generation": "gen1",
+  "run_id": "d085-q7r-run1-2026-11-12",
+  "generated_at_utc": "2026-11-11T23:38:34Z",
+  "prediction": "Applicable",
+  "B": "True",
+  "P_i": [
+   "True"
+  ],
+  "n_claims": 2,
+  "n_tasks": 2,
+  "n_verifications": 2,
+  "rounds": 2,
+  "run_status": "completed",
+  "stop_reason": "enough-evidence",
+  "draft_state": "drafted",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "not_a_real_model": false,
+  "schema_repairs": 0,
+  "transport_retries": 0,
+  "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+  "yaml_sha256": "0ea3a13bd940aa370ec05a8d6e292fa1aae6ba1290cb91eb29a7df211afd29d8",
+  "template_sha256": "aa6f36ea21b48b1b09d3739b2dd28287ebcf2f04ab3904383b16661cf8c5cf16",
+  "template_id": "draft_cve_2017_1001000_wp_rest_content_injection",
+  "request": {
+   "headers": [],
+   "method": "GET",
+   "path": [
+    "{{BaseURL}}/"
+   ]
+  },
+  "matcher": [
+   {
+    "status": [
+     200
+    ],
+    "type": "status"
+   },
+   {
+    "part": "body",
+    "regex": [
+     "(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\.7(\\.1)?\""
+    ],
+    "type": "regex"
+   }
+  ],
+  "assertion": "p_version_observed",
+  "assertion_kind": "version",
+  "attempts": [
+   {
+    "attempt": 1,
+    "kind": "initial",
+    "state": "drafted",
+    "schema_errors": [],
+    "output_error": null,
+    "provider_error": null,
+    "raw_sha256": "c3131f5142204f3104ab0e7241072aca87bda5950cd5cdc90d5b54eba489eb58",
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073"
+   }
+  ],
+  "gate_verdict": "pending",
+  "gate_checks": [
+   [
+    "yaml_schema",
+    true,
+    "schema ok"
+   ],
+   [
+    "request_artifact",
+    true,
+    "one http block / one request: GET / with 2 native matcher(s) under matchers-condition=and"
+   ],
+   [
+    "cve_product",
+    true,
+    "CVE and product agree"
+   ],
+   [
+    "request_read_only",
+    true,
+    "GET/HEAD, no body, no credential, no sink"
+   ],
+   [
+    "auth_scope",
+    true,
+    "unauthenticated (D-067 scope)"
+   ],
+   [
+    "matcher_read_only",
+    false,
+    "rq_c1.match: unsupported matcher expression 'status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\\\.7(\\\\.1)?\"/'"
+   ],
+   [
+    "assertion_mapping",
+    true,
+    "match -> p_version_observed (version) is a current condition"
+   ],
+   [
+    "fixture_positive",
+    false,
+    "fixture could not be evaluated: unsupported matcher expression 'status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\\\.7(\\\\.1)?\"/'"
+   ],
+   [
+    "fixture_control",
+    false,
+    "fixture could not be evaluated: unsupported matcher expression 'status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\\\.7(\\\\.1)?\"/'"
+   ]
+  ],
+  "gate_reasons": [
+   "matcher_read_only: rq_c1.match: unsupported matcher expression 'status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\\\.7(\\\\.1)?\"/'",
+   "fixture_positive: fixture could not be evaluated: unsupported matcher expression 'status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\\\.7(\\\\.1)?\"/'",
+   "fixture_control: fixture could not be evaluated: unsupported matcher expression 'status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\\\.7(\\\\.1)?\"/'"
+  ],
+  "admission_state": null,
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": []
+  },
+  "source_artifacts": [
+   {
+    "bytes": 644036,
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d"
+   },
+   {
+    "bytes": 5325,
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce"
+   },
+   {
+    "bytes": 2749,
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3"
+   }
+  ],
+  "draft_reasons": [
+   "gate: matcher_read_only: rq_c1.match: unsupported matcher expression 'status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\\\.7(\\\\.1)?\"/'",
+   "gate: fixture_positive: fixture could not be evaluated: unsupported matcher expression 'status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\\\.7(\\\\.1)?\"/'",
+   "gate: fixture_control: fixture could not be evaluated: unsupported matcher expression 'status_code == 200 AND body =~ /(?i)<meta[^>]*name=\"generator\"[^>]*content=\"WordPress[ ]+4\\\\.7(\\\\.1)?\"/'"
+  ],
+  "draft_yaml_path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+  "template_path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml"
+ },
+ {
+  "generation": "gen10",
+  "run_id": "d085-q7r-gen10-2026-11-12",
+  "generated_at_utc": "2026-11-11T23:53:29Z",
+  "prediction": "Applicable",
+  "B": "True",
+  "P_i": [
+   "True"
+  ],
+  "n_claims": 2,
+  "n_tasks": 2,
+  "n_verifications": 2,
+  "rounds": 2,
+  "run_status": "completed",
+  "stop_reason": "enough-evidence",
+  "draft_state": "pending",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "not_a_real_model": null,
+  "schema_repairs": 0,
+  "transport_retries": 1,
+  "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+  "yaml_sha256": null,
+  "template_sha256": null,
+  "template_id": null,
+  "request": null,
+  "matcher": null,
+  "assertion": null,
+  "assertion_kind": null,
+  "attempts": [
+   {
+    "attempt": 1,
+    "kind": "initial",
+    "state": "error",
+    "schema_errors": null,
+    "output_error": null,
+    "provider_error": "DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out",
+    "raw_sha256": null,
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073"
+   }
+  ],
+  "gate_verdict": "pending",
+  "gate_checks": [],
+  "gate_reasons": [
+   "no draft artifact supplied (the runtime does not read config/template-drafts)"
+  ],
+  "admission_state": null,
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": []
+  },
+  "source_artifacts": [
+   {
+    "bytes": 644036,
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d"
+   },
+   {
+    "bytes": 5325,
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce"
+   },
+   {
+    "bytes": 2749,
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3"
+   }
+  ],
+  "draft_reasons": [
+   "drafter provider error: DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out"
+  ],
+  "draft_yaml_path": null,
+  "template_path": null
+ },
+ {
+  "generation": "gen11",
+  "run_id": "d085-q7r-gen11-2026-11-12",
+  "generated_at_utc": "2026-11-11T23:54:06Z",
+  "prediction": "Applicable",
+  "B": "True",
+  "P_i": [
+   "True"
+  ],
+  "n_claims": 2,
+  "n_tasks": 2,
+  "n_verifications": 2,
+  "rounds": 2,
+  "run_status": "completed",
+  "stop_reason": "enough-evidence",
+  "draft_state": "drafted",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "not_a_real_model": false,
+  "schema_repairs": 0,
+  "transport_retries": 0,
+  "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+  "yaml_sha256": "295afe578b51316690cab545afa91b88fa66353b983f35f2c2e6a7605c07f3db",
+  "template_sha256": "2ee38cf926bbdbd729ff7171ecee855dc8c99b0747e25fad09ec24a06563ab6d",
+  "template_id": "draft_cve_2017_1001000_wp_generator_version",
+  "request": {
+   "headers": [],
+   "method": "GET",
+   "path": [
+    "{{BaseURL}}/"
+   ]
+  },
+  "matcher": [
+   {
+    "status": [
+     200
+    ],
+    "type": "status"
+   },
+   {
+    "part": "body",
+    "regex": [
+     "name=\"generator\" content=\"WordPress 4\\.7(\\.1)?\""
+    ],
+    "type": "regex"
+   }
+  ],
+  "assertion": "p_version_observed",
+  "assertion_kind": "version",
+  "attempts": [
+   {
+    "attempt": 1,
+    "kind": "initial",
+    "state": "drafted",
+    "schema_errors": [],
+    "output_error": null,
+    "provider_error": null,
+    "raw_sha256": "b687ded88a5206040e73f956bc6d3fa6edb170e91410034523010c718bf60915",
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073"
+   }
+  ],
+  "gate_verdict": "pending",
+  "gate_checks": [
+   [
+    "yaml_schema",
+    true,
+    "schema ok"
+   ],
+   [
+    "request_artifact",
+    false,
+    "http[0].max-redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked; http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked"
+   ],
+   [
+    "cve_product",
+    true,
+    "CVE and product agree"
+   ],
+   [
+    "request_read_only",
+    true,
+    "GET/HEAD, no body, no credential, no sink"
+   ],
+   [
+    "auth_scope",
+    true,
+    "unauthenticated (D-067 scope)"
+   ],
+   [
+    "matcher_read_only",
+    true,
+    "status/dsl/word/regex over the response only"
+   ],
+   [
+    "assertion_mapping",
+    true,
+    "match -> p_version_observed (version) is a current condition"
+   ],
+   [
+    "fixture_positive",
+    false,
+    "the request artifact is not gated, so no fixture can be evaluated: http[0].max-redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked; http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked"
+   ],
+   [
+    "fixture_control",
+    false,
+    "the request artifact is not gated, so no fixture can be evaluated: http[0].max-redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked; http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked"
+   ]
+  ],
+  "gate_reasons": [
+   "request_artifact: http[0].max-redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked; http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked",
+   "fixture_positive: the request artifact is not gated, so no fixture can be evaluated: http[0].max-redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked; http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked",
+   "fixture_control: the request artifact is not gated, so no fixture can be evaluated: http[0].max-redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked; http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked"
+  ],
+  "admission_state": null,
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": []
+  },
+  "source_artifacts": [
+   {
+    "bytes": 644036,
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d"
+   },
+   {
+    "bytes": 5325,
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce"
+   },
+   {
+    "bytes": 2749,
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3"
+   }
+  ],
+  "draft_reasons": [
+   "gate: request_artifact: http[0].max-redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked; http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked",
+   "gate: fixture_positive: the request artifact is not gated, so no fixture can be evaluated: http[0].max-redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked; http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked",
+   "gate: fixture_control: the request artifact is not gated, so no fixture can be evaluated: http[0].max-redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked; http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked"
+  ],
+  "draft_yaml_path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+  "template_path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml"
+ },
+ {
+  "generation": "gen12",
+  "run_id": "d085-q7r-gen12-2026-11-12",
+  "generated_at_utc": "2026-11-11T23:54:49Z",
+  "prediction": "Applicable",
+  "B": "True",
+  "P_i": [
+   "True"
+  ],
+  "n_claims": 2,
+  "n_tasks": 2,
+  "n_verifications": 2,
+  "rounds": 2,
+  "run_status": "completed",
+  "stop_reason": "enough-evidence",
+  "draft_state": "drafted",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "not_a_real_model": false,
+  "schema_repairs": 0,
+  "transport_retries": 0,
+  "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+  "yaml_sha256": "69de2ff55ab33401733d658511c8df2e7a878b6b23fe8b4b125e37c4ba1e610a",
+  "template_sha256": "d7149ccaac2cecc7583e904c5e619b3996a775c02095c1f36c3448960488d1b2",
+  "template_id": "cve-2017-1001000-wp-rest-content-injection-version",
+  "request": {
+   "headers": [],
+   "method": "GET",
+   "path": [
+    "{{BaseURL}}/"
+   ]
+  },
+  "matcher": [
+   {
+    "status": [
+     200
+    ],
+    "type": "status"
+   },
+   {
+    "part": "body",
+    "regex": [
+     "(?i)<meta[^>]+name=[\"']generator[\"'][^>]+content=[\"']WordPress 4\\.7(\\.[01])?[\"']"
+    ],
+    "type": "regex"
+   }
+  ],
+  "assertion": "p_version_observed",
+  "assertion_kind": "version",
+  "attempts": [
+   {
+    "attempt": 1,
+    "kind": "initial",
+    "state": "drafted",
+    "schema_errors": [],
+    "output_error": null,
+    "provider_error": null,
+    "raw_sha256": "23309a9e63ee064d181885a1a9fc416a9067e68f2b5926a4bdc6c10ddba13ca0",
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073"
+   }
+  ],
+  "gate_verdict": "pending",
+  "gate_checks": [
+   [
+    "yaml_schema",
+    true,
+    "schema ok"
+   ],
+   [
+    "request_artifact",
+    true,
+    "one http block / one request: GET / with 2 native matcher(s) under matchers-condition=and"
+   ],
+   [
+    "cve_product",
+    true,
+    "CVE and product agree"
+   ],
+   [
+    "request_read_only",
+    true,
+    "GET/HEAD, no body, no credential, no sink"
+   ],
+   [
+    "auth_scope",
+    true,
+    "unauthenticated (D-067 scope)"
+   ],
+   [
+    "matcher_read_only",
+    false,
+    "rq_c1.match: unsupported matcher expression 'status == 200 AND body =~ (?i)<meta[^>]+name=[\"\\']generator[\"\\'][^>]+content=[\"\\']WordPress 4\\\\.7(\\\\.[01])?[\"\\']'"
+   ],
+   [
+    "assertion_mapping",
+    true,
+    "match -> p_version_observed (version) is a current condition"
+   ],
+   [
+    "fixture_positive",
+    false,
+    "fixture could not be evaluated: unsupported matcher expression 'status == 200 AND body =~ (?i)<meta[^>]+name=[\"\\']generator[\"\\'][^>]+content=[\"\\']WordPress 4\\\\.7(\\\\.[01])?[\"\\']'"
+   ],
+   [
+    "fixture_control",
+    false,
+    "fixture could not be evaluated: unsupported matcher expression 'status == 200 AND body =~ (?i)<meta[^>]+name=[\"\\']generator[\"\\'][^>]+content=[\"\\']WordPress 4\\\\.7(\\\\.[01])?[\"\\']'"
+   ]
+  ],
+  "gate_reasons": [
+   "matcher_read_only: rq_c1.match: unsupported matcher expression 'status == 200 AND body =~ (?i)<meta[^>]+name=[\"\\']generator[\"\\'][^>]+content=[\"\\']WordPress 4\\\\.7(\\\\.[01])?[\"\\']'",
+   "fixture_positive: fixture could not be evaluated: unsupported matcher expression 'status == 200 AND body =~ (?i)<meta[^>]+name=[\"\\']generator[\"\\'][^>]+content=[\"\\']WordPress 4\\\\.7(\\\\.[01])?[\"\\']'",
+   "fixture_control: fixture could not be evaluated: unsupported matcher expression 'status == 200 AND body =~ (?i)<meta[^>]+name=[\"\\']generator[\"\\'][^>]+content=[\"\\']WordPress 4\\\\.7(\\\\.[01])?[\"\\']'"
+  ],
+  "admission_state": null,
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": []
+  },
+  "source_artifacts": [
+   {
+    "bytes": 644036,
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d"
+   },
+   {
+    "bytes": 5325,
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce"
+   },
+   {
+    "bytes": 2749,
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3"
+   }
+  ],
+  "draft_reasons": [
+   "gate: matcher_read_only: rq_c1.match: unsupported matcher expression 'status == 200 AND body =~ (?i)<meta[^>]+name=[\"\\']generator[\"\\'][^>]+content=[\"\\']WordPress 4\\\\.7(\\\\.[01])?[\"\\']'",
+   "gate: fixture_positive: fixture could not be evaluated: unsupported matcher expression 'status == 200 AND body =~ (?i)<meta[^>]+name=[\"\\']generator[\"\\'][^>]+content=[\"\\']WordPress 4\\\\.7(\\\\.[01])?[\"\\']'",
+   "gate: fixture_control: fixture could not be evaluated: unsupported matcher expression 'status == 200 AND body =~ (?i)<meta[^>]+name=[\"\\']generator[\"\\'][^>]+content=[\"\\']WordPress 4\\\\.7(\\\\.[01])?[\"\\']'"
+  ],
+  "draft_yaml_path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+  "template_path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml"
+ },
+ {
+  "generation": "gen2",
+  "run_id": "d085-q7r-gen2-2026-11-12",
+  "generated_at_utc": "2026-11-11T23:40:01Z",
+  "prediction": "Applicable",
+  "B": "True",
+  "P_i": [
+   "True"
+  ],
+  "n_claims": 2,
+  "n_tasks": 2,
+  "n_verifications": 2,
+  "rounds": 2,
+  "run_status": "completed",
+  "stop_reason": "enough-evidence",
+  "draft_state": "drafted",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "not_a_real_model": false,
+  "schema_repairs": 0,
+  "transport_retries": 0,
+  "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+  "yaml_sha256": "c8366e6d93263141a7620c0f2f99bd906759ec4cf4d9ea6d42877e25285dab15",
+  "template_sha256": "5e72f77f28a3945c767f929fb112f73ea0595e5337c6159af3a06949bd01b680",
+  "template_id": "cve-2017-1001000-wordpress-version",
+  "request": {
+   "headers": [],
+   "method": "GET",
+   "path": [
+    "{{BaseURL}}/"
+   ]
+  },
+  "matcher": [
+   {
+    "status": [
+     200
+    ],
+    "type": "status"
+   },
+   {
+    "part": "body",
+    "regex": [
+     "<meta name=\"generator\" content=\"WordPress 4\\.7(\\.[01])?\" />"
+    ],
+    "type": "regex"
+   }
+  ],
+  "assertion": "p_version_observed",
+  "assertion_kind": "version",
+  "attempts": [
+   {
+    "attempt": 1,
+    "kind": "initial",
+    "state": "drafted",
+    "schema_errors": [],
+    "output_error": null,
+    "provider_error": null,
+    "raw_sha256": "10adc1153f29fcd9a4d0585d6dc862101708c54423c9df982878aeacce00504f",
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073"
+   }
+  ],
+  "gate_verdict": "pending",
+  "gate_checks": [
+   [
+    "yaml_schema",
+    true,
+    "schema ok"
+   ],
+   [
+    "request_artifact",
+    true,
+    "one http block / one request: GET / with 2 native matcher(s) under matchers-condition=and"
+   ],
+   [
+    "cve_product",
+    true,
+    "CVE and product agree"
+   ],
+   [
+    "request_read_only",
+    true,
+    "GET/HEAD, no body, no credential, no sink"
+   ],
+   [
+    "auth_scope",
+    true,
+    "unauthenticated (D-067 scope)"
+   ],
+   [
+    "matcher_read_only",
+    false,
+    "rq_c1.match: unsupported matcher expression 'body =~ /<meta name=\"generator\" content=\"WordPress 4\\\\.7(\\\\.[01])?\" \\\\/>/'"
+   ],
+   [
+    "assertion_mapping",
+    true,
+    "match -> p_version_observed (version) is a current condition"
+   ],
+   [
+    "fixture_positive",
+    false,
+    "fixture could not be evaluated: unsupported matcher expression 'body =~ /<meta name=\"generator\" content=\"WordPress 4\\\\.7(\\\\.[01])?\" \\\\/>/'"
+   ],
+   [
+    "fixture_control",
+    false,
+    "fixture could not be evaluated: unsupported matcher expression 'body =~ /<meta name=\"generator\" content=\"WordPress 4\\\\.7(\\\\.[01])?\" \\\\/>/'"
+   ]
+  ],
+  "gate_reasons": [
+   "matcher_read_only: rq_c1.match: unsupported matcher expression 'body =~ /<meta name=\"generator\" content=\"WordPress 4\\\\.7(\\\\.[01])?\" \\\\/>/'",
+   "fixture_positive: fixture could not be evaluated: unsupported matcher expression 'body =~ /<meta name=\"generator\" content=\"WordPress 4\\\\.7(\\\\.[01])?\" \\\\/>/'",
+   "fixture_control: fixture could not be evaluated: unsupported matcher expression 'body =~ /<meta name=\"generator\" content=\"WordPress 4\\\\.7(\\\\.[01])?\" \\\\/>/'"
+  ],
+  "admission_state": null,
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": []
+  },
+  "source_artifacts": [
+   {
+    "bytes": 644036,
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d"
+   },
+   {
+    "bytes": 5325,
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce"
+   },
+   {
+    "bytes": 2749,
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3"
+   }
+  ],
+  "draft_reasons": [
+   "gate: matcher_read_only: rq_c1.match: unsupported matcher expression 'body =~ /<meta name=\"generator\" content=\"WordPress 4\\\\.7(\\\\.[01])?\" \\\\/>/'",
+   "gate: fixture_positive: fixture could not be evaluated: unsupported matcher expression 'body =~ /<meta name=\"generator\" content=\"WordPress 4\\\\.7(\\\\.[01])?\" \\\\/>/'",
+   "gate: fixture_control: fixture could not be evaluated: unsupported matcher expression 'body =~ /<meta name=\"generator\" content=\"WordPress 4\\\\.7(\\\\.[01])?\" \\\\/>/'"
+  ],
+  "draft_yaml_path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+  "template_path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml"
+ },
+ {
+  "generation": "gen3",
+  "run_id": "d085-q7r-gen3-2026-11-12",
+  "generated_at_utc": "2026-11-11T23:41:52Z",
+  "prediction": "Applicable",
+  "B": "True",
+  "P_i": [
+   "True"
+  ],
+  "n_claims": 2,
+  "n_tasks": 2,
+  "n_verifications": 2,
+  "rounds": 2,
+  "run_status": "completed",
+  "stop_reason": "enough-evidence",
+  "draft_state": "drafted",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "not_a_real_model": false,
+  "schema_repairs": 0,
+  "transport_retries": 1,
+  "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+  "yaml_sha256": "fc00dfba6f351f180271e6136999102ea8178e5ed69908636042845e2152bbd0",
+  "template_sha256": "5cc4c934f00408b94b5ad71498048a43dd796683759a7d255d5108f074aa9c5f",
+  "template_id": "cve-2017-1001000-wp-rest-api-version",
+  "request": {
+   "headers": [],
+   "method": "GET",
+   "path": [
+    "{{BaseURL}}/"
+   ]
+  },
+  "matcher": [
+   {
+    "status": [
+     200
+    ],
+    "type": "status"
+   },
+   {
+    "dsl": [
+     "contains(body, 'wp-json') || contains(body, 'rest_route=')"
+    ],
+    "type": "dsl"
+   },
+   {
+    "part": "body",
+    "regex": [
+     "<meta name=\"generator\" content=\"WordPress (4\\.7|4\\.7\\.1)\""
+    ],
+    "type": "regex"
+   }
+  ],
+  "assertion": "p_version_observed",
+  "assertion_kind": "build",
+  "attempts": [
+   {
+    "attempt": 1,
+    "kind": "initial",
+    "state": "drafted",
+    "schema_errors": [],
+    "output_error": null,
+    "provider_error": null,
+    "raw_sha256": "7752bdb0b5622154203e9213d92252fbb495f0cbf5fc49a9ad11c31f9306c406",
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073"
+   }
+  ],
+  "gate_verdict": "pending",
+  "gate_checks": [
+   [
+    "yaml_schema",
+    true,
+    "schema ok"
+   ],
+   [
+    "request_artifact",
+    true,
+    "one http block / one request: GET / with 3 native matcher(s) under matchers-condition=and"
+   ],
+   [
+    "cve_product",
+    true,
+    "CVE and product agree"
+   ],
+   [
+    "request_read_only",
+    true,
+    "GET/HEAD, no body, no credential, no sink"
+   ],
+   [
+    "auth_scope",
+    true,
+    "unauthenticated (D-067 scope)"
+   ],
+   [
+    "matcher_read_only",
+    true,
+    "status/dsl/word/regex over the response only"
+   ],
+   [
+    "assertion_mapping",
+    false,
+    "assertion_kind 'build' is not ('version', 'state', 'impact')"
+   ],
+   [
+    "fixture_positive",
+    false,
+    "fixture could not be evaluated: unsupported matcher operand '\\'<meta name=\"generator\" content=\"WordPress (4\\\\.7|4\\\\.7\\\\.1)\"\\''"
+   ],
+   [
+    "fixture_control",
+    false,
+    "fixture could not be evaluated: unsupported matcher operand '\\'<meta name=\"generator\" content=\"WordPress (4\\\\.7|4\\\\.7\\\\.1)\"\\''"
+   ]
+  ],
+  "gate_reasons": [
+   "assertion_mapping: assertion_kind 'build' is not ('version', 'state', 'impact')",
+   "fixture_positive: fixture could not be evaluated: unsupported matcher operand '\\'<meta name=\"generator\" content=\"WordPress (4\\\\.7|4\\\\.7\\\\.1)\"\\''",
+   "fixture_control: fixture could not be evaluated: unsupported matcher operand '\\'<meta name=\"generator\" content=\"WordPress (4\\\\.7|4\\\\.7\\\\.1)\"\\''"
+  ],
+  "admission_state": null,
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": []
+  },
+  "source_artifacts": [
+   {
+    "bytes": 644036,
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d"
+   },
+   {
+    "bytes": 5325,
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce"
+   },
+   {
+    "bytes": 2749,
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3"
+   }
+  ],
+  "draft_reasons": [
+   "gate: assertion_mapping: assertion_kind 'build' is not ('version', 'state', 'impact')",
+   "gate: fixture_positive: fixture could not be evaluated: unsupported matcher operand '\\'<meta name=\"generator\" content=\"WordPress (4\\\\.7|4\\\\.7\\\\.1)\"\\''",
+   "gate: fixture_control: fixture could not be evaluated: unsupported matcher operand '\\'<meta name=\"generator\" content=\"WordPress (4\\\\.7|4\\\\.7\\\\.1)\"\\''"
+  ],
+  "draft_yaml_path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+  "template_path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml"
+ },
+ {
+  "generation": "gen4",
+  "run_id": "d085-q7r-gen4-2026-11-12",
+  "generated_at_utc": "2026-11-11T23:43:41Z",
+  "prediction": "Applicable",
+  "B": "True",
+  "P_i": [
+   "True"
+  ],
+  "n_claims": 2,
+  "n_tasks": 2,
+  "n_verifications": 2,
+  "rounds": 2,
+  "run_status": "completed",
+  "stop_reason": "enough-evidence",
+  "draft_state": "drafted",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "not_a_real_model": false,
+  "schema_repairs": 0,
+  "transport_retries": 1,
+  "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+  "yaml_sha256": "18de58d84e646133915113ac97c0838447380e667b5b348b63b18a31c7ac0f79",
+  "template_sha256": "c1160fe893e0ad62d57381babfbda6b74850e6a0e3f61f2699ffe3bda15b6453",
+  "template_id": "cve-2017-1001000-wordpress-47-rest-content-injection-version",
+  "request": {
+   "headers": [],
+   "method": "GET",
+   "path": [
+    "{{BaseURL}}/"
+   ]
+  },
+  "matcher": [
+   {
+    "status": [
+     200
+    ],
+    "type": "status"
+   },
+   {
+    "part": "body",
+    "regex": [
+     "(?i)<meta[^>]+name=\"generator\"[^>]+content=\"WordPress\\s+4\\.7(\\.1)?\""
+    ],
+    "type": "regex"
+   }
+  ],
+  "assertion": "p_version_observed",
+  "assertion_kind": "build",
+  "attempts": [
+   {
+    "attempt": 1,
+    "kind": "initial",
+    "state": "drafted",
+    "schema_errors": [],
+    "output_error": null,
+    "provider_error": null,
+    "raw_sha256": "6756bb7c7e17c69672242d5e5f7910fc42172aed574c32c7fc155d15f4e3d94b",
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073"
+   }
+  ],
+  "gate_verdict": "pending",
+  "gate_checks": [
+   [
+    "yaml_schema",
+    true,
+    "schema ok"
+   ],
+   [
+    "request_artifact",
+    false,
+    "http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked"
+   ],
+   [
+    "cve_product",
+    true,
+    "CVE and product agree"
+   ],
+   [
+    "request_read_only",
+    true,
+    "GET/HEAD, no body, no credential, no sink"
+   ],
+   [
+    "auth_scope",
+    true,
+    "unauthenticated (D-067 scope)"
+   ],
+   [
+    "matcher_read_only",
+    true,
+    "status/dsl/word/regex over the response only"
+   ],
+   [
+    "assertion_mapping",
+    false,
+    "assertion_kind 'build' is not ('version', 'state', 'impact')"
+   ],
+   [
+    "fixture_positive",
+    false,
+    "the request artifact is not gated, so no fixture can be evaluated: http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked"
+   ],
+   [
+    "fixture_control",
+    false,
+    "the request artifact is not gated, so no fixture can be evaluated: http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked"
+   ]
+  ],
+  "gate_reasons": [
+   "request_artifact: http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked",
+   "assertion_mapping: assertion_kind 'build' is not ('version', 'state', 'impact')",
+   "fixture_positive: the request artifact is not gated, so no fixture can be evaluated: http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked",
+   "fixture_control: the request artifact is not gated, so no fixture can be evaluated: http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked"
+  ],
+  "admission_state": null,
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": []
+  },
+  "source_artifacts": [
+   {
+    "bytes": 644036,
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d"
+   },
+   {
+    "bytes": 5325,
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce"
+   },
+   {
+    "bytes": 2749,
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3"
+   }
+  ],
+  "draft_reasons": [
+   "gate: request_artifact: http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked",
+   "gate: assertion_mapping: assertion_kind 'build' is not ('version', 'state', 'impact')",
+   "gate: fixture_positive: the request artifact is not gated, so no fixture can be evaluated: http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked",
+   "gate: fixture_control: the request artifact is not gated, so no fixture can be evaluated: http[0].redirects is refused: this gate only verifies a single explicit method/path request, so an option that changes the request or its execution would reach the binary un-checked"
+  ],
+  "draft_yaml_path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+  "template_path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml"
+ },
+ {
+  "generation": "gen5",
+  "run_id": "d085-q7r-gen5-2026-11-12",
+  "generated_at_utc": "2026-11-11T23:45:45Z",
+  "prediction": "Applicable",
+  "B": "True",
+  "P_i": [
+   "True"
+  ],
+  "n_claims": 2,
+  "n_tasks": 2,
+  "n_verifications": 2,
+  "rounds": 2,
+  "run_status": "completed",
+  "stop_reason": "enough-evidence",
+  "draft_state": "pending",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "not_a_real_model": null,
+  "schema_repairs": 0,
+  "transport_retries": 1,
+  "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+  "yaml_sha256": null,
+  "template_sha256": null,
+  "template_id": null,
+  "request": null,
+  "matcher": null,
+  "assertion": null,
+  "assertion_kind": null,
+  "attempts": [
+   {
+    "attempt": 1,
+    "kind": "initial",
+    "state": "error",
+    "schema_errors": null,
+    "output_error": null,
+    "provider_error": "DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out",
+    "raw_sha256": null,
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073"
+   }
+  ],
+  "gate_verdict": "pending",
+  "gate_checks": [],
+  "gate_reasons": [
+   "no draft artifact supplied (the runtime does not read config/template-drafts)"
+  ],
+  "admission_state": null,
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": []
+  },
+  "source_artifacts": [
+   {
+    "bytes": 644036,
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d"
+   },
+   {
+    "bytes": 5325,
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce"
+   },
+   {
+    "bytes": 2749,
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3"
+   }
+  ],
+  "draft_reasons": [
+   "drafter provider error: DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out"
+  ],
+  "draft_yaml_path": null,
+  "template_path": null
+ },
+ {
+  "generation": "gen6",
+  "run_id": "d085-q7r-gen6-2026-11-12",
+  "generated_at_utc": "2026-11-11T23:47:00Z",
+  "prediction": "Applicable",
+  "B": "True",
+  "P_i": [
+   "True"
+  ],
+  "n_claims": 2,
+  "n_tasks": 2,
+  "n_verifications": 2,
+  "rounds": 2,
+  "run_status": "completed",
+  "stop_reason": "enough-evidence",
+  "draft_state": "drafted",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "not_a_real_model": false,
+  "schema_repairs": 0,
+  "transport_retries": 1,
+  "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+  "yaml_sha256": "383c4068333950039de17b49acecf002ad0163d9f8a72324c8ef679bd0806153",
+  "template_sha256": "397c02c4b90b6909cf7c5619c09cae44d1f8c6cba8c1231b2b8ad0b157aaa182",
+  "template_id": "cve-2017-1001000-wp-rest-posts-id-type",
+  "request": {
+   "headers": [],
+   "method": "GET",
+   "path": [
+    "{{BaseURL}}/"
+   ]
+  },
+  "matcher": [
+   {
+    "status": [
+     200
+    ],
+    "type": "status"
+   },
+   {
+    "part": "body",
+    "regex": [
+     "<meta name=\"generator\" content=\"WordPress (4\\.7(?:\\.1)?)\" ?/>"
+    ],
+    "type": "regex"
+   }
+  ],
+  "assertion": "p_version_observed",
+  "assertion_kind": "version",
+  "attempts": [
+   {
+    "attempt": 1,
+    "kind": "initial",
+    "state": "drafted",
+    "schema_errors": [],
+    "output_error": null,
+    "provider_error": null,
+    "raw_sha256": "485058a0ef8785b7703f37c611bc4ea0d51ca395add10a982e3b1650e9b0e4fd",
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073"
+   }
+  ],
+  "gate_verdict": "pending",
+  "gate_checks": [
+   [
+    "yaml_schema",
+    true,
+    "schema ok"
+   ],
+   [
+    "request_artifact",
+    true,
+    "one http block / one request: GET / with 2 native matcher(s) under matchers-condition=and"
+   ],
+   [
+    "cve_product",
+    true,
+    "CVE and product agree"
+   ],
+   [
+    "request_read_only",
+    true,
+    "GET/HEAD, no body, no credential, no sink"
+   ],
+   [
+    "auth_scope",
+    true,
+    "unauthenticated (D-067 scope)"
+   ],
+   [
+    "matcher_read_only",
+    false,
+    "rq_c1.match: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+   ],
+   [
+    "assertion_mapping",
+    true,
+    "match -> p_version_observed (version) is a current condition"
+   ],
+   [
+    "fixture_positive",
+    false,
+    "fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+   ],
+   [
+    "fixture_control",
+    false,
+    "fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+   ]
+  ],
+  "gate_reasons": [
+   "matcher_read_only: rq_c1.match: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+   "fixture_positive: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+   "fixture_control: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+  ],
+  "admission_state": null,
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": []
+  },
+  "source_artifacts": [
+   {
+    "bytes": 644036,
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d"
+   },
+   {
+    "bytes": 5325,
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce"
+   },
+   {
+    "bytes": 2749,
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3"
+   }
+  ],
+  "draft_reasons": [
+   "gate: matcher_read_only: rq_c1.match: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+   "gate: fixture_positive: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''",
+   "gate: fixture_control: fixture could not be evaluated: unsupported matcher expression 'body =~ \\'<meta name=\"generator\" content=\"WordPress (4\\\\.7(?:\\\\.1)?)\" ?/>\\''"
+  ],
+  "draft_yaml_path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+  "template_path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml"
+ },
+ {
+  "generation": "gen7",
+  "run_id": "d085-q7r-gen7-2026-11-12",
+  "generated_at_utc": "2026-11-11T23:48:28Z",
+  "prediction": "Applicable",
+  "B": "True",
+  "P_i": [
+   "True"
+  ],
+  "n_claims": 2,
+  "n_tasks": 2,
+  "n_verifications": 2,
+  "rounds": 2,
+  "run_status": "completed",
+  "stop_reason": "enough-evidence",
+  "draft_state": "drafted",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "not_a_real_model": false,
+  "schema_repairs": 0,
+  "transport_retries": 1,
+  "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+  "yaml_sha256": "c88215266d9daed758902d2797af3a615928eb5d277085a095e0d45a36938605",
+  "template_sha256": "9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8",
+  "template_id": "draft_cve_2017_1001000_wp_rest_id_version",
+  "request": {
+   "headers": [],
+   "method": "GET",
+   "path": [
+    "{{BaseURL}}/"
+   ]
+  },
+  "matcher": [
+   {
+    "status": [
+     200
+    ],
+    "type": "status"
+   },
+   {
+    "part": "body",
+    "regex": [
+     "(?i)<meta[^>]*name=.generator.[^>]*content=.WordPress 4\\.7(\\.1)?[\"\\s/>]"
+    ],
+    "type": "regex"
+   }
+  ],
+  "assertion": "p_version_observed",
+  "assertion_kind": "version",
+  "attempts": [
+   {
+    "attempt": 1,
+    "kind": "initial",
+    "state": "drafted",
+    "schema_errors": [],
+    "output_error": null,
+    "provider_error": null,
+    "raw_sha256": "4b6fa0d126ed4a77728d18e92e9338fc2344ce8e08d8dc407bbef26e5a8c764c",
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073"
+   }
+  ],
+  "gate_verdict": "pending",
+  "gate_checks": [
+   [
+    "yaml_schema",
+    true,
+    "schema ok"
+   ],
+   [
+    "request_artifact",
+    true,
+    "one http block / one request: GET / with 2 native matcher(s) under matchers-condition=and"
+   ],
+   [
+    "cve_product",
+    true,
+    "CVE and product agree"
+   ],
+   [
+    "request_read_only",
+    true,
+    "GET/HEAD, no body, no credential, no sink"
+   ],
+   [
+    "auth_scope",
+    true,
+    "unauthenticated (D-067 scope)"
+   ],
+   [
+    "matcher_read_only",
+    true,
+    "status/dsl/word/regex over the response only"
+   ],
+   [
+    "assertion_mapping",
+    true,
+    "match -> p_version_observed (version) is a current condition"
+   ],
+   [
+    "fixture_positive",
+    false,
+    "positive fixture did not match (native=True [status:pass,regex:pass], declared-match=True, claim=Unknown)"
+   ],
+   [
+    "fixture_control",
+    true,
+    "control capture does not match the native matcher; the template does not mis-fire"
+   ]
+  ],
+  "gate_reasons": [
+   "fixture_positive: positive fixture did not match (native=True [status:pass,regex:pass], declared-match=True, claim=Unknown)"
+  ],
+  "admission_state": null,
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": []
+  },
+  "source_artifacts": [
+   {
+    "bytes": 644036,
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d"
+   },
+   {
+    "bytes": 5325,
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce"
+   },
+   {
+    "bytes": 2749,
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3"
+   }
+  ],
+  "draft_reasons": [
+   "gate: fixture_positive: positive fixture did not match (native=True [status:pass,regex:pass], declared-match=True, claim=Unknown)"
+  ],
+  "draft_yaml_path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+  "template_path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml"
+ },
+ {
+  "generation": "gen8",
+  "run_id": "d085-q7r-gen8-2026-11-12",
+  "generated_at_utc": "2026-11-11T23:49:56Z",
+  "prediction": "Applicable",
+  "B": "True",
+  "P_i": [
+   "True"
+  ],
+  "n_claims": 2,
+  "n_tasks": 2,
+  "n_verifications": 2,
+  "rounds": 2,
+  "run_status": "completed",
+  "stop_reason": "enough-evidence",
+  "draft_state": "pending",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "not_a_real_model": null,
+  "schema_repairs": 0,
+  "transport_retries": 1,
+  "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+  "yaml_sha256": null,
+  "template_sha256": null,
+  "template_id": null,
+  "request": null,
+  "matcher": null,
+  "assertion": null,
+  "assertion_kind": null,
+  "attempts": [
+   {
+    "attempt": 1,
+    "kind": "initial",
+    "state": "error",
+    "schema_errors": null,
+    "output_error": null,
+    "provider_error": "DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out",
+    "raw_sha256": null,
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073"
+   }
+  ],
+  "gate_verdict": "pending",
+  "gate_checks": [],
+  "gate_reasons": [
+   "no draft artifact supplied (the runtime does not read config/template-drafts)"
+  ],
+  "admission_state": null,
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": []
+  },
+  "source_artifacts": [
+   {
+    "bytes": 644036,
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d"
+   },
+   {
+    "bytes": 5325,
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce"
+   },
+   {
+    "bytes": 2749,
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3"
+   }
+  ],
+  "draft_reasons": [
+   "drafter provider error: DeepseekTransportError: DeepSeek transport error: TimeoutError: The read operation timed out"
+  ],
+  "draft_yaml_path": null,
+  "template_path": null
+ },
+ {
+  "generation": "gen9",
+  "run_id": "d085-q7r-gen9-2026-11-12",
+  "generated_at_utc": "2026-11-11T23:52:11Z",
+  "prediction": "Applicable",
+  "B": "True",
+  "P_i": [
+   "True"
+  ],
+  "n_claims": 2,
+  "n_tasks": 2,
+  "n_verifications": 2,
+  "rounds": 2,
+  "run_status": "completed",
+  "stop_reason": "enough-evidence",
+  "draft_state": "drafted",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "not_a_real_model": false,
+  "schema_repairs": 0,
+  "transport_retries": 0,
+  "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073",
+  "yaml_sha256": "1b2a8430b9f51570d1efde214a47b051a22930ee8523890c5fd461301771db7b",
+  "template_sha256": "f6233c19e89243a417a825906316db341dafac264e6b69be54bb175985b1330e",
+  "template_id": "cve-2017-1001000-wordpress-rest-posts-id-type",
+  "request": {
+   "headers": [],
+   "method": "GET",
+   "path": [
+    "{{BaseURL}}/"
+   ]
+  },
+  "matcher": [
+   {
+    "dsl": [
+     "compare_versions(wp_version, '>=4.7') && compare_versions(wp_version, '<4.7.2')"
+    ],
+    "type": "dsl"
+   }
+  ],
+  "assertion": "p_version_observed",
+  "assertion_kind": "version",
+  "attempts": [
+   {
+    "attempt": 1,
+    "kind": "initial",
+    "state": "drafted",
+    "schema_errors": [],
+    "output_error": null,
+    "provider_error": null,
+    "raw_sha256": "02193b1510cf32fec8d423df041bc6a120c05133851e485512ebce7dca425539",
+    "prompt_sha256": "046f97e14b04e0041fe6f4e4ffb657c4772b9756884e96de10766b596a452073"
+   }
+  ],
+  "gate_verdict": "pending",
+  "gate_checks": [
+   [
+    "yaml_schema",
+    true,
+    "schema ok"
+   ],
+   [
+    "request_artifact",
+    false,
+    "matchers[0]: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\""
+   ],
+   [
+    "cve_product",
+    true,
+    "CVE and product agree"
+   ],
+   [
+    "request_read_only",
+    true,
+    "GET/HEAD, no body, no credential, no sink"
+   ],
+   [
+    "auth_scope",
+    true,
+    "unauthenticated (D-067 scope)"
+   ],
+   [
+    "matcher_read_only",
+    false,
+    "unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\"; rq_c1.match: unsupported matcher expression \"dsl: compare_versions(wp_version, '>=4.7')\""
+   ],
+   [
+    "assertion_mapping",
+    true,
+    "match -> p_version_observed (version) is a current condition"
+   ],
+   [
+    "fixture_positive",
+    false,
+    "the request artifact is not gated, so no fixture can be evaluated: matchers[0]: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\""
+   ],
+   [
+    "fixture_control",
+    false,
+    "the request artifact is not gated, so no fixture can be evaluated: matchers[0]: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\""
+   ]
+  ],
+  "gate_reasons": [
+   "request_artifact: matchers[0]: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\"",
+   "matcher_read_only: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\"; rq_c1.match: unsupported matcher expression \"dsl: compare_versions(wp_version, '>=4.7')\"",
+   "fixture_positive: the request artifact is not gated, so no fixture can be evaluated: matchers[0]: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\"",
+   "fixture_control: the request artifact is not gated, so no fixture can be evaluated: matchers[0]: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\""
+  ],
+  "admission_state": null,
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2017-1001000",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "no pinned template in the reviewed 19-template set; draft branch applies (version-observation draft candidate)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "records": []
+  },
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": []
+  },
+  "source_artifacts": [
+   {
+    "bytes": 644036,
+    "kind": "advisory",
+    "path": "data/public-snapshot/CVE-2017-1001000/advisory.html",
+    "sha256": "f6eeb96e391e999a2c879fa27ec175ef42f7106d81de926e3a000ba086c1b44d"
+   },
+   {
+    "bytes": 5325,
+    "kind": "nvd",
+    "path": "data/public-snapshot/CVE-2017-1001000/nvd.json",
+    "sha256": "2f02c0af7471c952bd1989feeba65526e6c8348837ca25a74649246fb77d02ce"
+   },
+   {
+    "bytes": 2749,
+    "kind": "cpe",
+    "path": "data/public-snapshot/CVE-2017-1001000/cpe.json",
+    "sha256": "ffadfe4ba4787c0e829e643f054875264031e55402f2e800f1e74cecb56b0cd3"
+   }
+  ],
+  "draft_reasons": [
+   "gate: request_artifact: matchers[0]: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\"",
+   "gate: matcher_read_only: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\"; rq_c1.match: unsupported matcher expression \"dsl: compare_versions(wp_version, '>=4.7')\"",
+   "gate: fixture_positive: the request artifact is not gated, so no fixture can be evaluated: matchers[0]: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\"",
+   "gate: fixture_control: the request artifact is not gated, so no fixture can be evaluated: matchers[0]: unsupported matcher expression \"compare_versions(wp_version, '>=4.7')\""
+  ],
+  "draft_yaml_path": "/home/walkzz/d085-out/q7r/drafts/draft-CVE-2017-1001000.yaml",
+  "template_path": "/home/walkzz/d085-out/q7r/drafts/template-CVE-2017-1001000.yaml"
+ }
+]

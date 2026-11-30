@@ -1,7 +1,7 @@
 {
  "summary": {
-  "n_checks": 193,
-  "n_pass": 193,
+  "n_checks": 295,
+  "n_pass": 295,
   "n_fail": 0
  },
  "checks": [
@@ -43,12 +43,27 @@
   {
    "check": "expectation CVE-9000-0001__f_in / advisory_only",
    "pass": true,
-   "detail": "expected Unknown, got Unknown (in range but advisory-only has no E6 for the named precondition)"
+   "detail": "expected Applicable, got Applicable (D-046 level 1: 2.5.0 is inside the advisory range; the *named* precondition is not part of the version-only rule)"
+  },
+  {
+   "check": "expectation CVE-9000-0001__f_in / advisory_observed",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (level 2: B=True (in range) and P_i=True (p_plugins_enabled observed) — same as fusion)"
   },
   {
    "check": "expectation CVE-9000-0001__f_in / fusion",
    "pass": true,
    "detail": "expected Applicable, got Applicable (B=True and P_i=True)"
+  },
+  {
+   "check": "expectation CVE-9000-0001__f_noversion / advisory_observed",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (no version -> B Unknown (missing data is not 'outside the range'))"
+  },
+  {
+   "check": "expectation CVE-9000-0001__f_end / advisory_observed",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (branch a (B=False): 3.0 is the exclusive end of the advisory range)"
   },
   {
    "check": "expectation CVE-9000-0001__f_end / fusion",
@@ -63,7 +78,12 @@
   {
    "check": "expectation CVE-9000-0002__f_exact / advisory_only",
    "pass": true,
-   "detail": "expected Applicable, got Applicable (in range and no precondition in scope (§3.3 step 5))"
+   "detail": "expected Applicable, got Applicable (level 1: exact 1.4 match)"
+  },
+  {
+   "check": "expectation CVE-9000-0002__f_exact / advisory_observed",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (B=True and empty impact path = True)"
   },
   {
    "check": "expectation CVE-9000-0002__f_exact / fusion",
@@ -81,6 +101,11 @@
    "detail": "expected Not Applicable, got Not Applicable (9.9 outside the advisory range)"
   },
   {
+   "check": "expectation CVE-9000-0002__f_decoy / advisory_observed",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (branch a (B=False from the advisory range))"
+  },
+  {
    "check": "expectation CVE-9000-0002__f_decoy / fusion",
    "pass": true,
    "detail": "expected Not Applicable, got Not Applicable (advisory precedence -> B=False)"
@@ -96,6 +121,11 @@
    "detail": "expected Unknown, got Unknown (same)"
   },
   {
+   "check": "expectation CVE-9000-0002__f_unknown_product / advisory_observed",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (same)"
+  },
+  {
    "check": "expectation CVE-9000-0002__f_unknown_product / fusion",
    "pass": true,
    "detail": "expected Unknown, got Unknown (same)"
@@ -106,9 +136,24 @@
    "detail": "expected Applicable, got Applicable (level 1 only sees the version)"
   },
   {
+   "check": "expectation CVE-9000-0003__f_blocked / advisory_only",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (D-046 level 1: 1.5 in the advisory range — the (False) precondition is not this method's business)"
+  },
+  {
+   "check": "expectation CVE-9000-0003__f_blocked / advisory_observed",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (branch b: every impact path has a precondition False (B=True does not rescue it))"
+  },
+  {
    "check": "expectation CVE-9000-0003__f_blocked / fusion",
    "pass": true,
    "detail": "expected Not Applicable, got Not Applicable (branch b: every impact path has a precondition False)"
+  },
+  {
+   "check": "expectation CVE-9000-0003__f_blocked_noversion / advisory_observed",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (branch b does NOT require B=True (B is Unknown here: no version))"
   },
   {
    "check": "expectation CVE-9000-0003__f_blocked_noversion / fusion",
@@ -121,9 +166,19 @@
    "detail": "expected Unknown, got Unknown (no accepted version)"
   },
   {
+   "check": "expectation CVE-9000-0003__f_ok / advisory_observed",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (role precondition undecidable -> P_i Unknown)"
+  },
+  {
    "check": "expectation CVE-9000-0003__f_ok / fusion",
    "pass": true,
    "detail": "expected Unknown, got Unknown (role precondition undecidable -> P_i Unknown)"
+  },
+  {
+   "check": "expectation CVE-9000-0003__f_needs_control_bogus / advisory_observed",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (G7 gate: a needs_control observation must not decide the predicate)"
   },
   {
    "check": "expectation CVE-9000-0003__f_needs_control_bogus / fusion",
@@ -141,6 +196,11 @@
    "detail": "expected Not Applicable, got Not Applicable (1.2 outside the advisory range)"
   },
   {
+   "check": "expectation CVE-9000-0004__f_precedence / advisory_observed",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (B=False from the folded advisory range alone (branch a))"
+  },
+  {
    "check": "expectation CVE-9000-0004__f_precedence / fusion",
    "pass": true,
    "detail": "expected Not Applicable, got Not Applicable (precedence resolves the source disagreement (advisory wins))"
@@ -148,22 +208,22 @@
   {
    "check": "expectation CVE-9000-0005__f_tier_conflict / cpe_only",
    "pass": true,
-   "detail": "expected Applicable, got Applicable (CPE says inside)"
-  },
-  {
-   "check": "expectation CVE-9000-0005__f_tier_conflict / nvd_only",
-   "pass": true,
-   "detail": "expected Not Applicable, got Not Applicable (NVD says outside)"
+   "detail": "expected Applicable, got Applicable (CPE says inside (1.2 in 1.0<=v<3.0))"
   },
   {
    "check": "expectation CVE-9000-0005__f_tier_conflict / advisory_only",
    "pass": true,
-   "detail": "expected Unknown, got Unknown (no advisory range)"
+   "detail": "expected Not Applicable, got Not Applicable (advisory null -> NVD affected[] fallback 0<=v<1.0: 1.2 is outside (the status=unaffected decoy range 1.0<=v<3.0 is ignored))"
+  },
+  {
+   "check": "expectation CVE-9000-0005__f_tier_conflict / advisory_observed",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (same folded fallback range decides B=False for the level-2 method too (no CPE channel to disagree))"
   },
   {
    "check": "expectation CVE-9000-0005__f_tier_conflict / fusion",
    "pass": true,
-   "detail": "expected Unknown, got Unknown (same-tier NVD/CPE conflict, no advisory to break the tie)"
+   "detail": "expected Not Applicable, got Not Applicable (folded advisory (NVD affected[] fallback) beats CPE for the same assertion+scope -> B=False; disagreement recorded)"
   },
   {
    "check": "expectation CVE-9000-0006__f_no_range / cpe_only",
@@ -173,7 +233,12 @@
   {
    "check": "expectation CVE-9000-0006__f_no_range / advisory_only",
    "pass": true,
-   "detail": "expected Not Applicable, got Not Applicable (E4 patch linkage wins (branch a))"
+   "detail": "expected Unknown, got Unknown (D-046: the level-1 baseline has no E4 patch tier and no machine-readable folded range -> missing data is never a negative)"
+  },
+  {
+   "check": "expectation CVE-9000-0006__f_no_range / advisory_observed",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (D-046: advisory_observed = fusion minus CPE minus patch, so the E4 linkage does not apply; with no folded range B stays Unknown (this is the 1-cell divergence from fusion))"
   },
   {
    "check": "expectation CVE-9000-0006__f_no_range / fusion",
@@ -183,7 +248,12 @@
   {
    "check": "expectation CVE-9000-0007__f_empty_path / advisory_only",
    "pass": true,
-   "detail": "expected Applicable, got Applicable (in range, no precondition in scope)"
+   "detail": "expected Applicable, got Applicable (in range (level 1))"
+  },
+  {
+   "check": "expectation CVE-9000-0007__f_empty_path / advisory_observed",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (B=True and empty path = True)"
   },
   {
    "check": "expectation CVE-9000-0007__f_empty_path / fusion",
@@ -196,14 +266,19 @@
    "detail": "expected Applicable, got Applicable (level 1 only sees the version)"
   },
   {
+   "check": "expectation CVE-9000-0008__f_pending_bogus / advisory_only",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (D-046 level 1: 1.5 ∈ advisory range. The G7 gate governs E6 preconditions, which the version-only rule never reads)"
+  },
+  {
+   "check": "expectation CVE-9000-0008__f_pending_bogus / advisory_observed",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (G7 gate: a pending probe must not yield True -> P_i Unknown)"
+  },
+  {
    "check": "expectation CVE-9000-0008__f_pending_bogus / fusion",
    "pass": true,
    "detail": "expected Unknown, got Unknown (G7 gate: a pending probe must not yield True)"
-  },
-  {
-   "check": "expectation CVE-9000-0008__f_pending_bogus / advisory_only",
-   "pass": true,
-   "detail": "expected Unknown, got Unknown (in range, precondition named but unobservable)"
   },
   {
    "check": "expectation CVE-9000-0010__f_empty_ranges / cpe_only",
@@ -211,19 +286,14 @@
    "detail": "expected Unknown, got Unknown (product filter empties the CPE range list -> no data for this product)"
   },
   {
-   "check": "expectation CVE-9000-0010__f_empty_ranges / nvd_only",
-   "pass": true,
-   "detail": "expected Unknown, got Unknown (same for the NVD configurations range list)"
-  },
-  {
-   "check": "expectation CVE-9000-0010__f_empty_ranges / http_version_only",
-   "pass": true,
-   "detail": "expected Unknown, got Unknown (same lookup table, empty for this product)"
-  },
-  {
    "check": "expectation CVE-9000-0010__f_empty_ranges / advisory_only",
    "pass": true,
    "detail": "expected Unknown, got Unknown (no machine-readable advisory range)"
+  },
+  {
+   "check": "expectation CVE-9000-0010__f_empty_ranges / advisory_observed",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (empty range list is missing data, not 'out of range' -> B Unknown)"
   },
   {
    "check": "expectation CVE-9000-0010__f_empty_ranges / fusion",
@@ -238,7 +308,12 @@
   {
    "check": "expectation CVE-9000-0011__f_e4_linked / advisory_only",
    "pass": true,
-   "detail": "expected Not Applicable, got Not Applicable (advisory E4-first rule already behaved this way)"
+   "detail": "expected Unknown, got Unknown (D-046: the level-1 baseline has no E4 tier; with no folded range the answer is Unknown)"
+  },
+  {
+   "check": "expectation CVE-9000-0011__f_e4_linked / advisory_observed",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (D-046: no patch channel in advisory_observed; hidden version + no folded range -> B Unknown)"
   },
   {
    "check": "expectation CVE-9000-0011__f_e4_linked / cpe_only",
@@ -253,12 +328,22 @@
   {
    "check": "expectation CVE-9000-0011__f_e4_unlinked / advisory_only",
    "pass": true,
-   "detail": "expected Unknown, got Unknown (no linkage and no advisory range)"
+   "detail": "expected Unknown, got Unknown (no linkage and no advisory range (level 1 does not read E4 at all))"
+  },
+  {
+   "check": "expectation CVE-9000-0011__f_e4_unlinked / advisory_observed",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (hidden version and no folded range -> B Unknown)"
   },
   {
    "check": "expectation CVE-9000-0012__f_branch_vuln / advisory_only",
    "pass": true,
-   "detail": "expected Applicable, got Applicable (5.5.1 is inside the 5.5.0<=v<5.5.2 branch, no precondition in scope)"
+   "detail": "expected Applicable, got Applicable (5.5.1 is inside the 5.5.0<=v<5.5.2 branch (level 1))"
+  },
+  {
+   "check": "expectation CVE-9000-0012__f_branch_vuln / advisory_observed",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (B=True from the advisory per-branch union and empty path True)"
   },
   {
    "check": "expectation CVE-9000-0012__f_branch_vuln / fusion",
@@ -269,6 +354,11 @@
    "check": "expectation CVE-9000-0012__f_branch_patched / advisory_only",
    "pass": true,
    "detail": "expected Not Applicable, got Not Applicable (5.5.2 is the patched release of that branch -> outside the affected union)"
+  },
+  {
+   "check": "expectation CVE-9000-0012__f_branch_patched / advisory_observed",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (B=False from the advisory per-branch union)"
   },
   {
    "check": "expectation CVE-9000-0012__f_branch_patched / fusion",
@@ -291,19 +381,24 @@
    "detail": "expected Applicable, got Applicable (4.1.37 < 4.1.38 in the CPE range (the CPE source does cover this line))"
   },
   {
-   "check": "expectation CVE-9000-0013__f_out_of_line / nvd_only",
+   "check": "expectation CVE-9000-0013__f_out_of_line / advisory_observed",
    "pass": true,
-   "detail": "expected Applicable, got Applicable (same range from the NVD configurations entry)"
+   "detail": "expected Unknown, got Unknown (the folded advisory cannot place 4.1.37 -> B Unknown; the CPE channel that resolves this in fusion is exactly what advisory_observed does not read)"
   },
   {
    "check": "expectation CVE-9000-0013__f_out_of_line / fusion",
    "pass": true,
-   "detail": "expected Applicable, got Applicable (the advisory verdict is Unknown (None) and must not be inherited: NVD/CPE decide B=True, empty path = True)"
+   "detail": "expected Applicable, got Applicable (the advisory verdict is Unknown (None) and must not be inherited: CPE decides B=True, empty path = True)"
   },
   {
    "check": "expectation CVE-9000-0013__f_in_line / advisory_only",
    "pass": true,
-   "detail": "expected Applicable, got Applicable (6.2.0 is inside the determined 6.2 line and no precondition is in scope)"
+   "detail": "expected Applicable, got Applicable (6.2.0 is inside the determined 6.2 line (level 1))"
+  },
+  {
+   "check": "expectation CVE-9000-0013__f_in_line / advisory_observed",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (B=True on the determined 6.2 line and empty path True)"
   },
   {
    "check": "expectation CVE-9000-0013__f_in_line / fusion",
@@ -316,9 +411,149 @@
    "detail": "expected Not Applicable, got Not Applicable (6.2.1 is the stated fixed release of the determined line -> outside the affected line)"
   },
   {
+   "check": "expectation CVE-9000-0013__f_line_patched / advisory_observed",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (B=False on the named line (out_of_scope only applies off the named line))"
+  },
+  {
    "check": "expectation CVE-9000-0013__f_line_patched / fusion",
    "pass": true,
    "detail": "expected Not Applicable, got Not Applicable (advisory verdict False -> branch a (B=False); out_of_scope only applies off the named line)"
+  },
+  {
+   "check": "expectation CVE-9000-0014__f_fold_freetext / cpe_only",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (1.5 inside the CPE range)"
+  },
+  {
+   "check": "expectation CVE-9000-0014__f_fold_freetext / advisory_only",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (advisory null and NVD affected[] is free-text/n-a only -> no machine-readable range (missing data is not 'outside the range'))"
+  },
+  {
+   "check": "expectation CVE-9000-0014__f_fold_freetext / advisory_observed",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (no folded range -> B Unknown (the CPE channel that decides in fusion is not read here))"
+  },
+  {
+   "check": "expectation CVE-9000-0014__f_fold_freetext / fusion",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (the folded advisory channel has no range; CPE decides B=True, empty path = True)"
+  },
+  {
+   "check": "expectation CVE-9000-0015__f_patch_in / patch_only",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (3.1.0 < fixed_release 3.2.0 -> inside the patch (upper-bound-only) range)"
+  },
+  {
+   "check": "expectation CVE-9000-0015__f_patch_fixed / patch_only",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (3.2.0 == fixed_release -> outside the patch range)"
+  },
+  {
+   "check": "expectation CVE-9000-0016__f_patch_missing / patch_only",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (status=no_fix_commit -> missing patch data is not 'outside the range')"
+  },
+  {
+   "check": "expectation CVE-9000-0017__f_patch_empty / patch_only",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (resolved but empty range list -> still missing data)"
+  },
+  {
+   "check": "expectation CVE-9000-0018__f_adv_patch_conflict / patch_only",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (patch_only follows its OWN range (<1.2), even though the advisory (<=1.9) disagrees)"
+  },
+  {
+   "check": "expectation CVE-9000-0018__f_adv_patch_conflict / advisory_only",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (advisory range 1.0<=v<2.0 contains 1.2)"
+  },
+  {
+   "check": "expectation CVE-9000-0018__f_adv_patch_conflict / fusion",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (advisory wins over patch (precedence), disagreement recorded)"
+  },
+  {
+   "check": "expectation CVE-9000-0019__f_patch_beats_cpe / patch_only",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (1.2 is not < 1.2)"
+  },
+  {
+   "check": "expectation CVE-9000-0019__f_patch_beats_cpe / cpe_only",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (CPE says v<1.3 -> 1.2 affected)"
+  },
+  {
+   "check": "expectation CVE-9000-0019__f_patch_beats_cpe / fusion",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (advisory is null -> patch decides before cpe (precedence advisory>patch>cpe) -> B=False (branch a))"
+  },
+  {
+   "check": "expectation CVE-9000-0016__f_patch_missing / fusion",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (patch unknown -> advisory decides)"
+  },
+  {
+   "check": "expectation CVE-9000-0017__f_patch_empty / fusion",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (patch empty -> advisory decides)"
+  },
+  {
+   "check": "expectation CVE-9000-0015__f_patch_in / fusion",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (advisory, patch and cpe all agree)"
+  },
+  {
+   "check": "expectation CVE-9000-0015__f_patch_fixed / fusion",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (all three channels say out of range (branch a))"
+  },
+  {
+   "check": "expectation CVE-9000-0001__f_below / patch_only",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (documented limitation: the patch range has NO lower bound (<3.0), so 1.9.9 is inside it even though the advisory (2.0<=v<3.0) says Not Applicable)"
+  },
+  {
+   "check": "expectation CVE-9000-0001__f_in / patch_only",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (2.5.0 < 3.0)"
+  },
+  {
+   "check": "expectation CVE-9000-0001__f_end / patch_only",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (3.0 is not < 3.0)"
+  },
+  {
+   "check": "expectation CVE-9000-0001__f_below / fusion",
+   "pass": true,
+   "detail": "expected Not Applicable, got Not Applicable (advisory wins over the lower-bound-free patch range (precedence) -> 1.9.9 Not Applicable)"
+  },
+  {
+   "check": "expectation CVE-9000-0020__f_nuclei_match / nuclei_only",
+   "pass": true,
+   "detail": "expected Applicable, got Applicable (the CVE's detection template fired on the target -> matched -> Applicable)"
+  },
+  {
+   "check": "expectation CVE-9000-0020__f_nuclei_silent / nuclei_only",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (a runnable template ran and did NOT match: scanner silence is not a safe verdict (never Not Applicable))"
+  },
+  {
+   "check": "expectation CVE-9000-0020__f_nuclei_not_run / nuclei_only",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (a template exists but is exploit-shaped and was withheld by the no-exploitation boundary -> no verdict)"
+  },
+  {
+   "check": "expectation CVE-9000-0020__f_nuclei_missing / nuclei_only",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (no scan record for the case at all -> no verdict (defensive branch))"
+  },
+  {
+   "check": "expectation CVE-9000-0020__f_nuclei_no_template / nuclei_only",
+   "pass": true,
+   "detail": "expected Unknown, got Unknown (no public template for the CVE -> the scanner is silent by construction -> Unknown)"
   },
   {
    "check": "branch b without B=True",
@@ -338,12 +573,17 @@
   {
    "check": "precedence resolves source disagreement (advisory wins, reported)",
    "pass": true,
-   "detail": "verdicts={'advisory': False, 'nvd': True, 'cpe': True, 'chosen': 'advisory', 'disagreement': True}"
+   "detail": "verdicts={'advisory': False, 'advisory_range_source': 'advisory', 'fold_fallback_used': False, 'patch': None, 'patch_status': None, 'patch_fixed_release': None, 'patch_range_artifact': 'experiments/methods/data/patch_ranges.json#CVE-9000-0004', 'cpe': True, 'chosen': 'advisory', 'precedence': ['advisory', 'patch', 'cpe'], 'disagreement': True, 'advisory_patch_disagreement': False, 'fold_disagreement': None}"
   },
   {
-   "check": "same-tier conflict -> Unknown",
+   "check": "D-045 fold precedence: NVD affected[] fallback beats CPE for the same assertion+scope (advisory null) and the disagreement is recorded",
    "pass": true,
-   "detail": "pred=Unknown"
+   "detail": "verdicts={'advisory': False, 'advisory_range_source': 'nvd_affected', 'fold_fallback_used': True, 'patch': None, 'patch_status': None, 'patch_fixed_release': None, 'patch_range_artifact': 'experiments/methods/data/patch_ranges.json#CVE-9000-0005', 'cpe': True, 'chosen': 'advisory', 'precedence': ['advisory', 'patch', 'cpe'], 'disagreement': True, 'advisory_patch_disagreement': False, 'fold_disagreement': None}, pred=Not Applicable"
+  },
+  {
+   "check": "D-045 fold: status != 'affected' version entries never contribute a range (the decoy 1.0<=v<3.0 would match 1.2)",
+   "pass": true,
+   "detail": "ranges=[{'start_including': '0', 'end_excluding': '1.0'}], ignored=[{'source': 'fixture@example', 'vendor': 'widget', 'product': 'web', 'literal': {'version': '1.0', 'lessThan': '3.0', 'versionType': 'custom', 'status': 'unaffected'}, 'reason': \"status='unaffected' is not 'affected'\"}]"
   },
   {
    "check": "E4 patch linkage sets B=False without a readable range",
@@ -356,9 +596,9 @@
    "detail": "pred=Applicable"
   },
   {
-   "check": "fusion: empty CPE+NVD range list -> B Unknown, not Not Applicable",
+   "check": "fusion: empty folded-advisory + CPE range lists -> B Unknown, not Not Applicable",
    "pass": true,
-   "detail": "B=Unknown, pred=Unknown, verdicts={'advisory': None, 'nvd': None, 'cpe': None, 'chosen': None, 'disagreement': False}"
+   "detail": "B=Unknown, pred=Unknown, verdicts={'advisory': None, 'advisory_range_source': None, 'fold_fallback_used': False, 'patch': None, 'patch_status': None, 'patch_fixed_release': None, 'patch_range_artifact': 'experiments/methods/data/patch_ranges.json#CVE-9000-0010', 'cpe': None, 'chosen': None, 'precedence': ['advisory', 'patch', 'cpe'], 'disagreement': False, 'advisory_patch_disagreement': False, 'fold_disagreement': None}"
   },
   {
    "check": "E4 pair (A): verified patch linkage -> B=False / Not Applicable with no version and no range",
@@ -378,12 +618,12 @@
   {
    "check": "partial-scope advisory: an out-of-line version is Unknown for advisory-only, never 'Not Applicable'",
    "pass": true,
-   "detail": "pred='Unknown', reasons=[\"observed 4.1.37 not comparable to advisory range: ['observed 4.1.37 is outside the advisory-defined line 6.2 (source does not determine it -> Unknown)']\"]"
+   "detail": "pred='Unknown', reasons=[\"observed 4.1.37 not comparable to the advisory affected range: ['observed 4.1.37 is outside the advisory-defined line 6.2 (source does not determine it -> Unknown)']\"]"
   },
   {
-   "check": "partial-scope advisory: fusion does not inherit the advisory Unknown — NVD/CPE still decide",
+   "check": "partial-scope advisory: fusion does not inherit the advisory Unknown — CPE still decides",
    "pass": true,
-   "detail": "pred=Applicable, verdicts={'advisory': None, 'nvd': True, 'cpe': True, 'chosen': 'nvd_configurations', 'disagreement': False}"
+   "detail": "pred=Applicable, verdicts={'advisory': None, 'advisory_range_source': 'advisory', 'fold_fallback_used': False, 'patch': None, 'patch_status': None, 'patch_fixed_release': None, 'patch_range_artifact': 'experiments/methods/data/patch_ranges.json#CVE-9000-0013', 'cpe': True, 'chosen': 'cpe', 'precedence': ['advisory', 'patch', 'cpe'], 'disagreement': False, 'advisory_patch_disagreement': False, 'fold_disagreement': None}"
   },
   {
    "check": "partial-scope advisory: the determined 6.2 line still decides in-range and patched releases",
@@ -401,17 +641,17 @@
    "detail": "pred=Unknown"
   },
   {
-   "check": "missing/undecidable data is not a negative (CVE-9000-0001__f_noversion/nvd_only)",
-   "pass": true,
-   "detail": "pred=Unknown"
-  },
-  {
-   "check": "missing/undecidable data is not a negative (CVE-9000-0001__f_noversion/http_version_only)",
-   "pass": true,
-   "detail": "pred=Unknown"
-  },
-  {
    "check": "missing/undecidable data is not a negative (CVE-9000-0001__f_noversion/advisory_only)",
+   "pass": true,
+   "detail": "pred=Unknown"
+  },
+  {
+   "check": "missing/undecidable data is not a negative (CVE-9000-0001__f_noversion/patch_only)",
+   "pass": true,
+   "detail": "pred=Unknown"
+  },
+  {
+   "check": "missing/undecidable data is not a negative (CVE-9000-0001__f_noversion/advisory_observed)",
    "pass": true,
    "detail": "pred=Unknown"
   },
@@ -426,29 +666,94 @@
    "detail": "pred=Unknown"
   },
   {
-   "check": "missing/undecidable data is not a negative (CVE-9000-0006__f_no_range/nvd_only)",
+   "check": "missing/undecidable data is not a negative (CVE-9000-0006__f_no_range/advisory_only)",
    "pass": true,
    "detail": "pred=Unknown"
   },
   {
-   "check": "missing/undecidable data is not a negative (CVE-9000-0006__f_no_range/http_version_only)",
+   "check": "missing/undecidable data is not a negative (CVE-9000-0006__f_no_range/patch_only)",
    "pass": true,
    "detail": "pred=Unknown"
   },
   {
-   "check": "missing/undecidable data is not a negative (CVE-9000-0005__f_tier_conflict/http_version_only)",
-   "pass": true,
-   "detail": "pred=Applicable"
-  },
-  {
-   "check": "missing/undecidable data is not a negative (CVE-9000-0005__f_tier_conflict/advisory_only)",
+   "check": "missing/undecidable data is not a negative (CVE-9000-0006__f_no_range/advisory_observed)",
    "pass": true,
    "detail": "pred=Unknown"
   },
   {
-   "check": "missing/undecidable data is not a negative (CVE-9000-0005__f_tier_conflict/fusion)",
+   "check": "D-045 fold: free-text/n-a affected[] entries are ignored (no guessed range), changes[] kept as provenance only",
    "pass": true,
-   "detail": "pred=Unknown"
+   "detail": "pred=Unknown, folded={'source': None, 'fallback_used': False, 'ranges': [], 'nvd_affected': {'artifact': 'data/public-snapshot/CVE-9000-0014/nvd.json', 'ranges': [], 'entries': [], 'ignored': [{'source': 'fixture@example', 'vendor': 'widget', 'product': 'web', 'literal': {'version': 'versions 1.0 thru 1.9.9 before 2.0', 'status': 'affected', 'changes': [{'at': '2.0', 'status': 'unaffected'}]}, 'reason': 'free text: no versionType and no lessThan*'}, {'source': 'fixture@example', 'vendor': 'widget', 'product': 'web', 'literal': {'version': 'n/a', 'status': 'affected'}, 'reason': 'lower bound is not a numeric version token'}], 'changes': [{'source': 'fixture@example', 'vendor': 'widget', 'product': 'web', 'at': '2.0', 'status': 'unaffected', 'literal': {'version': 'versions 1.0 thru 1.9.9 before 2.0', 'status': 'affected', 'changes': [{'at': '2.0', 'status': 'unaffected'}]}}]}}"
+  },
+  {
+   "check": "D-045 fold: fusion decides from CPE when the folded advisory channel has no range",
+   "pass": true,
+   "detail": "pred=Applicable, verdicts={'advisory': None, 'advisory_range_source': None, 'fold_fallback_used': False, 'patch': None, 'patch_status': None, 'patch_fixed_release': None, 'patch_range_artifact': 'experiments/methods/data/patch_ranges.json#CVE-9000-0014', 'cpe': True, 'chosen': 'cpe', 'precedence': ['advisory', 'patch', 'cpe'], 'disagreement': False, 'advisory_patch_disagreement': False, 'fold_disagreement': None}"
+  },
+  {
+   "check": "D-045 fold normaliser: inclusive upper bound + verbatim '0' lower bound; unaffected, free-text and non-numeric bounds ignored; changes[] provenance only",
+   "pass": true,
+   "detail": "ranges=[{'start_including': '0', 'end_including': '1.3.7'}, {'start_including': '5.4.0', 'end_including': '5.7.1'}], ignored=[\"status='unaffected' is not 'affected'\", 'free text: no versionType and no lessThan*', 'lower bound is not a numeric version token'], changes=[{'at': '5.7.2', 'status': 'unaffected', 'literal': {'version': '5.4.0', 'lessThanOrEqual': '5.7.1', 'versionType': 'custom', 'status': 'affected', 'changes': [{'at': '5.7.2', 'status': 'unaffected'}]}}]"
+  },
+  {
+   "check": "D-046: advisory_only is the version-only rule (in range -> Applicable even with a False precondition), while advisory_observed keeps the level-2 branch-b conclusion",
+   "pass": true,
+   "detail": "L1=Applicable (['observed 1.5 ∈ the advisory affected range (level 1: version-only rule)']), L2=Not Applicable (B=True)"
+  },
+  {
+   "check": "D-046: advisory_observed = fusion minus CPE minus patch — no cpe channel verdict and no E4/tier-3 evidence",
+   "pass": true,
+   "detail": "verdicts={'advisory': False, 'advisory_range_source': 'advisory', 'fold_fallback_used': False, 'chosen': 'advisory', 'fold_disagreement': None}, keys=['B', 'P_i', 'b_reasons', 'e5', 'tier1_identity', 'tier2_range', 'tier2_source_verdicts', 'tier4_paths', 'undecided_conditions']"
+  },
+  {
+   "check": "D-046: a verified E4 patch linkage is NOT used by advisory_observed (it is fusion/patch evidence)",
+   "pass": true,
+   "detail": "pred=Unknown, keys=['B', 'P_i', 'b_reasons', 'e5', 'tier1_identity', 'tier2_range', 'tier4_paths', 'undecided_conditions']"
+  },
+  {
+   "check": "D-046: advisory_observed ≡ fusion wherever the folded advisory range decides B (they can differ only where fusion falls back to the CPE/patch channel)",
+   "pass": true,
+   "detail": "disagree on []"
+  },
+  {
+   "check": "D-044 step 2: patch_only is the level-1 rule (version < fixed_release), with the fix commit/release provenance on every record",
+   "pass": true,
+   "detail": "in=Applicable, fixed=Not Applicable, prov={'source': 'patch', 'cve': 'CVE-9000-0015', 'range_artifact': 'fixture/fixture_patch_ranges.json#CVE-9000-0015', 'provenance_kind': 'advisory_named', 'fix_commit': 'fixture-r0015', 'fix_commits': None, 'fix_commit_source': 'fixture://advisory/CVE-9000-0015#commit', 'fixed_release': '3.2.0', 'trace_method': 'fixture: tag --contains fixture-r0015 (synthetic)', 'patch_status': 'resolved', 'scope_note': None, 'ranges': [{'end_excluding': '3.2.0'}], 'decision_inputs': ['E1_cpe', 'E1_advisory', 'E1_patch', 'E5']}"
+  },
+  {
+   "check": "D-044 step 2: patch_only and advisory_only share the level-1 helper — on 9000-0015 the reason text differs only in the source label, and each method carries only its own source evidence (patch_only never reads the advisory, advisory_only never reads the patch trace)",
+   "pass": true,
+   "detail": "advisory_ev=['advisory', 'decisions', 'e5', 'folded_range'], patch_ev=['decisions', 'e5', 'patch', 'ranges']"
+  },
+  {
+   "check": "D-044 step 2: status=no_fix_commit -> patch_only Unknown (missing data, never 'outside the range')",
+   "pass": true,
+   "detail": "pred=Unknown, reasons=[\"no patch range: fix-commit trace status='no_fix_commit' (fixture: the advisory names a fixed version but no code revision) — missing data is not 'outside the range'\"]"
+  },
+  {
+   "check": "D-044 step 2: status=resolved with an EMPTY range list -> still Unknown (the empty-range guard)",
+   "pass": true,
+   "detail": "pred=Unknown, prov={'source': 'patch', 'cve': 'CVE-9000-0017', 'range_artifact': 'fixture/fixture_patch_ranges.json#CVE-9000-0017', 'provenance_kind': 'advisory_named', 'fix_commit': 'fixture-r0017', 'fix_commits': None, 'fix_commit_source': 'fixture://advisory/CVE-9000-0017#commit', 'fixed_release': None, 'trace_method': None, 'patch_status': 'resolved', 'scope_note': 'malformed on purpose: resolved but no range (defensive guard)', 'ranges': [], 'decision_inputs': ['E1_cpe', 'E1_advisory', 'E1_patch', 'E5']}"
+  },
+  {
+   "check": "D-044 step 2: fusion precedence advisory > patch — the advisory wins, both the generic `disagreement` and the specific `advisory_patch_disagreement` flags are recorded",
+   "pass": true,
+   "detail": "pred=Applicable, verdicts={'advisory': True, 'advisory_range_source': 'advisory', 'fold_fallback_used': False, 'patch': False, 'patch_status': 'resolved', 'patch_fixed_release': '1.2', 'patch_range_artifact': 'fixture/fixture_patch_ranges.json#CVE-9000-0018', 'cpe': True, 'chosen': 'advisory', 'precedence': ['advisory', 'patch', 'cpe'], 'disagreement': True, 'advisory_patch_disagreement': True, 'fold_disagreement': None}"
+  },
+  {
+   "check": "D-044 step 2: fusion precedence patch > cpe — with no advisory range the patch decides B (cpe says affected, patch says fixed -> Not Applicable branch a)",
+   "pass": true,
+   "detail": "pred=Not Applicable, verdicts={'advisory': None, 'advisory_range_source': None, 'fold_fallback_used': False, 'patch': False, 'patch_status': 'resolved', 'patch_fixed_release': '1.2', 'patch_range_artifact': 'fixture/fixture_patch_ranges.json#CVE-9000-0019', 'cpe': True, 'chosen': 'patch', 'precedence': ['advisory', 'patch', 'cpe'], 'disagreement': True, 'advisory_patch_disagreement': False, 'fold_disagreement': None}"
+  },
+  {
+   "check": "D-044 step 2 (documented limitation): patch_only has an upper bound only, so 1.9.9 is Applicable for patch_only while the advisory (2.0<=v<3.0) says Not Applicable; fusion follows the advisory (precedence) and the disagreement is recorded",
+   "pass": true,
+   "detail": "patch=Applicable, advisory=Not Applicable, fusion=Not Applicable"
+  },
+  {
+   "check": "D-044 step 2: every patch_only record carries fix_commit/fix_commit_source/fixed_release/trace_method provenance, and fusion records the patch channel on every case (verdict slot whenever tier 2 ran, source provenance always)",
+   "pass": true,
+   "detail": "patch_only=[], fusion_verdict=[], fusion_source=[]"
   },
   {
    "check": "label isolation: predictions are invariant under label swap",
@@ -633,7 +938,7 @@
   {
    "check": "hash check: frozen mapping loads with the recorded sha256",
    "pass": true,
-   "detail": "c186250ea27797c7203161aa113e6484cbab3bd877cdfe979ba0174d2500e42c"
+   "detail": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3"
   },
   {
    "check": "hash check: matching mapping hash loads",
@@ -643,7 +948,7 @@
   {
    "check": "hash check: tampered mapping fails hard",
    "pass": true,
-   "detail": "mapping sha256 mismatch: expected c186250ea27797c7203161aa113e6484cbab3bd877cdfe979ba0174d2500e42c, actual 8f8ce5352d28f"
+   "detail": "mapping sha256 mismatch: expected 02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3, actual 5810a1a3a9490"
   },
   {
    "check": "hash check: wrong block count fails hard",
@@ -663,7 +968,7 @@
   {
    "check": "hash check: tampered snapshot fails hard",
    "pass": true,
-   "detail": "snapshot verification failed (/tmp/rqc1-fixture-17hlj7pj/public-snapshot, rc=1):\nartifacts checked : 3\nhash mismatches   : 1\nmissing files     : 0\nunlisted file"
+   "detail": "snapshot verification failed (/tmp/rqc1-fixture-sq4yzzbz/public-snapshot, rc=1):\nartifacts checked : 3\nhash mismatches   : 1\nmissing files     : 0\nunlisted file"
   },
   {
    "check": "versioncmp: inclusive start matched",
@@ -841,9 +1146,9 @@
    "detail": "experiments/methods/captures-v2/CVE-2023-3460/8831-um267-GET-page_id6-AS-SPECIFIED.txt"
   },
   {
-   "check": "regenerated observations: build counts (top-up 2026-10-17: 56 requests -> 59 records, 3 shared-response extractions, 77 G7)",
+   "check": "regenerated observations: build counts (D-042: 56->62 requests, 59->65 records, 3 shared-response extractions, 78->72 G7)",
    "pass": true,
-   "detail": "{'verified_probe_requests': 56, 'accepted_observations': 59, 'extra_condition_extractions': 3, 'unobserved_entries': 77}"
+   "detail": "{'verified_probe_requests': 62, 'accepted_observations': 65, 'extra_condition_extractions': 3, 'unobserved_entries': 72}"
   },
   {
    "check": "V2 extractor: rest_routes — 200+routes True; 200 without routes False; 404 Unknown",
@@ -941,29 +1246,234 @@
    "detail": ""
   },
   {
-   "check": "top-up predictions: CVE-2023-23752__4_2_7_default fusion=Applicable, level-1=Applicable, advisory_only=Unknown",
+   "check": "top-up predictions: CVE-2023-23752__4_2_7_default fusion=Applicable, level-1=Applicable, advisory_only=Applicable (D-046 level 1), advisory_observed=Applicable",
    "pass": true,
-   "detail": "{'cpe_only': 'Applicable', 'nvd_only': 'Applicable', 'advisory_only': 'Unknown', 'http_version_only': 'Applicable', 'fusion': 'Applicable'}"
+   "detail": "{'cpe_only': 'Applicable', 'advisory_only': 'Applicable', 'patch_only': 'Applicable', 'advisory_observed': 'Applicable', 'fusion': 'Applicable', 'nuclei_only': 'Unknown'}"
   },
   {
-   "check": "top-up predictions: CVE-2023-23752__4_2_8_default_fixed fusion=Not Applicable, level-1=Not Applicable, advisory_only=Not Applicable",
+   "check": "top-up predictions: CVE-2023-23752__4_2_8_default_fixed fusion=Not Applicable, level-1=Not Applicable, advisory_only=Not Applicable (D-046 level 1), advisory_observed=Not Applicable",
    "pass": true,
-   "detail": "{'cpe_only': 'Not Applicable', 'nvd_only': 'Not Applicable', 'advisory_only': 'Not Applicable', 'http_version_only': 'Not Applicable', 'fusion': 'Not Applicable'}"
+   "detail": "{'cpe_only': 'Not Applicable', 'advisory_only': 'Not Applicable', 'patch_only': 'Not Applicable', 'advisory_observed': 'Not Applicable', 'fusion': 'Not Applicable', 'nuclei_only': 'Unknown'}"
   },
   {
-   "check": "top-up predictions: CVE-2023-6553__1_3_7_active fusion=Applicable, level-1=Applicable, advisory_only=Unknown",
+   "check": "top-up predictions: CVE-2023-6553__1_3_7_active fusion=Applicable, level-1=Applicable, advisory_only=Applicable (D-046 level 1), advisory_observed=Applicable",
    "pass": true,
-   "detail": "{'cpe_only': 'Applicable', 'nvd_only': 'Applicable', 'advisory_only': 'Unknown', 'http_version_only': 'Applicable', 'fusion': 'Applicable'}"
+   "detail": "{'cpe_only': 'Applicable', 'advisory_only': 'Applicable', 'patch_only': 'Applicable', 'advisory_observed': 'Applicable', 'fusion': 'Applicable', 'nuclei_only': 'Unknown'}"
   },
   {
-   "check": "top-up predictions: CVE-2023-6553__1_3_7_inactive fusion=Applicable, level-1=Applicable, advisory_only=Unknown",
+   "check": "top-up predictions: CVE-2023-6553__1_3_7_inactive fusion=Applicable, level-1=Applicable, advisory_only=Applicable (D-046 level 1), advisory_observed=Applicable",
    "pass": true,
-   "detail": "{'cpe_only': 'Applicable', 'nvd_only': 'Applicable', 'advisory_only': 'Unknown', 'http_version_only': 'Applicable', 'fusion': 'Applicable'}"
+   "detail": "{'cpe_only': 'Applicable', 'advisory_only': 'Applicable', 'patch_only': 'Applicable', 'advisory_observed': 'Applicable', 'fusion': 'Applicable', 'nuclei_only': 'Unknown'}"
   },
   {
-   "check": "top-up predictions: CVE-2023-6553__1_3_8_active_fixed fusion=Not Applicable, level-1=Not Applicable, advisory_only=Not Applicable",
+   "check": "top-up predictions: CVE-2023-6553__1_3_8_active_fixed fusion=Not Applicable, level-1=Not Applicable, advisory_only=Not Applicable (D-046 level 1), advisory_observed=Not Applicable",
    "pass": true,
-   "detail": "{'cpe_only': 'Not Applicable', 'nvd_only': 'Not Applicable', 'advisory_only': 'Not Applicable', 'http_version_only': 'Not Applicable', 'fusion': 'Not Applicable'}"
+   "detail": "{'cpe_only': 'Not Applicable', 'advisory_only': 'Not Applicable', 'patch_only': 'Not Applicable', 'advisory_observed': 'Not Applicable', 'fusion': 'Not Applicable', 'nuclei_only': 'Unknown'}"
+  },
+  {
+   "check": "D-042 extractor: fixture_route_exists — 500 (fixture fatal) and 200 True; 400 action-not-found and bare 403 must NOT fire (Unknown, mapping has no safe false_when)",
+   "pass": true,
+   "detail": "500=True, 200=True, 400=None, 403=None"
+  },
+  {
+   "check": "D-042 extractor: redirect_off_login — 301 (observed) and 302 both True when Location is not /wp-login.php; a redirect to /wp-login.php, a 200 form and an unlisted 3xx stay Unknown",
+   "pass": true,
+   "detail": "301=True, 302=True, login-redirect=None, 200=None, 307=None"
+  },
+  {
+   "check": "D-042 mapping: 21661 fixture route + 24917 readme + 24917 redirect are `verified` with captures-v4 refs; 24917 true_when widened 302 -> '3xx (301/302)'; 10692 stays deferred/pending",
+   "pass": true,
+   "detail": "10692={'observe_plugin_readme_version': 'pending', 'probe_markers_route': 'pending'}"
+  },
+  {
+   "check": "D-042 observations: CVE-2022-21661__vuln fixture route -> p_fixture_route_unauth True (HTTP 500 = route registered, both builds)",
+   "pass": true,
+   "detail": "{'predicate_value': True, 'artifact_line': 'HTTP/1.1 500 Internal Server Error'}"
+  },
+  {
+   "check": "D-042 observations: CVE-2022-21661__fixed fixture route -> p_fixture_route_unauth True (HTTP 500 = route registered, both builds)",
+   "pass": true,
+   "detail": "{'predicate_value': True, 'artifact_line': 'HTTP/1.1 500 Internal Server Error'}"
+  },
+  {
+   "check": "D-042 observations: CVE-2021-24917__vuln readme Stable tag 1.9 -> E5 + redirect 301 off /wp-login.php -> p_secret_login_configured True",
+   "pass": true,
+   "detail": "readme=1.9, redirect={'predicate_value': True, 'location': 'http://127.0.0.1:8830/-/-/-/-/-/-/-/-/-/-/'}"
+  },
+  {
+   "check": "D-042 observations: CVE-2021-24917__fixed readme Stable tag 1.9.1 -> E5 + redirect 301 off /wp-login.php -> p_secret_login_configured True",
+   "pass": true,
+   "detail": "readme=1.9.1, redirect={'predicate_value': True, 'location': 'http://127.0.0.1:8831/-/-/-/-/-/-/-/-/-/-/'}"
+  },
+  {
+   "check": "D-042 predictions: CVE-2022-21661__vuln fusion=Applicable, level-1=Applicable, advisory_only=Applicable (D-046 level 1), advisory_observed=Applicable",
+   "pass": true,
+   "detail": "{'cpe_only': 'Applicable', 'advisory_only': 'Applicable', 'patch_only': 'Applicable', 'advisory_observed': 'Applicable', 'fusion': 'Applicable', 'nuclei_only': 'Unknown'}"
+  },
+  {
+   "check": "D-042 predictions: CVE-2022-21661__fixed fusion=Not Applicable, level-1=Not Applicable, advisory_only=Not Applicable (D-046 level 1), advisory_observed=Not Applicable",
+   "pass": true,
+   "detail": "{'cpe_only': 'Not Applicable', 'advisory_only': 'Not Applicable', 'patch_only': 'Not Applicable', 'advisory_observed': 'Not Applicable', 'fusion': 'Not Applicable', 'nuclei_only': 'Unknown'}"
+  },
+  {
+   "check": "D-042 predictions: CVE-2021-24917__vuln fusion=Applicable, level-1=Applicable, advisory_only=Applicable (D-046 level 1), advisory_observed=Applicable",
+   "pass": true,
+   "detail": "{'cpe_only': 'Applicable', 'advisory_only': 'Applicable', 'patch_only': 'Applicable', 'advisory_observed': 'Applicable', 'fusion': 'Applicable', 'nuclei_only': 'Unknown'}"
+  },
+  {
+   "check": "D-042 predictions: CVE-2021-24917__fixed fusion=Not Applicable, level-1=Not Applicable, advisory_only=Not Applicable (D-046 level 1), advisory_observed=Not Applicable",
+   "pass": true,
+   "detail": "{'cpe_only': 'Not Applicable', 'advisory_only': 'Not Applicable', 'patch_only': 'Not Applicable', 'advisory_observed': 'Not Applicable', 'fusion': 'Not Applicable', 'nuclei_only': 'Unknown'}"
+  },
+  {
+   "check": "D-048 coverage: patch_ranges resolves 32/32 CVEs (18 advisory_named + 14 release_diff_located), 0 no_fix_commit",
+   "pass": true,
+   "detail": "{\"n_cves\": 32, \"resolved\": 32, \"no_fix_commit\": 0, \"untraced\": 0, \"by_provenance\": {\"advisory_named\": 18, \"release_diff_located\": 14}}"
+  },
+  {
+   "check": "D-048 provenance: the 14 release-diff-located CVEs carry fix_commit + a public source URL + trace_method + ranges, and every pre-existing entry stays provenance_kind='advisory_named'",
+   "pass": true,
+   "detail": "bad=[]"
+  },
+  {
+   "check": "D-048 predictions: patch_only gains exactly the 11 observable cells (6 Applicable / 5 Not Applicable); the 15 unobservable cases and the multi-line 8942 fixed case stay Unknown (no cell forced)",
+   "pass": true,
+   "detail": "wrong={}"
+  },
+  {
+   "check": "D-048 patch_only provenance carries provenance_kind (release_diff_located for all 14 new traces)",
+   "pass": true,
+   "detail": "[\"release_diff_located\"]"
+  },
+  {
+   "check": "D-048: fusion / advisory_observed do not move — fusion abstains on P_i (8942 vuln) and falls to the cpe channel where the patch union is undecidable (8942 fixed), precedence unchanged",
+   "pass": true,
+   "detail": "wrong={}"
+  },
+  {
+   "check": "D-048 fusion channel: CVE-2019-8942 (advisory null) now takes B from the PATCH channel (chosen='patch', B=True) but still abstains on the unobserved preconditions -> Unknown (no new definite answer)",
+   "pass": true,
+   "detail": "chosen=patch, patch=True"
+  },
+  {
+   "check": "nuclei_only never emits 'Not Applicable' on any fixture case (scanner silence is not a safe verdict)",
+   "pass": true,
+   "detail": "not-applicable cases=[]"
+  },
+  {
+   "check": "nuclei_only's verdict cannot come from the other channels: on the scanner-only CVE every B/P_i method abstains (pending probe, no captures) while nuclei_only decides",
+   "pass": true,
+   "detail": "other={'cpe_only': [], 'advisory_only': [], 'patch_only': [], 'advisory_observed': [], 'fusion': []}, nuclei={'CVE-9000-0020__f_nuclei_match': 'Applicable', 'CVE-9000-0020__f_nuclei_silent': 'Unknown', 'CVE-9000-0020__f_nuclei_not_run': 'Unknown', 'CVE-9000-0020__f_nuclei_missing': 'Unknown', 'CVE-9000-0020__f_nuclei_no_template': 'Unknown'}"
+  },
+  {
+   "check": "nuclei_only carries template_ids / template_type / artifact_ref / scan_status provenance on every record, and Applicable <=> matched",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "nuclei_only's Unknown reasons distinguish no-match / withheld template / no template / no record",
+   "pass": true,
+   "detail": "{\"CVE-9000-0020__f_nuclei_match\": \"nuclei template(s) ['CVE-9000-0020'] (payload) matched at http://127.0.0.1:9999/probe -> Applicable\", \"CVE-9000-0020__f_nuclei_silent\": \"no nuclei match (scanned): template did not match: the fixed build answers without the marker scanner silence is not a safe verdict -> Unknown\", \"CVE-9000-0020__f_nuclei_not_run\": \"no nuclei match (not_run_exploit_shape): templa"
+  },
+  {
+   "check": "nuclei scan input: the frozen data/nuclei_scan.json loads with the recorded sha256",
+   "pass": true,
+   "detail": "ced9f8f113f59406…, n=70"
+  },
+  {
+   "check": "nuclei scan input: exactly one record per benchmark case (70/70, no gap, no extra)",
+   "pass": true,
+   "detail": "{\"n_cases\": 70, \"n_scan_records\": 70, \"missing\": [], \"extra\": []}"
+  },
+  {
+   "check": "nuclei coverage block is self-consistent (with+without = 32; runnable+withheld = with_template)",
+   "pass": true,
+   "detail": "{\"n_cves\": 32, \"n_cves_with_template\": 19, \"n_cves_without_template\": 13, \"n_cves_runnable\": 7, \"n_cves_not_run_exploit_shape\": 12, \"template_type_counts\": {\"payload\": 19, \"version_matcher\": 0}}"
+  },
+  {
+   "check": "nuclei templates: every frozen template copy still matches its recorded sha256 (19 files)",
+   "pass": true,
+   "detail": "bad=[], n=19"
+  },
+  {
+   "check": "nuclei_only on the real inputs: #Applicable == #matched scan records, and every other case is Unknown",
+   "pass": true,
+   "detail": "applicable=1, matched=1"
+  },
+  {
+   "check": "hash check: tampered nuclei_scan fails hard",
+   "pass": true,
+   "detail": "nuclei_scan sha256 mismatch: expected ced9f8f113f59406366b2b5cb2959e3c60159bf39cfeac1bd52674e7bcc18cd8, actual 7c87b2efc"
+  },
+  {
+   "check": "scan-version resolver: default is v10, 'v11'/'v12' resolve, an unknown version raises",
+   "pass": true,
+   "detail": "default/v11/v12/unknown"
+  },
+  {
+   "check": "V11 input: frozen file loads with the recorded sha256, carries 70 case records, and its base_input points at the unmodified V10 hash",
+   "pass": true,
+   "detail": "75f2d4a5a3dffe66…, base=ced9f8f113f59406…"
+  },
+  {
+   "check": "V11 input: exactly one record per benchmark case (70/70) and every V10 exploit-shaped record is either scanned (27) or documented as state-not-deployed (2) = 29",
+   "pass": true,
+   "detail": "{\"n_cves_not_run_exploit_shape\": 12, \"n_cves_with_exploit_template\": 12, \"n_cases_with_exploit_template\": 29, \"n_cases_exploit_scanned\": 27, \"n_cases_exploit_matched\": 6, \"n_cases_exploit_not_run_state_not_deployed\": 2}"
+  },
+  {
+   "check": "V11 input: the 27 exploit runs carry template_type='exploit', an artifact_ref and a cleanup note; matched only on 6 of them",
+   "pass": true,
+   "detail": "scanned=27"
+  },
+  {
+   "check": "V11 is non-destructive: switching the scan input moves ONLY nuclei_only (5 other methods, 70 cases each)",
+   "pass": true,
+   "detail": "{\"cpe_only\": 0, \"advisory_only\": 0, \"patch_only\": 0, \"advisory_observed\": 0, \"fusion\": 0}"
+  },
+  {
+   "check": "V11 nuclei_only: #Applicable == #matched (7 = 6 exploit + 1 detection), still never Not Applicable, and one more Applicable than V10",
+   "pass": true,
+   "detail": "v11 applicable=7, matched=7, v10 applicable=1"
+  },
+  {
+   "check": "V11 provenance: every nuclei_only record names its scan_version, and only exploit-scanned cases report template_type='exploit'",
+   "pass": true,
+   "detail": "exploit-typed=27"
+  },
+  {
+   "check": "V12 input: frozen file loads with the recorded sha256, 70 case records, base_input points at V11 and V11's hash is unchanged",
+   "pass": true,
+   "detail": "3d14edfd538cb5e5…, base=75f2d4a5a3dffe66…"
+  },
+  {
+   "check": "V12 input: exactly the 11 D-050 scoped records differ from V11; the other 59 are inherited verbatim (no silent propagation)",
+   "pass": true,
+   "detail": "changed=11 ([])"
+  },
+  {
+   "check": "V12 input: all 11 scoped records are state-valid, carry a V12 raw artifact and a per-case state-evidence file that says STATE_VALID: true",
+   "pass": true,
+   "detail": "11/11"
+  },
+  {
+   "check": "V12 is non-destructive: switching V11 -> V12 moves ONLY nuclei_only (5 other methods, 70 cases each)",
+   "pass": true,
+   "detail": "{\"cpe_only\": 0, \"advisory_only\": 0, \"patch_only\": 0, \"advisory_observed\": 0, \"fusion\": 0}"
+  },
+  {
+   "check": "V12 nuclei_only: predictions outside the 11 scoped cases are unchanged",
+   "pass": true,
+   "detail": "0 changed of 59"
+  },
+  {
+   "check": "V12 nuclei_only: #Applicable == #matched, still never Not Applicable, and every *new* match is inside the scoped 11",
+   "pass": true,
+   "detail": "v12 applicable=11, matched=11, new=4"
+  },
+  {
+   "check": "V12 provenance: every nuclei_only record names scan_version v12",
+   "pass": true,
+   "detail": "v12"
   },
   {
    "check": "harness.mode_check: no benchmark result written and no metric computed (finding 5)",
@@ -974,38 +1484,33 @@
  "metrics_on_fixture": {
   "unit": "case",
   "labels_attached_after_prediction": true,
-  "n_unique_cves": 13,
-  "n_cases": 26,
+  "n_unique_cves": 20,
+  "n_cases": 38,
   "n_labels": {
-   "Not Applicable": 11,
-   "Applicable": 14,
+   "Not Applicable": 14,
+   "Applicable": 23,
    "Unresolved": 1
   },
-  "duplicate_prediction_vectors": [
-   [
-    "cpe_only",
-    "http_version_only"
-   ]
-  ],
+  "duplicate_prediction_vectors": [],
   "methods": {
    "cpe_only": {
     "confusion": {
-     "TP": 8,
-     "FP": 3,
-     "TN": 3,
+     "TP": 13,
+     "FP": 4,
+     "TN": 4,
      "FN_def": 1,
-     "U_A": 5,
-     "U_N": 5
+     "U_A": 9,
+     "U_N": 6
     },
     "scores": {
-     "N": 25,
-     "n_determined": 15,
-     "n_abstained": 10,
-     "precision": 0.7272727272727273,
-     "recall": 0.5714285714285714,
-     "F1": 0.64,
-     "coverage": 0.6,
-     "unknown_rate": 0.4
+     "N": 37,
+     "n_determined": 22,
+     "n_abstained": 15,
+     "precision": 0.7647058823529411,
+     "recall": 0.5652173913043478,
+     "F1": 0.65,
+     "coverage": 0.5945945945945946,
+     "unknown_rate": 0.40540540540540543
     },
     "excluded_unresolved": [
      {
@@ -1024,84 +1529,24 @@
       "CVE-9000-0003__f_needs_control_bogus",
       "CVE-9000-0007__f_empty_path",
       "CVE-9000-0008__f_pending_bogus",
-      "CVE-9000-0013__f_out_of_line"
+      "CVE-9000-0013__f_out_of_line",
+      "CVE-9000-0014__f_fold_freetext",
+      "CVE-9000-0015__f_patch_in",
+      "CVE-9000-0016__f_patch_missing",
+      "CVE-9000-0017__f_patch_empty",
+      "CVE-9000-0018__f_adv_patch_conflict"
      ],
      "FP": [
       "CVE-9000-0003__f_blocked",
       "CVE-9000-0004__f_precedence",
-      "CVE-9000-0005__f_tier_conflict"
-     ],
-     "TN": [
-      "CVE-9000-0001__f_below",
-      "CVE-9000-0001__f_end",
-      "CVE-9000-0013__f_line_patched"
-     ],
-     "FN_def": [
-      "CVE-9000-0013__f_in_line"
-     ],
-     "U_A": [
-      "CVE-9000-0001__f_noversion",
-      "CVE-9000-0002__f_unknown_product",
-      "CVE-9000-0010__f_empty_ranges",
-      "CVE-9000-0011__f_e4_unlinked",
-      "CVE-9000-0012__f_branch_vuln"
-     ],
-     "U_N": [
-      "CVE-9000-0002__f_decoy",
-      "CVE-9000-0003__f_blocked_noversion",
-      "CVE-9000-0006__f_no_range",
-      "CVE-9000-0011__f_e4_linked",
-      "CVE-9000-0012__f_branch_patched"
-     ]
-    }
-   },
-   "nvd_only": {
-    "confusion": {
-     "TP": 8,
-     "FP": 2,
-     "TN": 4,
-     "FN_def": 1,
-     "U_A": 5,
-     "U_N": 5
-    },
-    "scores": {
-     "N": 25,
-     "n_determined": 15,
-     "n_abstained": 10,
-     "precision": 0.8,
-     "recall": 0.5714285714285714,
-     "F1": 0.6666666666666666,
-     "coverage": 0.6,
-     "unknown_rate": 0.4
-    },
-    "excluded_unresolved": [
-     {
-      "case_id": "CVE-9000-0009__f_unresolved",
-      "cve_id": "CVE-9000-0009",
-      "ground_truth_label": "Unresolved",
-      "reason": "label outside the metric denominator (Unresolved)"
-     }
-    ],
-    "case_ids": {
-     "TP": [
-      "CVE-9000-0001__f_in",
-      "CVE-9000-0001__f_start",
-      "CVE-9000-0002__f_exact",
-      "CVE-9000-0003__f_ok",
-      "CVE-9000-0003__f_needs_control_bogus",
-      "CVE-9000-0007__f_empty_path",
-      "CVE-9000-0008__f_pending_bogus",
-      "CVE-9000-0013__f_out_of_line"
-     ],
-     "FP": [
-      "CVE-9000-0003__f_blocked",
-      "CVE-9000-0004__f_precedence"
-     ],
-     "TN": [
-      "CVE-9000-0001__f_below",
-      "CVE-9000-0001__f_end",
       "CVE-9000-0005__f_tier_conflict",
-      "CVE-9000-0013__f_line_patched"
+      "CVE-9000-0019__f_patch_beats_cpe"
+     ],
+     "TN": [
+      "CVE-9000-0001__f_below",
+      "CVE-9000-0001__f_end",
+      "CVE-9000-0013__f_line_patched",
+      "CVE-9000-0015__f_patch_fixed"
      ],
      "FN_def": [
       "CVE-9000-0013__f_in_line"
@@ -1111,35 +1556,40 @@
       "CVE-9000-0002__f_unknown_product",
       "CVE-9000-0010__f_empty_ranges",
       "CVE-9000-0011__f_e4_unlinked",
-      "CVE-9000-0012__f_branch_vuln"
+      "CVE-9000-0012__f_branch_vuln",
+      "CVE-9000-0020__f_nuclei_match",
+      "CVE-9000-0020__f_nuclei_not_run",
+      "CVE-9000-0020__f_nuclei_missing",
+      "CVE-9000-0020__f_nuclei_no_template"
      ],
      "U_N": [
       "CVE-9000-0002__f_decoy",
       "CVE-9000-0003__f_blocked_noversion",
       "CVE-9000-0006__f_no_range",
       "CVE-9000-0011__f_e4_linked",
-      "CVE-9000-0012__f_branch_patched"
+      "CVE-9000-0012__f_branch_patched",
+      "CVE-9000-0020__f_nuclei_silent"
      ]
     }
    },
    "advisory_only": {
     "confusion": {
-     "TP": 4,
-     "FP": 0,
+     "TP": 13,
+     "FP": 1,
      "TN": 8,
      "FN_def": 0,
      "U_A": 10,
-     "U_N": 3
+     "U_N": 5
     },
     "scores": {
-     "N": 25,
-     "n_determined": 12,
-     "n_abstained": 13,
-     "precision": 1.0,
-     "recall": 0.2857142857142857,
-     "F1": 0.4444444444444444,
-     "coverage": 0.48,
-     "unknown_rate": 0.52
+     "N": 37,
+     "n_determined": 22,
+     "n_abstained": 15,
+     "precision": 0.9285714285714286,
+     "recall": 0.5652173913043478,
+     "F1": 0.7027027027027027,
+     "coverage": 0.5945945945945946,
+     "unknown_rate": 0.40540540540540543
     },
     "excluded_unresolved": [
      {
@@ -1151,26 +1601,189 @@
     ],
     "case_ids": {
      "TP": [
+      "CVE-9000-0001__f_in",
+      "CVE-9000-0001__f_start",
+      "CVE-9000-0002__f_exact",
+      "CVE-9000-0003__f_ok",
+      "CVE-9000-0003__f_needs_control_bogus",
+      "CVE-9000-0007__f_empty_path",
+      "CVE-9000-0008__f_pending_bogus",
+      "CVE-9000-0012__f_branch_vuln",
+      "CVE-9000-0013__f_in_line",
+      "CVE-9000-0015__f_patch_in",
+      "CVE-9000-0016__f_patch_missing",
+      "CVE-9000-0017__f_patch_empty",
+      "CVE-9000-0018__f_adv_patch_conflict"
+     ],
+     "FP": [
+      "CVE-9000-0003__f_blocked"
+     ],
+     "TN": [
+      "CVE-9000-0001__f_below",
+      "CVE-9000-0001__f_end",
+      "CVE-9000-0002__f_decoy",
+      "CVE-9000-0004__f_precedence",
+      "CVE-9000-0005__f_tier_conflict",
+      "CVE-9000-0012__f_branch_patched",
+      "CVE-9000-0013__f_line_patched",
+      "CVE-9000-0015__f_patch_fixed"
+     ],
+     "FN_def": [],
+     "U_A": [
+      "CVE-9000-0001__f_noversion",
+      "CVE-9000-0002__f_unknown_product",
+      "CVE-9000-0010__f_empty_ranges",
+      "CVE-9000-0011__f_e4_unlinked",
+      "CVE-9000-0013__f_out_of_line",
+      "CVE-9000-0014__f_fold_freetext",
+      "CVE-9000-0020__f_nuclei_match",
+      "CVE-9000-0020__f_nuclei_not_run",
+      "CVE-9000-0020__f_nuclei_missing",
+      "CVE-9000-0020__f_nuclei_no_template"
+     ],
+     "U_N": [
+      "CVE-9000-0003__f_blocked_noversion",
+      "CVE-9000-0006__f_no_range",
+      "CVE-9000-0011__f_e4_linked",
+      "CVE-9000-0019__f_patch_beats_cpe",
+      "CVE-9000-0020__f_nuclei_silent"
+     ]
+    }
+   },
+   "patch_only": {
+    "confusion": {
+     "TP": 3,
+     "FP": 1,
+     "TN": 3,
+     "FN_def": 1,
+     "U_A": 19,
+     "U_N": 10
+    },
+    "scores": {
+     "N": 37,
+     "n_determined": 8,
+     "n_abstained": 29,
+     "precision": 0.75,
+     "recall": 0.13043478260869565,
+     "F1": 0.2222222222222222,
+     "coverage": 0.21621621621621623,
+     "unknown_rate": 0.7837837837837838
+    },
+    "excluded_unresolved": [
+     {
+      "case_id": "CVE-9000-0009__f_unresolved",
+      "cve_id": "CVE-9000-0009",
+      "ground_truth_label": "Unresolved",
+      "reason": "label outside the metric denominator (Unresolved)"
+     }
+    ],
+    "case_ids": {
+     "TP": [
+      "CVE-9000-0001__f_in",
+      "CVE-9000-0001__f_start",
+      "CVE-9000-0015__f_patch_in"
+     ],
+     "FP": [
+      "CVE-9000-0001__f_below"
+     ],
+     "TN": [
+      "CVE-9000-0001__f_end",
+      "CVE-9000-0015__f_patch_fixed",
+      "CVE-9000-0019__f_patch_beats_cpe"
+     ],
+     "FN_def": [
+      "CVE-9000-0018__f_adv_patch_conflict"
+     ],
+     "U_A": [
+      "CVE-9000-0001__f_noversion",
+      "CVE-9000-0002__f_exact",
+      "CVE-9000-0002__f_unknown_product",
+      "CVE-9000-0003__f_ok",
+      "CVE-9000-0003__f_needs_control_bogus",
+      "CVE-9000-0007__f_empty_path",
+      "CVE-9000-0008__f_pending_bogus",
+      "CVE-9000-0010__f_empty_ranges",
+      "CVE-9000-0011__f_e4_unlinked",
+      "CVE-9000-0012__f_branch_vuln",
+      "CVE-9000-0013__f_out_of_line",
+      "CVE-9000-0013__f_in_line",
+      "CVE-9000-0014__f_fold_freetext",
+      "CVE-9000-0016__f_patch_missing",
+      "CVE-9000-0017__f_patch_empty",
+      "CVE-9000-0020__f_nuclei_match",
+      "CVE-9000-0020__f_nuclei_not_run",
+      "CVE-9000-0020__f_nuclei_missing",
+      "CVE-9000-0020__f_nuclei_no_template"
+     ],
+     "U_N": [
+      "CVE-9000-0002__f_decoy",
+      "CVE-9000-0003__f_blocked",
+      "CVE-9000-0003__f_blocked_noversion",
+      "CVE-9000-0004__f_precedence",
+      "CVE-9000-0005__f_tier_conflict",
+      "CVE-9000-0006__f_no_range",
+      "CVE-9000-0011__f_e4_linked",
+      "CVE-9000-0012__f_branch_patched",
+      "CVE-9000-0013__f_line_patched",
+      "CVE-9000-0020__f_nuclei_silent"
+     ]
+    }
+   },
+   "advisory_observed": {
+    "confusion": {
+     "TP": 10,
+     "FP": 0,
+     "TN": 10,
+     "FN_def": 0,
+     "U_A": 13,
+     "U_N": 4
+    },
+    "scores": {
+     "N": 37,
+     "n_determined": 20,
+     "n_abstained": 17,
+     "precision": 1.0,
+     "recall": 0.43478260869565216,
+     "F1": 0.6060606060606061,
+     "coverage": 0.5405405405405406,
+     "unknown_rate": 0.4594594594594595
+    },
+    "excluded_unresolved": [
+     {
+      "case_id": "CVE-9000-0009__f_unresolved",
+      "cve_id": "CVE-9000-0009",
+      "ground_truth_label": "Unresolved",
+      "reason": "label outside the metric denominator (Unresolved)"
+     }
+    ],
+    "case_ids": {
+     "TP": [
+      "CVE-9000-0001__f_in",
+      "CVE-9000-0001__f_start",
       "CVE-9000-0002__f_exact",
       "CVE-9000-0007__f_empty_path",
       "CVE-9000-0012__f_branch_vuln",
-      "CVE-9000-0013__f_in_line"
+      "CVE-9000-0013__f_in_line",
+      "CVE-9000-0015__f_patch_in",
+      "CVE-9000-0016__f_patch_missing",
+      "CVE-9000-0017__f_patch_empty",
+      "CVE-9000-0018__f_adv_patch_conflict"
      ],
      "FP": [],
      "TN": [
       "CVE-9000-0001__f_below",
       "CVE-9000-0001__f_end",
       "CVE-9000-0002__f_decoy",
+      "CVE-9000-0003__f_blocked",
+      "CVE-9000-0003__f_blocked_noversion",
       "CVE-9000-0004__f_precedence",
-      "CVE-9000-0006__f_no_range",
-      "CVE-9000-0011__f_e4_linked",
+      "CVE-9000-0005__f_tier_conflict",
       "CVE-9000-0012__f_branch_patched",
-      "CVE-9000-0013__f_line_patched"
+      "CVE-9000-0013__f_line_patched",
+      "CVE-9000-0015__f_patch_fixed"
      ],
      "FN_def": [],
      "U_A": [
-      "CVE-9000-0001__f_in",
-      "CVE-9000-0001__f_start",
       "CVE-9000-0001__f_noversion",
       "CVE-9000-0002__f_unknown_product",
       "CVE-9000-0003__f_ok",
@@ -1178,100 +1791,39 @@
       "CVE-9000-0008__f_pending_bogus",
       "CVE-9000-0010__f_empty_ranges",
       "CVE-9000-0011__f_e4_unlinked",
-      "CVE-9000-0013__f_out_of_line"
+      "CVE-9000-0013__f_out_of_line",
+      "CVE-9000-0014__f_fold_freetext",
+      "CVE-9000-0020__f_nuclei_match",
+      "CVE-9000-0020__f_nuclei_not_run",
+      "CVE-9000-0020__f_nuclei_missing",
+      "CVE-9000-0020__f_nuclei_no_template"
      ],
      "U_N": [
-      "CVE-9000-0003__f_blocked",
-      "CVE-9000-0003__f_blocked_noversion",
-      "CVE-9000-0005__f_tier_conflict"
-     ]
-    }
-   },
-   "http_version_only": {
-    "confusion": {
-     "TP": 8,
-     "FP": 3,
-     "TN": 3,
-     "FN_def": 1,
-     "U_A": 5,
-     "U_N": 5
-    },
-    "scores": {
-     "N": 25,
-     "n_determined": 15,
-     "n_abstained": 10,
-     "precision": 0.7272727272727273,
-     "recall": 0.5714285714285714,
-     "F1": 0.64,
-     "coverage": 0.6,
-     "unknown_rate": 0.4
-    },
-    "excluded_unresolved": [
-     {
-      "case_id": "CVE-9000-0009__f_unresolved",
-      "cve_id": "CVE-9000-0009",
-      "ground_truth_label": "Unresolved",
-      "reason": "label outside the metric denominator (Unresolved)"
-     }
-    ],
-    "case_ids": {
-     "TP": [
-      "CVE-9000-0001__f_in",
-      "CVE-9000-0001__f_start",
-      "CVE-9000-0002__f_exact",
-      "CVE-9000-0003__f_ok",
-      "CVE-9000-0003__f_needs_control_bogus",
-      "CVE-9000-0007__f_empty_path",
-      "CVE-9000-0008__f_pending_bogus",
-      "CVE-9000-0013__f_out_of_line"
-     ],
-     "FP": [
-      "CVE-9000-0003__f_blocked",
-      "CVE-9000-0004__f_precedence",
-      "CVE-9000-0005__f_tier_conflict"
-     ],
-     "TN": [
-      "CVE-9000-0001__f_below",
-      "CVE-9000-0001__f_end",
-      "CVE-9000-0013__f_line_patched"
-     ],
-     "FN_def": [
-      "CVE-9000-0013__f_in_line"
-     ],
-     "U_A": [
-      "CVE-9000-0001__f_noversion",
-      "CVE-9000-0002__f_unknown_product",
-      "CVE-9000-0010__f_empty_ranges",
-      "CVE-9000-0011__f_e4_unlinked",
-      "CVE-9000-0012__f_branch_vuln"
-     ],
-     "U_N": [
-      "CVE-9000-0002__f_decoy",
-      "CVE-9000-0003__f_blocked_noversion",
       "CVE-9000-0006__f_no_range",
       "CVE-9000-0011__f_e4_linked",
-      "CVE-9000-0012__f_branch_patched"
+      "CVE-9000-0019__f_patch_beats_cpe",
+      "CVE-9000-0020__f_nuclei_silent"
      ]
     }
    },
    "fusion": {
     "confusion": {
-     "TP": 7,
+     "TP": 12,
      "FP": 0,
-     "TN": 10,
+     "TN": 13,
      "FN_def": 0,
-     "U_A": 7,
+     "U_A": 11,
      "U_N": 1
     },
     "scores": {
-     "N": 25,
-     "n_determined": 17,
-     "n_abstained": 8,
+     "N": 37,
+     "n_determined": 25,
+     "n_abstained": 12,
      "precision": 1.0,
-     "recall": 0.5,
-     "F1": 0.6666666666666666,
-     "coverage": 0.68,
-     "unknown_rate": 0.32
+     "recall": 0.5217391304347826,
+     "F1": 0.6857142857142857,
+     "coverage": 0.6756756756756757,
+     "unknown_rate": 0.32432432432432434
     },
     "excluded_unresolved": [
      {
@@ -1289,7 +1841,12 @@
       "CVE-9000-0007__f_empty_path",
       "CVE-9000-0012__f_branch_vuln",
       "CVE-9000-0013__f_out_of_line",
-      "CVE-9000-0013__f_in_line"
+      "CVE-9000-0013__f_in_line",
+      "CVE-9000-0014__f_fold_freetext",
+      "CVE-9000-0015__f_patch_in",
+      "CVE-9000-0016__f_patch_missing",
+      "CVE-9000-0017__f_patch_empty",
+      "CVE-9000-0018__f_adv_patch_conflict"
      ],
      "FP": [],
      "TN": [
@@ -1299,10 +1856,13 @@
       "CVE-9000-0003__f_blocked",
       "CVE-9000-0003__f_blocked_noversion",
       "CVE-9000-0004__f_precedence",
+      "CVE-9000-0005__f_tier_conflict",
       "CVE-9000-0006__f_no_range",
       "CVE-9000-0011__f_e4_linked",
       "CVE-9000-0012__f_branch_patched",
-      "CVE-9000-0013__f_line_patched"
+      "CVE-9000-0013__f_line_patched",
+      "CVE-9000-0015__f_patch_fixed",
+      "CVE-9000-0019__f_patch_beats_cpe"
      ],
      "FN_def": [],
      "U_A": [
@@ -1312,10 +1872,90 @@
       "CVE-9000-0003__f_needs_control_bogus",
       "CVE-9000-0008__f_pending_bogus",
       "CVE-9000-0010__f_empty_ranges",
-      "CVE-9000-0011__f_e4_unlinked"
+      "CVE-9000-0011__f_e4_unlinked",
+      "CVE-9000-0020__f_nuclei_match",
+      "CVE-9000-0020__f_nuclei_not_run",
+      "CVE-9000-0020__f_nuclei_missing",
+      "CVE-9000-0020__f_nuclei_no_template"
      ],
      "U_N": [
-      "CVE-9000-0005__f_tier_conflict"
+      "CVE-9000-0020__f_nuclei_silent"
+     ]
+    }
+   },
+   "nuclei_only": {
+    "confusion": {
+     "TP": 1,
+     "FP": 0,
+     "TN": 0,
+     "FN_def": 0,
+     "U_A": 22,
+     "U_N": 14
+    },
+    "scores": {
+     "N": 37,
+     "n_determined": 1,
+     "n_abstained": 36,
+     "precision": 1.0,
+     "recall": 0.043478260869565216,
+     "F1": 0.08333333333333333,
+     "coverage": 0.02702702702702703,
+     "unknown_rate": 0.972972972972973
+    },
+    "excluded_unresolved": [
+     {
+      "case_id": "CVE-9000-0009__f_unresolved",
+      "cve_id": "CVE-9000-0009",
+      "ground_truth_label": "Unresolved",
+      "reason": "label outside the metric denominator (Unresolved)"
+     }
+    ],
+    "case_ids": {
+     "TP": [
+      "CVE-9000-0020__f_nuclei_match"
+     ],
+     "FP": [],
+     "TN": [],
+     "FN_def": [],
+     "U_A": [
+      "CVE-9000-0001__f_in",
+      "CVE-9000-0001__f_start",
+      "CVE-9000-0001__f_noversion",
+      "CVE-9000-0002__f_exact",
+      "CVE-9000-0002__f_unknown_product",
+      "CVE-9000-0003__f_ok",
+      "CVE-9000-0003__f_needs_control_bogus",
+      "CVE-9000-0007__f_empty_path",
+      "CVE-9000-0008__f_pending_bogus",
+      "CVE-9000-0010__f_empty_ranges",
+      "CVE-9000-0011__f_e4_unlinked",
+      "CVE-9000-0012__f_branch_vuln",
+      "CVE-9000-0013__f_out_of_line",
+      "CVE-9000-0013__f_in_line",
+      "CVE-9000-0014__f_fold_freetext",
+      "CVE-9000-0015__f_patch_in",
+      "CVE-9000-0016__f_patch_missing",
+      "CVE-9000-0017__f_patch_empty",
+      "CVE-9000-0018__f_adv_patch_conflict",
+      "CVE-9000-0020__f_nuclei_not_run",
+      "CVE-9000-0020__f_nuclei_missing",
+      "CVE-9000-0020__f_nuclei_no_template"
+     ],
+     "U_N": [
+      "CVE-9000-0001__f_below",
+      "CVE-9000-0001__f_end",
+      "CVE-9000-0002__f_decoy",
+      "CVE-9000-0003__f_blocked",
+      "CVE-9000-0003__f_blocked_noversion",
+      "CVE-9000-0004__f_precedence",
+      "CVE-9000-0005__f_tier_conflict",
+      "CVE-9000-0006__f_no_range",
+      "CVE-9000-0011__f_e4_linked",
+      "CVE-9000-0012__f_branch_patched",
+      "CVE-9000-0013__f_line_patched",
+      "CVE-9000-0015__f_patch_fixed",
+      "CVE-9000-0019__f_patch_beats_cpe",
+      "CVE-9000-0020__f_nuclei_silent"
      ]
     }
    }

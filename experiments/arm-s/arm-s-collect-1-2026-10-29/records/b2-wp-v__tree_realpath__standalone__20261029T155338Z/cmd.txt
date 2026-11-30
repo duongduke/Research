@@ -1,0 +1,2 @@
+target=b2-wp-v
+argv=["docker", "exec", "b2-wp-v", "sh", "-c", "readlink -f /var/www/html"]

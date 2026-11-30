@@ -1,0 +1,2 @@
+target=b2-wp-v
+argv=["docker", "exec", "b2-wp-v", "sh", "-c", "for t in wp drush php mysql mariadb httpd apache2ctl nginx dpkg msgunfmt curl sed grep sha256sum readlink file ps od; do printf '%s=%s\\n' \"$t\" \"$(command -v $t 2>/dev/null || echo MISSING)\"; done"]

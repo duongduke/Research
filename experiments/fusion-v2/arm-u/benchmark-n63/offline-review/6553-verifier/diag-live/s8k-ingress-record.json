@@ -1,0 +1,150 @@
+{
+ "started_utc": "2026-11-10T14:04:21Z",
+ "connect": "127.0.0.1:80",
+ "host_header": "case-s8k.lab.test:18080",
+ "accept_encoding": "identity",
+ "method": "POST",
+ "path": "/wp-content/plugins/backup-backup/includes/backup-heart.php",
+ "request_headers": [
+  [
+   "Accept-Encoding",
+   "identity"
+  ],
+  [
+   "Content-Length",
+   "0"
+  ],
+  [
+   "Host",
+   "case-s8k.lab.test:18080"
+  ],
+  [
+   "Content-Dir",
+   "/var/www/html/wp-content/plugins/backup-backup/"
+  ],
+  [
+   "Content-Abs",
+   "/var/www/html"
+  ],
+  [
+   "Content-Content",
+   "/var/www/html/wp-content/"
+  ],
+  [
+   "Content-Configdir",
+   "/var/www/html/wp-content/backup-backup-config"
+  ],
+  [
+   "Content-Backups",
+   "/var/www/html/wp-content/backup-backup-backups"
+  ],
+  [
+   "Content-Url",
+   "http://<target>"
+  ],
+  [
+   "Content-Identy",
+   "rq-c1"
+  ],
+  [
+   "Content-Manifest",
+   ""
+  ],
+  [
+   "Content-Safelimit",
+   "128"
+  ],
+  [
+   "Content-Rev",
+   "1"
+  ],
+  [
+   "Content-Name",
+   "rq-c1"
+  ],
+  [
+   "Content-Start",
+   "0"
+  ],
+  [
+   "Content-Filessofar",
+   "0"
+  ],
+  [
+   "Content-Total",
+   "0"
+  ],
+  [
+   "Content-Bmitmp",
+   "/tmp"
+  ],
+  [
+   "Content-It",
+   "0"
+  ],
+  [
+   "Content-Dbit",
+   "0"
+  ],
+  [
+   "Content-Dblast",
+   "0"
+  ],
+  [
+   "User-Agent",
+   "fusion-v2-live/1 (read-only observation)"
+  ],
+  [
+   "Connection",
+   "close"
+  ]
+ ],
+ "body_sent_bytes": 0,
+ "connected": true,
+ "http_version": "HTTP/1.1",
+ "status": 200,
+ "reason": "OK",
+ "status_line": "HTTP/1.1 200 OK",
+ "raw_headers": [
+  [
+   "Date",
+   "Tue, 10 Nov 2026 14:04:21 GMT"
+  ],
+  [
+   "Content-Type",
+   "text/html; charset=UTF-8"
+  ],
+  [
+   "Content-Length",
+   "63"
+  ],
+  [
+   "Connection",
+   "close"
+  ],
+  [
+   "Server",
+   "Apache/2.4.62 (Debian)"
+  ],
+  [
+   "X-Powered-By",
+   "PHP/8.2.27"
+  ],
+  [
+   "Vary",
+   "Accept-Encoding"
+  ]
+ ],
+ "content_length": "63",
+ "transfer_encoding": null,
+ "content_encoding": null,
+ "connection": "close",
+ "server": "Apache/2.4.62 (Debian)",
+ "x_powered_by": "PHP/8.2.27",
+ "received_bytes": 0,
+ "complete": false,
+ "read_exception": "IncompleteRead: IncompleteRead(0 bytes read, 63 more expected)",
+ "elapsed_ms": 5.27,
+ "label": "s8k-ingress",
+ "note": "nginx ingress on the VM loopback; Host kept literally as D-080 sent it (port 18080)"
+}

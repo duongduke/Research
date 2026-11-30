@@ -1,0 +1,410 @@
+{
+  "artifact": "Synthetic offline post-fix reproductions (F1/F2/F3); not benchmark results",
+  "review_script": "reviews/fusion-v2-fix-v1-audit-2026-11-03.py (bodies + claim construction copied verbatim)",
+  "F1_incomplete_claim": {
+    "complete_empty": {
+      "synthetic_model_proposal": true,
+      "adapter_status": "ok",
+      "response_complete": true,
+      "received_bytes": 0,
+      "declared_content_length": 0,
+      "has_incomplete_marker": false,
+      "executable_contract": null,
+      "body_required": true,
+      "accepted_value": "True",
+      "acceptance": "accepted",
+      "reason": "Synthetic model proposal (post-fix audit) | accepted: schema + evidence refs + hash + scope + G7 + contract",
+      "checks": {
+        "g7": "verified",
+        "completeness": null,
+        "contract": null,
+        "view_coverage": null
+      }
+    },
+    "incomplete_empty": {
+      "synthetic_model_proposal": true,
+      "adapter_status": "ok",
+      "response_complete": false,
+      "received_bytes": 0,
+      "declared_content_length": 63,
+      "has_incomplete_marker": true,
+      "executable_contract": null,
+      "body_required": true,
+      "accepted_value": "Unknown",
+      "acceptance": "partial",
+      "reason": "response incomplete for body-dependent check 'probe_direct_file_reachable' (received 0 of 63 declared bytes); a determinate value needs the complete response, so the assertion stays Unknown",
+      "checks": {
+        "g7": "verified",
+        "completeness": [
+          {
+            "check_id": "probe_direct_file_reachable",
+            "response_complete": false,
+            "body_required": true
+          }
+        ],
+        "contract": null,
+        "view_coverage": null
+      }
+    },
+    "partial_nonempty": {
+      "synthetic_model_proposal": true,
+      "adapter_status": "ok",
+      "response_complete": false,
+      "received_bytes": 20,
+      "declared_content_length": 120,
+      "has_incomplete_marker": true,
+      "executable_contract": null,
+      "body_required": true,
+      "accepted_value": "Unknown",
+      "acceptance": "partial",
+      "reason": "response incomplete for body-dependent check 'probe_direct_file_reachable' (received 20 of 120 declared bytes); a determinate value needs the complete response, so the assertion stays Unknown",
+      "checks": {
+        "g7": "verified",
+        "completeness": [
+          {
+            "check_id": "probe_direct_file_reachable",
+            "response_complete": false,
+            "body_required": true
+          }
+        ],
+        "contract": null,
+        "view_coverage": null
+      }
+    },
+    "rewritten_200": {
+      "synthetic_model_proposal": true,
+      "adapter_status": "ok",
+      "response_complete": true,
+      "received_bytes": 35,
+      "declared_content_length": 35,
+      "has_incomplete_marker": false,
+      "executable_contract": null,
+      "body_required": true,
+      "accepted_value": "True",
+      "acceptance": "accepted",
+      "reason": "Synthetic model proposal (post-fix audit) | accepted: schema + evidence refs + hash + scope + G7 + contract",
+      "checks": {
+        "g7": "verified",
+        "completeness": null,
+        "contract": null,
+        "view_coverage": null
+      }
+    }
+  },
+  "F1_header_only_from_partial": {
+    "check_id": "observe_server_header",
+    "response_complete": false,
+    "body_required": false,
+    "accepted_value": "True",
+    "acceptance": "accepted",
+    "reason": "Synthetic model proposal (post-fix audit) | accepted: schema + evidence refs + hash + scope + G7 + contract",
+    "checks": {
+      "g7": "verified",
+      "completeness": [
+        {
+          "check_id": "observe_server_header",
+          "response_complete": false,
+          "body_required": false
+        }
+      ],
+      "contract": [
+        {
+          "check_id": "observe_server_header",
+          "extracted": "Apache/2.4.49",
+          "extracted_version": "2.4.49",
+          "extracted_version_info": {
+            "product": "Apache",
+            "version": "2.4.49",
+            "raw": "Apache/2.4.49"
+          },
+          "true_match": true,
+          "false_match": false,
+          "ambiguity_match": false
+        }
+      ],
+      "view_coverage": null
+    }
+  },
+  "F2_oversized_merged_window": {
+    "check_id": "probe_um_register_form",
+    "raw_contract": {
+      "extracted": null,
+      "extracted_version": null,
+      "extracted_version_info": {
+        "product": null,
+        "version": null,
+        "raw": null
+      },
+      "true_match": true,
+      "false_match": false,
+      "ambiguity_match": false
+    },
+    "excerpt_contract": {
+      "extracted": null,
+      "extracted_version": null,
+      "extracted_version_info": {
+        "product": null,
+        "version": null,
+        "raw": null
+      },
+      "true_match": true,
+      "false_match": false,
+      "ambiguity_match": false
+    },
+    "excerpt_bytes": 19063,
+    "truncated": true,
+    "coverage_incomplete": false,
+    "coverage_gaps": [],
+    "windows": [
+      {
+        "kind": "match",
+        "raw_offset": 18142,
+        "length": 1807
+      },
+      {
+        "kind": "match",
+        "raw_offset": 20642,
+        "length": 1805
+      },
+      {
+        "kind": "match",
+        "raw_offset": 23139,
+        "length": 1809
+      },
+      {
+        "kind": "match",
+        "raw_offset": 25640,
+        "length": 1807
+      },
+      {
+        "kind": "match",
+        "raw_offset": 28139,
+        "length": 1812
+      },
+      {
+        "kind": "match",
+        "raw_offset": 30643,
+        "length": 1808
+      }
+    ]
+  },
+  "F2_um_claim_true": {
+    "claim_value": "True",
+    "truncated": true,
+    "coverage_incomplete": false,
+    "coverage_gaps": [],
+    "excerpt_contract": {
+      "extracted": null,
+      "extracted_version": null,
+      "extracted_version_info": {
+        "product": null,
+        "version": null,
+        "raw": null
+      },
+      "true_match": true,
+      "false_match": false,
+      "ambiguity_match": false
+    },
+    "excerpt_bytes": 19063,
+    "accepted_value": "True",
+    "acceptance": "accepted",
+    "reason": "Synthetic model proposal (post-fix audit) | accepted: schema + evidence refs + hash + scope + G7 + contract",
+    "checks": {
+      "g7": "verified",
+      "completeness": null,
+      "contract": [
+        {
+          "check_id": "probe_um_register_form",
+          "extracted": null,
+          "extracted_version": null,
+          "extracted_version_info": {
+            "product": null,
+            "version": null,
+            "raw": null
+          },
+          "true_match": true,
+          "false_match": false,
+          "ambiguity_match": false
+        }
+      ],
+      "view_coverage": [
+        {
+          "check_id": "probe_um_register_form",
+          "truncated": true,
+          "coverage_incomplete": false,
+          "absence_usable": false
+        }
+      ]
+    }
+  },
+  "F2_um_claim_false_from_truncated_view": {
+    "claim_value": "False",
+    "truncated": true,
+    "coverage_incomplete": false,
+    "coverage_gaps": [],
+    "excerpt_contract": {
+      "extracted": null,
+      "extracted_version": null,
+      "extracted_version_info": {
+        "product": null,
+        "version": null,
+        "raw": null
+      },
+      "true_match": false,
+      "false_match": true,
+      "ambiguity_match": false
+    },
+    "excerpt_bytes": 8023,
+    "accepted_value": "Unknown",
+    "acceptance": "partial",
+    "reason": "claim says False from a truncated/incomplete view: absence in the view is not evidence of absence, so the assertion stays Unknown",
+    "checks": {
+      "g7": "verified",
+      "completeness": null,
+      "contract": [
+        {
+          "check_id": "probe_um_register_form",
+          "extracted": null,
+          "extracted_version": null,
+          "extracted_version_info": {
+            "product": null,
+            "version": null,
+            "raw": null
+          },
+          "true_match": false,
+          "false_match": true,
+          "ambiguity_match": false
+        }
+      ],
+      "view_coverage": [
+        {
+          "check_id": "probe_um_register_form",
+          "truncated": true,
+          "coverage_incomplete": false,
+          "absence_usable": false
+        }
+      ]
+    }
+  },
+  "F2_coverage_flag": {
+    "n_patterns": 10,
+    "n_anchors": 20,
+    "n_windows": 8,
+    "n_gaps": 2,
+    "coverage_incomplete": true,
+    "kept_bytes": 2672,
+    "max_window_bytes": 12000,
+    "max_windows": 8
+  },
+  "F3_repeated_anchors": {
+    "check_id": "observe_wp_generator",
+    "raw_contract": {
+      "extracted": "5.8.2",
+      "extracted_version": "5.8.2",
+      "extracted_version_info": {
+        "product": null,
+        "version": "5.8.2",
+        "raw": "5.8.2"
+      },
+      "true_match": true,
+      "false_match": false,
+      "ambiguity_match": false
+    },
+    "excerpt_contract": {
+      "extracted": "5.8.2",
+      "extracted_version": "5.8.2",
+      "extracted_version_info": {
+        "product": null,
+        "version": "5.8.2",
+        "raw": "5.8.2"
+      },
+      "true_match": true,
+      "false_match": false,
+      "ambiguity_match": false
+    },
+    "excerpt_bytes": 15147,
+    "truncated": true,
+    "coverage_incomplete": false,
+    "coverage_gaps": [],
+    "windows": [
+      {
+        "kind": "match",
+        "raw_offset": 22869,
+        "length": 2425
+      },
+      {
+        "kind": "match",
+        "raw_offset": 13832,
+        "length": 2410
+      }
+    ]
+  },
+  "version_and_attribution": {
+    "freeze_sha256": "af6beef64c686ab935618293be9ab4e41992247a54b4c09c5c401d1d84f97eea",
+    "n_frozen_files": 46,
+    "frozen_file_mismatches": [
+      {
+        "path": "experiments/fusion-v2/adapters/live.py",
+        "expected": "4285740e1f31bf7537d225e59e1aec346c5818bcf27bfd8296c0ab3a3a2c979e",
+        "actual": "39d7b3e4804e77c0be1c221a3968928eddfc6ccba838d6a1b4caf3319774a82f"
+      },
+      {
+        "path": "experiments/fusion-v2/build_freeze_manifest.py",
+        "expected": "8665e9b998c2bf514366e1727c23a15d212f2f8b29afba1caa83db77eab550ee",
+        "actual": "aa4958dd706a10349c0ce63bd3a510944d916e1f807019d566d94cef6489fd2a"
+      },
+      {
+        "path": "experiments/fusion-v2/config/agents.example.yaml",
+        "expected": "d11d7b3aa7bbdbb694e5cba95f305889a6162971a5ccaa6c41dece3df15f4e15",
+        "actual": "ca3a3d658e4c4310c74d15313927cce603a8c6d6a070fddfc4a838980682c0f3"
+      },
+      {
+        "path": "experiments/fusion-v2/config/evidence-contracts-live.json",
+        "expected": "53396058362f2e37db14a5dd2240e725c2bd96a57665d45604285c444eac84ac",
+        "actual": "bf2ddee0ce97035def8415d7726f5c9fae725587db68c1d3a6a7f756ab8fae22"
+      },
+      {
+        "path": "experiments/fusion-v2/rules/verifier.py",
+        "expected": "bffa3a9356d069ecda55523cd5ed120f9d29b24d2bd1e2378b2897598f640a65",
+        "actual": "f2f7413d4f3620bddebb114661bda7143e83938dceda95fb63eecf8a237526df"
+      },
+      {
+        "path": "experiments/fusion-v2/runtime/executor.py",
+        "expected": "f32eacc10987ea8710bdd0a1980b60029e7412db5e5790d3f81b17b1d730a761",
+        "actual": "37afd00dd15cc6f42b04af973fa8465e6b26ee4e72b4dad74f40ad55a2652fbe"
+      },
+      {
+        "path": "experiments/fusion-v2/runtime/raw_manifest.py",
+        "expected": "34f00bee744e45571623c0d538f63e0a17fa315fa3d3352a85eeedf163d1c40a",
+        "actual": "14915f9c91a65d187736915e4d1c62ae6676ebc8bd6279b8d96480f8f32f7e45"
+      },
+      {
+        "path": "experiments/fusion-v2/runtime/transport.py",
+        "expected": "7f2f3f193d2c76c211db670a96a96ea7c69efde257c3017aa25179b80975c073",
+        "actual": "c93172fc5ccc0db6c76510ebe87a8b3e60fc154c2e2da7e074f67fe6040dd7ab"
+      },
+      {
+        "path": "experiments/fusion-v2/skills/recon.md",
+        "expected": "337a8613f29398adfc237b03bbdbe45a60492d94b70d5a0727dfc0617ca735ba",
+        "actual": "b449099f8a24b39d4854a792582b708b0d19d14393fb8f952c4f9c672bd3b7a3"
+      },
+      {
+        "path": "experiments/fusion-v2/skills/verifier.md",
+        "expected": "655b62dd09ab40289f9f3dab1bdfd5e81377bd06a9390a1968ca6b94a484fb60",
+        "actual": "53721c140924e91e50a70138d8e99ca8700867851624ee6b997e3ee39669a417"
+      }
+    ],
+    "v3_backup_sha256": "53396058362f2e37db14a5dd2240e725c2bd96a57665d45604285c444eac84ac",
+    "v4_backup_sha256": "0911e3f30fddd676b17a2d5cd021bf25a90e46f3f541d255e8065a5b9dd1faca",
+    "v5_sha256": "bf2ddee0ce97035def8415d7726f5c9fae725587db68c1d3a6a7f756ab8fae22",
+    "attribution_entries": 21,
+    "attribution_summary_matches": true,
+    "attribution_primary_counts": {
+      "redirect-block": 3,
+      "excerpt-truncation": 12,
+      "transport-incomplete": 6
+    },
+    "planner_stop_count": 20,
+    "planner_cases_all_baseline_unknown": true
+  }
+}

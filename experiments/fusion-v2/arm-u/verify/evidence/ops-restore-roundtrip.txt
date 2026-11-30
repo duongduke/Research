@@ -1,0 +1,42 @@
+### NOTE: first attempt used the wrong argument order (restore s7h); script correctly rejected it with exit 2.
+
+### correct invocation: case-ops.sh s7h restore
+== restore CVE-2021-24917__vuln (case-s7h.lab.test) ==
+  (recorded restore = siteurl/home back to http://127.0.0.1:18830; pilot README 'Restore')
+  siteurl/home -> http://127.0.0.1:18830
+PASS  sibling CVE-2021-24917__fixed unchanged by this restore (siteurl=http://case-scm.lab.test:18080 home=http://case-scm.lab.test:18080)
+== restore OK (CVE-2021-24917__vuln) ==
+EXIT=0
+
+### scanner GET /wp-login.php while s7h siteurl = http://127.0.0.1:18830 (pilot restore)
+HTTP/1.1 301 Moved Permanently
+Location: http://case-s7h.lab.test:18830/-/-/-/-/-/-/-/-/-/-/
+
+### re-run start to put s7h back on the scanner-side ingress URL
+== start CVE-2021-24917__vuln (case-s7h.lab.test) ==
+ Container armu-pilot24917-vuln Running 
+ Container armu-pilot24917-ingress Running 
+ Container armu-pilot24917-db Running 
+ Container armu-pilot24917-db Waiting 
+ Container armu-pilot24917-db Healthy 
+  siteurl : http://127.0.0.1:18830 -> http://case-s7h.lab.test:18080
+  home    : http://127.0.0.1:18830 -> http://case-s7h.lab.test:18080
+  plugin  : active -> active
+  whl_page: rqsecret
+next: case-ops.sh s7h verify
+EXIT=0
+
+== verify CVE-2021-24917__vuln (case-s7h.lab.test) via ingress 127.0.0.1:80 (Host: case-s7h.lab.test:18080) ==
+PASS  plugin wps-hide-login active 1.9
+PASS  whl_page=rqsecret
+PASS  siteurl/home = http://case-s7h.lab.test:18080
+PASS  readme Stable tag = 1.9 (ingress)
+PASS  readme body identical ingress vs direct backend (1.9)
+PASS  /wp-login.php -> 301
+PASS  /wp-login.php Location on ingress origin: http://case-s7h.lab.test:18080/-/-/-/-/-/-/-/-/-/-/
+PASS  /wp-admin/options.php (+Referer) -> 302
+PASS  options.php Location on ingress origin: http://case-s7h.lab.test:18080/?rqsecret&redirect_to=http%3A%2F%2Fcase-s7h.lab.test%3A18080%2Frq-c1-random-referer&reauth=1
+PASS  options.php Location carries the pilot marker '?rqsecret&redirect_to'
+PASS  no backend-port leak (18830/18831 absent)
+== verify OK (CVE-2021-24917__vuln) ==
+VERIFY_EXIT=0

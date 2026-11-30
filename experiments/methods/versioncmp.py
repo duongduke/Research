@@ -9,7 +9,7 @@ Comparison modes (decision recorded in ``experiments/methods/README.md``):
   zero) and ``1.10`` > ``1.9``.
 * ``semver``: same ordering plus SemVer pre-release precedence (``1.0-rc1`` < ``1.0``).
 * ``lex``: plain string comparison (only where a source declares a lexicographic
-  ordering; not used by any of the five methods in this benchmark).
+  ordering; not used by any method in this benchmark).
 
 Suffix rule (release/semver modes).  A suffix is either
 

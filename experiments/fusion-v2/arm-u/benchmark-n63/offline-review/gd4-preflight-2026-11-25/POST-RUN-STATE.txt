@@ -1,0 +1,35 @@
+# GĐ4 preflight — post-run state 2026-11-25T07:17:49Z
+## marker sweep (0 expected)
+gd4pf-d758 /tmp/rq-c1-poc-marker: ABSENT
+gd4pf-d759 /tmp/rq-c1-poc-marker: ABSENT
+gd4pf-d869 /tmp/rq-c1-poc-marker: ABSENT
+gd4pf-d8610 /tmp/rq-c1-poc-marker: ABSENT
+gd4_d869 node rows titled rq-gd4-*: 0
+gd4_d8610 node rows titled rq-gd4-*: 0
+## D8 module/integrity (post-restore)
+gd4_d869 core.extension sha256: de34ee2790717615447cbc77968253cad1a5dc5af760a6b194606b2bc79e7f61
+gd4_d8610 core.extension sha256: de34ee2790717615447cbc77968253cad1a5dc5af760a6b194606b2bc79e7f61
+gd4_d869 nodes: 1,2
+gd4_d8610 nodes: 1
+## stopping app containers (db keeps the clone state; stopped too)
+stopped gd4pf-wp570
+stopped gd4pf-wp571
+stopped gd4pf-wp500
+stopped gd4pf-wp501
+stopped gd4pf-d758
+stopped gd4pf-d759
+stopped gd4pf-d869
+stopped gd4pf-d8610
+stopped gd4pf-db
+## final docker ps -a (gd4pf)
+gd4pf-d8610 Exited (0) 1 second ago 
+gd4pf-d869 Exited (0) 1 second ago 
+gd4pf-d759 Exited (0) 2 seconds ago 
+gd4pf-d758 Exited (0) 2 seconds ago 
+gd4pf-wp501 Exited (0) 2 seconds ago 
+gd4pf-wp500 Exited (0) 3 seconds ago 
+gd4pf-wp571 Exited (0) 3 seconds ago 
+gd4pf-wp570 Exited (0) 4 seconds ago 
+gd4pf-db Exited (0) Less than a second ago 
+## final listeners (gd4pf ports must be absent)
+no gd4pf listeners

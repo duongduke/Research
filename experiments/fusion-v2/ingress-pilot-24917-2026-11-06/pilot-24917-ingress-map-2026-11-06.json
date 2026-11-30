@@ -1,0 +1,118 @@
+{
+  "pilot": "fusion-v2-arm-u-ingress-pilot",
+  "date": "2026-11-06",
+  "visibility": "EVALUATOR-SIDE ONLY - do not give to the scanner",
+  "cve": "CVE-2021-24917",
+  "plugin": "wps-hide-login",
+  "host_app_image": "wordpress@sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+  "db_image": "mariadb@sha256:7db29378d4fdab73f8123bbc2b48905c90d1a4b00cf848b028f1e81e623257f2",
+  "ingress_image": "nginx@sha256:1eadbb07820339e8bbfed18c771691970baee292ec4ab2558f1453d26153e22d",
+  "lab_host": "labtest@192.168.153.141",
+  "scanner_host": "walkzz@192.168.153.136",
+  "binding": "127.0.0.1 only (D-005); no NAT/firewall change; no Internet exposure",
+  "network": "pilot24917-net (docker bridge)",
+  "compose_dir_on_vm": "/home/labtest/pilot24917-lab",
+  "compose_file_workspace": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/docker-compose.yml",
+  "ingress_config_workspace": "experiments/fusion-v2/ingress-pilot-24917-2026-11-06/nginx/ingress.conf",
+  "tunnel": {
+    "from": "walkzz@192.168.153.136",
+    "command": "ssh -N -L 18029:127.0.0.1:18029 -L 18030:127.0.0.1:18030 labtest@192.168.153.141",
+    "terminates_at": "labtest loopback ingress (nginx), NOT the WordPress backend",
+    "note": "walkzz has no sshpass/key; operator entered the labtest password at the prompt. A transient SSH_ASKPASS helper was used non-interactively for the 2026-11-06 verification and deleted afterwards."
+  },
+  "cases": [
+    {
+      "case_id": "CVE-2021-24917__vuln",
+      "cve": "CVE-2021-24917",
+      "state": "vulnerable",
+      "plugin_version": "1.9",
+      "expected_label": "Applicable",
+      "ingress_url": "http://127.0.0.1:18029",
+      "ingress_listen": "127.0.0.1:18029",
+      "backend_loopback": "http://127.0.0.1:18830",
+      "container": "pilot24917-vuln",
+      "container_id": "498f96c3b0b8d1bbadc9882791f05dfde6bce206f3fd89ba7c1551729e3a1e14",
+      "db": "wp_pilot24917_v (container pilot24917-db)",
+      "volume": "pilot24917-lab_pilot24917-db-data",
+      "wp_bind_mount": "/home/labtest/pilot24917-lab/wordpress/v",
+      "siteurl": "http://127.0.0.1:18029",
+      "home": "http://127.0.0.1:18029",
+      "whl_page": "rqsecret",
+      "plugin_active": true,
+      "verify": {
+        "readme_stable_tag": "1.9",
+        "wp_login_status": 301,
+        "wp_login_location": "http://127.0.0.1:18029/-/-/-/-/-/-/-/-/-/-/",
+        "options_php_status": 302,
+        "options_php_location_with_referer": "http://127.0.0.1:18029/?rqsecret&redirect_to=http%3A%2F%2F127.0.0.1%3A18029%2Frq-c1-random-referer&reauth=1",
+        "backend_port_leak": false,
+        "commands": [
+          "wp plugin list --fields=name,status,version   # wps-hide-login active 1.9",
+          "wp option get siteurl / home / whl_page",
+          "curl -s http://127.0.0.1:18029/wp-content/plugins/wps-hide-login/readme.txt | grep 'Stable tag'",
+          "curl -sD - -o /dev/null -H 'Referer: http://127.0.0.1:18029/rq-c1-random-referer' http://127.0.0.1:18029/wp-admin/options.php"
+        ]
+      },
+      "restore": {
+        "siteurl_home_original": "http://127.0.0.1:18830 (fresh clone default was http://127.0.0.1:8830 from the copied b2 DB)",
+        "siteurl_home_restore_cmd": "wp option update siteurl http://127.0.0.1:18830 && wp option update home http://127.0.0.1:18830",
+        "notes": "Only the clone DB options were changed; the original b2-db/wp_b2_v was never written. To restore the pristine clone state, re-import the b2 dump or recreate the stack."
+      }
+    },
+    {
+      "case_id": "CVE-2021-24917__fixed",
+      "cve": "CVE-2021-24917",
+      "state": "fixed",
+      "plugin_version": "1.9.1",
+      "expected_label": "Not Applicable (branch a - patched)",
+      "ingress_url": "http://127.0.0.1:18030",
+      "ingress_listen": "127.0.0.1:18030",
+      "backend_loopback": "http://127.0.0.1:18831",
+      "container": "pilot24917-fixed",
+      "container_id": "9b5c1b06e0fe1f62beb9a2b4e74002386cf06420619e116a3a617d971d6a154e",
+      "db": "wp_pilot24917_f (container pilot24917-db)",
+      "volume": "pilot24917-lab_pilot24917-db-data",
+      "wp_bind_mount": "/home/labtest/pilot24917-lab/wordpress/f",
+      "siteurl": "http://127.0.0.1:18030",
+      "home": "http://127.0.0.1:18030",
+      "whl_page": "rqsecret",
+      "plugin_active": true,
+      "verify": {
+        "readme_stable_tag": "1.9.1",
+        "wp_login_status": 301,
+        "wp_login_location": "http://127.0.0.1:18030/-/-/-/-/-/-/-/-/-/-/",
+        "options_php_status": 302,
+        "options_php_location_with_referer": "http://127.0.0.1:18030/?404",
+        "backend_port_leak": false,
+        "commands": [
+          "wp plugin list --fields=name,status,version   # wps-hide-login active 1.9.1",
+          "wp option get siteurl / home / whl_page",
+          "curl -s http://127.0.0.1:18030/wp-content/plugins/wps-hide-login/readme.txt | grep 'Stable tag'",
+          "curl -sD - -o /dev/null -H 'Referer: http://127.0.0.1:18030/rq-c1-random-referer' http://127.0.0.1:18030/wp-admin/options.php"
+        ]
+      },
+      "restore": {
+        "siteurl_home_original": "http://127.0.0.1:18831 (fresh clone default was http://127.0.0.1:8831 from the copied b2 DB)",
+        "siteurl_home_restore_cmd": "wp option update siteurl http://127.0.0.1:18831 && wp option update home http://127.0.0.1:18831",
+        "notes": "Only the clone DB options were changed; the original b2-db/wp_b2_f was never written."
+      }
+    }
+  ],
+  "teardown": {
+    "stop_no_delete": "cd ~/pilot24917-lab && docker compose stop",
+    "remove_containers_keep_vol": "cd ~/pilot24917-lab && docker compose down",
+    "full_delete": "cd ~/pilot24917-lab && docker compose down -v && rm -rf ~/pilot24917-lab",
+    "ingress_only": "docker compose stop ingress"
+  },
+  "artifact_hashes": {
+    "sha256": {
+      "docker-compose.yml": "97584f7b8b45ce7071e205c1056a0ec6fd05f5d15cf9ee60b1505c8842536d38",
+      "nginx/ingress.conf": "15a62ec0d5a2592351389a5c2e0ceecab36dab9a293d673f64ef4ec2c54695cb",
+      "COMPARISON-2026-11-06.md": "b1d7b29e072b2eb9e5afa0d93f241557234907be21f807010e6380320e05f4fe",
+      "verify-pilot24917.sh": "a9f51564d10eaabe9f833953255a988927945a02c7e6d617a6277a4846dec72b",
+      "artifacts/verify-labtest-2026-11-06.txt": "b0c440f2b252bbad4fa1065437e75fe2f0b203a9f74669b0096047a78775c2a1",
+      "artifacts/verify-walkzz-2026-11-06.txt": "cc3b0d7f85345013de7d2088f2c27a28cdeb7e0848550e6f250e9f099a1bf3c7"
+    },
+    "note": "This file's own sha256 is reported in the handoff/report, not stored here (self-reference)."
+  }
+}

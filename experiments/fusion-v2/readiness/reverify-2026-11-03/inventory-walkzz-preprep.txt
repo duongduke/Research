@@ -1,0 +1,19 @@
+2026-11-03T00:16:47Z
+2026-11-03 06:39:30
+rq-c1-apache49-lab	Exited (0) 13 hours ago	dcba0d12e236	
+rq-c1-apache51	Exited (0) 13 hours ago	0c8dd1d9f90f	
+rq-c1-apache49	Exited (0) 13 hours ago	dcba0d12e236	
+== ss ==
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.1:44051      0.0.0.0:*          
+LISTEN 0      128        127.0.0.1:631        0.0.0.0:*          
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*          
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*          
+LISTEN 0      511          0.0.0.0:80         0.0.0.0:*          
+LISTEN 0      128            [::1]:631           [::]:*          
+LISTEN 0      128             [::]:22            [::]:*          
+LISTEN 0      511             [::]:80            [::]:*          
+== inspect ==
+/rq-c1-apache49-lab|exited|httpd@sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc|map[80/tcp:[{127.0.0.1 8083}]]|no
+/rq-c1-apache51|exited|httpd@sha256:0c8dd1d9f90f0da8a29a25dcc092aed76b09a1c9e5e6e93c8db3903c8ce6ef29|map[80/tcp:[{127.0.0.1 8082}]]|no
+/rq-c1-apache49|exited|httpd@sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc|map[80/tcp:[{127.0.0.1 8081}]]|no

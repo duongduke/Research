@@ -1,0 +1,4 @@
+## post plugin list (armu-m3s)
++ wp plugin list --fields=name,status,version --format=csv | grep -E '^(wp-file-manager),' | sort
+wp-file-manager,active,8.0.6
+rc=0

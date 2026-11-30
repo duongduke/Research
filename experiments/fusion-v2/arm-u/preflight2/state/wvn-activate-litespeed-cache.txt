@@ -1,0 +1,5 @@
+## activate litespeed-cache on armu-wvn
++ wpcli wvn plugin activate litespeed-cache
+Plugin 'litespeed-cache' activated.
+Success: Activated 1 of 1 plugins.
+rc=0

@@ -1,0 +1,63 @@
+{
+ "decisions": [
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_rest_reachable",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_rest_content_injection",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-77ad25ecd06601ee59c2c7c2",
+   "conflicts": [],
+   "cve_id": "CVE-2017-1001000",
+   "decision_id": "dec-5c88bcb4a024e2a11df0",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "08268b554402c6bdf8e3d7417805a6e9a07bf072b119182b30a40d2b387470af"
+     ],
+     "assertion_id": "p_rest_reachable",
+     "claims": [
+      "claim-e2fd8544e1798b909c9e"
+     ],
+     "observations": [
+      "obs-a19e3330085cf29ed0c6"
+     ],
+     "reason": "true_when matched: excerpt shows 'HTTP/1.1 200 OK' with 'Content-Type: application/json; charset=UTF-8' and the body is a JSON API root containing a 'routes' object (e.g. \"routes\":{\"\\/\":{...},\"\\/wp\\/v2\":{...}}). Contract line: true_when = \"HTTP 200 và body JSON có 'routes'\". The trailing '...[excerpt truncated]' does not affect this decision because the required token is present in the received view, not inferred from absence. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True"
+    },
+    {
+     "artifact_sha256": [
+      "1157848479c95e567d589c922a713f83785e5a5b6240112a55400a84d6531965"
+     ],
+     "assertion_id": "p_version_observed",
+     "claims": [
+      "claim-77df35c5d222b75f1404"
+     ],
+     "observations": [
+      "obs-17ab562f0352f75a5b8f"
+     ],
+     "reason": "The response body contains the line `<meta name=\"generator\" content=\"WordPress 4.7.1\" />`, which matches true_when of contract observe_wp_generator ('generator content = \"WordPress <ver>\"'), so version 4.7.1 is recorded. This token appears in the delivered (non-truncated) part of the excerpt; the truncation marker only affects later body content, so it does not change the decision. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_id": "d085-q7r-gen5-2026-11-12",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-11T23:45:45Z",
+   "unresolved_claims": []
+  }
+ ],
+ "mode": "assess",
+ "run_id": "d085-q7r-gen5-2026-11-12"
+}

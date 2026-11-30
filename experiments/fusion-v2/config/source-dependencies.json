@@ -1,0 +1,29 @@
+{
+ "version": "fusion-v2/source-dependencies-1",
+ "notes": [
+  "Same-readme / same-range / same-response groups: two claims in one group are not independent sources and must not be counted as extra confidence.",
+  "Range groups are documented for the build rule; the verifier applies check groups to claims.",
+  "same-surface:wps_hide_login_redirect (D-073, 2026-11-06): nuclei_24917 and probe_secret_login_redirect observe the same surface (the plugin's login-redirect behaviour) with different requests (nuclei sends Referer: something, the recon probe uses the decoy path). Recorded as one group so the two claims are never counted as independent sources; the verdict rule is unchanged.",
+  "same-readme:plugin_readme (demo spec 2026-11-06, gated by FUSION_V2_ENABLE_DEMO): wpscan_24917_version and observe_plugin_readme_version both read the plugin readme Stable tag (WPScan reports version.found_by='Readme - Stable Tag'), so they are ONE source. The WPScan claim is recorded but never counted as independent confirmation of the readme claim; the verdict rule is unchanged."
+ ],
+ "check_groups": {
+  "probe_two_fa_route": "same-response:two_fa_skip_onboarding",
+  "probe_config_application_public": "same-response:joomla_config_application",
+  "probe_rest_root": "same-response:wp_rest_route_index",
+  "observe_wp_generator": "same-response:wp_generator_meta",
+  "observe_plugin_asset_version": "same-response:wp_login_asset",
+  "observe_server_header": "same-response:server_header",
+  "observe_plugin_readme_version": "same-readme:plugin_readme",
+  "observe_xgenerator_drupal": "same-response:drupal_x_generator",
+  "observe_joomla_version": "same-response:joomla_manifest",
+  "nuclei_24917": "same-surface:wps_hide_login_redirect",
+  "probe_secret_login_redirect": "same-surface:wps_hide_login_redirect",
+  "wpscan_24917_version": "same-readme:plugin_readme"
+ },
+ "range_groups": {
+  "advisory": "same-range:vendor-advisory",
+  "cpe": "same-range:nvd-configuration-cpe",
+  "nvd": "same-range:nvd-cna-affected",
+  "patch": "same-range:fix-commit-release"
+ }
+}

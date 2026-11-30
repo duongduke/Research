@@ -1,0 +1,26 @@
+### D-107 capture — software stack of the probe clone
+
+| component | value | source |
+|---|---|---|
+| WordPress (docroot) | `4.2-src` (`wp-includes/version.php: $wp_version = '4.2-src';`) | bind-mounted docroot of d105-wp420-dev; HTTP generator `WordPress 4.2-src` |
+| PHP | `5.6.30 (cli)` | `docker exec d105-wp420-dev php -v` |
+| Apache | `Apache/2.4.10 (Debian)` | `Server:` header of the POST response (captures/03-post-response.raw) |
+| MariaDB | `10.11.19-MariaDB-ubu2204` | `docker exec b3-db mariadb ... SELECT VERSION()` |
+| server sql_mode | `STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION` | `SELECT @@sql_mode` (captures/01-preflight.txt) |
+| `wp_comments.comment_content` | `text`, max length 65535 | `information_schema.COLUMNS` (captures/01-preflight.txt) |
+| table prefix | `wp_` | D-107 default; clone uses the same |
+
+Note on the image: the container image is tagged `wordpress:4.7.1-apache`
+(`wordpress@sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5`),
+which is *only the base* (Apache + PHP 5.6.30).  The WordPress code is the
+bind-mounted `4.2-src` docroot, so the running application is WP 4.2, confirmed both
+by `version.php` and by the `generator` meta tag.  The same base image digest is used
+by the scored clones; the application version, not the image tag, determines the case.
+
+Comment options of this clone (captures/01-preflight.txt):
+
+  comment_moderation=0   comment_whitelist=1   comment_registration=0
+  require_name_email=1   default_comment_status=open
+
+`comment_whitelist=1` is why the posted comment was stored `comment_approved=0`
+(pending) while still being inserted — the moderation reality recorded in the NOTE §1.2.

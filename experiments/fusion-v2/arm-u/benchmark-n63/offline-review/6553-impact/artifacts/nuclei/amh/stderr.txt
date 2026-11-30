@@ -1,0 +1,20 @@
+
+                     __     _
+   ____  __  _______/ /__  (_)
+  / __ \/ / / / ___/ / _ \/ /
+ / / / / /_/ / /__/ /  __/ /
+/_/ /_/\__,_/\___/_/\___/_/   v3.11.1
+
+		projectdiscovery.io
+
+[ERR] Could not read nuclei-ignore file: open /home/walkzz/.config/nuclei/.nuclei-ignore: no such file or directory
+[ERR] Could not read nuclei-ignore file: open /home/walkzz/.config/nuclei/.nuclei-ignore: no such file or directory
+[INF] Current nuclei version: v3.11.1 (unknown) - remove '-duc' flag to enable update checks
+[INF] Current nuclei-templates version:  (unknown) - remove '-duc' flag to enable update checks
+[INF] New templates added in latest release: 0
+[INF] Templates loaded for current scan: 1
+[INF] Targets loaded for current scan: 1
+{"duration":"0:00:00","errors":"0","hosts":"1","matched":"0","percent":"100","requests":"1","rps":"2","startedAt":"2026-11-20T02:23:50.920773827+07:00","templates":"1","total":"1"}
+[INF] Scan completed in 356.645804ms. No results found.
+[INF] HTTP connections: 1 total, 1 new, 0 reused (0.0%)
+{"duration":"0:00:00","errors":"0","hosts":"1","matched":"0","percent":"100","requests":"1","rps":"2","startedAt":"2026-11-20T02:23:50.920773827+07:00","templates":"1","total":"1"}

@@ -1,0 +1,26 @@
+# record_id: _shared__prep_helper144_verify__standalone__20261029T152100Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+echo '"'"'--- no self-generated config'"'"'
+test ! -e tree144/config/config.inc.php; echo "no_config_rc=$?"
+echo '"'"'--- no datastore files'"'"'
+find tree144 -name '"'"'*.sqlite'"'"' -o -name '"'"'*.db'"'"'; echo "find_rc=$?"
+echo '"'"'--- tree file count (ref / copied)'"'"'
+find ref144 -type f | wc -l; find tree144 -type f | wc -l
+echo '"'"'--- diff ref144 vs tree144 excluding installer (empty output = identical)'"'"'
+diff -r --exclude=installer ref144 tree144; echo "diff_rc=$?"'
+
+# executed command string:
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+echo '--- no self-generated config'
+test ! -e tree144/config/config.inc.php; echo "no_config_rc=$?"
+echo '--- no datastore files'
+find tree144 -name '*.sqlite' -o -name '*.db'; echo "find_rc=$?"
+echo '--- tree file count (ref / copied)'
+find ref144 -type f | wc -l; find tree144 -type f | wc -l
+echo '--- diff ref144 vs tree144 excluding installer (empty output = identical)'
+diff -r --exclude=installer ref144 tree144; echo "diff_rc=$?"

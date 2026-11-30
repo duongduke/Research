@@ -1,0 +1,49 @@
+{
+ "decisions": [
+  {
+   "B": "False",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_secret_login_configured",
+       "value": "Unknown"
+      }
+     ],
+     "path_id": "path_referer_disclosure",
+     "value": "Unknown"
+    }
+   ],
+   "assessment_id": "asm-c0d5c9b5e315b6080f751d4a",
+   "conflicts": [],
+   "cve_id": "CVE-2021-24917",
+   "decision_id": "dec-c9a88bc8ea30325cfa62",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "f5b9ab4e294ca375d8687ac9cb6cb86b71dda8c23881000d0e5b95bfe9a90959"
+     ],
+     "assertion_id": "p_version_observed",
+     "claims": [
+      "claim-e615077e878ae4bc4b2b"
+     ],
+     "observations": [
+      "obs-f6a329e804263de76ab8"
+     ],
+     "reason": "Contract true_when: body contains 'Stable tag:' with a parseable version token. The excerpt (HTTP 200) shows the plugin readme line 'Stable tag: 1.9.1', so the observed version is 1.9.1. No product prefix token appears in the raw version string, hence product is null. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "prediction": "Not Applicable",
+   "rounds": 1,
+   "run_id": "pilot-ingress-24917-fixed-2026-11-06",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-06T16:28:36Z",
+   "unresolved_claims": []
+  }
+ ],
+ "mode": "assess",
+ "run_id": "pilot-ingress-24917-fixed-2026-11-06"
+}

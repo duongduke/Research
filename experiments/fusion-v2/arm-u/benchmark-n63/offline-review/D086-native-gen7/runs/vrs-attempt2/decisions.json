@@ -1,0 +1,48 @@
+{
+ "decisions": [
+  {
+   "B": "False",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_rest_reachable",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_rest_content_injection",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-3e839e73bb8b2dd760a72f9a",
+   "conflicts": [],
+   "cve_id": "CVE-2017-1001000",
+   "decision_id": "dec-b27ccb5c7c310584eb16",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "d7e982252e8eaba752ab1eb17a2825600191a151d52835ac48fcd3598195dfe0"
+     ],
+     "assertion_id": "p_version_observed",
+     "claims": [
+      "claim-9fe8d9c8652ff6c22928"
+     ],
+     "observations": [
+      "obs-0f2df3675bc0941f7a29"
+     ],
+     "reason": "contract true_when matched: 4.7.2 | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "prediction": "Not Applicable",
+   "rounds": 3,
+   "run_id": "d086-vrs-gen7-attempt2-2026-11-12",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-12T04:01:21Z",
+   "unresolved_claims": []
+  }
+ ],
+ "run_id": "d086-vrs-gen7-attempt2-2026-11-12"
+}

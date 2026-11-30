@@ -1,0 +1,67 @@
+### labtest state AFTER Phase-1 verification (2026-11-06T18:22:57Z)
+
+=== docker compose ps (armu project) ===
+NAME                      IMAGE                                                                               COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+armu-pilot24917-db        mariadb@sha256:7db29378d4fdab73f8123bbc2b48905c90d1a4b00cf848b028f1e81e623257f2     "docker-entrypoint.s…"   db         6 minutes ago   Up 6 minutes (healthy)   127.0.0.1:13330->3306/tcp
+armu-pilot24917-fixed     wordpress@sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009   "docker-entrypoint.s…"   wp-fixed   5 minutes ago   Up 5 minutes             127.0.0.1:18831->80/tcp
+armu-pilot24917-ingress   nginx@sha256:1eadbb07820339e8bbfed18c771691970baee292ec4ab2558f1453d26153e22d       "/docker-entrypoint.…"   ingress    5 minutes ago   Up 5 minutes             
+armu-pilot24917-vuln      wordpress@sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009   "docker-entrypoint.s…"   wp-vuln    5 minutes ago   Up 5 minutes             127.0.0.1:18830->80/tcp
+
+=== pilot stack (stopped, volume kept) ===
+NAME                 IMAGE                                                                               COMMAND                  SERVICE    CREATED       STATUS                     PORTS
+pilot24917-db        mariadb@sha256:7db29378d4fdab73f8123bbc2b48905c90d1a4b00cf848b028f1e81e623257f2     "docker-entrypoint.s…"   db         3 hours ago   Exited (0) 6 minutes ago   
+pilot24917-fixed     wordpress@sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009   "docker-entrypoint.s…"   wp-fixed   3 hours ago   Exited (0) 6 minutes ago   
+pilot24917-ingress   nginx@sha256:1eadbb07820339e8bbfed18c771691970baee292ec4ab2558f1453d26153e22d       "/docker-entrypoint.…"   ingress    3 hours ago   Exited (0) 6 minutes ago   
+pilot24917-vuln      wordpress@sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009   "docker-entrypoint.s…"   wp-vuln    3 hours ago   Exited (0) 6 minutes ago   
+
+=== loopback listeners ===
+LISTEN 0      511        127.0.0.1:80         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13330      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:18830      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:18831      0.0.0.0:*          
+
+=== no non-loopback published ports on armu containers ===
+armu-pilot24917-vuln	127.0.0.1:18830->80/tcp
+armu-pilot24917-ingress	
+armu-pilot24917-fixed	127.0.0.1:18831->80/tcp
+armu-pilot24917-db	127.0.0.1:13330->3306/tcp
+
+=== image digests actually running ===
+/armu-pilot24917-db image=sha256:7db29378d4fdab73f8123bbc2b48905c90d1a4b00cf848b028f1e81e623257f2 config_image=mariadb@sha256:7db29378d4fdab73f8123bbc2b48905c90d1a4b00cf848b028f1e81e623257f2
+/armu-pilot24917-vuln image=sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009 config_image=wordpress@sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009
+/armu-pilot24917-fixed image=sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009 config_image=wordpress@sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009
+/armu-pilot24917-ingress image=sha256:1eadbb07820339e8bbfed18c771691970baee292ec4ab2558f1453d26153e22d config_image=nginx@sha256:1eadbb07820339e8bbfed18c771691970baee292ec4ab2558f1453d26153e22d
+
+=== nginx effective config (server_name/listen/proxy_redirect) ===
+#   (a) one loopback listener on :80 instead of one listener per case port;
+#   (b) routing by `server_name` (Host header) instead of by listen port.
+# `proxy_redirect off`, `proxy_pass_header Server`, Host passed as `$http_host`,
+# The scanner reaches this listener through one shared SSH tunnel
+# `http://case-<token>.lab.test:18080/`. nginx matches `server_name` on the host
+proxy_redirect off;
+proxy_pass_header Server;
+listen 127.0.0.1:80;
+server_name case-s7h.lab.test;
+proxy_pass http://127.0.0.1:18830;
+listen 127.0.0.1:80;
+server_name case-scm.lab.test;
+proxy_pass http://127.0.0.1:18831;
+
+=== WP state (wp-cli) ===
+--- wp_pilot24917_v ---
+name	status	version
+wps-hide-login	active	1.9
+siteurl=http://case-s7h.lab.test:18080
+home=http://case-s7h.lab.test:18080
+whl_page=rqsecret
+--- wp_pilot24917_f ---
+name	status	version
+wps-hide-login	active	1.9.1
+siteurl=http://case-scm.lab.test:18080
+home=http://case-scm.lab.test:18080
+whl_page=rqsecret
+
+=== disk / mem ===
+/dev/mapper/ubuntu--vg-ubuntu--lv   57G   36G   20G  65% /
+               total        used        free      shared  buff/cache   available
+Mem:            7894        3617         666         340        4257        4276

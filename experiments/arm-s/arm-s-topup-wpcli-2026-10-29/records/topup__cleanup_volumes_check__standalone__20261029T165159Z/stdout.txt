@@ -1,0 +1,3 @@
+dangling_volumes=0
+named volumes (unchanged, not pruned):
+8

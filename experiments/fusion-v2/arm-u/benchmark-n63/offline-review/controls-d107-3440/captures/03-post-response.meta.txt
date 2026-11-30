@@ -1,0 +1,5 @@
+http_code=302
+redirect_url=http://127.0.0.1:19110/?p=1#comment-3
+size_download=0
+time_total=0.070552
+curl_rc=0

@@ -1,0 +1,16 @@
+HTTP/1.1 500 Internal Server Error
+Date: Thu, 26 Nov 2026 04:39:55 GMT
+Server: Apache/2.4.25 (Debian)
+X-Powered-By: PHP/7.2.16
+Cache-Control: must-revalidate, no-cache, private
+X-UA-Compatible: IE=edge
+Content-language: en
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Expires: Sun, 19 Nov 1978 05:00:00 GMT
+Vary: 
+X-Generator: Drupal 8 (https://www.drupal.org)
+Connection: close
+Transfer-Encoding: chunked
+Content-Type: application/vnd.api+json
+

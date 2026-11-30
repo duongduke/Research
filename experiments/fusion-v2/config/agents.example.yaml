@@ -1,0 +1,67 @@
+# Fusion v2 — method-runtime agent configuration (EXAMPLE, no secrets)
+#
+# Every LLM agent inside the method runtime uses the DeepSeek API with its own
+# user-created key.  This file holds *variable names only*; the values live in a
+# local secret store / untracked .env.  Never commit a key value here.
+#
+# The five roles are fixed by the design (D-063, design §4.2).  A missing role
+# key is an error; there is no fallback to another role, to DEEPSEEK_API_KEY, to
+# an OpenAI key or to Codex/OpenCode credentials.
+provider: deepseek
+base_url: https://api.deepseek.com
+# Recorded in every run manifest.  No budget model is used for prediction.
+request_settings:
+  temperature: 0
+  max_tokens: 2048
+  timeout_seconds: 30
+agents:
+  coordinator:
+    key_env: FUSION_V2_DEEPSEEK_COORDINATOR_API_KEY
+    model_env: FUSION_V2_COORDINATOR_MODEL
+    skill: skills/coordinator.md
+    # finish_reason=length was observed on the coordinator when the candidate
+    # list grew (readme probe addition); give it the same larger output budget
+    # as the verifier.
+    request_settings:
+      max_tokens: 8192
+  recon:
+    key_env: FUSION_V2_DEEPSEEK_RECON_API_KEY
+    model_env: FUSION_V2_RECON_MODEL
+    skill: skills/recon.md
+    # D-070 §2d: recon hit finish_reason=length (max_tokens 2048) on the large
+    # truncated WP excerpts during the D-069 campaign (CVE-2022-21661), which
+    # turned a claim into invalid_model_output. Give recon the same larger
+    # output budget as the coordinator/verifier.
+    request_settings:
+      max_tokens: 8192
+  nuclei:
+    key_env: FUSION_V2_DEEPSEEK_NUCLEI_API_KEY
+    model_env: FUSION_V2_NUCLEI_MODEL
+    skill: skills/nuclei.md
+    # D-101 §2: the d095b 24w run's nuclei-LLM call hit finish_reason=length at
+    # the global 2048 (that role, not the drafter: D-100's drafter 32k does not
+    # cover it).  Give the nuclei role the same 32768 output budget as the
+    # drafter; the wall-clock budget stays at the global 30 s.
+    request_settings:
+      max_tokens: 32768
+  specialist:
+    key_env: FUSION_V2_DEEPSEEK_SPECIALIST_API_KEY
+    model_env: FUSION_V2_SPECIALIST_MODEL
+    skill: skills/specialist.md
+  verifier:
+    key_env: FUSION_V2_DEEPSEEK_VERIFIER_API_KEY
+    model_env: FUSION_V2_VERIFIER_MODEL
+    skill: skills/verifier.md
+    # Length-truncated verifier JSON was observed in the first real smoke;
+    # verifier AND coordinator therefore override max_tokens to 8192 (the
+    # coordinator hit finish_reason=length once the candidate list grew, and
+    # recon hit it on the large WP excerpts in the D-069 campaign).  The
+    # verifier ALSO raises timeout_seconds to 120 (D-100): the d095b amh run
+    # lost a verification to two 30 s transport timeouts, so the verifier now
+    # shares the drafter's 120 s wall-clock budget.  ``nuclei`` overrides
+    # max_tokens to 32768 (D-101 §2: its d095b finish_reason=length at 2048);
+    # ``specialist`` inherits the global settings (temperature 0, max_tokens
+    # 2048, timeout_seconds 30).  No other key is overridden.
+    request_settings:
+      max_tokens: 8192
+      timeout_seconds: 120

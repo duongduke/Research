@@ -1,0 +1,1 @@
+ed63f209250e7c5fb382071a64781b1609588ae568c18cd568e1e9636829635c|sha256:8eec19505eb7e210b60dd2186fdd5df221d152ad06bc8455bfa57c0e6f5f6eca|running|2026-10-29T14:19:27.056276451Z|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"/home/labtest/pilot-lab/drupal/fixed/html","Type":"bind"}]|{"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8084"}]}

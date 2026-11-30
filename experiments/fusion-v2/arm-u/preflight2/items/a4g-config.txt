@@ -1,0 +1,11 @@
+item: a4g::config
+check_type: roundcube_config
+command: u=${ARMU_GREENMAIL_USER_a4g:-${ARMU_GREENMAIL_USER:-}}; p=${ARMU_GREENMAIL_PASS_a4g:-${ARMU_GREENMAIL_PASS:-}}; export ARMU_GM_USER="$u" ARMU_GM_PASS="$p"; docker exec -e ARMU_GM_USER -e ARMU_GM_PASS armu-a4g php -r '$config=[]; foreach (["/var/www/html/config/config.inc.php","/var/www/html/config/config.docker.inc.php"] as $f) { if (is_file($f)) @include $f; } $dsn=(string)($config["db_dsnw"]??""); $db="?"; if (preg_match("#/([^/?]+)(\?|$)#",$dsn,$m)) $db=$m[1]; $h=$config["default_host"]??""; if (is_array($h)) $h=(string)($h[0]??""); else $h=(string)$h; $p=(int)($config["default_port"]??0); $sh=$config["smtp_server"]??""; if (is_array($sh)) $sh=(string)($sh[0]??""); else $sh=(string)$sh; $sp=(int)($config["smtp_port"]??0); $fp=@fsockopen($h,$p,$e,$s,3); $tcp=$fp?1:0; $login=0; $u=(string)getenv("ARMU_GM_USER"); $pw=(string)getenv("ARMU_GM_PASS"); $creds=($u!=="" && $pw!=="")?1:0; if ($fp) { @stream_set_timeout($fp,3); @fgets($fp,512); if ($creds===1) { @fwrite($fp,"a1 LOGIN \"".$u."\" \"".$pw."\"\r\n"); while (!feof($fp)) { $line=@fgets($fp,512); if ($line===false) break; if (preg_match("/^a1 (OK|NO|BAD)/i",$line,$m)) { $login=(strtoupper($m[1])==="OK")?1:0; break; } } @fwrite($fp,"a2 LOGOUT\r\n"); } @fclose($fp); } echo "db=$db imap=$h:$p smtp=$sh:$sp imap_tcp=$tcp login=$login creds=$creds\n";'
+rc: 0
+
+--- stdout ---
+db=armu_a4g imap=armu-greenmail:3143 smtp=armu-greenmail:3025 imap_tcp=1 login=1 creds=1
+
+--- stderr ---
+
+--- end ---

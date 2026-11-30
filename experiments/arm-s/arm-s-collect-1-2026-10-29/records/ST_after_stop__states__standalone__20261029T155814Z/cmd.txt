@@ -1,0 +1,2 @@
+target=HOST
+argv=for c in b1-httpd-2450 b1-httpd-2451; do echo "$c:$(docker inspect -f '{{.State.Status}}' $c)"; done

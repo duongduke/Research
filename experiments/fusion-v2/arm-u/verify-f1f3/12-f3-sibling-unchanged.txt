@@ -1,0 +1,29 @@
+### F3.3 — sibling isolation: case-scm unchanged across the s7h dirty+restore cycle
+### (values below are AFTER 'case-ops.sh s7h restore'; compare with the dirty-step capture)
+
+--- scanner: case-s7h.lab.test post-restore ---
+GET / status=200
+home title: <title>WordPress</title>
+B2 v|B2 f present? scan-labels s7h EXIT=0
+ok   feed       titles clean
+RESULT: PASS - no artificial lab labels found
+readme: Stable tag: 1.9
+options.php: HTTP/1.1 302 Found
+options.php: Location: http://case-s7h.lab.test:18080/?rqsecret&redirect_to=http%3A%2F%2Fcase-s7h.lab.test%3A18080%2Frq-c1-random-referer&reauth=1
+
+--- scanner: case-scm.lab.test (sibling; must be unchanged) ---
+GET / status=200
+home title: <title>WordPress</title>
+B2 v|B2 f present? scan-labels scm EXIT=0
+ok   feed       titles clean
+RESULT: PASS - no artificial lab labels found
+readme: Stable tag: 1.9.1
+options.php: HTTP/1.1 302 Found
+options.php: Location: http://case-scm.lab.test:18080/?404
+
+--- VM: scm build/config (must be 1.9.1 active, whl_page=rqsecret, siteurl ingress) ---
+plugin=active/1.9.1
+blogname=WordPress
+whl_page=rqsecret
+siteurl=http://case-scm.lab.test:18080
+home=http://case-scm.lab.test:18080

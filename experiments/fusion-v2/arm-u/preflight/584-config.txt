@@ -1,0 +1,11 @@
+item: 584::config
+check_type: wpcli_option
+command: docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_584 -e WORDPRESS_DB_PASSWORD="$ARMU_CLONE_DB_PASS" -e WORDPRESS_DB_NAME=armu_584 -e WORDPRESS_TABLE_PREFIX=wp_ -v "$ARMU_CLONE_ROOT/cases/584/html:/var/www/html" wordpress:cli-php7.4 wp --allow-root eval '$ap=(array)get_option("active_plugins"); $c=get_option("litespeed.conf.crawler"); $on=($c==="0"||$c==="off"||$c===""||$c===false||$c===0)?0:1; echo "plugin=".(in_array("litespeed-cache/litespeed-cache.php",$ap)?"active":"inactive")." crawler=".$on."\n";'
+rc: 0
+
+--- stdout ---
+plugin=inactive crawler=0
+
+--- stderr ---
+
+--- end ---

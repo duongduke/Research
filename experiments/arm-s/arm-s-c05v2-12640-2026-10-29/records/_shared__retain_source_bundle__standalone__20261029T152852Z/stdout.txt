@@ -1,0 +1,32 @@
+cp_src_rc=0
+key_export_rc=0
+sha_rc=0
+gpg143_rc=0
+gpg144_rc=0
+--- retained bundle
+/home/labtest/rc12640-v2-source/arm-s-c05v2-12640-2026-10-29:
+total 12
+-rw-rw-r-- 1 labtest labtest 6135 Oct 29 15:28 roundcube-devs-key.exported.asc
+drwxrwxr-x 2 labtest labtest 4096 Oct 29 15:28 src
+
+/home/labtest/rc12640-v2-source/arm-s-c05v2-12640-2026-10-29/src:
+total 13764
+-rw-rw-r-- 1 labtest labtest     559 Oct 29 15:28 gpg_verify_1.4.3.txt
+-rw-rw-r-- 1 labtest labtest     559 Oct 29 15:28 gpg_verify_1.4.4.txt
+-rw-rw-r-- 1 labtest labtest    8431 Oct 29 15:19 roundcube-devs-key.asc
+-rw-rw-r-- 1 labtest labtest 7028284 Oct 29 15:16 roundcubemail-1.4.3-complete.tar.gz
+-rw-rw-r-- 1 labtest labtest     862 Oct 29 15:16 roundcubemail-1.4.3-complete.tar.gz.asc
+-rw-rw-r-- 1 labtest labtest 7029864 Oct 29 15:16 roundcubemail-1.4.4-complete.tar.gz
+-rw-rw-r-- 1 labtest labtest     862 Oct 29 15:16 roundcubemail-1.4.4-complete.tar.gz.asc
+-rw-rw-r-- 1 labtest labtest     505 Oct 29 15:28 SHA256SUMS.txt
+--- retained hashes
+24f250289f961813a222d0cb8e1449dc95b0605334b2fd4d4468ecd96e4e54bf  roundcubemail-1.4.3-complete.tar.gz
+2b8923836a0f83f9806fffc6dfa245705968a0005deab66c1056570eae11c7d7  roundcubemail-1.4.4-complete.tar.gz
+3c29e4b94aec5dd87c5cd0ba31330ad75a2a2e8c906158d3777256475037dd33  roundcube-devs-key.asc
+f9d0f34b1e6f07581533a0c0831dd42a32382bc559caea6aea6bae3837ff477e  roundcubemail-1.4.3-complete.tar.gz.asc
+d43d5de776192592ec6f9f50934ef2aed4a4d804cdc5cfd88da37180bca77aeb  roundcubemail-1.4.4-complete.tar.gz.asc
+--- retained gpg results
+gpg: Good signature from "Roundcube Developers <devs@roundcube.net>" [unknown]
+Primary key fingerprint: F3E4 C04B B3DB 5D42 15C4  5F7F 5AB2 BAA1 41C4 F7D5
+gpg: Good signature from "Roundcube Developers <devs@roundcube.net>" [unknown]
+Primary key fingerprint: F3E4 C04B B3DB 5D42 15C4  5F7F 5AB2 BAA1 41C4 F7D5

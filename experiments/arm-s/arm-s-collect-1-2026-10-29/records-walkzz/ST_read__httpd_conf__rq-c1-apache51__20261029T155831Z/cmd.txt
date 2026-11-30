@@ -1,0 +1,2 @@
+target=rq-c1-apache51
+argv=cat /usr/local/apache2/conf/httpd.conf

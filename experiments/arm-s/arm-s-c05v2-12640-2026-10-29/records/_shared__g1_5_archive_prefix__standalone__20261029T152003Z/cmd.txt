@@ -1,0 +1,30 @@
+# record_id: _shared__g1_5_archive_prefix__standalone__20261029T152003Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/src
+for v in 1.4.3 1.4.4; do
+  f=roundcubemail-$v-complete.tar.gz
+  echo "=== $f"
+  tar tzf "$f" > /tmp/list-$v.txt; echo "list_rc=$?"
+  echo -n '"'"'top-level dirs: '"'"'; awk -F/ '"'"'{print $1}'"'"' /tmp/list-$v.txt | sort -u | tr '"'"'\n'"'"' '"'"' '"'"'; echo
+  echo -n '"'"'entries: '"'"'; wc -l < /tmp/list-$v.txt
+  echo -n '"'"'entries not under single top dir: '"'"'; awk -F/ -v p="roundcubemail-$v" '"'"'$1!=p'"'"' /tmp/list-$v.txt | wc -l
+  echo -n '"'"'absolute or .. entries: '"'"'; grep -cE '"'"'^/|(^|/)\.\.(/|$)'"'"' /tmp/list-$v.txt
+  echo -n '"'"'installer entries: '"'"'; grep -c '"'"'^roundcubemail-'"'"'$v'"'"'/installer/'"'"' /tmp/list-$v.txt
+done'
+
+# executed command string:
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/src
+for v in 1.4.3 1.4.4; do
+  f=roundcubemail-$v-complete.tar.gz
+  echo "=== $f"
+  tar tzf "$f" > /tmp/list-$v.txt; echo "list_rc=$?"
+  echo -n 'top-level dirs: '; awk -F/ '{print $1}' /tmp/list-$v.txt | sort -u | tr '\n' ' '; echo
+  echo -n 'entries: '; wc -l < /tmp/list-$v.txt
+  echo -n 'entries not under single top dir: '; awk -F/ -v p="roundcubemail-$v" '$1!=p' /tmp/list-$v.txt | wc -l
+  echo -n 'absolute or .. entries: '; grep -cE '^/|(^|/)\.\.(/|$)' /tmp/list-$v.txt
+  echo -n 'installer entries: '; grep -c '^roundcubemail-'$v'/installer/' /tmp/list-$v.txt
+done

@@ -1,0 +1,20 @@
+# record_id: _shared__g1_4_gpg_verify__standalone__20261029T151953Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'export GNUPGHOME=/tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/gnupg
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/src
+echo '"'"'--- verify 1.4.3 complete'"'"'
+gpg --batch --verify roundcubemail-1.4.3-complete.tar.gz.asc roundcubemail-1.4.3-complete.tar.gz; echo "verify_143_rc=$?"
+echo '"'"'--- verify 1.4.4 complete'"'"'
+gpg --batch --verify roundcubemail-1.4.4-complete.tar.gz.asc roundcubemail-1.4.4-complete.tar.gz; echo "verify_144_rc=$?"'
+
+# executed command string:
+export GNUPGHOME=/tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/gnupg
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29/src
+echo '--- verify 1.4.3 complete'
+gpg --batch --verify roundcubemail-1.4.3-complete.tar.gz.asc roundcubemail-1.4.3-complete.tar.gz; echo "verify_143_rc=$?"
+echo '--- verify 1.4.4 complete'
+gpg --batch --verify roundcubemail-1.4.4-complete.tar.gz.asc roundcubemail-1.4.4-complete.tar.gz; echo "verify_144_rc=$?"

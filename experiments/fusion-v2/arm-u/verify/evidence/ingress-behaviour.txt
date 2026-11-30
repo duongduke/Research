@@ -1,0 +1,25 @@
+### ingress behaviour / isolation controls (scanner side, through the tunnel)
+
+--- 1. both hostnames use the SAME ip:port (127.0.0.1:18080); only the Host header differs ---
+case-s7h.lab.test -> Stable tag: 1.9
+case-scm.lab.test -> Stable tag: 1.9.1
+
+--- 2. unknown Host through the same tunnel (documented caveat: 2 server blocks, no default_server -> first block) ---
+Stable tag: 1.9
+(expected: 1.9 = the FIRST server block, i.e. case-s7h; see nginx/ingress-hostname.conf warning)
+
+--- 3. backend ports must NOT be reachable from the scanner ---
+127.0.0.1:18830 closed (expected)
+127.0.0.1:18831 closed (expected)
+127.0.0.1:13330 closed (expected)
+127.0.0.1:18029 closed (expected)
+127.0.0.1:18030 closed (expected)
+
+--- 4. tunnel is the only scanner-side listener in 18xxx ---
+LISTEN 0      128         127.0.0.1:18080      0.0.0.0:*   
+LISTEN 0      128             [::1]:18080         [::]:*   
+
+--- 5. Server/X-Powered-By pass-through (proxy does not hide the backend signal) ---
+HTTP/1.1 200 OK
+Server: Apache/2.4.54 (Debian)
+X-Powered-By: PHP/7.4.33

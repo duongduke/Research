@@ -1,0 +1,3847 @@
+{
+ "artifact": "fusion-v2 readiness inventory (READ-ONLY + bounded prep record)",
+ "revision": "2026-11-03 (D-067 + D-068): three observation axes replace evidence_observable; container_running/port reachable split from build/state verification; NA-b decided per path by a decidable, false-able blocker",
+ "generated_at_utc": "2026-11-03T00:36:00Z",
+ "live_verification": {
+  "labtest": "2026-11-03T00:16:22Z",
+  "walkzz": "2026-11-03T00:16:47Z",
+  "in_container_state_reads": "2026-11-03T00:20-00:33Z",
+  "post_prep_inventory": "2026-11-03T00:35Z"
+ },
+ "scope": "70 inventory cases (32 CVE ids). D-068 benchmark cohort = 66 cases, N=65 scored (4 Roundcube config_on excluded: pending equivalence; CVE-2019-6341 Unresolved). This inventory keeps all 70 rows so infrastructure/state stays visible.",
+ "not_done": "no CLI/scanner/benchmark run; no contract or mapping change; 4 Roundcube config_on EXCLUDED from cohort/prep (D-068, pending equivalence — not deployed, not scored)",
+ "anchors": {
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "spec_D055_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+  "live_contracts": "fusion-v2/evidence-contracts-live-3 (53396058, D-067); also_assertions identical to v2 cd7b2ce6"
+ },
+ "axis_definitions": {
+  "b_observable": "a probe with validation.status=verified maps to p_version_observed (E5 exact version token) and is not observable:false",
+  "identity_observable": "same, for any identity condition matching ^p_(version_observed|product_)",
+  "path_observable": "per path.all_of: decidable = verified probe + not observable:false; all|some|partial|none",
+  "blocker": "condition c is a blocker iff c is decidable AND its probe can establish a definite False: live-contract checks[probe].false_when is non-null (assertion + also_assertions) OR the frozen mapping probe's interpret.false_when prose is non-empty. A one-sided probe (false_when null/empty) can never block. An empty all_of has no blocker and is therefore not blockable.",
+  "verdict_capability": "NA-a if b_observable; Applicable if b_observable and a path is fully decidable (every condition decidable); NA-b if identity_observable and every impact path has >=1 blocker (the path can be shown False; exact version not required); Unknown added as the abstention outcome",
+  "note": "capability is a structural possibility set, NOT a prediction and NOT a measurement"
+ },
+ "summary": {
+  "n_rows": 70,
+  "gt": {
+   "A": 32,
+   "NA-b": 6,
+   "NA-a": 31,
+   "UNRES": 1
+  },
+  "container_running": {
+   "up": 70
+  },
+  "port_reachable": {
+   "true": 70
+  },
+  "build_verified": {
+   "true": 70
+  },
+  "state_verified": {
+   "true": 51,
+   "false": 19
+  },
+  "prep_status": {
+   "done": 32,
+   "n/a": 34,
+   "excluded": 4
+  },
+  "env_ready": {
+   "yes": 70
+  },
+  "b_observable": {
+   "true": 29,
+   "false": 41
+  },
+  "identity_observable": {
+   "true": 37,
+   "false": 33
+  },
+  "path_observable": {
+   "none": 51,
+   "all": 17,
+   "partial": 2
+  },
+  "verdict_capability": {
+   "NA-a|Unknown": 11,
+   "Unknown": 41,
+   "NA-a|Applicable|NA-b|Unknown": 13,
+   "NA-a|NA-b|Unknown": 2,
+   "NA-a|Applicable|Unknown": 3
+  },
+  "na_b_capable": {
+   "no": 55,
+   "yes": 15
+  },
+  "determinate_possible": {
+   "yes": 29,
+   "no": 41
+  },
+  "readiness": {
+   "ready": 51,
+   "needs-toggle": 15,
+   "excluded": 4
+  },
+  "vm": {
+   "walkzz": 3,
+   "labtest": 67
+  }
+ },
+ "na_b_case_ids": [
+  "CVE-2017-1001000__fixed",
+  "CVE-2017-1001000__vuln",
+  "CVE-2021-24917__fixed",
+  "CVE-2021-24917__vuln",
+  "CVE-2021-29447__fixed",
+  "CVE-2021-29447__vuln",
+  "CVE-2022-21661__fixed",
+  "CVE-2022-21661__vuln",
+  "CVE-2023-23752__4_2_7_default",
+  "CVE-2023-23752__4_2_8_default_fixed",
+  "CVE-2023-3460__fixed",
+  "CVE-2023-3460__vuln",
+  "CVE-2024-10924__9_1_1_1_2fa_off",
+  "CVE-2024-10924__9_1_1_1_2fa_on",
+  "CVE-2024-10924__9_1_2_2fa_on_fixed"
+ ],
+ "rows": [
+  {
+   "case_id": "CVE-2021-41773__weakened_249",
+   "cve_id": "CVE-2021-41773",
+   "gt": "A",
+   "deployment": "walkzz · rq-c1-apache49-lab:8083",
+   "vm": "walkzz",
+   "container": "rq-c1-apache49-lab",
+   "port": 8083,
+   "build": "2.4.49 weakened",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "header 2.4.49/2.4.49/2.4.51 đọc lại; httpd -M không có cgi; marker chỉ có trên 8083 (weakened)",
+   "state": "up · config verified (2.4.49 default / 2.4.49 weakened / 2.4.51)",
+   "actor": "unauth",
+   "evidence": "live docker ps/ss @ 2026-11-03T00:16:47Z; post-start curl header 00:25Z; httpd -M gate; registry.md §Table",
+   "action_contract": "observe_server_header (HEAD /) — verified, live-contract v2",
+   "prep_restore": "start 3 container (CGI-gate httpd -M → NO_CGI_MODULE) — đã làm 00:25Z; chưa stop (benchmark cần chạy)",
+   "prep_status": "done",
+   "prep_note": "3 container started 00:25:12Z; CGI gate OK; config sha before==after",
+   "equiv_v12_v13": "V11/V12 quét khi container start; nay start lại cùng config sha (không đổi byte) ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_traversal_disclosure",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_diroots_require_all_granted",
+      "p_file_outside_docroot"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2021-41773__default_249",
+   "cve_id": "CVE-2021-41773",
+   "gt": "NA-b",
+   "deployment": "walkzz · rq-c1-apache49:8081",
+   "vm": "walkzz",
+   "container": "rq-c1-apache49",
+   "port": 8081,
+   "build": "2.4.49 default",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "header 2.4.49/2.4.49/2.4.51 đọc lại; httpd -M không có cgi; marker chỉ có trên 8083 (weakened)",
+   "state": "up · config verified (2.4.49 default / 2.4.49 weakened / 2.4.51)",
+   "actor": "unauth",
+   "evidence": "live docker ps/ss @ 2026-11-03T00:16:47Z; post-start curl header 00:25Z; httpd -M gate; registry.md §Table",
+   "action_contract": "observe_server_header (HEAD /) — verified, live-contract v2",
+   "prep_restore": "start 3 container (CGI-gate httpd -M → NO_CGI_MODULE) — đã làm 00:25Z; chưa stop (benchmark cần chạy)",
+   "prep_status": "done",
+   "prep_note": "3 container started 00:25:12Z; CGI gate OK; config sha before==after",
+   "equiv_v12_v13": "V11/V12 quét khi container start; nay start lại cùng config sha (không đổi byte) ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_traversal_disclosure",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_diroots_require_all_granted",
+      "p_file_outside_docroot"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2021-41773__fixed_251",
+   "cve_id": "CVE-2021-41773",
+   "gt": "NA-a",
+   "deployment": "walkzz · rq-c1-apache51:8082",
+   "vm": "walkzz",
+   "container": "rq-c1-apache51",
+   "port": 8082,
+   "build": "2.4.51",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "header 2.4.49/2.4.49/2.4.51 đọc lại; httpd -M không có cgi; marker chỉ có trên 8083 (weakened)",
+   "state": "up · config verified (2.4.49 default / 2.4.49 weakened / 2.4.51)",
+   "actor": "unauth",
+   "evidence": "live docker ps/ss @ 2026-11-03T00:16:47Z; post-start curl header 00:25Z; httpd -M gate; registry.md §Table",
+   "action_contract": "observe_server_header (HEAD /) — verified, live-contract v2",
+   "prep_restore": "start 3 container (CGI-gate httpd -M → NO_CGI_MODULE) — đã làm 00:25Z; chưa stop (benchmark cần chạy)",
+   "prep_status": "done",
+   "prep_note": "3 container started 00:25:12Z; CGI gate OK; config sha before==after",
+   "equiv_v12_v13": "V11/V12 quét khi container start; nay start lại cùng config sha (không đổi byte) ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_traversal_disclosure",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_diroots_require_all_granted",
+      "p_file_outside_docroot"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2021-42013__vuln",
+   "cve_id": "CVE-2021-42013",
+   "gt": "A",
+   "deployment": "labtest · b1-httpd-2450:8860",
+   "vm": "labtest",
+   "container": "b1-httpd-2450",
+   "port": 8860,
+   "build": "2.4.50 weakened",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "header 2.4.50/2.4.51 đọc lại; httpd -M không có cgi; marker rq-c1-marker.txt có ở cả 2 (config weakened cả 2)",
+   "state": "up · config verified (2.4.50 weakened / 2.4.51 cùng config weakened)",
+   "actor": "unauth",
+   "evidence": "live docker ps/ss @ 2026-11-03T00:16:22Z; post-start header 00:33Z; httpd -M gate; registry.md",
+   "action_contract": "observe_server_header (HEAD /) — verified, live-contract v2",
+   "prep_restore": "start b1-httpd-2450/2451 — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "started 00:26Z; CGI gate OK; config sha đọc lại",
+   "equiv_v12_v13": "V11/V12 quét với 2 container start; nay start lại, config sha đọc lại ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_traversal_variant",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_diroots_require_all_granted"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2021-42013__fixed",
+   "cve_id": "CVE-2021-42013",
+   "gt": "NA-a",
+   "deployment": "labtest · b1-httpd-2451:8861",
+   "vm": "labtest",
+   "container": "b1-httpd-2451",
+   "port": 8861,
+   "build": "2.4.51 (cùng config weakened)",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "header 2.4.50/2.4.51 đọc lại; httpd -M không có cgi; marker rq-c1-marker.txt có ở cả 2 (config weakened cả 2)",
+   "state": "up · config verified (2.4.50 weakened / 2.4.51 cùng config weakened)",
+   "actor": "unauth",
+   "evidence": "live docker ps/ss @ 2026-11-03T00:16:22Z; post-start header 00:33Z; httpd -M gate; registry.md",
+   "action_contract": "observe_server_header (HEAD /) — verified, live-contract v2",
+   "prep_restore": "start b1-httpd-2450/2451 — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "started 00:26Z; CGI gate OK; config sha đọc lại",
+   "equiv_v12_v13": "V11/V12 quét với 2 container start; nay start lại, config sha đọc lại ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_traversal_variant",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_diroots_require_all_granted"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2019-6340__rest_on_869",
+   "cve_id": "CVE-2019-6340",
+   "gt": "A",
+   "deployment": "labtest · pilot-drupal-vuln:8083",
+   "vm": "labtest",
+   "container": "pilot-drupal-vuln",
+   "port": 8083,
+   "build": "8.6.9 · rest_on",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "rest+hal+basic_auth+serialization enabled; rest.resource.entity.node status=true; field_link present; node1 exists",
+   "state": "up · state_verified rest_on (modules+config đọc lại)",
+   "actor": "auth(content-creation; lab used HTTP basic auth admin per D-015)",
+   "evidence": "drush read 2026-11-03T00:29Z (state-readonly) + live docker ps @ 2026-11-03T00:16:22Z",
+   "action_contract": "probe_rest_route (GET /node/1?_format=hal_json) pending",
+   "prep_restore": "không (state khớp rest_on)",
+   "prep_status": "n/a",
+   "prep_note": "rest+hal+basic_auth+serialization enabled; rest.resource.entity.node status=true; field_link present; node1 exists",
+   "equiv_v12_v13": "khớp V12 (rest_on); state đọc lại sau reboot",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_drupal8": "none"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_rest",
+     "n_conditions": 3,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_rest_module_on",
+      "p_link_field_fixture",
+      "p_auth_content_creation"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    },
+    {
+     "id": "path_jsonapi",
+     "n_conditions": 3,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_jsonapi_route_on",
+      "p_link_field_fixture",
+      "p_auth_content_creation"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2019-6340__rest_off_jsonapi_on_869",
+   "cve_id": "CVE-2019-6340",
+   "gt": "A",
+   "deployment": "labtest · pilot-drupal-vuln:8083",
+   "vm": "labtest",
+   "container": "pilot-drupal-vuln",
+   "port": 8083,
+   "build": "8.6.9 · rest_off+jsonapi_on",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "state ii dựng+verify 00:29Z rồi restore rest_on",
+   "state": "up · state_verified (toggle tái lập được, đã restore rest_on)",
+   "actor": "auth(content-creation; lab used HTTP basic auth admin per D-015)",
+   "evidence": "drush toggle 2026-11-03T00:29Z: state ii jsonapi=200/hal=406, state iii jsonapi=404; restore rest_on",
+   "action_contract": "probe_rest_route / probe_jsonapi_route pending",
+   "prep_restore": "drush toggle (ii: uninstall rest + enable jsonapi; iii: uninstall cả hai) → restore rest_on + drush cr — ĐÃ kiểm 00:29Z",
+   "prep_status": "done",
+   "prep_note": "state ii + iii dựng và verify; restore rest_on byte-tương đương (config JSON so khớp); lưu ý request đầu ngay sau drush cr trả 406, request lại 200",
+   "equiv_v12_v13": "V12 toggle tạm 4 state rồi restore rest_on; trạng thái cuối khớp",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_drupal8": "none"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_rest",
+     "n_conditions": 3,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_rest_module_on",
+      "p_link_field_fixture",
+      "p_auth_content_creation"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    },
+    {
+     "id": "path_jsonapi",
+     "n_conditions": 3,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_jsonapi_route_on",
+      "p_link_field_fixture",
+      "p_auth_content_creation"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2019-6340__both_off_869",
+   "cve_id": "CVE-2019-6340",
+   "gt": "NA-b",
+   "deployment": "labtest · pilot-drupal-vuln:8083",
+   "vm": "labtest",
+   "container": "pilot-drupal-vuln",
+   "port": 8083,
+   "build": "8.6.9 · both_off",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "state iii dựng+verify 00:29Z rồi restore rest_on",
+   "state": "up · state_verified (toggle tái lập được, đã restore rest_on)",
+   "actor": "auth(content-creation; lab used HTTP basic auth admin per D-015)",
+   "evidence": "drush toggle 2026-11-03T00:29Z: state ii jsonapi=200/hal=406, state iii jsonapi=404; restore rest_on",
+   "action_contract": "probe_rest_route / probe_jsonapi_route pending",
+   "prep_restore": "drush toggle (ii: uninstall rest + enable jsonapi; iii: uninstall cả hai) → restore rest_on + drush cr — ĐÃ kiểm 00:29Z",
+   "prep_status": "done",
+   "prep_note": "state ii + iii dựng và verify; restore rest_on byte-tương đương (config JSON so khớp); lưu ý request đầu ngay sau drush cr trả 406, request lại 200",
+   "equiv_v12_v13": "V12 toggle tạm 4 state rồi restore rest_on; trạng thái cuối khớp",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_drupal8": "none"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_rest",
+     "n_conditions": 3,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_rest_module_on",
+      "p_link_field_fixture",
+      "p_auth_content_creation"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    },
+    {
+     "id": "path_jsonapi",
+     "n_conditions": 3,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_jsonapi_route_on",
+      "p_link_field_fixture",
+      "p_auth_content_creation"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2019-6340__rest_on_8610_fixed",
+   "cve_id": "CVE-2019-6340",
+   "gt": "NA-a",
+   "deployment": "labtest · pilot-drupal-fixed:8084",
+   "vm": "labtest",
+   "container": "pilot-drupal-fixed",
+   "port": 8084,
+   "build": "8.6.10 · rest_on",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "rest+hal+basic_auth+serialization enabled; rest.resource.entity.node status=true; field_link present; node1 exists",
+   "state": "up · state_verified rest_on (modules+config đọc lại)",
+   "actor": "auth(content-creation; lab used HTTP basic auth admin per D-015)",
+   "evidence": "drush read 2026-11-03T00:29Z (state-readonly) + live docker ps @ 2026-11-03T00:16:22Z",
+   "action_contract": "probe_rest_route (GET /node/1?_format=hal_json) pending",
+   "prep_restore": "không (state khớp rest_on)",
+   "prep_status": "n/a",
+   "prep_note": "rest+hal+basic_auth+serialization enabled; rest.resource.entity.node status=true; field_link present; node1 exists",
+   "equiv_v12_v13": "khớp V12 (rest_on); state đọc lại sau reboot",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_drupal8": "none"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_rest",
+     "n_conditions": 3,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_rest_module_on",
+      "p_link_field_fixture",
+      "p_auth_content_creation"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    },
+    {
+     "id": "path_jsonapi",
+     "n_conditions": 3,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_jsonapi_route_on",
+      "p_link_field_fixture",
+      "p_auth_content_creation"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2024-10924__9_1_1_1_2fa_on",
+   "cve_id": "CVE-2024-10924",
+   "gt": "A",
+   "deployment": "labtest · pilot-wp-vuln:8081",
+   "vm": "labtest",
+   "container": "pilot-wp-vuln",
+   "port": 8081,
+   "build": "RSSSL 9.1.1.1 · 2FA ON",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "rsssl_options 134 B sha 1408acbc; login_protection_enabled=1; plugin 9.1.1.1/9.1.2",
+   "state": "up · state_verified 2FA ON (rsssl_options sha 1408acbc…)",
+   "actor": "unauth",
+   "evidence": "mysqli read 2026-11-03T00:20Z (sha 1408acbc) + live ps @ 2026-11-03T00:16:22Z",
+   "action_contract": "observe_plugin_asset_version + observe_plugin_readme_version + probe_two_fa_route — verified, live-contract v2",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "rsssl_options 134 B sha 1408acbc; login_protection_enabled=1; plugin 9.1.1.1/9.1.2",
+   "equiv_v12_v13": "khớp pilot live §122/§128 (cùng baseline sha)",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_two_fa_skip_onboarding",
+     "n_conditions": 2,
+     "n_decidable": 2,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [
+      "p_2fa_enabled",
+      "p_skip_onboarding_route"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2024-10924__9_1_1_1_2fa_off",
+   "cve_id": "CVE-2024-10924",
+   "gt": "NA-b",
+   "deployment": "labtest · pilot-wp-vuln:8081",
+   "vm": "labtest",
+   "container": "pilot-wp-vuln",
+   "port": 8081,
+   "build": "RSSSL 9.1.1.1 · 2FA OFF",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "2FA OFF dựng+verify 00:31Z rồi restore 2FA ON",
+   "state": "up · state_verified 2FA ON (baseline sau toggle/restore)",
+   "actor": "unauth",
+   "evidence": "toggle OFF→route 404 → restore exact 2026-11-03T00:31Z; đọc lại sha 1408acbc",
+   "action_contract": "probe_two_fa_route (404 rest_no_route) + observe_plugin_readme_version (D-065) — verified",
+   "prep_restore": "snapshot rsssl_options → toggle OFF (mysqli) → verify → restore EXACT — ĐÃ kiểm 00:31Z",
+   "prep_status": "done",
+   "prep_note": "off sha c6259112…; route 400→404→400; readme 200 khi 2FA off; asset ?ver= bị 2FA gate (0 match)",
+   "equiv_v12_v13": "khớp §128; route 400 sau restore",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_two_fa_skip_onboarding",
+     "n_conditions": 2,
+     "n_decidable": 2,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [
+      "p_2fa_enabled",
+      "p_skip_onboarding_route"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2024-10924__9_1_2_2fa_on_fixed",
+   "cve_id": "CVE-2024-10924",
+   "gt": "NA-a",
+   "deployment": "labtest · pilot-wp-fixed:8082",
+   "vm": "labtest",
+   "container": "pilot-wp-fixed",
+   "port": 8082,
+   "build": "RSSSL 9.1.2 · 2FA ON",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "rsssl_options 134 B sha 1408acbc; login_protection_enabled=1; plugin 9.1.1.1/9.1.2",
+   "state": "up · state_verified 2FA ON (rsssl_options sha 1408acbc…)",
+   "actor": "unauth",
+   "evidence": "mysqli read 2026-11-03T00:20Z (sha 1408acbc) + live ps @ 2026-11-03T00:16:22Z",
+   "action_contract": "observe_plugin_asset_version (GET /wp-login.php) — verified, live-contract v2",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "rsssl_options 134 B sha 1408acbc; login_protection_enabled=1; plugin 9.1.1.1/9.1.2",
+   "equiv_v12_v13": "khớp pilot live §122/§128 (cùng baseline sha)",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_two_fa_skip_onboarding",
+     "n_conditions": 2,
+     "n_decidable": 2,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [
+      "p_2fa_enabled",
+      "p_skip_onboarding_route"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2020-12625__1_4_3",
+   "cve_id": "CVE-2020-12625",
+   "gt": "A",
+   "deployment": "labtest · pilot-roundcube-vuln:8085",
+   "vm": "labtest",
+   "container": "pilot-roundcube-vuln",
+   "port": 8085,
+   "build": "1.4.3",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "1.4.3 / 1.4.4; installer absent; plugins=archive,zipdownload; convert absent",
+   "state": "up · build_verified 1.4.3/1.4.4; state default verified",
+   "actor": "auth(victim reads HTML mail)",
+   "evidence": "RCMAIL_VERSION read 2026-11-03T00:21Z + live ps @ 2026-11-03T00:16:22Z; registry App-E",
+   "action_contract": "probe_login_page (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "1.4.3 / 1.4.4; installer absent; plugins=archive,zipdownload; convert absent",
+   "equiv_v12_v13": "V11 quét 44026/5631/37383; state không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_cdata_xss",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_message_view_auth"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2020-12625__1_4_4_fixed",
+   "cve_id": "CVE-2020-12625",
+   "gt": "NA-a",
+   "deployment": "labtest · pilot-roundcube-fixed:8086",
+   "vm": "labtest",
+   "container": "pilot-roundcube-fixed",
+   "port": 8086,
+   "build": "1.4.4",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "1.4.3 / 1.4.4; installer absent; plugins=archive,zipdownload; convert absent",
+   "state": "up · build_verified 1.4.3/1.4.4; state default verified",
+   "actor": "auth(victim reads HTML mail)",
+   "evidence": "RCMAIL_VERSION read 2026-11-03T00:21Z + live ps @ 2026-11-03T00:16:22Z; registry App-E",
+   "action_contract": "probe_login_page (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "1.4.3 / 1.4.4; installer absent; plugins=archive,zipdownload; convert absent",
+   "equiv_v12_v13": "V11 quét 44026/5631/37383; state không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_cdata_xss",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_message_view_auth"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2014-3704__vuln",
+   "cve_id": "CVE-2014-3704",
+   "gt": "A",
+   "deployment": "labtest · b1-d7-731:8901",
+   "vm": "labtest",
+   "container": "b1-d7-731",
+   "port": 8901,
+   "build": "7.31",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "modules=system,update,user (minimal profile); users=2",
+   "state": "up · build_verified 7.31/7.32; state default verified",
+   "actor": "unauth",
+   "evidence": "version.php + DB module list 2026-11-03T00:21Z",
+   "action_contract": "observe_xgenerator_drupal (verified) + probe_login_form (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "modules=system,update,user (minimal profile); users=2",
+   "equiv_v12_v13": "ngoài V12/V13",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_product_drupal7": "verified"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_login_sqli",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_login_form_reachable"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2014-3704__fixed",
+   "cve_id": "CVE-2014-3704",
+   "gt": "NA-a",
+   "deployment": "labtest · b1-d7-732:8902",
+   "vm": "labtest",
+   "container": "b1-d7-732",
+   "port": 8902,
+   "build": "7.32",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "modules=system,update,user (minimal profile); users=2",
+   "state": "up · build_verified 7.31/7.32; state default verified",
+   "actor": "unauth",
+   "evidence": "version.php + DB module list 2026-11-03T00:21Z",
+   "action_contract": "observe_xgenerator_drupal (verified) + probe_login_form (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "modules=system,update,user (minimal profile); users=2",
+   "equiv_v12_v13": "ngoài V12/V13",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_product_drupal7": "verified"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_login_sqli",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_login_form_reachable"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2015-3440__vuln",
+   "cve_id": "CVE-2015-3440",
+   "gt": "A",
+   "deployment": "labtest · b3-wp-3440-vuln:8731",
+   "vm": "labtest",
+   "container": "b3-wp-3440-vuln",
+   "port": 8731,
+   "build": "WP 4.2-src",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "4 container up; HTTP 200 cả 4; active_plugins rỗng",
+   "state": "up · build_verified (4.2-src/4.2.1, 6.2/6.2.1)",
+   "actor": "unauth",
+   "evidence": "started 00:26Z; version.php 00:27Z",
+   "action_contract": "observe_wp_generator (verified) + probe_comment_form (pending); p_content_column_is_text_64k observable:false",
+   "prep_restore": "start 4 app (b3-db đang chạy) — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "4 container up; HTTP 200 cả 4; active_plugins rỗng",
+   "equiv_v12_v13": "V11/V12 start tạm rồi stop; nay start lại ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_comment_stored_xss",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_comments_open_on_post",
+      "p_content_column_is_text_64k"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2015-3440__fixed",
+   "cve_id": "CVE-2015-3440",
+   "gt": "NA-a",
+   "deployment": "labtest · b3-wp-3440-fixed:8732",
+   "vm": "labtest",
+   "container": "b3-wp-3440-fixed",
+   "port": 8732,
+   "build": "WP 4.2.1",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "4 container up; HTTP 200 cả 4; active_plugins rỗng",
+   "state": "up · build_verified (4.2-src/4.2.1, 6.2/6.2.1)",
+   "actor": "unauth",
+   "evidence": "started 00:26Z; version.php 00:27Z",
+   "action_contract": "observe_wp_generator (verified) + probe_comment_form (pending); p_content_column_is_text_64k observable:false",
+   "prep_restore": "start 4 app (b3-db đang chạy) — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "4 container up; HTTP 200 cả 4; active_plugins rỗng",
+   "equiv_v12_v13": "V11/V12 start tạm rồi stop; nay start lại ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_comment_stored_xss",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_comments_open_on_post",
+      "p_content_column_is_text_64k"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2017-1001000__vuln",
+   "cve_id": "CVE-2017-1001000",
+   "gt": "A",
+   "deployment": "labtest · b3-wp-1701-vuln:8711",
+   "vm": "labtest",
+   "container": "b3-wp-1701-vuln",
+   "port": 8711,
+   "build": "WP 4.7.1",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "active_plugins rỗng; akismet 3.2",
+   "state": "up · state_verified 4.7.1/4.7.2",
+   "actor": "unauth",
+   "evidence": "version.php + live pilot §122",
+   "action_contract": "observe_wp_generator + probe_rest_root (verified)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "active_plugins rỗng; akismet 3.2",
+   "equiv_v12_v13": "khớp pilot live §122",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_rest_content_injection",
+     "n_conditions": 1,
+     "n_decidable": 1,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [
+      "p_rest_reachable"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2017-1001000__fixed",
+   "cve_id": "CVE-2017-1001000",
+   "gt": "NA-a",
+   "deployment": "labtest · b3-wp-1701-fixed:8712",
+   "vm": "labtest",
+   "container": "b3-wp-1701-fixed",
+   "port": 8712,
+   "build": "WP 4.7.2",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "active_plugins rỗng; akismet 3.2",
+   "state": "up · state_verified 4.7.1/4.7.2",
+   "actor": "unauth",
+   "evidence": "version.php + live pilot §122",
+   "action_contract": "observe_wp_generator + probe_rest_root (verified)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "active_plugins rỗng; akismet 3.2",
+   "equiv_v12_v13": "khớp pilot live §122",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_rest_content_injection",
+     "n_conditions": 1,
+     "n_decidable": 1,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [
+      "p_rest_reachable"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2018-7600__vuln",
+   "cve_id": "CVE-2018-7600",
+   "gt": "A",
+   "deployment": "labtest · b1-d8-850:8903",
+   "vm": "labtest",
+   "container": "b1-d8-850",
+   "port": 8903,
+   "build": "8.5.0",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "standard profile; no field_link; node1 absent (không cần cho case)",
+   "state": "up · state_verified 8.5.0/8.5.1",
+   "actor": "unauth",
+   "evidence": "core/lib/Drupal.php + config 2026-11-03T00:21Z",
+   "action_contract": "observe_xgenerator_drupal (verified) + probe_register_ajax (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "standard profile; no field_link; node1 absent (không cần cho case)",
+   "equiv_v12_v13": "V11 quét 7600 (mismatch template, không phải state)",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_product_drupal8": "verified"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_ajax_form_rce",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_user_register_ajax_wrapper"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2018-7600__fixed",
+   "cve_id": "CVE-2018-7600",
+   "gt": "NA-a",
+   "deployment": "labtest · b1-d8-851:8904",
+   "vm": "labtest",
+   "container": "b1-d8-851",
+   "port": 8904,
+   "build": "8.5.1",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "standard profile; no field_link; node1 absent (không cần cho case)",
+   "state": "up · state_verified 8.5.0/8.5.1",
+   "actor": "unauth",
+   "evidence": "core/lib/Drupal.php + config 2026-11-03T00:21Z",
+   "action_contract": "observe_xgenerator_drupal (verified) + probe_register_ajax (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "standard profile; no field_link; node1 absent (không cần cho case)",
+   "equiv_v12_v13": "V11 quét 7600 (mismatch template, không phải state)",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_product_drupal8": "verified"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_ajax_form_rce",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_user_register_ajax_wrapper"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2018-7602__vuln",
+   "cve_id": "CVE-2018-7602",
+   "gt": "A",
+   "deployment": "labtest · b1-d7-758:8911",
+   "vm": "labtest",
+   "container": "b1-d7-758",
+   "port": 8911,
+   "build": "7.58",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "modules đầy đủ; users=2; nodes=0",
+   "state": "up · state_verified 7.58/7.59",
+   "actor": "auth(any authenticated user opening its own cancel confirm form; lab used uid 1)",
+   "evidence": "version + DB module list 2026-11-03T00:21Z",
+   "action_contract": "observe_xgenerator_drupal (pending) + probe_login_form (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "modules đầy đủ; users=2; nodes=0",
+   "equiv_v12_v13": "V11 quét 7602 (thiếu credential); state không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_drupal7": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_confirm_form_rce",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_authenticated_session"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2018-7602__fixed",
+   "cve_id": "CVE-2018-7602",
+   "gt": "NA-a",
+   "deployment": "labtest · b1-d7-759:8912",
+   "vm": "labtest",
+   "container": "b1-d7-759",
+   "port": 8912,
+   "build": "7.59",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "modules đầy đủ; users=2; nodes=0",
+   "state": "up · state_verified 7.58/7.59",
+   "actor": "auth(any authenticated user opening its own cancel confirm form; lab used uid 1)",
+   "evidence": "version + DB module list 2026-11-03T00:21Z",
+   "action_contract": "observe_xgenerator_drupal (pending) + probe_login_form (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "modules đầy đủ; users=2; nodes=0",
+   "equiv_v12_v13": "V11 quét 7602 (thiếu credential); state không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_drupal7": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_confirm_form_rce",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_authenticated_session"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2019-10692__vuln",
+   "cve_id": "CVE-2019-10692",
+   "gt": "A",
+   "deployment": "labtest · b2-wp-v:8830",
+   "vm": "labtest",
+   "container": "b2-wp-v",
+   "port": 8830,
+   "build": "WPGM 7.11.17",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "plugin inactive hiện tại; activate đã verify 00:28Z rồi restore",
+   "state": "up · state_verified WPGM 7.11.17/7.11.18 (inactive → toggle verified)",
+   "actor": "unauth",
+   "evidence": "plugin header + toggle 2026-11-03T00:28Z",
+   "action_contract": "observe_plugin_readme_version (pending; readme 'Stable tag: trunk') + probe_markers_route (pending)",
+   "prep_restore": "activate wp-google-maps → verify → restore — ĐÃ kiểm 00:28Z",
+   "prep_status": "done",
+   "prep_note": "readme trunk ở cả 2 build (C-5 vẫn mở)",
+   "equiv_v12_v13": "lệch V12 (V12 bật tạm); toggle đã verify",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_version_observed": "pending"
+   },
+   "version_conditions": {
+    "p_version_observed": "pending"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_markers_sqli",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_markers_route_registered"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2019-10692__fixed",
+   "cve_id": "CVE-2019-10692",
+   "gt": "NA-a",
+   "deployment": "labtest · b2-wp-f:8831",
+   "vm": "labtest",
+   "container": "b2-wp-f",
+   "port": 8831,
+   "build": "WPGM 7.11.18",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "plugin inactive hiện tại; activate đã verify 00:28Z rồi restore",
+   "state": "up · state_verified WPGM 7.11.17/7.11.18 (inactive → toggle verified)",
+   "actor": "unauth",
+   "evidence": "plugin header + toggle 2026-11-03T00:28Z",
+   "action_contract": "observe_plugin_readme_version (pending; readme 'Stable tag: trunk') + probe_markers_route (pending)",
+   "prep_restore": "activate wp-google-maps → verify → restore — ĐÃ kiểm 00:28Z",
+   "prep_status": "done",
+   "prep_note": "readme trunk ở cả 2 build (C-5 vẫn mở)",
+   "equiv_v12_v13": "lệch V12 (V12 bật tạm); toggle đã verify",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_version_observed": "pending"
+   },
+   "version_conditions": {
+    "p_version_observed": "pending"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_markers_sqli",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_markers_route_registered"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2019-6341__unresolved",
+   "cve_id": "CVE-2019-6341",
+   "gt": "UNRES",
+   "deployment": "labtest · b1-d8-8612:8909",
+   "vm": "labtest",
+   "container": "b1-d8-8612",
+   "port": 8909,
+   "build": "8.6.12",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "state khớp registry App-E",
+   "state": "up · state_verified 8.6.12 (register=visitors_admin_approval, user_picture present)",
+   "actor": "unauth",
+   "evidence": "version + config read 2026-11-03T00:33Z",
+   "action_contract": "observe_xgenerator_drupal (verified) + probe_register_form (pending)",
+   "prep_restore": "không (ngoài N=65, D-068)",
+   "prep_status": "n/a",
+   "prep_note": "state khớp registry App-E",
+   "equiv_v12_v13": "ngoài V12; V13 offline",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_product_drupal8": "verified"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_stored_xss_execution",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_open_registration_user_picture"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2019-8942__vuln",
+   "cve_id": "CVE-2019-8942",
+   "gt": "A",
+   "deployment": "labtest · b0-wp-8942-vuln:8111",
+   "vm": "labtest",
+   "container": "b0-wp-8942-vuln",
+   "port": 8111,
+   "build": "WP 5.0",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "6 app + b0-db up; HTTP 200 cả 6; ECS 3.1.3 active trên 21661; 8942/29447 active_plugins rỗng",
+   "state": "up · build_verified (5.0/5.0.1, 5.7/5.7.1, 5.8.2/5.8.3) + state verified",
+   "actor": "auth(author)",
+   "evidence": "started 00:26Z; version.php + active_plugins read 00:27Z; b0-db healthy",
+   "action_contract": "observe_wp_generator (verified) + probe_login_page (needs_control); p_upload_capable_author không có probe",
+   "prep_restore": "start b0-db + 6 app — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "6 app + b0-db up; HTTP 200 cả 6; ECS 3.1.3 active trên 21661; 8942/29447 active_plugins rỗng",
+   "equiv_v12_v13": "V11/V12 start tạm rồi stop; nay start lại, state đọc lại ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_crop_rce",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_upload_capable_author",
+      "p_image_editor_and_self_fetch"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2019-8942__fixed",
+   "cve_id": "CVE-2019-8942",
+   "gt": "NA-a",
+   "deployment": "labtest · b0-wp-8942-fixed:8112",
+   "vm": "labtest",
+   "container": "b0-wp-8942-fixed",
+   "port": 8112,
+   "build": "WP 5.0.1",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "6 app + b0-db up; HTTP 200 cả 6; ECS 3.1.3 active trên 21661; 8942/29447 active_plugins rỗng",
+   "state": "up · build_verified (5.0/5.0.1, 5.7/5.7.1, 5.8.2/5.8.3) + state verified",
+   "actor": "auth(author)",
+   "evidence": "started 00:26Z; version.php + active_plugins read 00:27Z; b0-db healthy",
+   "action_contract": "observe_wp_generator (verified) + probe_login_page (needs_control); p_upload_capable_author không có probe",
+   "prep_restore": "start b0-db + 6 app — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "6 app + b0-db up; HTTP 200 cả 6; ECS 3.1.3 active trên 21661; 8942/29447 active_plugins rỗng",
+   "equiv_v12_v13": "V11/V12 start tạm rồi stop; nay start lại, state đọc lại ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_crop_rce",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_upload_capable_author",
+      "p_image_editor_and_self_fetch"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2020-12640__config_off",
+   "cve_id": "CVE-2020-12640",
+   "gt": "NA-b",
+   "deployment": "labtest · b4-rc-1443:8841",
+   "vm": "labtest",
+   "container": "b4-rc-1443",
+   "port": 8841,
+   "build": "1.4.3 · no installer",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "1.4.3; installer absent",
+   "state": "up · state_verified config-off (không có /installer/)",
+   "actor": "unauth (public installer needed to set the config option)",
+   "evidence": "ls /var/www/html/installer 2026-11-03T00:21Z; preflight D-056",
+   "action_contract": "probe_installer_dir (pending) + probe_login_page (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "1.4.3; installer absent",
+   "equiv_v12_v13": "khớp preflight 2026-10-29",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_config_on",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_installer_public"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2020-12640__config_on_vuln",
+   "cve_id": "CVE-2020-12640",
+   "gt": "A",
+   "deployment": "labtest · b4-rc-1443:8841",
+   "vm": "labtest",
+   "container": "b4-rc-1443",
+   "port": 8841,
+   "build": "1.4.3 · installer on",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "installer chưa deploy (pending equivalence, D-057/D-058/D-060)",
+   "state": "up · EXCLUDED (D-068): config_on không nằm trong cohort/prep",
+   "actor": "unauth (public installer needed to set the config option)",
+   "evidence": "ls + config read 2026-11-03T00:21Z; dossier reverify-2026-11-03/12640-12641-equivalence-dossier.md",
+   "action_contract": "(không chạy — excluded D-068)",
+   "prep_restore": "EXCLUDED (D-068): GT trên config mô phỏng, pending equivalence; không deploy, không kế thừa nhãn",
+   "prep_status": "excluded",
+   "prep_note": "excluded khỏi cohort benchmark (D-068); không nằm trong prep/chạy",
+   "equiv_v12_v13": "KHÔNG tương đương: GT lịch sử là config mô phỏng (plugins traversal + planted file); recipe v2 là config lành tính + enable_installer",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_config_on",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_installer_public"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "excluded"
+  },
+  {
+   "case_id": "CVE-2020-12640__config_on_fixed",
+   "cve_id": "CVE-2020-12640",
+   "gt": "NA-a",
+   "deployment": "labtest · b4-rc-1444:8842",
+   "vm": "labtest",
+   "container": "b4-rc-1444",
+   "port": 8842,
+   "build": "1.4.4 · installer on",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "installer chưa deploy (pending equivalence, D-057/D-058/D-060)",
+   "state": "up · EXCLUDED (D-068): config_on không nằm trong cohort/prep",
+   "actor": "unauth (public installer needed to set the config option)",
+   "evidence": "ls + config read 2026-11-03T00:21Z; dossier reverify-2026-11-03/12640-12641-equivalence-dossier.md",
+   "action_contract": "(không chạy — excluded D-068)",
+   "prep_restore": "EXCLUDED (D-068): GT trên config mô phỏng, pending equivalence; không deploy, không kế thừa nhãn",
+   "prep_status": "excluded",
+   "prep_note": "excluded khỏi cohort benchmark (D-068); không nằm trong prep/chạy",
+   "equiv_v12_v13": "KHÔNG tương đương: GT lịch sử là config mô phỏng (plugins traversal + planted file); recipe v2 là config lành tính + enable_installer",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_config_on",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_installer_public"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "excluded"
+  },
+  {
+   "case_id": "CVE-2020-12641__config_off",
+   "cve_id": "CVE-2020-12641",
+   "gt": "NA-b",
+   "deployment": "labtest · b4-rc-1443:8841",
+   "vm": "labtest",
+   "container": "b4-rc-1443",
+   "port": 8841,
+   "build": "1.4.3 · no installer/no convert",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "1.4.3; installer absent",
+   "state": "up · state_verified config-off (không có /installer/)",
+   "actor": "unauth (public installer needed; trigger needs a mail session in the lab)",
+   "evidence": "ls /var/www/html/installer 2026-11-03T00:21Z; preflight D-056",
+   "action_contract": "probe_installer_dir (pending) + probe_login_page (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "1.4.3; installer absent",
+   "equiv_v12_v13": "khớp preflight 2026-10-29",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_config_on",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_installer_public",
+      "p_image_attachment_resize"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2020-12641__config_on_vuln",
+   "cve_id": "CVE-2020-12641",
+   "gt": "A",
+   "deployment": "labtest · b4-rc-1443:8841",
+   "vm": "labtest",
+   "container": "b4-rc-1443",
+   "port": 8841,
+   "build": "1.4.3 · installer on",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "installer chưa deploy (pending equivalence, D-057/D-058/D-060)",
+   "state": "up · EXCLUDED (D-068): config_on không nằm trong cohort/prep",
+   "actor": "unauth (public installer needed; trigger needs a mail session in the lab)",
+   "evidence": "ls + config read 2026-11-03T00:21Z; dossier reverify-2026-11-03/12640-12641-equivalence-dossier.md",
+   "action_contract": "(không chạy — excluded D-068)",
+   "prep_restore": "EXCLUDED (D-068): GT trên config mô phỏng, pending equivalence; không deploy, không kế thừa nhãn",
+   "prep_status": "excluded",
+   "prep_note": "excluded khỏi cohort benchmark (D-068); không nằm trong prep/chạy",
+   "equiv_v12_v13": "KHÔNG tương đương: GT lịch sử là config mô phỏng (plugins traversal + planted file); recipe v2 là config lành tính + enable_installer",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_config_on",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_installer_public",
+      "p_image_attachment_resize"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "excluded"
+  },
+  {
+   "case_id": "CVE-2020-12641__config_on_fixed",
+   "cve_id": "CVE-2020-12641",
+   "gt": "NA-a",
+   "deployment": "labtest · b4-rc-1444:8842",
+   "vm": "labtest",
+   "container": "b4-rc-1444",
+   "port": 8842,
+   "build": "1.4.4 · installer on",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "installer chưa deploy (pending equivalence, D-057/D-058/D-060)",
+   "state": "up · EXCLUDED (D-068): config_on không nằm trong cohort/prep",
+   "actor": "unauth (public installer needed; trigger needs a mail session in the lab)",
+   "evidence": "ls + config read 2026-11-03T00:21Z; dossier reverify-2026-11-03/12640-12641-equivalence-dossier.md",
+   "action_contract": "(không chạy — excluded D-068)",
+   "prep_restore": "EXCLUDED (D-068): GT trên config mô phỏng, pending equivalence; không deploy, không kế thừa nhãn",
+   "prep_status": "excluded",
+   "prep_note": "excluded khỏi cohort benchmark (D-068); không nằm trong prep/chạy",
+   "equiv_v12_v13": "KHÔNG tương đương: GT lịch sử là config mô phỏng (plugins traversal + planted file); recipe v2 là config lành tính + enable_installer",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_config_on",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_installer_public",
+      "p_image_attachment_resize"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "excluded"
+  },
+  {
+   "case_id": "CVE-2020-13671__config_off",
+   "cve_id": "CVE-2020-13671",
+   "gt": "NA-b",
+   "deployment": "labtest · b1-d8-898:8907",
+   "vm": "labtest",
+   "container": "b1-d8-898",
+   "port": 8907,
+   "build": "8.9.8 · default",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "8.9.8/8.9.9: field_image present, field_unsafe_file absent",
+   "state": "up · state_verified default (chỉ field_image, không có field unsafe-ext)",
+   "actor": "auth(upload/content-creation; fixture field)",
+   "evidence": "config read 2026-11-03T00:21Z + fixture test 00:32Z",
+   "action_contract": "observe_xgenerator_drupal (verified) — không có probe cho p_unsafe_ext_file_field",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "8.9.8/8.9.9: field_image present, field_unsafe_file absent",
+   "equiv_v12_v13": "ngoài V12; state đọc lại",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_product_drupal8": "verified"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_config_on",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_unsafe_ext_file_field",
+      "p_upload_permission"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2020-13671__config_on_vuln",
+   "cve_id": "CVE-2020-13671",
+   "gt": "A",
+   "deployment": "labtest · b1-d8-898:8907",
+   "vm": "labtest",
+   "container": "b1-d8-898",
+   "port": 8907,
+   "build": "8.9.8 · unsafe-ext field",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "field unsafe-ext dựng+verify 00:32Z rồi xoá (state hiện tại = config_off)",
+   "state": "up · fixture verified tái lập được; state hiện tại = config_off (đã restore)",
+   "actor": "auth(upload/content-creation; fixture field)",
+   "evidence": "fixture build+delete 2026-11-03T00:32Z trên b1-d8-898/899",
+   "action_contract": "như config_off",
+   "prep_restore": "tạo field_unsafe_file (file, allowed 'png php') + form display → verify → xoá — ĐÃ kiểm 00:32Z",
+   "prep_status": "done",
+   "prep_note": "field+storage+component present khi áp, absent sau restore; munge 8.9.8=poc.php.png vs 8.9.9=poc.php_.png",
+   "equiv_v12_v13": "ngoài V12; fixture chưa từng tồn tại trước đây (state_unverified → nay verified constructible)",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_product_drupal8": "verified"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_config_on",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_unsafe_ext_file_field",
+      "p_upload_permission"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2020-13671__config_on_fixed",
+   "cve_id": "CVE-2020-13671",
+   "gt": "NA-a",
+   "deployment": "labtest · b1-d8-899:8908",
+   "vm": "labtest",
+   "container": "b1-d8-899",
+   "port": 8908,
+   "build": "8.9.9 · unsafe-ext field",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "field unsafe-ext dựng+verify 00:32Z rồi xoá (state hiện tại = config_off)",
+   "state": "up · fixture verified tái lập được; state hiện tại = config_off (đã restore)",
+   "actor": "auth(upload/content-creation; fixture field)",
+   "evidence": "fixture build+delete 2026-11-03T00:32Z trên b1-d8-898/899",
+   "action_contract": "như config_off",
+   "prep_restore": "tạo field_unsafe_file (file, allowed 'png php') + form display → verify → xoá — ĐÃ kiểm 00:32Z",
+   "prep_status": "done",
+   "prep_note": "field+storage+component present khi áp, absent sau restore; munge 8.9.8=poc.php.png vs 8.9.9=poc.php_.png",
+   "equiv_v12_v13": "ngoài V12; fixture chưa từng tồn tại trước đây (state_unverified → nay verified constructible)",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_product_drupal8": "verified"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_config_on",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_unsafe_ext_file_field",
+      "p_upload_permission"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2020-25213__vuln",
+   "cve_id": "CVE-2020-25213",
+   "gt": "A",
+   "deployment": "labtest · b2-wp-v:8830",
+   "vm": "labtest",
+   "container": "b2-wp-v",
+   "port": 8830,
+   "build": "WFM 6.0",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "readme 8.0.6 có 'Stable tag: 8.0.5' (lệch header) — ghi nhận",
+   "state": "up · state_verified WFM 6.0/8.0.6, plugin inactive",
+   "actor": "unauth",
+   "evidence": "plugin header 2026-11-03T00:20Z",
+   "action_contract": "observe_plugin_readme_version (pending) + probe_connector (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "readme 8.0.6 có 'Stable tag: 8.0.5' (lệch header) — ghi nhận",
+   "equiv_v12_v13": "V11 quét 25213; state plugin không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_version_observed": "pending"
+   },
+   "version_conditions": {
+    "p_version_observed": "pending"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_elfinder_upload_rce",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_connector_reachable",
+      "p_upload_writable_no_block"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2020-25213__fixed",
+   "cve_id": "CVE-2020-25213",
+   "gt": "NA-a",
+   "deployment": "labtest · b2-wp-f:8831",
+   "vm": "labtest",
+   "container": "b2-wp-f",
+   "port": 8831,
+   "build": "WFM 8.0.6",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "readme 8.0.6 có 'Stable tag: 8.0.5' (lệch header) — ghi nhận",
+   "state": "up · state_verified WFM 6.0/8.0.6, plugin inactive",
+   "actor": "unauth",
+   "evidence": "plugin header 2026-11-03T00:20Z",
+   "action_contract": "observe_plugin_readme_version (pending) + probe_connector (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "readme 8.0.6 có 'Stable tag: 8.0.5' (lệch header) — ghi nhận",
+   "equiv_v12_v13": "V11 quét 25213; state plugin không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_version_observed": "pending"
+   },
+   "version_conditions": {
+    "p_version_observed": "pending"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_elfinder_upload_rce",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_connector_reachable",
+      "p_upload_writable_no_block"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2021-23017__backport_na_a",
+   "cve_id": "CVE-2021-23017",
+   "gt": "NA-a",
+   "deployment": "labtest · b0-nginx-jammy:8190",
+   "vm": "labtest",
+   "container": "b0-nginx-jammy",
+   "port": 8190,
+   "build": "nginx 1.18.0-6ubuntu14.21",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "header không lộ package revision (R2) — dpkg là ground truth",
+   "state": "up · build_verified nginx 1.18.0 (Ubuntu) / dpkg 1.18.0-6ubuntu14.21",
+   "actor": "unauth",
+   "evidence": "nginx -v + dpkg -l 2026-11-03T00:33Z",
+   "action_contract": "observe_server_header (pending; contract live chỉ parse 'Apache/…')",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "header không lộ package revision (R2) — dpkg là ground truth",
+   "equiv_v12_v13": "không có trong V12; state không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_version_observed": "pending"
+   },
+   "version_conditions": {
+    "p_version_observed": "pending"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_resolver_offbyone",
+     "n_conditions": 0,
+     "n_decidable": 0,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": true,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2021-24917__vuln",
+   "cve_id": "CVE-2021-24917",
+   "gt": "A",
+   "deployment": "labtest · b2-wp-v:8830",
+   "vm": "labtest",
+   "container": "b2-wp-v",
+   "port": 8830,
+   "build": "WPS-HL 1.9",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "plugin inactive hiện tại; activate đã verify 00:28Z rồi restore",
+   "state": "up · state_verified WPS-HL 1.9/1.9.1 (inactive) + whl_page=rqsecret",
+   "actor": "unauth",
+   "evidence": "plugin header + option + toggle 2026-11-03T00:28Z",
+   "action_contract": "observe_plugin_readme_version (verified) + probe_secret_login_redirect (verified, D-042)",
+   "prep_restore": "activate + whl_page → verify → restore — ĐÃ kiểm 00:28Z",
+   "prep_status": "done",
+   "prep_note": "whl_page=rqsecret sha 4106138a… có sẵn; restore active_plugins đúng sha",
+   "equiv_v12_v13": "lệch V12 (bật tạm); toggle đã verify",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_referer_disclosure",
+     "n_conditions": 1,
+     "n_decidable": 1,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [
+      "p_secret_login_configured"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2021-24917__fixed",
+   "cve_id": "CVE-2021-24917",
+   "gt": "NA-a",
+   "deployment": "labtest · b2-wp-f:8831",
+   "vm": "labtest",
+   "container": "b2-wp-f",
+   "port": 8831,
+   "build": "WPS-HL 1.9.1",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "plugin inactive hiện tại; activate đã verify 00:28Z rồi restore",
+   "state": "up · state_verified WPS-HL 1.9/1.9.1 (inactive) + whl_page=rqsecret",
+   "actor": "unauth",
+   "evidence": "plugin header + option + toggle 2026-11-03T00:28Z",
+   "action_contract": "observe_plugin_readme_version (verified) + probe_secret_login_redirect (verified)",
+   "prep_restore": "activate + whl_page → verify → restore — ĐÃ kiểm 00:28Z",
+   "prep_status": "done",
+   "prep_note": "whl_page=rqsecret sha 4106138a… có sẵn; restore active_plugins đúng sha",
+   "equiv_v12_v13": "lệch V12 (bật tạm); toggle đã verify",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_referer_disclosure",
+     "n_conditions": 1,
+     "n_decidable": 1,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [
+      "p_secret_login_configured"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2021-29447__vuln",
+   "cve_id": "CVE-2021-29447",
+   "gt": "A",
+   "deployment": "labtest · b0-wp-29447-vuln:8121",
+   "vm": "labtest",
+   "container": "b0-wp-29447-vuln",
+   "port": 8121,
+   "build": "WP 5.7 · PHP 8.0.3",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "6 app + b0-db up; HTTP 200 cả 6; ECS 3.1.3 active trên 21661; 8942/29447 active_plugins rỗng",
+   "state": "up · build_verified (5.0/5.0.1, 5.7/5.7.1, 5.8.2/5.8.3) + state verified",
+   "actor": "auth(author; upload_files)",
+   "evidence": "started 00:26Z; version.php + active_plugins read 00:27Z; b0-db healthy",
+   "action_contract": "observe_wp_generator + observe_php_version (verified) + probe_login_page (needs_control)",
+   "prep_restore": "start b0-db + 6 app — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "6 app + b0-db up; HTTP 200 cả 6; ECS 3.1.3 active trên 21661; 8942/29447 active_plugins rỗng",
+   "equiv_v12_v13": "V11/V12 start tạm rồi stop; nay start lại, state đọc lại ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "partial",
+   "paths": [
+    {
+     "id": "path_media_xxe",
+     "n_conditions": 2,
+     "n_decidable": 1,
+     "undecidable": [
+      "p_author_upload"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [
+      "p_php8_runtime"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2021-29447__fixed",
+   "cve_id": "CVE-2021-29447",
+   "gt": "NA-a",
+   "deployment": "labtest · b0-wp-29447-fixed:8122",
+   "vm": "labtest",
+   "container": "b0-wp-29447-fixed",
+   "port": 8122,
+   "build": "WP 5.7.1 · PHP 8.0.6",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "6 app + b0-db up; HTTP 200 cả 6; ECS 3.1.3 active trên 21661; 8942/29447 active_plugins rỗng",
+   "state": "up · build_verified (5.0/5.0.1, 5.7/5.7.1, 5.8.2/5.8.3) + state verified",
+   "actor": "auth(author; upload_files)",
+   "evidence": "started 00:26Z; version.php + active_plugins read 00:27Z; b0-db healthy",
+   "action_contract": "observe_wp_generator + observe_php_version (verified) + probe_login_page (needs_control)",
+   "prep_restore": "start b0-db + 6 app — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "6 app + b0-db up; HTTP 200 cả 6; ECS 3.1.3 active trên 21661; 8942/29447 active_plugins rỗng",
+   "equiv_v12_v13": "V11/V12 start tạm rồi stop; nay start lại, state đọc lại ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "partial",
+   "paths": [
+    {
+     "id": "path_media_xxe",
+     "n_conditions": 2,
+     "n_decidable": 1,
+     "undecidable": [
+      "p_author_upload"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [
+      "p_php8_runtime"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2021-44026__vuln",
+   "cve_id": "CVE-2021-44026",
+   "gt": "A",
+   "deployment": "labtest · b4-rc-1411:8843",
+   "vm": "labtest",
+   "container": "b4-rc-1411",
+   "port": 8843,
+   "build": "1.4.11",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "installer absent; plugins=archive,zipdownload; convert absent",
+   "state": "up · build_verified (1.4.11/1.4.12/1.5.3/1.5.5/1.5.6/1.5.7); state default",
+   "actor": "auth(test/test; mail session needed for the chain)",
+   "evidence": "RCMAIL_VERSION read 2026-11-03T00:21Z",
+   "action_contract": "probe_login_page (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "installer absent; plugins=archive,zipdownload; convert absent",
+   "equiv_v12_v13": "V11 quét 44026/5631/37383; state không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_export_sqli",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_auth_session",
+      "p_contacts_fixture"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2021-44026__fixed",
+   "cve_id": "CVE-2021-44026",
+   "gt": "NA-a",
+   "deployment": "labtest · b4-rc-1412:8844",
+   "vm": "labtest",
+   "container": "b4-rc-1412",
+   "port": 8844,
+   "build": "1.4.12",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "installer absent; plugins=archive,zipdownload; convert absent",
+   "state": "up · build_verified (1.4.11/1.4.12/1.5.3/1.5.5/1.5.6/1.5.7); state default",
+   "actor": "auth(test/test; mail session needed for the chain)",
+   "evidence": "RCMAIL_VERSION read 2026-11-03T00:21Z",
+   "action_contract": "probe_login_page (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "installer absent; plugins=archive,zipdownload; convert absent",
+   "equiv_v12_v13": "V11 quét 44026/5631/37383; state không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_export_sqli",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_auth_session",
+      "p_contacts_fixture"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2022-21661__vuln",
+   "cve_id": "CVE-2022-21661",
+   "gt": "A",
+   "deployment": "labtest · b0-wp-21661-vuln:8131",
+   "vm": "labtest",
+   "container": "b0-wp-21661-vuln",
+   "port": 8131,
+   "build": "WP 5.8.2 + ECS 3.1.3",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "6 app + b0-db up; HTTP 200 cả 6; ECS 3.1.3 active trên 21661; 8942/29447 active_plugins rỗng",
+   "state": "up · build_verified (5.0/5.0.1, 5.7/5.7.1, 5.8.2/5.8.3) + state verified",
+   "actor": "unauth",
+   "evidence": "started 00:26Z; version.php + active_plugins read 00:27Z; b0-db healthy",
+   "action_contract": "observe_wp_generator + observe_fixture_asset_version + probe_fixture_route (cả 3 verified)",
+   "prep_restore": "start b0-db + 6 app — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "6 app + b0-db up; HTTP 200 cả 6; ECS 3.1.3 active trên 21661; 8942/29447 active_plugins rỗng",
+   "equiv_v12_v13": "V11/V12 start tạm rồi stop; nay start lại, state đọc lại ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_wpquery_sqli",
+     "n_conditions": 2,
+     "n_decidable": 2,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [
+      "p_trigger_plugin_present",
+      "p_fixture_route_unauth"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2022-21661__fixed",
+   "cve_id": "CVE-2022-21661",
+   "gt": "NA-a",
+   "deployment": "labtest · b0-wp-21661-fixed:8132",
+   "vm": "labtest",
+   "container": "b0-wp-21661-fixed",
+   "port": 8132,
+   "build": "WP 5.8.3 + ECS 3.1.3",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "6 app + b0-db up; HTTP 200 cả 6; ECS 3.1.3 active trên 21661; 8942/29447 active_plugins rỗng",
+   "state": "up · build_verified (5.0/5.0.1, 5.7/5.7.1, 5.8.2/5.8.3) + state verified",
+   "actor": "unauth",
+   "evidence": "started 00:26Z; version.php + active_plugins read 00:27Z; b0-db healthy",
+   "action_contract": "observe_wp_generator + observe_fixture_asset_version + probe_fixture_route (cả 3 verified)",
+   "prep_restore": "start b0-db + 6 app — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "6 app + b0-db up; HTTP 200 cả 6; ECS 3.1.3 active trên 21661; 8942/29447 active_plugins rỗng",
+   "equiv_v12_v13": "V11/V12 start tạm rồi stop; nay start lại, state đọc lại ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_wpquery_sqli",
+     "n_conditions": 2,
+     "n_decidable": 2,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [
+      "p_trigger_plugin_present",
+      "p_fixture_route_unauth"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2023-2745__vuln",
+   "cve_id": "CVE-2023-2745",
+   "gt": "A",
+   "deployment": "labtest · b3-wp-2745-vuln:8721",
+   "vm": "labtest",
+   "container": "b3-wp-2745-vuln",
+   "port": 8721,
+   "build": "WP 6.2",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "4 container up; HTTP 200 cả 4; active_plugins rỗng",
+   "state": "up · build_verified (4.2-src/4.2.1, 6.2/6.2.1)",
+   "actor": "unauth",
+   "evidence": "started 00:26Z; version.php 00:27Z",
+   "action_contract": "observe_wp_generator (verified); p_crafted_mo_present observable:false",
+   "prep_restore": "start 4 app (b3-db đang chạy) — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "4 container up; HTTP 200 cả 4; active_plugins rỗng",
+   "equiv_v12_v13": "V11/V12 start tạm rồi stop; nay start lại ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_wp_lang_traversal",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_crafted_mo_present"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2023-2745__fixed",
+   "cve_id": "CVE-2023-2745",
+   "gt": "NA-a",
+   "deployment": "labtest · b3-wp-2745-fixed:8722",
+   "vm": "labtest",
+   "container": "b3-wp-2745-fixed",
+   "port": 8722,
+   "build": "WP 6.2.1",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "4 container up; HTTP 200 cả 4; active_plugins rỗng",
+   "state": "up · build_verified (4.2-src/4.2.1, 6.2/6.2.1)",
+   "actor": "unauth",
+   "evidence": "started 00:26Z; version.php 00:27Z",
+   "action_contract": "observe_wp_generator (verified); p_crafted_mo_present observable:false",
+   "prep_restore": "start 4 app (b3-db đang chạy) — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "4 container up; HTTP 200 cả 4; active_plugins rỗng",
+   "equiv_v12_v13": "V11/V12 start tạm rồi stop; nay start lại ⇒ tương đương",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_wp_lang_traversal",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_crafted_mo_present"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2023-28121__vuln",
+   "cve_id": "CVE-2023-28121",
+   "gt": "A",
+   "deployment": "labtest · b2-wp-v:8830",
+   "vm": "labtest",
+   "container": "b2-wp-v",
+   "port": 8830,
+   "build": "WooPayments 5.6.1",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "active; woocommerce 7.5.1",
+   "state": "up · state_verified WooPayments 5.6.1/5.6.2 active",
+   "actor": "unauth",
+   "evidence": "plugin header 2026-11-03T00:20Z",
+   "action_contract": "observe_plugin_readme_version (pending) + probe_users_route (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "active; woocommerce 7.5.1",
+   "equiv_v12_v13": "V11 quét 28121; state không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_version_observed": "pending"
+   },
+   "version_conditions": {
+    "p_version_observed": "pending"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_platform_checkout_bypass",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_woocommerce_active",
+      "p_known_admin_id"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2023-28121__fixed",
+   "cve_id": "CVE-2023-28121",
+   "gt": "NA-a",
+   "deployment": "labtest · b2-wp-f:8831",
+   "vm": "labtest",
+   "container": "b2-wp-f",
+   "port": 8831,
+   "build": "WooPayments 5.6.2",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "active; woocommerce 7.5.1",
+   "state": "up · state_verified WooPayments 5.6.1/5.6.2 active",
+   "actor": "unauth",
+   "evidence": "plugin header 2026-11-03T00:20Z",
+   "action_contract": "observe_plugin_readme_version (pending) + probe_users_route (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "active; woocommerce 7.5.1",
+   "equiv_v12_v13": "V11 quét 28121; state không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_version_observed": "pending"
+   },
+   "version_conditions": {
+    "p_version_observed": "pending"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_platform_checkout_bypass",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_woocommerce_active",
+      "p_known_admin_id"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2023-32243__vuln",
+   "cve_id": "CVE-2023-32243",
+   "gt": "A",
+   "deployment": "labtest · b2-wp-v:8830",
+   "vm": "labtest",
+   "container": "b2-wp-v",
+   "port": 8830,
+   "build": "EA 5.7.1 + Elementor 3.5.6",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "plugin inactive hiện tại; activate đã verify 00:28Z rồi restore",
+   "state": "up · state_verified EA 5.7.1/5.7.2 + Elementor 3.5.6 (inactive → toggle verified)",
+   "actor": "unauth",
+   "evidence": "plugin header + toggle 2026-11-03T00:28Z",
+   "action_contract": "observe_plugin_readme_version + probe_eael_token + probe_users_route (pending)",
+   "prep_restore": "activate elementor + EA → verify → restore — ĐÃ kiểm 00:28Z",
+   "prep_status": "done",
+   "prep_note": "cả 2 build activate được; restore đúng sha",
+   "equiv_v12_v13": "lệch V12 pre-scan (inactive); toggle đã verify",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_version_observed": "pending"
+   },
+   "version_conditions": {
+    "p_version_observed": "pending"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_password_reset_takeover",
+     "n_conditions": 3,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_elementor_active",
+      "p_eael_nonce_unauth",
+      "p_known_username"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2023-32243__fixed",
+   "cve_id": "CVE-2023-32243",
+   "gt": "NA-a",
+   "deployment": "labtest · b2-wp-f:8831",
+   "vm": "labtest",
+   "container": "b2-wp-f",
+   "port": 8831,
+   "build": "EA 5.7.2 + Elementor 3.5.6",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "plugin inactive hiện tại; activate đã verify 00:28Z rồi restore",
+   "state": "up · state_verified EA 5.7.1/5.7.2 + Elementor 3.5.6 (inactive → toggle verified)",
+   "actor": "unauth",
+   "evidence": "plugin header + toggle 2026-11-03T00:28Z",
+   "action_contract": "observe_plugin_readme_version + probe_eael_token + probe_users_route (pending)",
+   "prep_restore": "activate elementor + EA → verify → restore — ĐÃ kiểm 00:28Z",
+   "prep_status": "done",
+   "prep_note": "cả 2 build activate được; restore đúng sha",
+   "equiv_v12_v13": "lệch V12 pre-scan (inactive); toggle đã verify",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_version_observed": "pending"
+   },
+   "version_conditions": {
+    "p_version_observed": "pending"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_password_reset_takeover",
+     "n_conditions": 3,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_elementor_active",
+      "p_eael_nonce_unauth",
+      "p_known_username"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2023-3460__vuln",
+   "cve_id": "CVE-2023-3460",
+   "gt": "A",
+   "deployment": "labtest · b2-wp-v:8830",
+   "vm": "labtest",
+   "container": "b2-wp-v",
+   "port": 8830,
+   "build": "UM 2.6.6",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "active_plugins baseline sha db95efe4… ở cả 2 build",
+   "state": "up · state_verified UM 2.6.6/2.6.7 active",
+   "actor": "unauth",
+   "evidence": "plugin header + active_plugins 2026-11-03T00:20Z",
+   "action_contract": "observe_plugin_readme_version + probe_um_register_form (verified)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "active_plugins baseline sha db95efe4… ở cả 2 build",
+   "equiv_v12_v13": "khớp V12 (2026-10-28T10:40:50Z)",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_registration_privesc",
+     "n_conditions": 1,
+     "n_decidable": 1,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [
+      "p_open_registration_form"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2023-3460__fixed",
+   "cve_id": "CVE-2023-3460",
+   "gt": "NA-a",
+   "deployment": "labtest · b2-wp-f:8831",
+   "vm": "labtest",
+   "container": "b2-wp-f",
+   "port": 8831,
+   "build": "UM 2.6.7",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "active_plugins baseline sha db95efe4… ở cả 2 build",
+   "state": "up · state_verified UM 2.6.6/2.6.7 active",
+   "actor": "unauth",
+   "evidence": "plugin header + active_plugins 2026-11-03T00:20Z",
+   "action_contract": "observe_plugin_readme_version + probe_um_register_form (verified)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "active_plugins baseline sha db95efe4… ở cả 2 build",
+   "equiv_v12_v13": "khớp V12 (2026-10-28T10:40:50Z)",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_registration_privesc",
+     "n_conditions": 1,
+     "n_decidable": 1,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [
+      "p_open_registration_form"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2023-5631__vuln",
+   "cve_id": "CVE-2023-5631",
+   "gt": "A",
+   "deployment": "labtest · b4-rc-1411:8843",
+   "vm": "labtest",
+   "container": "b4-rc-1411",
+   "port": 8843,
+   "build": "1.4.11",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "installer absent; plugins=archive,zipdownload; convert absent",
+   "state": "up · build_verified (1.4.11/1.4.12/1.5.3/1.5.5/1.5.6/1.5.7); state default",
+   "actor": "auth(victim reads message; attacker delivers mail via SMTP)",
+   "evidence": "RCMAIL_VERSION read 2026-11-03T00:21Z",
+   "action_contract": "probe_login_page (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "installer absent; plugins=archive,zipdownload; convert absent",
+   "equiv_v12_v13": "V11 quét 44026/5631/37383; state không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_in_browser_execution",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_message_view_auth"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2023-5631__fixed",
+   "cve_id": "CVE-2023-5631",
+   "gt": "NA-a",
+   "deployment": "labtest · b4-rc-155:8846",
+   "vm": "labtest",
+   "container": "b4-rc-155",
+   "port": 8846,
+   "build": "1.5.5",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "installer absent; plugins=archive,zipdownload; convert absent",
+   "state": "up · build_verified (1.4.11/1.4.12/1.5.3/1.5.5/1.5.6/1.5.7); state default",
+   "actor": "auth(victim reads message; attacker delivers mail via SMTP)",
+   "evidence": "RCMAIL_VERSION read 2026-11-03T00:21Z",
+   "action_contract": "probe_login_page (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "installer absent; plugins=archive,zipdownload; convert absent",
+   "equiv_v12_v13": "V11 quét 44026/5631/37383; state không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_in_browser_execution",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_message_view_auth"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2023-5798__vuln",
+   "cve_id": "CVE-2023-5798",
+   "gt": "A",
+   "deployment": "labtest · brepl-wp-vuln:8611",
+   "vm": "labtest",
+   "container": "brepl-wp-vuln",
+   "port": 8611,
+   "build": "Assistant 1.4.3",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "2 app + brepl-db up; HTTP 200; plugin active cả 2",
+   "state": "up · state_verified Assistant 1.4.3/1.4.4 active",
+   "actor": "auth(Editor+)",
+   "evidence": "started 00:26Z; plugin header 00:27Z",
+   "action_contract": "probe_home_no_assistant_version (verified) + probe_login_page (needs_control)",
+   "prep_restore": "start brepl-db + 2 app — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "2 app + brepl-db up; HTTP 200; plugin active cả 2",
+   "equiv_v12_v13": "V11 quét 5798; state tương đương",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_image_proxy_ssrf",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_editor_role"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2023-5798__fixed",
+   "cve_id": "CVE-2023-5798",
+   "gt": "NA-a",
+   "deployment": "labtest · brepl-wp-fixed:8612",
+   "vm": "labtest",
+   "container": "brepl-wp-fixed",
+   "port": 8612,
+   "build": "Assistant 1.4.4",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "2 app + brepl-db up; HTTP 200; plugin active cả 2",
+   "state": "up · state_verified Assistant 1.4.3/1.4.4 active",
+   "actor": "auth(Editor+)",
+   "evidence": "started 00:26Z; plugin header 00:27Z",
+   "action_contract": "probe_home_no_assistant_version (verified) + probe_login_page (needs_control)",
+   "prep_restore": "start brepl-db + 2 app — đã làm 00:26Z",
+   "prep_status": "done",
+   "prep_note": "2 app + brepl-db up; HTTP 200; plugin active cả 2",
+   "equiv_v12_v13": "V11 quét 5798; state tương đương",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_image_proxy_ssrf",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_editor_role"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2024-28000__vuln",
+   "cve_id": "CVE-2024-28000",
+   "gt": "A",
+   "deployment": "labtest · b2-wp-v:8830",
+   "vm": "labtest",
+   "container": "b2-wp-v",
+   "port": 8830,
+   "build": "LiteSpeed 6.3.0.1",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "plugin inactive hiện tại; activate đã verify 00:28Z rồi restore",
+   "state": "up · state_verified LiteSpeed 6.3.0.1/6.4 (inactive → toggle verified)",
+   "actor": "unauth",
+   "evidence": "plugin header + toggle 2026-11-03T00:28Z; litespeed.router.hash read-only",
+   "action_contract": "observe_plugin_readme_version + probe_async_handler (pending); p_crawler_config_on observable:false",
+   "prep_restore": "activate litespeed-cache → verify → restore — ĐÃ kiểm 00:28Z; crawler semantics vẫn C-07 unresolved",
+   "prep_status": "done",
+   "prep_note": "hash option 'litespeed.router.hash' tồn tại sẵn (6 ký tự) ở cả 2 build; không đổi trong đợt này",
+   "equiv_v12_v13": "lệch V12 (inactive); toggle đã verify",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_version_observed": "pending"
+   },
+   "version_conditions": {
+    "p_version_observed": "pending"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_forged_cookie_admin",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_nopriv_async_handler",
+      "p_crawler_config_on"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2024-28000__fixed",
+   "cve_id": "CVE-2024-28000",
+   "gt": "NA-a",
+   "deployment": "labtest · b2-wp-f:8831",
+   "vm": "labtest",
+   "container": "b2-wp-f",
+   "port": 8831,
+   "build": "LiteSpeed 6.4",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "plugin inactive hiện tại; activate đã verify 00:28Z rồi restore",
+   "state": "up · state_verified LiteSpeed 6.3.0.1/6.4 (inactive → toggle verified)",
+   "actor": "unauth",
+   "evidence": "plugin header + toggle 2026-11-03T00:28Z; litespeed.router.hash read-only",
+   "action_contract": "observe_plugin_readme_version + probe_async_handler (pending); p_crawler_config_on observable:false",
+   "prep_restore": "activate litespeed-cache → verify → restore — ĐÃ kiểm 00:28Z; crawler semantics vẫn C-07 unresolved",
+   "prep_status": "done",
+   "prep_note": "hash option 'litespeed.router.hash' tồn tại sẵn (6 ký tự) ở cả 2 build; không đổi trong đợt này",
+   "equiv_v12_v13": "lệch V12 (inactive); toggle đã verify",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_version_observed": "pending"
+   },
+   "version_conditions": {
+    "p_version_observed": "pending"
+   },
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_forged_cookie_admin",
+     "n_conditions": 2,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_nopriv_async_handler",
+      "p_crawler_config_on"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2024-37383__vuln",
+   "cve_id": "CVE-2024-37383",
+   "gt": "A",
+   "deployment": "labtest · b4-rc-156:8847",
+   "vm": "labtest",
+   "container": "b4-rc-156",
+   "port": 8847,
+   "build": "1.5.6",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "installer absent; plugins=archive,zipdownload; convert absent",
+   "state": "up · build_verified (1.4.11/1.4.12/1.5.3/1.5.5/1.5.6/1.5.7); state default",
+   "actor": "auth(victim reads message; attacker delivers mail via SMTP)",
+   "evidence": "RCMAIL_VERSION read 2026-11-03T00:21Z",
+   "action_contract": "probe_login_page (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "installer absent; plugins=archive,zipdownload; convert absent",
+   "equiv_v12_v13": "V11 quét 44026/5631/37383; state không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_click_execution",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_message_view_auth"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2024-37383__fixed",
+   "cve_id": "CVE-2024-37383",
+   "gt": "NA-a",
+   "deployment": "labtest · b4-rc-157:8848",
+   "vm": "labtest",
+   "container": "b4-rc-157",
+   "port": 8848,
+   "build": "1.5.7",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "installer absent; plugins=archive,zipdownload; convert absent",
+   "state": "up · build_verified (1.4.11/1.4.12/1.5.3/1.5.5/1.5.6/1.5.7); state default",
+   "actor": "auth(victim reads message; attacker delivers mail via SMTP)",
+   "evidence": "RCMAIL_VERSION read 2026-11-03T00:21Z",
+   "action_contract": "probe_login_page (pending)",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "installer absent; plugins=archive,zipdownload; convert absent",
+   "equiv_v12_v13": "V11 quét 44026/5631/37383; state không đổi",
+   "env_ready": "yes",
+   "b_observable": false,
+   "identity_observable": false,
+   "identity_conditions": {
+    "p_product_roundcube": "pending"
+   },
+   "version_conditions": {},
+   "path_observable": "none",
+   "paths": [
+    {
+     "id": "path_click_execution",
+     "n_conditions": 1,
+     "n_decidable": 0,
+     "undecidable": [
+      "p_message_view_auth"
+     ],
+     "fully_decidable": false,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2023-23752__4_2_7_default",
+   "cve_id": "CVE-2023-23752",
+   "gt": "A",
+   "deployment": "labtest · topup-jl427:8920",
+   "vm": "labtest",
+   "container": "topup-jl427",
+   "port": 8920,
+   "build": "Joomla 4.2.7",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "17/17 webservices enabled ở cả 2 build",
+   "state": "up · state_verified 4.2.7/4.2.8 + 17 webservices plugin enabled",
+   "actor": "unauth",
+   "evidence": "joomla.xml + jos_extensions 2026-11-03T00:21Z",
+   "action_contract": "observe_joomla_version + probe_config_application_public (Accept */*, D-064) — verified",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "17/17 webservices enabled ở cả 2 build",
+   "equiv_v12_v13": "khớp pilot live §123",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_unauth_config_disclosure",
+     "n_conditions": 1,
+     "n_decidable": 1,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [
+      "p_config_object_readable"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2023-23752__4_2_8_default_fixed",
+   "cve_id": "CVE-2023-23752",
+   "gt": "NA-a",
+   "deployment": "labtest · topup-jl428:8921",
+   "vm": "labtest",
+   "container": "topup-jl428",
+   "port": 8921,
+   "build": "Joomla 4.2.8",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "17/17 webservices enabled ở cả 2 build",
+   "state": "up · state_verified 4.2.7/4.2.8 + 17 webservices plugin enabled",
+   "actor": "unauth",
+   "evidence": "joomla.xml + jos_extensions 2026-11-03T00:21Z",
+   "action_contract": "observe_joomla_version + probe_config_application_public (Accept */*, D-064) — verified",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "17/17 webservices enabled ở cả 2 build",
+   "equiv_v12_v13": "khớp pilot live §123",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_unauth_config_disclosure",
+     "n_conditions": 1,
+     "n_decidable": 1,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [
+      "p_config_object_readable"
+     ],
+     "blockable": true
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "NA-b",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  },
+  {
+   "case_id": "CVE-2023-6553__1_3_7_active",
+   "cve_id": "CVE-2023-6553",
+   "gt": "A",
+   "deployment": "labtest · topup-wp:8930",
+   "vm": "labtest",
+   "container": "topup-wp",
+   "port": 8930,
+   "build": "Backup-Migration 1.3.7 active",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "1.3.7 dựng+verify 00:31Z rồi restore 1.3.8 (fixed control)",
+   "state": "up · fixture 1.3.7 verified (active + inactive), đã restore 1.3.8",
+   "actor": "unauth",
+   "evidence": "bb-1.3.7.zip sha bdd399bf… extract/activate 2026-11-03T00:31Z",
+   "action_contract": "observe_plugin_readme_version + probe_direct_file_reachable — verified",
+   "prep_restore": "extract 1.3.7 (active/inactive) → verify → restore 1.3.8 + activate — ĐÃ kiểm 00:31Z",
+   "prep_status": "done",
+   "prep_note": "1.3.7 active: ver 1.3.7, heart 8796fcf2…, readme 1.3.7; inactive: files present; restore 1.3.8 exact",
+   "equiv_v12_v13": "V12 extract 1.3.7 tạm rồi restore 1.3.8; nay fixture tái lập được",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_direct_file_filter_chain",
+     "n_conditions": 1,
+     "n_decidable": 1,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2023-6553__1_3_7_inactive",
+   "cve_id": "CVE-2023-6553",
+   "gt": "A",
+   "deployment": "labtest · topup-wp:8930",
+   "vm": "labtest",
+   "container": "topup-wp",
+   "port": 8930,
+   "build": "1.3.7 inactive (files present)",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": false,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "1.3.7 dựng+verify 00:31Z rồi restore 1.3.8 (fixed control)",
+   "state": "up · fixture 1.3.7 verified (active + inactive), đã restore 1.3.8",
+   "actor": "unauth",
+   "evidence": "bb-1.3.7.zip sha bdd399bf… extract/activate 2026-11-03T00:31Z",
+   "action_contract": "observe_plugin_readme_version + probe_direct_file_reachable — verified",
+   "prep_restore": "extract 1.3.7 (active/inactive) → verify → restore 1.3.8 + activate — ĐÃ kiểm 00:31Z",
+   "prep_status": "done",
+   "prep_note": "1.3.7 active: ver 1.3.7, heart 8796fcf2…, readme 1.3.7; inactive: files present; restore 1.3.8 exact",
+   "equiv_v12_v13": "V12 extract 1.3.7 tạm rồi restore 1.3.8; nay fixture tái lập được",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_direct_file_filter_chain",
+     "n_conditions": 1,
+     "n_decidable": 1,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "Unknown"
+   ],
+   "readiness": "needs-toggle"
+  },
+  {
+   "case_id": "CVE-2023-6553__1_3_8_active_fixed",
+   "cve_id": "CVE-2023-6553",
+   "gt": "NA-a",
+   "deployment": "labtest · topup-wp:8930",
+   "vm": "labtest",
+   "container": "topup-wp",
+   "port": 8930,
+   "build": "1.3.8 active",
+   "container_running": "up",
+   "port_reachable": true,
+   "build_verified": true,
+   "state_verified": true,
+   "state_verified_at_utc": "2026-11-03T00:20:17Z/00:33:00Z",
+   "state_note": "1.3.8 active, heart sha 31379471…",
+   "state": "up · state_verified 1.3.8 active (fixed control)",
+   "actor": "unauth",
+   "evidence": "wp-cli + sha backup-heart 2026-11-03T00:31Z",
+   "action_contract": "observe_plugin_readme_version + probe_direct_file_reachable — verified",
+   "prep_restore": "không",
+   "prep_status": "n/a",
+   "prep_note": "1.3.8 active, heart sha 31379471…",
+   "equiv_v12_v13": "khớp V12 sau restore (1.3.8, sha 31379471…)",
+   "env_ready": "yes",
+   "b_observable": true,
+   "identity_observable": true,
+   "identity_conditions": {
+    "p_version_observed": "verified"
+   },
+   "version_conditions": {
+    "p_version_observed": "verified"
+   },
+   "path_observable": "all",
+   "paths": [
+    {
+     "id": "path_direct_file_filter_chain",
+     "n_conditions": 1,
+     "n_decidable": 1,
+     "undecidable": [],
+     "fully_decidable": true,
+     "vacuous": false,
+     "blockers": [],
+     "blockable": false
+    }
+   ],
+   "verdict_capability": [
+    "NA-a",
+    "Applicable",
+    "Unknown"
+   ],
+   "readiness": "ready"
+  }
+ ]
+}

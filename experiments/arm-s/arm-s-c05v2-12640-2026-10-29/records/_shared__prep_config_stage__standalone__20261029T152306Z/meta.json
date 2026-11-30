@@ -1,0 +1,35 @@
+{
+  "record_id": "_shared__prep_config_stage__standalone__20261029T152306Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T15:23:06Z",
+  "utc_end": "2026-10-29T15:23:07Z",
+  "tool": {},
+  "component": {},
+  "state_note": "stages the two fixture config files under RUN_ROOT/stage as labtest; they are installed into the docroots by the maintenance step",
+  "status": "value",
+  "status_reason": "rc=0; two fixture configs staged; hashes 8d7fb5c6.../aa18afd2...; redacted view shows enable_installer=true, fake DSN, empty plugins, no marker/PoC",
+  "state_effect": "changed",
+  "supports": "fixture config B content: enable_installer=true (declared delta), fake DSN, no plugins traversal, no marker/PoC, empty plugin list explicit",
+  "limitations": [
+    "des_key is a per-run random fixture value, not a credential; the staging record shows only its file hash",
+    "CORRECTION: the value is nevertheless visible in the served installer step-2 form (installer/config.php pre-fills config values, cf. the M2 hop1 body of each clone) - it is a disposable lab fixture rendered by the product itself, and the containers were removed in cleanup; it is not treated as a secret"
+  ],
+  "raw": {
+    "stdout_bytes": 2000,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  },
+  "run_id": "arm-s-c05v2-12640-2026-10-29",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "spec_d055_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540"
+}

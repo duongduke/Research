@@ -1,0 +1,9 @@
+### fixture identity check
+s7h  Stable tag : 1.9
+s7h  Content-Length: 13053
+s7h  ETag     : ETag: "32fd-65d7ea8532934"
+scm  Stable tag : 1.9.1
+scm  Content-Length: 13201
+scm  ETag     : ETag: "3391-65d7ea8e167ca"
+
+RESULT: PASS - case-s7h -> 1.9, case-scm -> 1.9.1 (different fixtures)

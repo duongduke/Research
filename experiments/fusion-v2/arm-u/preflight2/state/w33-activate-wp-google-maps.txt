@@ -1,0 +1,5 @@
+## activate wp-google-maps on armu-w33
++ wpcli w33 plugin activate wp-google-maps
+Plugin 'wp-google-maps' activated.
+Success: Activated 1 of 1 plugins.
+rc=0

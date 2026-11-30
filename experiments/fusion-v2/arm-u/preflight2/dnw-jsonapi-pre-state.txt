@@ -1,0 +1,33 @@
+# dnw JSON:API state fix — PRE-state (evaluator-side, labtest)
+# captured: 2026-11-09T11:34:01Z
+
+== clone container ==
+image=drupal@sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0 status=running
+/home/labtest/armu-phase2/cases/dnw/html -> /var/www/html
+
+
+== module tree on clone (jsonapi present?) ==
+total 16
+drwxr-xr-x 3 1000 1000 4096 Oct  7 00:38 .
+drwxrwxrwx 8 1000 1000 4096 Feb  9  2019 ..
+-rw-r--r-- 1 1000 1000 1757 Feb  8  2019 README.txt
+drwxr-xr-x 4 1000 1000 4096 Dec 19  2018 jsonapi
+
+name: JSON API
+version: '8.x-1.24'
+core: '8.x'
+
+== core.extension (DB armu_dnw), parsed with PHP unserialize ==
+modules(47): automated_cron,basic_auth,big_pipe,block,block_content,breakpoint,ckeditor,color,comment,config,contact,contextual,datetime,dblog,dynamic_page_cache,editor,field,field_ui,file,filter,hal,help,history,image,link,menu_link_content,menu_ui,node,options,page_cache,path,quickedit,rdf,rest,search,serialization,shortcut,standard,system,taxonomy,text,toolbar,tour,update,user,views,views_ui
+jsonapi present: NO
+rest present: YES status=0
+hal present: YES status=0
+serialization present: YES status=0
+
+== pre HTTP (ingress on VM 127.0.0.1:80, Host: case-dnw.lab.test:18080) ==
+GET /jsonapi/node/article -> 404  (body 8212 bytes)
+GET /node/1?_format=hal_json -> 200  (body 2178 bytes)
+
+== pre direct backend (127.0.0.1:19014) ==
+GET /jsonapi/node/article -> 404
+GET /node/1?_format=hal_json -> 200

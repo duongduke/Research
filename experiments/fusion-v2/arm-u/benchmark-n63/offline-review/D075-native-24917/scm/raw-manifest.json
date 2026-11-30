@@ -1,0 +1,39 @@
+{
+ "excerpts": [
+  {
+   "artifact_sha256": "175a4fbd7face557177d8b8a5526c6e3b271321fc9bd883c6d8a68665633c17c",
+   "assertion_id": "p_version_observed",
+   "bytes": 8087,
+   "check_id": "observe_plugin_readme_version",
+   "coverage_gaps": [],
+   "coverage_incomplete": false,
+   "excerpt_bytes": 8087,
+   "excerpt_length": 8064,
+   "excerpt_offset": 107,
+   "excerpt_sha256": "ced9e8a8b1a8fb01d630a1d659001a8f0d5ce5128e6fbbcb71ac868ee46a2103",
+   "kind": "excerpt",
+   "path": "/home/walkzz/d075-out/scm/raw/asm-c0d5c9b5e315b6080f751d4a/observe_plugin_readme_version-0.txt",
+   "raw_sha256": "175a4fbd7face557177d8b8a5526c6e3b271321fc9bd883c6d8a68665633c17c",
+   "read_at_utc": "2026-11-10T15:56:42Z",
+   "sha256": "ced9e8a8b1a8fb01d630a1d659001a8f0d5ce5128e6fbbcb71ac868ee46a2103",
+   "source": "live:asm-c0d5c9b5e315b6080f751d4a:observe_plugin_readme_version",
+   "truncated": true,
+   "truncated_at": 8171,
+   "windows": []
+  }
+ ],
+ "files": [
+  {
+   "bytes": 13572,
+   "kind": "file",
+   "path": "/home/walkzz/d075-out/scm/raw/asm-c0d5c9b5e315b6080f751d4a/observe_plugin_readme_version-0.txt",
+   "read_at_utc": "2026-11-10T15:56:42Z",
+   "sha256": "175a4fbd7face557177d8b8a5526c6e3b271321fc9bd883c6d8a68665633c17c",
+   "source": "live:asm-c0d5c9b5e315b6080f751d4a:observe_plugin_readme_version"
+  }
+ ],
+ "n_excerpts": 1,
+ "n_files": 1,
+ "run_id": "d075-scm-2026-11-10",
+ "version": "fusion-v2/raw-manifest-1"
+}

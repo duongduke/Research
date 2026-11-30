@@ -1,0 +1,2 @@
+target=b3-wp-1701-vuln
+argv=["docker", "exec", "b3-wp-1701-vuln", "sh", "-c", "readlink -f /var/www/html"]

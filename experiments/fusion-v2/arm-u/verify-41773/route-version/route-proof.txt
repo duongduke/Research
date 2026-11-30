@@ -1,0 +1,14 @@
+# Route proof — each ingress request carried a unique ?route-probe-<token>-<ts> query;
+# the Apache access log of exactly one clone records it (no sibling sees it).
+== armu-83w: own probe ==
+172.30.0.1 - - [06/Nov/2026:23:18:51 +0000] "GET /?route-probe-83w-20261106T231853Z HTTP/1.1" 200 45
+   sibling 76a probe hits in armu-83w: 0
+   sibling 5tm probe hits in armu-83w: 0
+== armu-76a: own probe ==
+172.30.0.1 - - [06/Nov/2026:23:18:51 +0000] "GET /?route-probe-76a-20261106T231853Z HTTP/1.1" 200 45
+   sibling 83w probe hits in armu-76a: 0
+   sibling 5tm probe hits in armu-76a: 0
+== armu-5tm: own probe ==
+172.30.0.1 - - [06/Nov/2026:23:18:51 +0000] "GET /?route-probe-5tm-20261106T231853Z HTTP/1.1" 200 45
+   sibling 83w probe hits in armu-5tm: 0
+   sibling 76a probe hits in armu-5tm: 0

@@ -1,0 +1,63 @@
+{
+ "decisions": [
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_rest_reachable",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_rest_content_injection",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-77ad25ecd06601ee59c2c7c2",
+   "conflicts": [],
+   "cve_id": "CVE-2017-1001000",
+   "decision_id": "dec-9e0fd45b6febff7eb877",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "5ed1be41f917ea6199b200d5637bd2e44bc9b4097a210452393291b725448d55"
+     ],
+     "assertion_id": "p_rest_reachable",
+     "claims": [
+      "claim-1f192e5aab5b73ab2834"
+     ],
+     "observations": [
+      "obs-69f4df7d61d1e8a8c0fb"
+     ],
+     "reason": "Status line 'HTTP/1.1 200 OK' with 'Content-Type: application/json; charset=UTF-8' and the body is a JSON API root document containing the key 'routes' (e.g. \"routes\":{\"/\":...,\"/wp/v2\":...,\"/wp/v2/posts\":...}), matching the contract's true_when: 'HTTP 200 và body JSON có \\'routes\\''. Note: the excerpt is marked truncated, but the deciding token 'routes' is present in the received view, so the absence rule does not apply. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True"
+    },
+    {
+     "artifact_sha256": [
+      "15a79866973aa9f9d8ea6a593cdd1bad5a6831056d76756e2c6313b50119e330"
+     ],
+     "assertion_id": "p_version_observed",
+     "claims": [
+      "claim-20a9720ab9e451ca01c9"
+     ],
+     "observations": [
+      "obs-c9017b0e5b27ff561fa6"
+     ],
+     "reason": "Excerpt body contains the generator meta line `<meta name=\"generator\" content=\"WordPress 4.7.1\" />`, matching the contract's true_when (generator content = \"WordPress <ver>\"). Version token parsed as 4.7.1; the excerpt window includes this line, so absence/truncation caveats do not apply. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_id": "d085-q7r-gen9-2026-11-12",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-11T23:52:11Z",
+   "unresolved_claims": []
+  }
+ ],
+ "mode": "assess",
+ "run_id": "d085-q7r-gen9-2026-11-12"
+}

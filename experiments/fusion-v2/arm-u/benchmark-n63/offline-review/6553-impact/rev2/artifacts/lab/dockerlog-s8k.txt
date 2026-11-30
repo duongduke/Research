@@ -1,0 +1,7 @@
+[Fri Nov 20 01:38:31.650768 2026] [php:warn] [pid 20:tid 20] [client 127.0.0.1:0] PHP Warning:  Undefined array key "content-abs" in /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php on line 53
+[Fri Nov 20 01:38:31.650827 2026] [php:warn] [pid 20:tid 20] [client 127.0.0.1:0] PHP Warning:  Undefined array key "content-content" in /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php on line 54
+[Fri Nov 20 01:38:31.650842 2026] [php:warn] [pid 20:tid 20] [client 127.0.0.1:0] PHP Warning:  Undefined array key "content-content" in /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php on line 55
+[Fri Nov 20 01:38:31.650883 2026] [php:warn] [pid 20:tid 20] [client 127.0.0.1:0] PHP Warning:  Undefined array key "content-configdir" in /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php on line 60
+[Fri Nov 20 01:38:31.650895 2026] [php:warn] [pid 20:tid 20] [client 127.0.0.1:0] PHP Warning:  Undefined array key "content-backups" in /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php on line 61
+[Fri Nov 20 01:38:31.650932 2026] [php:warn] [pid 20:tid 20] [client 127.0.0.1:0] PHP Warning:  Undefined array key "content-safelimit" in /var/www/html/wp-content/plugins/backup-backup/includes/backup-heart.php on line 65
+127.0.0.1 - - [20/Nov/2026:01:38:31 +0000] "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1" 200 328 "-" "Mozilla/5.0 (Fedora; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"

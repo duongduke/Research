@@ -1,0 +1,16 @@
+== dnw
+field.storage.node.field_link: 1
+field.field.node.article.field_link: 1
+field type: s:4:"type";s:4:"link";
+== 7fq
+field.storage.node.field_link: 1
+field.field.node.article.field_link: 1
+field type: s:4:"type";s:4:"link";
+== gc9
+field.storage.node.field_link: 1
+field.field.node.article.field_link: 1
+field type: s:4:"type";s:4:"link";
+== 9j6
+field.storage.node.field_link: 1
+field.field.node.article.field_link: 1
+field type: s:4:"type";s:4:"link";

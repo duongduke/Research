@@ -1,0 +1,4 @@
+## preflight eval (armu-584)
++ wp eval <active_plugins + litespeed.conf.crawler truth table>
+plugin=active crawler=1
+rc=0

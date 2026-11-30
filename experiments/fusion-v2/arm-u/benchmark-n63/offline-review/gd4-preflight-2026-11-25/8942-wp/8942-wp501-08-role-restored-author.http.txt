@@ -1,0 +1,26 @@
+### request
+same author session+nonce after role restore -> author (control restore)
+GET /?rest_route=/wp/v2/users/me&context=edit HTTP/1.1
+Host: 127.0.0.1:19182
+Cookie: <redacted:session>
+X-WP-Nonce: <redacted:nonce>
+
+### response
+HTTP/1.1 200 OK
+Date: Wed, 25 Nov 2026 06:51:24 GMT
+Server: Apache/2.4.25 (Debian)
+X-Powered-By: PHP/7.2.13
+X-Robots-Tag: noindex
+Link: <http://127.0.0.1:19182/index.php?rest_route=/>; rel="https://api.w.org/"
+X-Content-Type-Options: nosniff
+Access-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages
+Access-Control-Allow-Headers: Authorization, Content-Type
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0
+X-WP-Nonce: <redacted>
+Allow: GET, POST, PUT, PATCH
+Content-Length: 1025
+Content-Type: application/json; charset=UTF-8
+
+
+{"id":2,"username":"author","name":"author","first_name":"","last_name":"","email":"author@lab.test","url":"","description":"","link":"http:\/\/127.0.0.1:19182\/?author=2","locale":"en_US","nickname":"author","slug":"author","roles":["author"],"registered_date":"2026-10-10T14:58:22+00:00","capabilities":{"upload_files":true,"edit_posts":true,"edit_published_posts":true,"publish_posts":true,"read":true,"level_2":true,"level_1":true,"level_0":true,"delete_posts":true,"delete_published_posts":true,"author":true},"extra_capabilities":{"author":true},"avatar_urls":{"24":"http:\/\/2.gravatar.com\/avatar\/b8d43253587539107eac1915ab48a444?s=24&d=mm&r=g","48":"http:\/\/2.gravatar.com\/avatar\/b8d43253587539107eac1915ab48a444?s=48&d=mm&r=g","96":"http:\/\/2.gravatar.com\/avatar\/b8d43253587539107eac1915ab48a444?s=96&d=mm&r=g"},"meta":[],"_links":{"self":[{"href":"http:\/\/127.0.0.1:19182\/index.php?rest_route=\/wp\/v2\/users\/2"}],"collection":[{"href":"http:\/\/127.0.0.1:19182\/index.php?rest_route=\/wp\/v2\/users"}]}}

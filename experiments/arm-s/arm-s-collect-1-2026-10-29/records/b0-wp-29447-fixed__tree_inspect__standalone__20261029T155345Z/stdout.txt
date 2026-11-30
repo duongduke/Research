@@ -1,0 +1,1 @@
+6ff2880d1507923bd137b77e4234c071ae1cbb283ebc1602a29b5ee4c9a42db0|sha256:fb3de10a201997be88ef562fe470552334acef18ca92a01873cdd0ee821aa014|exited|2026-10-10T14:55:18.018732935Z|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"/home/labtest/batch0-lab/wordpress/29447-fixed","Type":"bind"}]|{}

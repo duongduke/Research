@@ -1,0 +1,35 @@
+phase=ST host=ubuntu22 start=2026-10-29T15:58:23Z
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0 4096 127.0.0.1:34061 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.53%lo:53 0.0.0.0:* 
+LISTEN 0 128 0.0.0.0:22 0.0.0.0:* 
+LISTEN 0 511 0.0.0.0:80 0.0.0.0:* 
+LISTEN 0 128 127.0.0.1:631 0.0.0.0:* 
+LISTEN 0 128 [::]:22 [::]:* 
+LISTEN 0 511 [::]:80 [::]:* 
+LISTEN 0 128 [::1]:631 [::]:* 
+state_before:rq-c1-apache49-lab:exited
+state_before:rq-c1-apache49:exited
+state_before:rq-c1-apache51:exited
+started:rq-c1-apache49-lab
+started:rq-c1-apache49
+started:rq-c1-apache51
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0 4096 127.0.0.1:34061 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.53%lo:53 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8083 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8082 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8081 0.0.0.0:* 
+LISTEN 0 128 0.0.0.0:22 0.0.0.0:* 
+LISTEN 0 511 0.0.0.0:80 0.0.0.0:* 
+LISTEN 0 128 127.0.0.1:631 0.0.0.0:* 
+LISTEN 0 128 [::]:22 [::]:* 
+LISTEN 0 511 [::]:80 [::]:* 
+LISTEN 0 128 [::1]:631 [::]:* 
+stopped:rq-c1-apache49-lab:exited
+stopped:rq-c1-apache49:exited
+stopped:rq-c1-apache51:exited
+== final states
+rq-c1-apache49-lab:exited
+rq-c1-apache49:exited
+rq-c1-apache51:exited

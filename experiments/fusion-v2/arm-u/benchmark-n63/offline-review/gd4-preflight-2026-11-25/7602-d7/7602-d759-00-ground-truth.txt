@@ -1,0 +1,5 @@
+== ground truth Drupal 7.759 (clone gd4pf-d759 :19212) ==
+CHANGELOG line2: Drupal 7.59, 2018-04-25
+X-Generator: X-Generator: Drupal 7 (http://drupal.org)
+admin uid1: 1	admin	1
+session provisioning: drush 8 user-login one-time link (lab-side; no password used)

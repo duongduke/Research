@@ -1,0 +1,1 @@
+e6e3d514f5dd6dd814450c5d9060b9b253f617cb89ec84138fb4efb9d7959172|sha256:498509cc3778374f65037f8dae67bb660d4fe650e8ac2129135224d5d2d81726|running|2026-10-29T14:19:26.191457087Z|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"/home/labtest/batch3-lab/wordpress/1701-fixed","Type":"bind"}]|{"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8712"}]}

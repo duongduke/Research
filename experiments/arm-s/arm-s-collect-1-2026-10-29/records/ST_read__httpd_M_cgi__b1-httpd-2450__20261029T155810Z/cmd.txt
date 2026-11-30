@@ -1,0 +1,2 @@
+target=b1-httpd-2450
+argv=httpd -M | grep -i cgi || echo NO_CGI_MODULE

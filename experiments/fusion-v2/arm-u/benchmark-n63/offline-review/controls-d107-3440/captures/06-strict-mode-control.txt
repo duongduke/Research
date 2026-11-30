@@ -1,0 +1,22 @@
+### strict-mode premise control (throw-away table in d105_wp420)
+## A. strict session (cohort default sql_mode has STRICT_TRANS_TABLES)
+--------------
+INSERT INTO d107_strict_probe (v) VALUES ('D107COLUMNPROBEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATAILEND')
+--------------
+
+ERROR 1406 (22001) at line 4: Data too long for column 'v' at row 1
+strict_varchar_insert_rc=1
+## B. same payload into TEXT column, strict session
+len	tail
+312	TAILEND
+strict_text_insert_rc=0
+## C. NON-strict session, VARCHAR(255) (shows silent truncation => 302 alone is not proof)
+Level	Code	Message
+Warning	1265	Data truncated for column 'v' at row 1
+len	tail
+255	AAAAAAA
+nonstrict_varchar_insert_rc=0
+## cleanup
+## table gone?
+leftover_tables
+0

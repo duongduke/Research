@@ -1,0 +1,10 @@
+18029 GET / -> 200
+18029 GET /wp-login.php -> 301
+18029 GET /wp-content/plugins/wps-hide-login/readme.txt -> 200
+18029 GET /wp-admin/options.php -> 302
+18029 POST /wp-admin/options.php -> 302
+18030 GET / -> 200
+18030 GET /wp-login.php -> 301
+18030 GET /wp-content/plugins/wps-hide-login/readme.txt -> 200
+18030 GET /wp-admin/options.php -> 302
+18030 POST /wp-admin/options.php -> 302

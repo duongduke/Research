@@ -4,19 +4,19 @@
  "inputs": {
   "mapping": {
    "path": "experiments/methods/fixture/fixture_mapping.md",
-   "sha256": "69eebe68a47f9bfd746f801250a1ad343807b0bdb67217bd63f432818f593c72"
+   "sha256": "64d2978dc54a60ccff82539870be2fcd0d7855c325c6458768d4d2b6328209e0"
   },
   "cases": {
    "path": "experiments/methods/fixture/fixture_cases.json",
-   "sha256": "bb8d4c9d77f1698697f575d91d0b4c036c58fb535084da3e20dd718b2eef1617"
+   "sha256": "cec9a5221354db7ca634a0aae0808eafcdc667b99afe0527b5c5c7aea9577237"
   },
   "observations": {
    "path": "experiments/methods/fixture/fixture_observations.json",
-   "sha256": "f2e4ace86126a3a5c2fe4344897c77c7dfdb23f4b7cb2f0571da4248c373e543"
+   "sha256": "7850a3709573a7247d9b589b18b17a125a04431e42475081d689f77f1ddecc32"
   },
   "advisory_ranges": {
    "path": "experiments/methods/fixture/fixture_advisory_ranges.json",
-   "sha256": "545a389d0d11bb665e8ba94f7e1094fc671c4686c331c14fd93f162305333907"
+   "sha256": "03473d1023977dcf8fb8dba7439fbf91f08d61062f68cbb7b54b49e61863aab8"
   }
  },
  "labels_visible_to_methods": false

@@ -1,0 +1,15 @@
+6b8cf7caf02e72d776b9b345083f838c12708a1c9f3d991ad08a03d3ec33ad66
+1d56ab0678b1244e7871037035333f53938c441c9aa05a1d0513835fecef2f2f
+rm_rc=0
+--- containers from this run still present (must be empty)
+--- the six anonymous volumes belonging to this run must be gone
+13447b48f914266a2e39a1f75c537ce89efa59ecfaacbb123ed169a21e8b5a51 rc=1
+921aaeb573629b2fed0f80cc2e635f7682b0ce074ca6c633c1fe6372ccab2de7 rc=1
+469b4bb76c958c3c18eb4cfd4d4f7d34df1aff7aa433bc586782c59f3e6621f7 rc=1
+fbe08c697a6ec87b9acc5626723a5f41bb64763ce6acb82af825fa18fb6fd994 rc=1
+13ff92b68ace4f495b28e5c5674693c5ee68b5c3d8027fc8c1993ad1e9c6f687 rc=1
+f8162f468844e61fb8cb6ab55541f7e7de01ff4a233420ea7006b58473b965b8 rc=1
+--- volume count after removal (baseline was 32)
+32
+--- ports 8851/8852 released
+FREE: no listener on 8851/8852

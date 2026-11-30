@@ -1,0 +1,19 @@
+# post state 2026-11-24T15:47:27Z
+## listeners (lab host 127.0.0.1)
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.1:19012      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19013      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19014      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19015      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19010      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19011      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19016      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19018      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:19019      0.0.0.0:*          
+LISTEN 0      511        127.0.0.1:80         0.0.0.0:*          
+## containers
+armu-7fq Up 25 hours 127.0.0.1:19016->80/tcp
+armu-9j6 Up 25 hours 127.0.0.1:19015->80/tcp
+armu-dnw Up 25 hours 127.0.0.1:19014->80/tcp
+armu-gc9 Up 25 hours 127.0.0.1:19013->80/tcp
+armu-ingress Up 25 hours 

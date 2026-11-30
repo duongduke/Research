@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Date: Fri, 06 Nov 2026 19:37:20 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: Apache/2.4.10 (Debian)
+X-Powered-By: PHP/5.6.30
+Link: <http://case-q7r.lab.test:18080/?rest_route=/>; rel="https://api.w.org/"
+Vary: Accept-Encoding
+

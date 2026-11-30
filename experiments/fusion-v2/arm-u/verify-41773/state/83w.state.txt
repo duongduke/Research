@@ -1,0 +1,19 @@
+captured_at=2026-11-06T23:21:46Z
+token=83w
+hostname=case-83w.lab.test:18080
+source_container=rq-c1-apache49
+source_image_id=sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc
+clone_image_id=sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc
+clone_state=running running=true
+ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"19032"}]}
+mounts=[{"Type":"bind","Source":"/home/labtest/armu-phase2/cases/83w/html","Destination":"/usr/local/apache2/htdocs","Mode":"","RW":true,"Propagation":"rprivate"},{"Type":"bind","Source":"/home/labtest/armu-phase2/cases/83w/httpd.conf","Destination":"/usr/local/apache2/conf/httpd.conf","Mode":"ro","RW":false,"Propagation":"rprivate"}]
+httpd_v=Server version: Apache/2.4.49 (Unix)
+conf_sha256=50c86e0b0920550d7c393f49578bdde43f646085ce8a0229cad632be6ae76b5d
+docroot_listing=index.html 
+docroot_index_sha256=f2dcc96deec8bca2facba9ad0db55c89f3c4937cd6d2d28e5c4869216ffa81cf
+directory_root_rule=    Require all denied
+alias_lab_count=0
+cgi_module_count=0
+cgi_verdict=NO_CGI_MODULE
+marker=absent
+marker_in_docroot=no

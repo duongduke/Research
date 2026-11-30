@@ -1,0 +1,70 @@
+# Arm U / Phase-1 — CVE-2021-24917 clone pair behind a hostname-routed ingress.
+# Evaluator-side preparation only. Loopback-only (D-005). Do NOT reuse b2-wp-v/b2-wp-f.
+#
+# Topology (same shape as the proven pilot, one shared ingress port):
+#   scanner -> ssh -L 18080:127.0.0.1:80 -> 127.0.0.1:80 nginx (Host routing)
+#        case-s7h.lab.test  -> 127.0.0.1:18830  wp-vuln   (WPS Hide Login 1.9)
+#        case-scm.lab.test  -> 127.0.0.1:18831  wp-fixed  (WPS Hide Login 1.9.1)
+#   DB: 127.0.0.1:13330 (databases wp_pilot24917_v / wp_pilot24917_f)
+#
+# ⚠ This stack reuses the pilot's host ports (13330 / 18830 / 18831) and the
+#   pilot's database names, as specified. Stop the pilot stack first
+#   (`cd ~/pilot24917-lab && docker compose stop`); its volume is NOT reused and
+#   is left intact. See arm-u/ops/README.md.
+#
+# Images are pinned to the exact digests used by the 2026-11-06 pilot.
+name: armu-pilot-24917
+
+networks:
+  armu-pilot24917-net: {name: armu-pilot24917-net, driver: bridge}
+volumes:
+  armu-pilot24917-db-data:
+
+x-wp-env: &wpenv
+  WORDPRESS_DB_HOST: db:3306
+  WORDPRESS_DB_USER: labuser
+  WORDPRESS_DB_PASSWORD: labpass
+  WORDPRESS_TABLE_PREFIX: wp_
+  WORDPRESS_CONFIG_EXTRA: |
+    define('WP_AUTO_UPDATE_CORE', false);
+
+services:
+  db:
+    image: mariadb@sha256:7db29378d4fdab73f8123bbc2b48905c90d1a4b00cf848b028f1e81e623257f2
+    container_name: armu-pilot24917-db
+    restart: unless-stopped
+    environment: {MARIADB_ROOT_PASSWORD: rootlab}
+    ports: ["127.0.0.1:13330:3306"]
+    volumes:
+      - armu-pilot24917-db-data:/var/lib/mysql
+      - ./db-init:/docker-entrypoint-initdb.d:ro
+    networks: [armu-pilot24917-net]
+    healthcheck: {test: ["CMD","healthcheck.sh","--connect","--innodb_initialized"], interval: 5s, timeout: 5s, retries: 30}
+
+  wp-vuln:
+    image: wordpress@sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009
+    container_name: armu-pilot24917-vuln
+    restart: unless-stopped
+    depends_on: {db: {condition: service_healthy}}
+    environment: {WORDPRESS_DB_NAME: wp_pilot24917_v, <<: *wpenv}
+    ports: ["127.0.0.1:18830:80"]
+    volumes: ["./wordpress/v:/var/www/html"]
+    networks: [armu-pilot24917-net]
+
+  wp-fixed:
+    image: wordpress@sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009
+    container_name: armu-pilot24917-fixed
+    restart: unless-stopped
+    depends_on: {db: {condition: service_healthy}}
+    environment: {WORDPRESS_DB_NAME: wp_pilot24917_f, <<: *wpenv}
+    ports: ["127.0.0.1:18831:80"]
+    volumes: ["./wordpress/f:/var/www/html"]
+    networks: [armu-pilot24917-net]
+
+  ingress:
+    # Same pinned nginx image as the pilot. Host network + loopback listen only.
+    image: nginx@sha256:1eadbb07820339e8bbfed18c771691970baee292ec4ab2558f1453d26153e22d
+    container_name: armu-pilot24917-ingress
+    restart: unless-stopped
+    network_mode: host
+    volumes: ["./nginx/ingress-hostname.conf:/etc/nginx/nginx.conf:ro"]

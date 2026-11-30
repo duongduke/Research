@@ -1,0 +1,28 @@
+# record_id: _shared__prep_tree_final_verify__standalone__20261029T152334Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+for pair in '"'"'ref143 tree143'"'"' '"'"'ref144 tree144'"'"'; do
+  set -- $pair; r=$1; t=$2
+  echo "=== $t vs $r"
+  echo -n '"'"'installer dir present: '"'"'; test -d $t/installer; echo "test_d_rc=$?"
+  echo -n '"'"'installer tree-hash: '"'"'; ( cd $t/installer && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum )
+  echo -n '"'"'total files: '"'"'; find $t -type f | wc -l
+  echo '"'"'--- diff ref vs tree (expected: only config/config.inc.php is new)'"'"'
+  diff -r $r $t; echo "diff_rc=$?"
+done'
+
+# executed command string:
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+for pair in 'ref143 tree143' 'ref144 tree144'; do
+  set -- $pair; r=$1; t=$2
+  echo "=== $t vs $r"
+  echo -n 'installer dir present: '; test -d $t/installer; echo "test_d_rc=$?"
+  echo -n 'installer tree-hash: '; ( cd $t/installer && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum )
+  echo -n 'total files: '; find $t -type f | wc -l
+  echo '--- diff ref vs tree (expected: only config/config.inc.php is new)'
+  diff -r $r $t; echo "diff_rc=$?"
+done

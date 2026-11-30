@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "sh",
+  "-c",
+  "cd /tmp/opencode/topup-wpcli\nmk() { docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' \"$1\" | grep -E '^WORDPRESS_DB_(NAME|USER|PASSWORD|HOST)=' > \"$2\"; chmod 600 \"$2\"; echo \"$2 bytes=$(wc -c <\"$2\") lines=$(wc -l <\"$2\")\"; }\nmk b0-wp-29447-vuln   env-29447-vuln.env\nmk b0-wp-29447-fixed  env-29447-fixed.env\nmk brepl-wp-vuln      env-brepl-vuln.env\nmk brepl-wp-fixed     env-brepl-fixed.env\nmk b2-wp-v            env-b2-v.env\nmk b2-wp-f            env-b2-f.env\nfor f in env-*.env; do\n  echo \"$f name=$(grep -c '^WORDPRESS_DB_NAME=' $f) user=$(grep -c '^WORDPRESS_DB_USER=' $f) pass=$(grep -c '^WORDPRESS_DB_PASSWORD=' $f) host=$(grep -c '^WORDPRESS_DB_HOST=' $f) mode=$(stat -c %a $f)\"\ndone\n"
+ ],
+ "helper": null,
+ "kind": "host",
+ "note": "helper env files built from the target containers' own WORDPRESS_DB_* env (values not printed, mode 600, deleted at cleanup)",
+ "rc": 0,
+ "record_id": "topup__helper_env_files__standalone__20261029T163322Z",
+ "state_effect": null,
+ "stderr_bytes": 0,
+ "stdout_bytes": 538,
+ "target": "HOST",
+ "utc_end": "2026-10-29T16:33:22Z",
+ "utc_start": "2026-10-29T16:33:22Z"
+}

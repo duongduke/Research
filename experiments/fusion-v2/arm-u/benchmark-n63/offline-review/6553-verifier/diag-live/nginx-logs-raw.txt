@@ -1,0 +1,40 @@
+2026-11-10T10:01:31.813005770Z 127.0.0.1 - - [10/Nov/2026:10:01:31 +0000] "GET / HTTP/1.1" 200 49910 "-" "curl/7.81.0"
+2026-11-10T10:01:33.714203161Z 127.0.0.1 - - [10/Nov/2026:10:01:33 +0000] "GET / HTTP/1.1" 200 66126 "-" "curl/7.81.0"
+2026-11-10T10:01:35.836696495Z 127.0.0.1 - - [10/Nov/2026:10:01:35 +0000] "GET / HTTP/1.1" 200 66099 "-" "curl/7.81.0"
+2026-11-10T10:01:35.910795495Z 127.0.0.1 - - [10/Nov/2026:10:01:35 +0000] "GET / HTTP/1.1" 200 5290 "-" "curl/7.81.0"
+2026-11-10T10:01:35.983309679Z 127.0.0.1 - - [10/Nov/2026:10:01:35 +0000] "GET / HTTP/1.1" 200 5290 "-" "curl/7.81.0"
+2026-11-10T10:01:44.850025605Z 127.0.0.1 - - [10/Nov/2026:10:01:44 +0000] "GET /wp-login.php HTTP/1.1" 200 4537 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:02:11.299231713Z 127.0.0.1 - - [10/Nov/2026:10:02:11 +0000] "GET /wp-content/plugins/backup-backup/readme.txt HTTP/1.1" 200 46630 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:02:38.926207357Z 2026/11/10 10:02:38 [error] 22#22: *37 upstream prematurely closed connection while reading upstream, client: 127.0.0.1, server: case-amh.lab.test, request: "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1", upstream: "http://127.0.0.1:19055/wp-content/plugins/backup-backup/includes/backup-heart.php", host: "case-amh.lab.test:18080"
+2026-11-10T10:02:38.926578119Z 127.0.0.1 - - [10/Nov/2026:10:02:38 +0000] "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1" 200 0 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:02:49.621361938Z 127.0.0.1 - - [10/Nov/2026:10:02:49 +0000] "GET /wp-content/plugins/backup-backup/readme.txt HTTP/1.1" 200 46630 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:03:10.922142026Z 2026/11/10 10:03:10 [error] 22#22: *41 upstream prematurely closed connection while reading upstream, client: 127.0.0.1, server: case-s8k.lab.test, request: "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1", upstream: "http://127.0.0.1:19056/wp-content/plugins/backup-backup/includes/backup-heart.php", host: "case-s8k.lab.test:18080"
+2026-11-10T10:03:10.922366836Z 127.0.0.1 - - [10/Nov/2026:10:03:10 +0000] "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1" 200 0 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:03:24.108901243Z 127.0.0.1 - - [10/Nov/2026:10:03:24 +0000] "GET /wp-content/plugins/backup-backup/readme.txt HTTP/1.1" 200 46337 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:03:47.476862129Z 127.0.0.1 - - [10/Nov/2026:10:03:47 +0000] "GET /wp-content/plugins/really-simple-ssl/readme.txt HTTP/1.1" 200 26948 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:03:55.970448590Z 127.0.0.1 - - [10/Nov/2026:10:03:55 +0000] "GET /wp-login.php HTTP/1.1" 200 4537 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:04:34.091268006Z 127.0.0.1 - - [10/Nov/2026:10:04:34 +0000] "POST /?rest_route=/reallysimplessl/v1/two_fa/skip_onboarding HTTP/1.1" 404 114 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:05:05.888310964Z 127.0.0.1 - - [10/Nov/2026:10:05:05 +0000] "GET /wp-content/plugins/really-simple-ssl/readme.txt HTTP/1.1" 200 26948 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:05:19.656576576Z 127.0.0.1 - - [10/Nov/2026:10:05:19 +0000] "POST /?rest_route=/reallysimplessl/v1/two_fa/skip_onboarding HTTP/1.1" 400 150 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:05:54.587199244Z 127.0.0.1 - - [10/Nov/2026:10:05:54 +0000] "GET /wp-content/plugins/really-simple-ssl/readme.txt HTTP/1.1" 200 26990 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:06:09.728556188Z 127.0.0.1 - - [10/Nov/2026:10:06:09 +0000] "GET /wp-content/plugins/litespeed-cache/readme.txt HTTP/1.1" 200 25866 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:06:28.450097217Z 127.0.0.1 - - [10/Nov/2026:10:06:28 +0000] "POST /wp-admin/admin-ajax.php HTTP/1.1" 200 1 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:06:54.035808640Z 127.0.0.1 - - [10/Nov/2026:10:06:54 +0000] "GET /wp-content/plugins/litespeed-cache/readme.txt HTTP/1.1" 200 25440 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:07:12.241648442Z 127.0.0.1 - - [10/Nov/2026:10:07:12 +0000] "POST /wp-admin/admin-ajax.php HTTP/1.1" 200 1 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:07:30.285955610Z 127.0.0.1 - - [10/Nov/2026:10:07:30 +0000] "GET /?_task=login HTTP/1.1" 200 5310 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T10:07:41.212099285Z 127.0.0.1 - - [10/Nov/2026:10:07:41 +0000] "GET /?_task=login HTTP/1.1" 200 5310 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T13:47:43.109926238Z /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+2026-11-10T13:47:43.114471494Z /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+2026-11-10T13:47:43.132148080Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+2026-11-10T13:47:43.157834792Z 10-listen-on-ipv6-by-default.sh: info: IPv6 listen already enabled
+2026-11-10T13:47:43.158250744Z /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+2026-11-10T13:47:43.160315706Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+2026-11-10T13:47:43.180241035Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+2026-11-10T13:47:43.191155782Z /docker-entrypoint.sh: Configuration complete; ready for start up
+2026-11-10T14:04:21.238166789Z 2026/11/10 14:04:21 [error] 22#22: *1 upstream prematurely closed connection while reading upstream, client: 127.0.0.1, server: case-amh.lab.test, request: "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1", upstream: "http://127.0.0.1:19055/wp-content/plugins/backup-backup/includes/backup-heart.php", host: "case-amh.lab.test:18080"
+2026-11-10T14:04:21.238463462Z 127.0.0.1 - - [10/Nov/2026:14:04:21 +0000] "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1" 200 0 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T14:04:21.389472394Z 2026/11/10 14:04:21 [error] 22#22: *3 upstream prematurely closed connection while reading upstream, client: 127.0.0.1, server: case-s8k.lab.test, request: "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1", upstream: "http://127.0.0.1:19056/wp-content/plugins/backup-backup/includes/backup-heart.php", host: "case-s8k.lab.test:18080"
+2026-11-10T14:04:21.389781631Z 127.0.0.1 - - [10/Nov/2026:14:04:21 +0000] "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1" 200 0 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T14:04:21.528607609Z 2026/11/10 14:04:21 [error] 22#22: *5 upstream prematurely closed connection while reading upstream, client: 127.0.0.1, server: case-24w.lab.test, request: "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1", upstream: "http://127.0.0.1:19057/wp-content/plugins/backup-backup/includes/backup-heart.php", host: "case-24w.lab.test:18080"
+2026-11-10T14:04:21.528889404Z 127.0.0.1 - - [10/Nov/2026:14:04:21 +0000] "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1" 200 0 "-" "fusion-v2-live/1 (read-only observation)"
+2026-11-10T14:04:21.661865897Z 127.0.0.1 - - [10/Nov/2026:14:04:21 +0000] "POST /wp-content/plugins/backup-backup/includes/backup-heart.php HTTP/1.1" 200 40 "-" "fusion-v2-live/1 (read-only observation)"

@@ -1,0 +1,42 @@
+### F3.1 dirty the case (s7h only; scm must stay untouched)
+--- wp option update blogname "B2 v" ---
+Success: Updated 'blogname' option.
+--- wp plugin deactivate wps-hide-login ---
+Plugin 'wps-hide-login' deactivated.
+Success: Deactivated 1 of 1 plugins.
+--- resulting s7h state ---
+blogname=B2 v
+plugin=inactive/1.9
+siteurl=http://case-s7h.lab.test:18080
+
+--- sibling scm state (must be unchanged) ---
+[06-Nov-2026 18:57:19 UTC] PHP Parse error:  syntax error, unexpected '=', expecting ';' or ',' in phar:///usr/local/bin/wp/vendor/wp-cli/eval-command/src/Eval_Command.php(39) : eval()'d code on line 1
+Parse error: syntax error, unexpected '=', expecting ';' or ',' in phar:///usr/local/bin/wp/vendor/wp-cli/eval-command/src/Eval_Command.php(39) : eval()'d code on line 1
+Error: There has been a critical error on this website.Learn more about troubleshooting WordPress. There has been a critical error on this website.
+### scanner view WHILE s7h is dirty (label reintroduced, plugin inactive)
+--- case-s7h.lab.test GET / ---
+status=200 bytes=65946
+title: <title>B2 v</title>
+--- case-scm.lab.test GET / ---
+status=200 bytes=65971
+title: <title>WordPress</title>
+
+### VM state of sibling scm (must be unchanged: 1.9.1 active, blogname WordPress)
+blogname=WordPress
+plugin=active/1.9.1
+siteurl=http://case-scm.lab.test:18080
+whl_page=rqsecret
+
+### NOTE on the "PHP Parse error" line above
+# That error came from an ad-hoc `wp eval` one-liner in the capture harness whose
+# shell quoting was mangled; it is NOT a case-ops.sh or WordPress-state problem.
+# The corrected reads (separate `wp option get` / `wp plugin get` calls) follow
+# under "### VM state of sibling scm" and show scm unchanged.
+
+### Exact wp-cli pattern used for the dirty step (run on labtest)
+# docker run --rm --network armu-pilot24917-net \
+#   -e WORDPRESS_DB_HOST=db:3306 -e WORDPRESS_DB_USER=labuser -e WORDPRESS_DB_PASSWORD=labpass \
+#   -e WORDPRESS_TABLE_PREFIX=wp_ -e WORDPRESS_DB_NAME=wp_pilot24917_v \
+#   -v "$HOME/armu-pilot-24917/wordpress/v:/var/www/html" wordpress:cli-php7.4 wp --allow-root \
+#   option update blogname "B2 v"
+# docker run ... (same) ... wp --allow-root plugin deactivate wps-hide-login

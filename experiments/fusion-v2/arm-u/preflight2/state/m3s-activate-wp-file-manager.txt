@@ -1,0 +1,5 @@
+## activate wp-file-manager on armu-m3s
++ wpcli m3s plugin activate wp-file-manager
+Plugin 'wp-file-manager' activated.
+Success: Activated 1 of 1 plugins.
+rc=0

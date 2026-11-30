@@ -1,0 +1,173 @@
+{
+ "case_id": "input-3e751a999db4",
+ "case_metadata_source": "synthetic-url-cve",
+ "contracts": {
+  "demo_overlay": {
+   "n_body_required_false": 1,
+   "n_checks": 1,
+   "n_probe_additions": 1,
+   "notes": [
+    "DEMO-ONLY contract overlay for CVE-2021-24917 (methodology/fusion-v2-demo-24917-spec-2026-11-06.md §4).",
+    "It is a SEPARATE document on purpose: config/evidence-contracts.json (replay, d4f691c4…), config/evidence-contracts-live.json (v5, bf2ddee0…) and config/evidence-contracts-nuclei.json (D-073) are NOT amended. The runtime merges this overlay only when FUSION_V2_ENABLE_DEMO (or an explicit enabled=True from cli.py demo) is on; flag off -> nothing from this file is loaded.",
+    "One check: wpscan_24917_version. It maps the WPScan-detected plugin version (plugins['wps-hide-login'].version.number) to p_version_observed, i.e. the same assertion as the frozen mapping probe observe_plugin_readme_version. WPScan reads the plugin readme Stable tag, so the two claims are the SAME source (config/source-dependencies.json -> same-readme:plugin_readme) and are never counted as independent.",
+    "G7 label: validation_status='verified' is a DEMO-scope validation of the INTERPRETATION, not of a captured WPScan run. The extract/true_when/ambiguity_when rules are checked against the D-042 captures-v4 readme pair (Stable tag: 1.9 / 1.9.1) and the WPScan JSON under experiments/fusion-v2/fixtures/wpscan-24917/ is SIMULATED and labelled as such (it is not a measurement). A live WPScan capture is still required before 'demo live' may be called ready (DEMO-24917.md preflight).",
+    "false_when is null: a WPScan run that reports no plugin version is NOT evidence that the plugin is unaffected (passive detection may simply not have found it). Missing version -> Unknown.",
+    "body_required=false: the decisive signal is the tool's JSON field, not an HTTP response body; the JSON document is read in full and hashed.",
+    "No predicate_value, label, B or prediction appears here."
+   ],
+   "path": "experiments/fusion-v2/config/evidence-contracts-demo.json",
+   "pins": {
+    "plugin_slug": "wps-hide-login",
+    "wpscan_version": "3.8.28"
+   },
+   "sha256": "3f678384724d4a62f69b81fe31790b89106731e1b1446086796e9f122a0f05d4",
+   "version": "fusion-v2/evidence-contracts-demo-1"
+  },
+  "draft_overlay": null,
+  "live_v5_sha256": "bf2ddee0ce97035def8415d7726f5c9fae725587db68c1d3a6a7f756ab8fae22",
+  "merged_n_checks": 15,
+  "note": "overlays are merged in memory only; the frozen replay/live-v5 documents are not edited",
+  "nuclei_overlay": {
+   "n_body_required_false": 1,
+   "n_checks": 1,
+   "n_probe_additions": 1,
+   "notes": [
+    "Offline nuclei contract overlay for the FIRST adapter scope (D-073 PROPOSED, spec methodology/fusion-v2-nuclei-24917-adapter-spec-2026-11-06.md).",
+    "It is a SEPARATE document on purpose: the live contract config/evidence-contracts-live.json (v5, sha256 bf2ddee0…) and the replay contract config/evidence-contracts.json (d4f691c4…) are NOT amended. The runtime merges this overlay only when FUSION_V2_ENABLE_NUCLEI is on; flag off -> nothing from this file is loaded.",
+    "One check only: nuclei_24917 (CVE-2021-24917, WPS Hide Login < 1.9.1 referer bypass). The check never re-implements the template: request/true_when/ambiguity_when are transcribed from the pinned nuclei template http/cves/2021/CVE-2021-24917.yaml (sha256 284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21, templates commit ecfecad2…).",
+    "true_when = the template's matchers-condition: and — a 3xx whose Location does not contain wp-login.php AND whose header block contains redirect_to=%2Fwp-admin%2Fsomething&reauth=1 (the disclosed secret login slug).",
+    "false_when is null on purpose: a scanner that ran and did not match is NOT evidence that the precondition is absent (one-sided contract, spec §4.3/§6).",
+    "redirect = 'evidence' (D-070 v4): the 3xx + Location is the observation; the redirect target is never followed or contacted.",
+    "body_required = false: the decisive signal is the status line plus the Location header; the response body is not needed.",
+    "No predicate_value, label, B or prediction appears here."
+   ],
+   "path": "experiments/fusion-v2/config/evidence-contracts-nuclei.json",
+   "pins": {
+    "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+    "nuclei_version": "v3.11.1",
+    "template_id": "CVE-2021-24917",
+    "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+    "templates_commit": "ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5"
+   },
+   "sha256": "27029d9edd8e1753eede016ae70f5d7994de48e9104e047f995cf36cde36dd7f",
+   "version": "fusion-v2/evidence-contracts-nuclei-1"
+  }
+ },
+ "cve_id": "CVE-2017-1001000",
+ "deepseek_calls": true,
+ "generated_at_utc": "2026-11-11T23:53:29Z",
+ "mode": "assess",
+ "n_requests": 0,
+ "outputs": {
+  "api_attempts": "api-attempts.jsonl",
+  "assess_report": "assess-report.json",
+  "decisions": "decisions.json",
+  "ledger": "ledger.jsonl",
+  "manifest": "manifest.json",
+  "provenance": "provenance.json",
+  "raw_manifest": "raw-manifest.json"
+ },
+ "prediction": "Applicable",
+ "provider": "deepseek",
+ "run_id": "d085-q7r-gen10-2026-11-12",
+ "run_status": "completed",
+ "stop_reason": "enough-evidence",
+ "target": "http://case-q7r.lab.test:18080",
+ "tools": {
+  "allow_native_tools": true,
+  "decision_policy": {
+   "eligible_when": [
+    "recon identified the platform as WordPress",
+    "the CVE product is a WordPress plugin with a known plugin token/slug",
+    "the missing assertion is the plugin version/identity (p_version_observed)"
+   ],
+   "no_match_semantics": "passive WPScan with no plugin version -> claim Unknown with its own raw ref/reason.  The coordinator may then run the readme probe as a separate claim.  Absence in passive output is never evidence of absence, and no internal probe may be relabelled as WPScan evidence.",
+   "out_of_scope": [
+    "non-WordPress targets",
+    "unknown plugin slug",
+    "precondition or impact claims (WPScan observes version/identity only)",
+    "active enumeration, api-token or credential-attack profiles"
+   ],
+   "prefer_readme_when": [
+    "the plugin readme is reachable and yields a parseable Stable tag version",
+    "WPScan would read the same readme source (same-readme dependency), so it adds no independent confirmation"
+   ],
+   "use_wpscan_when": [
+    "the readme probe is blocked, 404/403, truncated or coverage-incomplete",
+    "the readme probe returns an ambiguous or unparseable Stable tag",
+    "the readme-derived version conflicts with another observation and a second channel is needed to adjudicate",
+    "the readme probe's plugin token does not match the CVE product"
+   ],
+   "version": "assess-tool-policy-2026-11-06"
+  },
+  "enabled": true,
+  "note": "tool overlays loaded; the planner may choose nuclei/WPScan candidates",
+  "nuclei": {
+   "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+   "candidate": {
+    "admission": null,
+    "admission_id": null,
+    "catalog_status": "missing",
+    "draft_execution": {
+     "reason": "no draft artifact yet; the research+author branch has not produced one",
+     "state": "pending"
+    },
+    "execution_gate": null,
+    "native_binding": null,
+    "scheduled_check": null,
+    "template_origin": null
+   },
+   "is_live": true,
+   "runner": "nuclei-subprocess",
+   "runner_binding": {
+    "admission_id": null,
+    "bound_to": "default-pinned",
+    "template_id": "CVE-2021-24917",
+    "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21"
+   },
+   "template_id": "CVE-2021-24917",
+   "template_rel": "http/cves/2021/CVE-2021-24917.yaml",
+   "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+   "version": "v3.11.1"
+  },
+  "requested": "on",
+  "transport": "http",
+  "wpscan": {
+   "dispatch": {
+    "assertion_missing": false,
+    "basis": "wired wpscan_* contract + product + missing assertion (never the eligibility field)",
+    "candidate": false,
+    "checks": [
+     "wpscan_24917_version"
+    ],
+    "contract_wired": true,
+    "product_is_wordpress_plugin": true,
+    "reasons": [
+     "p_version_observed is already decided (true); no specialist need"
+    ],
+    "runner_invoked": false,
+    "target_assertion": "p_version_observed"
+   },
+   "eligibility": {
+    "check_id": "wpscan_24917_version",
+    "eligible": true,
+    "plugin_tokens": [
+     "wordpress"
+    ],
+    "reason": "WordPress plugin product with a known identity token",
+    "rule": [
+     "the readme probe is blocked, 404/403, truncated or coverage-incomplete",
+     "the readme probe returns an ambiguous or unparseable Stable tag",
+     "the readme-derived version conflicts with another observation and a second channel is needed to adjudicate",
+     "the readme probe's plugin token does not match the CVE product"
+    ],
+    "target_assertion": "p_version_observed"
+   },
+   "fixture": false,
+   "is_live": true,
+   "run_eligible": true,
+   "runner": "wpscan-subprocess",
+   "version": "3.8.28"
+  }
+ }
+}

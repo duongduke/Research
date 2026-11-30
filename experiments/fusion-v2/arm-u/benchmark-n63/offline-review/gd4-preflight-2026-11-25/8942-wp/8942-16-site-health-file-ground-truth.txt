@@ -1,0 +1,12 @@
+== ground truth: Site Health files present in WP 5.0.x docroots? ==
+gd4pf-wp500 wp-admin/site-health.php: ABSENT
+gd4pf-wp500 wp-admin/site-health-info.php: ABSENT
+gd4pf-wp500 wp-admin/includes/class-wp-site-health.php: ABSENT
+gd4pf-wp500 wp-admin/site-health.php/ final title: <title>B0 WP 5.0.0 &#8211; Just another WordPress site
+gd4pf-wp501 wp-admin/site-health.php: ABSENT
+gd4pf-wp501 wp-admin/site-health-info.php: ABSENT
+gd4pf-wp501 wp-admin/includes/class-wp-site-health.php: ABSENT
+gd4pf-wp501 wp-admin/site-health.php/ final title: <title>B0 WP 5.0.1 &#8211; Just another WordPress site
+== comparison: WP 5.7.0 (29447 clone) ==
+gd4pf-wp570 wp-admin/site-health.php: PRESENT
+gd4pf-wp570 wp-admin/site-health-info.php: PRESENT

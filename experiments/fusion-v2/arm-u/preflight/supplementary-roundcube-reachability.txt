@@ -1,0 +1,35 @@
+SUPPLEMENTARY EVIDENCE (evaluator-side; never scanner input)
+collected_at_utc: 2026-11-07T00:51:47Z
+purpose: roundcube_config items (8) — why imap_tcp=0
+
+-- mail backend containers:
+b4-imap	Up 10 hours	b4-net
+pilot-imap	Up 10 hours	pilot-net
+
+-- clone armu-8a9 networks:
+{"armu-phase2-net":{"IPAMConfig":null,"Links":null,"Aliases":null,"DriverOpts":null,"GwPriority":0,"NetworkID":"a34a1fd1fc98949674b42c2e56bae284ba4d2d4c3e9b293ce0d642b42c6d0548","EndpointID":"88e290b9ecec56fe8d8d38200c40f3cdd8a7caf485c90326612e7b4ea82253f0","Gateway":"172.30.0.1","IPAddress":"172.30.0.18","MacAddress":"fe:f1:40:d8:70:8f","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["armu-8a9","5b91ecfb63e4"]}}
+
+-- DNS resolution inside clone armu-8a9:
+NO_RESOLVE_imap
+NO_RESOLVE_smtp
+
+-- armu-phase2-net members (no mail backend attached):
+armu-7fq armu-76a armu-83w armu-tp8 armu-mcv armu-4ta armu-g6p armu-e5d armu-8a9 armu-bpv armu-4ss armu-gc9 armu-5tm armu-nnc armu-xem armu-a4g armu-9j6 armu-epb armu-c4e armu-dnw armu-s75 armu-38d armu-v5c armu-db 
+
+-- dossier wiring (experiments/pilot-3cve/compose + _batch4-stack/compose):
+   ROUNDCUBEMAIL_DEFAULT_HOST=imap  DEFAULT_PORT=3143  SMTP_SERVER=imap  SMTP_PORT=3025
+   greenmail.users=test:test@localhost  (GreenMail standalone)
+-- clone effective config per token (same command as the plan):
+8a9: db=armu_8a9 imap=imap:3143 smtp=imap:3025 imap_tcp=0
+a4g: db=armu_a4g imap=imap:3143 smtp=imap:3025 imap_tcp=0
+c4e: db=armu_c4e imap=imap:3143 smtp=imap:3025 imap_tcp=0
+e5d: db=armu_e5d imap=imap:3143 smtp=imap:3025 imap_tcp=0
+g6p: db=armu_g6p imap=imap:3143 smtp=imap:3025 imap_tcp=0
+nnc: db=armu_nnc imap=imap:3143 smtp=imap:3025 imap_tcp=0
+s75: db=armu_s75 imap=imap:3143 smtp=imap:3025 imap_tcp=0
+v5c: db=armu_v5c imap=imap:3143 smtp=imap:3025 imap_tcp=0
+
+VERDICT: DB/IMAP/SMTP wiring matches the dossier, but host 'imap' does not resolve on
+armu-phase2-net; the GreenMail backends (b4-imap, pilot-imap) are attached only to
+b4-net / pilot-net. imap_tcp=0 on all 8 clones => blocker per PREFLIGHT.md §2.
+No state/network was changed.

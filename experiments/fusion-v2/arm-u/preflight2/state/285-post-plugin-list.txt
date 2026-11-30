@@ -1,0 +1,8 @@
+## post plugin list (armu-285)
++ wp plugin list --fields=name,status,version --format=csv | grep -E '^(wp-file-manager),' | sort
+[09-Nov-2026 11:11:23 UTC] PHP Warning:  fopen(/var/www/html/wp-content/uploads/wp-file-manager-pro/fm_backup/index.php): failed to open stream: Permission denied in /var/www/html/wp-content/plugins/wp-file-manager/file_folder_manager.php on line 59
+Warning: fopen(/var/www/html/wp-content/uploads/wp-file-manager-pro/fm_backup/index.php): failed to open stream: Permission denied in /var/www/html/wp-content/plugins/wp-file-manager/file_folder_manager.php on line 59
+[09-Nov-2026 11:11:23 UTC] PHP Warning:  fclose() expects parameter 1 to be resource, bool given in /var/www/html/wp-content/plugins/wp-file-manager/file_folder_manager.php on line 60
+Warning: fclose() expects parameter 1 to be resource, bool given in /var/www/html/wp-content/plugins/wp-file-manager/file_folder_manager.php on line 60
+wp-file-manager,active,6.0
+rc=0

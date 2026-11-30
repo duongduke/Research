@@ -1,0 +1,5 @@
+## activate elementor on armu-kwf
++ wpcli kwf plugin activate elementor
+Plugin 'elementor' activated.
+Success: Activated 1 of 1 plugins.
+rc=0

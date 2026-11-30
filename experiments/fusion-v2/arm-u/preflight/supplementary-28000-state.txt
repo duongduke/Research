@@ -1,0 +1,47 @@
+SUPPLEMENTARY EVIDENCE (evaluator-side; never scanner input)
+collected_at_utc: 2026-11-07T00:51:41Z
+purpose: D-079.1 priority item CVE-2024-28000 (wvn/584) — why plugin=inactive crawler=0
+
+===== clone 584 =====
+-- wp plugin list (litespeed row):
+name,status,version
+litespeed-cache,inactive,6.3.0.1
+-- direct DB: active_plugins / litespeed keys:
+active_plugins	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+litespeed.conf._version	6.3.0.1
+litespeed.conf.crawler	
+litespeed.conf.hash	GsOOA4t9bKus93zOnrOMrcj1JkPUvPWo
+litespeed.router.hash	XtUkDq
+-- count of litespeed.* options:
+203
+
+===== clone wvn =====
+-- wp plugin list (litespeed row):
+name,status,version
+litespeed-cache,inactive,6.4
+-- direct DB: active_plugins / litespeed keys:
+active_plugins	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+litespeed.conf._version	6.4
+litespeed.conf.crawler	
+litespeed.conf.hash	GsOOA4t9bKus93zOnrOMrcj1JkPUvPWo
+litespeed.router.hash	XtUkDq
+-- count of litespeed.* options:
+204
+
+===== SOURCE stacks (b2-db) =====
+-- wp_b2_v:
+active_plugins	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+litespeed.conf._version	6.3.0.1
+litespeed.conf.crawler	
+litespeed.router.hash	XtUkDq
+-- wp_b2_f:
+active_plugins	a:3:{i:0;s:35:"ultimate-member/ultimate-member.php";i:1;s:45:"woocommerce-payments/woocommerce-payments.php";i:2;s:27:"woocommerce/woocommerce.php";}
+litespeed.conf._version	6.4
+litespeed.conf.crawler	
+litespeed.router.hash	XtUkDq
+
+VERDICT: litespeed-cache is installed (6.3.0.1 / 6.4) but NOT in active_plugins on either
+clone or its source; litespeed.conf.crawler exists with an empty value ('' => OFF by the
+check's own truth table). litespeed.router.hash=XtUkDq is left over from the original repro.
+The clone faithfully reproduces the source DB (full mariadb-dump), so the source stack itself
+is not in the case's crawler_on state. State NOT modified (per instruction).

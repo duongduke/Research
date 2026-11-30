@@ -1,0 +1,1244 @@
+{
+ "generated_by": "experiments/patch/build_patch_ranges.py (from experiments/patch/patch_traces.json; offline, deterministic — no network, no git/SVN at build time)",
+ "recorded_at_utc": "2026-10-27",
+ "policy": {
+  "fix_commit_source": "the frozen advisory artifact of the CVE (data/public-snapshot*/CVE-*/advisory.<ext>) or an NVD references[] URL tagged 'Patch' in that CVE's frozen nvd.json. A commit hash is NEVER invented and NEVER taken from a repository search that the advisory/NVD does not point at.",
+  "repositories": "official product code history only: plugins.svn.wordpress.org + develop.svn.wordpress.org (WordPress), svn.apache.org (Apache httpd), github.com/roundcube/roundcubemail (Roundcube), git.drupalcode.org/project/drupal.git (Drupal core).",
+  "trace": "containment, i.e. the git equivalent of `git tag --contains <commit>`: for git products a bare partial clone (--filter=tree:0) is queried with `git tag --contains`; for SVN products `svn log -q -r <fix-rev>:HEAD <tag-url>` (a tag copied from the fixed branch lists the revision, a tag cut before it does not).",
+  "range": "UPPER BOUND ONLY (versions < fixed_release). No lower bound is pinned: a version below the advisory's introduced release still falls inside the patch range. That is the documented limitation of the patch channel ('pin cận trên, không pin cận dưới').",
+  "line_scope": "where the product maintains several release lines and the fix was released per line, one branch is recorded per line (line = a scope filter, not a lower bound). out_of_scope='unknown' means an observation on a line the trace does not cover is NOT determined by this source -> None -> Unknown (never 'outside the range').",
+  "status": "resolved = a public fix commit AND the release that first contains it were both established. no_fix_commit = the advisory/NVD reference does not carry a code revision (only a fixed version, a patch file, or a third-party write-up). untraced = a candidate commit exists but the release cannot be established from public history.",
+  "missing_data": "status != resolved (or an empty range list) -> patch_only returns Unknown. Missing patch data is never turned into 'outside the range'.",
+  "provenance_kind": "advisory_named = the commit identity came from the advisory artifact or a 'Patch'-tagged NVD reference. release_diff_located = the advisory/NVD names the fixed release (or publishes a patch file) but no commit id, and the commit was located in the official public repository by diffing the fixed release against the immediately-prior release (D-048). Both kinds are D-003 clean."
+ },
+ "coverage": {
+  "n_cves": 32,
+  "resolved": 32,
+  "no_fix_commit": 0,
+  "untraced": 0,
+  "by_provenance": {
+   "advisory_named": 18,
+   "release_diff_located": 14
+  }
+ },
+ "cves": {
+  "CVE-2014-3704": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2014-3704",
+   "product": "Drupal core 7.x (git.drupalcode.org/project/drupal.git)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "26a7752c34321fd9cb889308f507ca6bdb777f08",
+   "fix_commits": null,
+   "fix_commit_source": "https://git.drupalcode.org/project/drupal/-/commit/26a7752c34321fd9cb889308f507ca6bdb777f08",
+   "fix_commit_source_kind": "release diff: `git log 7.31..7.32` in the official public repository (the SA names the fixed releases, not the commit)",
+   "advisory_artifact_url": "https://www.drupal.org/sa-core-2014-005",
+   "repo": "https://git.drupalcode.org/project/drupal.git",
+   "fixed_release": "7.32",
+   "fixed_releases_by_line": {
+    "7": "7.32"
+   },
+   "trace_method": "git clone --bare --filter=blob:none https://git.drupalcode.org/project/drupal.git ; git -C drupal.git log --oneline 7.31..7.32 ; git -C drupal.git merge-base --is-ancestor 26a7752c34 7.32 ; git -C drupal.git merge-base --is-ancestor 26a7752c34 7.31 ; git -C drupal.git show 26a7752c34",
+   "trace_evidence": [
+    "7.31..7.32 contains exactly 3 commits: 'Drupal 7.32', the SA-CORE-2014-005 test commit, and 26a7752c34 'SA-CORE-2014-005 by ...: Fixed SQL injection vulnerability'",
+    "the fixed hunk is includes/database/database.inc expandArguments(): 'foreach ($data as $i => $value)' -> 'foreach (array_values($data) as $i => $value)', so crafted array keys can no longer become placeholder names - exactly the NVD description ('does not properly construct prepared statements ... via an array containing crafted keys')",
+    "containment: 26a7752c34 is an ancestor of tag 7.32 and not of tag 7.31"
+   ],
+   "ranges": [
+    {
+     "line": "7",
+     "end_excluding": "7.32",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "Drupal 7 line only (the 8.x database layer was never affected); an 8.x observation is out of scope -> Unknown, never 'outside the range'. Upper bound only."
+  },
+  "CVE-2015-3440": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2015-3440",
+   "product": "WordPress core 4.2 (develop.svn.wordpress.org)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "r32311",
+   "fix_commits": null,
+   "fix_commit_source": "https://wordpress.org/news/2015/04/wordpress-4-2-1/",
+   "fix_commit_source_kind": "advisory artifact (4.2.1 release post: 'list of changes' = core.trac.wordpress.org/log/branches/4.2?rev=32311&stop_rev=32300)",
+   "advisory_artifact_url": null,
+   "repo": "https://develop.svn.wordpress.org",
+   "fixed_release": "4.2.1",
+   "fixed_releases_by_line": null,
+   "trace_method": "svn log -v -r 32300:32311 https://develop.svn.wordpress.org/branches/4.2 ; svn diff -c 32311 .../branches/4.2/src/wp-admin/includes/upgrade.php@32311 ; svn log -q -r 32311:HEAD https://develop.svn.wordpress.org/tags/4.2.1",
+   "trace_evidence": [
+    "the advisory's change range 32300-32311 on branches/4.2 contains only r32300 (version bump), r32307 (wp-db, unrelated) and r32311",
+    "r32311 (2015-04-28, '4.2: When upgrading, remove any suspicious comments') adds upgrade_421(), which deletes stored comments whose content overflows the column and contains '<'/'>' - the deployment-side remediation of the comment XSS",
+    "tags/4.2.1 history contains r32311 -> the fix is in 4.2.1"
+   ],
+   "ranges": [
+    {
+     "line": "4.2",
+     "end_excluding": "4.2.1",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "The advisory publishes a revision RANGE (32300-32311), not one fix commit; the range's only security-relevant revision is r32311. The sanitisation half of the fix lives on trunk and is not pinned here. 4.1/4.1.x got a separate backport (not named by the advisory) -> out of scope -> Unknown."
+  },
+  "CVE-2017-1001000": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2017-1001000",
+   "product": "WordPress core 4.7.x (develop.svn.wordpress.org; git mirror github.com/WordPress/wordpress-develop)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "c9cd77ce11e0dba4dd53590a7d2bae6c28aa6bca",
+   "fix_commits": null,
+   "fix_commit_source": "https://github.com/WordPress/wordpress-develop/commit/c9cd77ce11e0dba4dd53590a7d2bae6c28aa6bca",
+   "fix_commit_source_kind": "release diff: `git log 4.7.1..4.7.2` in the official public repository (svn r39957 on branches/4.7); the advisory discloses the fix but names no changeset",
+   "advisory_artifact_url": "https://make.wordpress.org/core/2017/02/01/disclosure-of-additional-security-fix-in-wordpress-4-7-2/",
+   "repo": "https://github.com/WordPress/wordpress-develop",
+   "fixed_release": "4.7.2",
+   "fixed_releases_by_line": {
+    "4.7": "4.7.2"
+   },
+   "trace_method": "git clone --bare --filter=blob:none https://github.com/WordPress/wordpress-develop ; git -C wpdev.git log --oneline 4.7.1..4.7.2 ; git -C wpdev.git show c9cd77ce11 -- src/wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php ; git -C wpdev.git merge-base --is-ancestor c9cd77ce11 4.7.2 ; git -C wpdev.git merge-base --is-ancestor c9cd77ce11 4.7.1",
+   "trace_evidence": [
+    "4.7.1..4.7.2 contains 9 commits; the security change is c9cd77ce11 'REST API: Unify object access handling for simplicity' (svn r39957, branches/4.7)",
+    "the hunk adds WP_REST_Posts_Controller::get_post() ID validation, rejects a supplied `id` in create_item_permissions_check() ('Cannot create existing post') and validates the ID before the update/delete permission checks - the integer-identifier requirement the advisory says was missing (e.g. /wp-json/wp/v2/posts/123?id=123helloworld)",
+    "companion commit 4bc40bf97b (svn r39993, 'Revert to pre-4.7 behavior for fetching object instances by id') is also inside 4.7.2",
+    "containment: c9cd77ce11 is an ancestor of 4.7.2 and not of 4.7.1",
+    "the NVD record carries an untagged link to a WordPress/WordPress mirror commit; it is not a 'Patch'-tagged reference and was NOT used as the source of this trace"
+   ],
+   "ranges": [
+    {
+     "line": "4.7",
+     "end_excluding": "4.7.2",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "4.7 line only (the advisory scope is 4.7.x); WordPress tags every release on its branch, so the branch commit is not an ancestor of later mainline tags - other lines are out of scope -> Unknown. Upper bound only."
+  },
+  "CVE-2018-7600": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2018-7600",
+   "product": "Drupal core 7.x / 8.5.x (git.drupalcode.org)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "2266d2a83db50e2f97682d9a0fb8a18e2722cba5",
+   "fix_commits": [
+    "2266d2a83db50e2f97682d9a0fb8a18e2722cba5",
+    "5ac8738fa69df34a0635f0907d661b509ff9a28f"
+   ],
+   "fix_commit_source": "https://git.drupalcode.org/project/drupal/commit/2266d2a83db50e2f97682d9a0fb8a18e2722cba5",
+   "fix_commit_source_kind": "advisory artifact (SA-CORE-2018-002 page carries both commit URLs; 2266d2a8 = 7.x, 5ac8738f = 8.5.x)",
+   "advisory_artifact_url": null,
+   "repo": "https://git.drupalcode.org/project/drupal.git",
+   "fixed_release": "7.58",
+   "fixed_releases_by_line": {
+    "7": "7.58",
+    "8.5": "8.5.1"
+   },
+   "trace_method": "git clone --bare --filter=tree:0 https://git.drupalcode.org/project/drupal.git ; git tag --contains <each commit>",
+   "trace_evidence": [
+    "2266d2a8 (2018-03-27, 'SA-CORE-2018-002') -> first tag 7.58",
+    "5ac8738f (2018-03-27, 'SA-CORE-2018-002') -> first tag 8.5.1"
+   ],
+   "ranges": [
+    {
+     "line": "7",
+     "end_excluding": "7.58",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "8.5",
+     "end_excluding": "8.5.1",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "Drupal core is multi-line (7.x / 8.5.x); both advisory-named commits are traced. Drupal 8.6+ never had the bug. Upper bound only."
+  },
+  "CVE-2018-7602": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2018-7602",
+   "product": "Drupal core 7.x / 8.5.x (git.drupalcode.org)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "080daa38f265ea28444c540832509a48861587d0",
+   "fix_commits": [
+    "080daa38f265ea28444c540832509a48861587d0",
+    "bb6d396609600d1169da29456ba3db59abae4b7e"
+   ],
+   "fix_commit_source": "https://git.drupalcode.org/project/drupal/commit/080daa38f265ea28444c540832509a48861587d0",
+   "fix_commit_source_kind": "advisory artifact (SA-CORE-2018-004 page carries both .diff URLs; 080daa38 = 7.x, bb6d3966 = 8.5.x)",
+   "advisory_artifact_url": null,
+   "repo": "https://git.drupalcode.org/project/drupal.git",
+   "fixed_release": "7.59",
+   "fixed_releases_by_line": {
+    "7": "7.59",
+    "8.5": "8.5.3"
+   },
+   "trace_method": "git clone --bare --filter=tree:0 https://git.drupalcode.org/project/drupal.git ; git tag --contains <each commit>",
+   "trace_evidence": [
+    "080daa38 (2018-04-25, 'SA-CORE-2018-004') -> first tag 7.59",
+    "bb6d3966 (2018-04-25, 'SA-CORE-2018-004') -> first tag 8.5.3"
+   ],
+   "ranges": [
+    {
+     "line": "7",
+     "end_excluding": "7.59",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "8.5",
+     "end_excluding": "8.5.3",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "Multi-line; both advisory-named commits traced. Upper bound only."
+  },
+  "CVE-2019-10692": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2019-10692",
+   "product": "WordPress plugin WP Google Maps (wordpress.org SVN)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "r2061434",
+   "fix_commits": null,
+   "fix_commit_source": "https://plugins.trac.wordpress.org/changeset?old_path=%2Fwp-google-maps&old=2061433&new_path=%2Fwp-google-maps&new=2061434#file755",
+   "fix_commit_source_kind": "NVD references[] tagged 'Patch' (nvd.json)",
+   "advisory_artifact_url": null,
+   "repo": "https://plugins.svn.wordpress.org/wp-google-maps",
+   "fixed_release": "7.11.18",
+   "fixed_releases_by_line": null,
+   "trace_method": "svn log -r 2061434 https://plugins.svn.wordpress.org/wp-google-maps ; svn info https://plugins.svn.wordpress.org/wp-google-maps/tags/7.11.18",
+   "trace_evidence": [
+    "r2061434 (2019-04-02) commit message: '7.11.18 :- 2019-04-02 :- High priority * Fixed potential REST API exploit (affects 7.11.00 - 7.11.17 - with thanks to Thomas Chauchefoin)'",
+    "tags/7.11.18 is created 3 h later at r2061516 (2019-04-02 19:00) -> release 7.11.18 is the first tag after the fix commit"
+   ],
+   "ranges": [
+    {
+     "line": "7.11",
+     "end_excluding": "7.11.18",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "The commit itself names the affected range 7.11.00-7.11.17, so the branch is line-scoped to 7.11 (a 7.10 version is not determined by this trace -> Unknown). Upper bound only."
+  },
+  "CVE-2019-6340": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2019-6340",
+   "product": "Drupal core 8.5.x / 8.6.x / 8.7.x (git.drupalcode.org/project/drupal.git)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "9b3e441c2c6d98da402fcc8cab1e921ab8286936",
+   "fix_commits": [
+    "3c6e7879b1ea91b60cef0185faad70a88e74fcc2",
+    "9b3e441c2c6d98da402fcc8cab1e921ab8286936",
+    "a12f2100f8785ef61d0736ddd3c7fc996af88b8a"
+   ],
+   "fix_commit_source": "https://git.drupalcode.org/project/drupal/-/commit/9b3e441c2c6d98da402fcc8cab1e921ab8286936",
+   "fix_commit_source_kind": "release diff: `git log 8.6.9..8.6.10` (per-line copies on 8.5 and 8.7) in the official public repository; the SA names the fixed releases and no commit",
+   "advisory_artifact_url": "https://www.drupal.org/sa-core-2019-003",
+   "repo": "https://git.drupalcode.org/project/drupal.git",
+   "fixed_release": "8.6.10",
+   "fixed_releases_by_line": {
+    "8.5": "8.5.11",
+    "8.6": "8.6.10",
+    "8.7": "8.7.0"
+   },
+   "trace_method": "git -C drupal.git log --oneline 8.6.9..8.6.10 ; git -C drupal.git show --stat 9b3e441c2c ; git -C drupal.git log --all --grep='SA-CORE-2019-003' ; git -C drupal.git tag --contains <commit> ; git -C drupal.git merge-base --is-ancestor <commit> <prev>/<fixed tag>",
+   "trace_evidence": [
+    "8.6.9..8.6.10 contains exactly 2 commits: 'Drupal 8.6.10' and 9b3e441c2c 'SA-CORE-2019-003 by samuel.mortenson, ...'",
+    "the commit touches the REST/HAL/serialisation surface (core/lib/Drupal/Core/Field/Plugin/Field/FieldType/MapItem.php, hal normalizers, basic-auth/CSRF access checks) - the non-form-source field sanitisation the advisory describes (arbitrary PHP code execution via REST / JSON:API)",
+    "per-line commits and first-containing tags: 8.5 -> 3c6e7879b1 -> 8.5.11 ; 8.6 -> 9b3e441c2c -> 8.6.10 ; 8.7 -> a12f2100f8 -> 8.7.0 (each absent from the previous release of its line)",
+    "the NVD 'Patch'-tagged reference is an exploit-db PoC and was NOT used"
+   ],
+   "ranges": [
+    {
+     "line": "8.5",
+     "end_excluding": "8.5.11",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "8.6",
+     "end_excluding": "8.6.10",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "8.7",
+     "end_excluding": "8.7.0",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "Three release lines recorded; Drupal 8.8+/9.x observations are out of scope -> Unknown (the fix was also carried by later lines, but this trace only proves the three lines it read)."
+  },
+  "CVE-2019-6341": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2019-6341",
+   "product": "Drupal core 7.x / 8.5.x / 8.6.x / 8.7.x (git.drupalcode.org/project/drupal.git)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "82307e02cf974d48335e723c93dfe343894e1a61",
+   "fix_commits": [
+    "87942385ae8efd1fece393f69e16e217e33f849f",
+    "18de5d6000f604731bcb5ed99901b8f918b9ed1b",
+    "82307e02cf974d48335e723c93dfe343894e1a61",
+    "eae8a6c10de455f87d32907e8b987acd95233b76"
+   ],
+   "fix_commit_source": "https://git.drupalcode.org/project/drupal/-/commit/82307e02cf974d48335e723c93dfe343894e1a61",
+   "fix_commit_source_kind": "release diff: `git log 8.6.12..8.6.13` (per-line copies on 7, 8.5, 8.7) in the official public repository; the SA names the fixed releases and no commit",
+   "advisory_artifact_url": "https://www.drupal.org/sa-core-2019-004",
+   "repo": "https://git.drupalcode.org/project/drupal.git",
+   "fixed_release": "8.6.13",
+   "fixed_releases_by_line": {
+    "7": "7.65",
+    "8.5": "8.5.14",
+    "8.6": "8.6.13",
+    "8.7": "8.7.0"
+   },
+   "trace_method": "git -C drupal.git log --oneline 8.6.12..8.6.13 ; git -C drupal.git show --stat 82307e02cf ; git -C drupal.git log --all --grep='SA-CORE-2019-004' ; git -C drupal.git tag --contains <commit> ; git -C drupal.git merge-base --is-ancestor <commit> <prev>/<fixed tag>",
+   "trace_evidence": [
+    "8.6.12..8.6.13 contains exactly 2 commits: 'Drupal 8.6.13' and 82307e02cf 'SA-CORE-2019-004 by alexpott, larowlan, ...'",
+    "the hunk changes core/includes/file.inc + core/modules/file/file.module (filename/extension validation on upload) - the File-module stored-XSS the advisory describes",
+    "per-line commits and first-containing tags: 7 -> 87942385ae -> 7.65 ; 8.5 -> 18de5d6000 -> 8.5.14 ; 8.6 -> 82307e02cf -> 8.6.13 ; 8.7 -> eae8a6c10d -> 8.7.0"
+   ],
+   "ranges": [
+    {
+     "line": "7",
+     "end_excluding": "7.65",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "8.5",
+     "end_excluding": "8.5.14",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "8.6",
+     "end_excluding": "8.6.13",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "8.7",
+     "end_excluding": "8.7.0",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "Four release lines recorded; the benchmark case for this CVE is Unresolved (excluded from the metric denominator), so this trace produces no scored cell."
+  },
+  "CVE-2019-8942": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2019-8942",
+   "product": "WordPress core 5.0.x / 4.9.x (develop.svn.wordpress.org; git mirror github.com/WordPress/wordpress-develop)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "3bc992caf32093ee51446fce771e23f557972664",
+   "fix_commits": [
+    "3bc992caf32093ee51446fce771e23f557972664",
+    "fb09f6d175e91974068aaaae2bafc432db1915fb"
+   ],
+   "fix_commit_source": "https://github.com/WordPress/wordpress-develop/commit/3bc992caf32093ee51446fce771e23f557972664",
+   "fix_commit_source_kind": "release diff: `git log 5.0.0..5.0.1` (+ the 4.9 branch copy) in the official public repository; the advisory is a third-party write-up that names no changeset",
+   "advisory_artifact_url": "https://blog.ripstech.com/2019/wordpress-image-remote-code-execution/",
+   "repo": "https://github.com/WordPress/wordpress-develop",
+   "fixed_release": "5.0.1",
+   "fixed_releases_by_line": {
+    "4.9": "4.9.9",
+    "5.0": "5.0.1"
+   },
+   "trace_method": "git -C wpdev.git log --oneline 5.0.0..5.0.1 ; for c in $(git -C wpdev.git rev-list 5.0.0..5.0.1); do git -C wpdev.git show $c | grep -E '_wp_attached_file|meta_input'; done ; git -C wpdev.git show 3bc992caf3 ; git -C wpdev.git log --all --grep='Remove unwanted fields' ; git -C wpdev.git tag --contains fb09f6d175 ; git -C wpdev.git merge-base --is-ancestor 3bc992caf3 5.0.1 / 5.0.0",
+   "trace_evidence": [
+    "5.0.0..5.0.1: 3bc992caf3 'Editor: Remove unwanted fields before saving posts' (svn r44047, branches/5.0) is the only commit in the release range whose diff touches meta_input / _wp_attached_file",
+    "the hunk adds _wp_get_allowed_postdata(), which strips meta_input / file / guid before wp_update_post() / wp_insert_post(), so an author can no longer set the _wp_attached_file post meta through user input - exactly the NVD description ('an _wp_attached_file Post Meta entry can be changed to an arbitrary string')",
+    "the same fix exists on the 4.9 branch as fb09f6d175 (first containing tag 4.9.9, absent from 4.9.8); the code's own @since 4.9.9 documents both lines",
+    "containment: 3bc992caf3 is an ancestor of 5.0.1 and not of 5.0.0"
+   ],
+   "ranges": [
+    {
+     "line": "4.9",
+     "end_excluding": "4.9.9",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "5.0",
+     "end_excluding": "5.0.1",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "Two release lines are recorded (4.9.9 and 5.0.1). The range list is a line-scoped union with out_of_scope='unknown', so an observation on a covered line that does not match its own bound (e.g. 5.0.1) stays Unknown unless every other line is decidable - the documented conservative behaviour of the multi-line patch channel (same shape as CVE-2020-12625)."
+  },
+  "CVE-2020-12625": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2020-12625",
+   "product": "Roundcube Webmail 1.2/1.3/1.4/1.5+ (github.com/roundcube/roundcubemail)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "87e4cd0cf2c550e77586860b94e5c75d2b7686d0",
+   "fix_commits": null,
+   "fix_commit_source": "https://github.com/roundcube/roundcubemail/commit/87e4cd0cf2c550e77586860b94e5c75d2b7686d0",
+   "fix_commit_source_kind": "NVD references[] tagged 'Patch' (nvd.json; the same record also carries compare/1.4.3...1.4.4)",
+   "advisory_artifact_url": "https://roundcube.net/news/2020/04/29/security-updates-1.4.4-1.3.11-and-1.2.10",
+   "repo": "https://github.com/roundcube/roundcubemail",
+   "fixed_release": "1.5.0",
+   "fixed_releases_by_line": {
+    "1.2": "1.2.10",
+    "1.3": "1.3.11",
+    "1.4": "1.4.4",
+    "1.5": "1.5.0",
+    "1.6": "1.6.0",
+    "1.7": "1.7.0"
+   },
+   "trace_method": "git clone --bare --filter=tree:0 https://github.com/roundcube/roundcubemail ; git tag --contains 87e4cd0cf2c550e77586860b94e5c75d2b7686d0",
+   "trace_evidence": [
+    "commit 2020-04-26 'Fix XSS issue in handling of CDATA in HTML messages'",
+    "git tag --contains -> every tag from 1.5-beta / 1.6-beta / 1.7-beta onward; no 1.4.x or older tag (that line was fixed by a backport)",
+    "the advisory artifact (Roundcube 'Security updates 1.4.4, 1.3.11 and 1.2.10 released') names the backport releases per line"
+   ],
+   "ranges": [
+    {
+     "line": "1.2",
+     "end_excluding": "1.2.10",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "1.3",
+     "end_excluding": "1.3.11",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "1.4",
+     "end_excluding": "1.4.4",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "1.5",
+     "end_excluding": "1.5.0",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "1.6",
+     "end_excluding": "1.6.0",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "1.7",
+     "end_excluding": "1.7.0",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "Multi-line product: the 1.5/1.6/1.7 bounds come from tag containment of the advisory-named commit (first STABLE release per line; beta tags ignored), the 1.2/1.3/1.4 bounds from the advisory-named backport releases. Upper bound only per line."
+  },
+  "CVE-2020-12640": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2020-12640",
+   "product": "Roundcube Webmail (github.com/roundcube/roundcubemail)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "814eadb699e8576ce3a78f21e95bf69a7c7b3794",
+   "fix_commits": null,
+   "fix_commit_source": "https://github.com/roundcube/roundcubemail/commit/814eadb699e8576ce3a78f21e95bf69a7c7b3794",
+   "fix_commit_source_kind": "NVD references[] tagged 'Patch' (nvd.json)",
+   "advisory_artifact_url": "https://roundcube.net/news/2020/04/29/security-updates-1.4.4-1.3.11-and-1.2.10",
+   "repo": "https://github.com/roundcube/roundcubemail",
+   "fixed_release": "1.4.4",
+   "fixed_releases_by_line": {
+    "1.2": "1.2.10",
+    "1.3": "1.3.11",
+    "1.4": "1.4.4"
+   },
+   "trace_method": "git clone --bare --filter=tree:0 https://github.com/roundcube/roundcubemail ; git tag --contains 814eadb699e8576ce3a78f21e95bf69a7c7b3794",
+   "trace_evidence": [
+    "commit 2020-04-26 'Fix local file inclusion (and code execution) via crafted plugins option'",
+    "git tag --contains -> first tag 1.4.4 (no 1.5+/1.6+ tag: later lines were fixed separately)",
+    "the advisory artifact ('Security updates 1.4.4, 1.3.11 and 1.2.10 released') names the 1.3/1.2 backports"
+   ],
+   "ranges": [
+    {
+     "line": "1.2",
+     "end_excluding": "1.2.10",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "1.3",
+     "end_excluding": "1.3.11",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "1.4",
+     "end_excluding": "1.4.4",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "Multi-line product; the 1.5+ lines were fixed by commits the advisory does not name -> out of scope -> Unknown."
+  },
+  "CVE-2020-12641": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2020-12641",
+   "product": "Roundcube Webmail (github.com/roundcube/roundcubemail)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "fcfb099477f353373c34c8a65c9035b06b364db3",
+   "fix_commits": null,
+   "fix_commit_source": "https://github.com/roundcube/roundcubemail/commit/fcfb099477f353373c34c8a65c9035b06b364db3",
+   "fix_commit_source_kind": "NVD references[] tagged 'Patch' (nvd.json)",
+   "advisory_artifact_url": "https://roundcube.net/news/2020/04/29/security-updates-1.4.4-1.3.11-and-1.2.10",
+   "repo": "https://github.com/roundcube/roundcubemail",
+   "fixed_release": "1.4.4",
+   "fixed_releases_by_line": {
+    "1.2": "1.2.10",
+    "1.3": "1.3.11",
+    "1.4": "1.4.4"
+   },
+   "trace_method": "git clone --bare --filter=tree:0 https://github.com/roundcube/roundcubemail ; git tag --contains fcfb099477f353373c34c8a65c9035b06b364db3",
+   "trace_evidence": [
+    "commit 2020-04-26 'Fix remote code execution via crafted im_convert_path or im_identify_path settings'",
+    "git tag --contains -> first tag 1.4.4",
+    "the advisory artifact names 1.4.4, 1.3.11 and 1.2.10"
+   ],
+   "ranges": [
+    {
+     "line": "1.2",
+     "end_excluding": "1.2.10",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "1.3",
+     "end_excluding": "1.3.11",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "1.4",
+     "end_excluding": "1.4.4",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "Multi-line product; 1.5+ lines fixed by unnamed backports -> out of scope -> Unknown."
+  },
+  "CVE-2020-13671": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2020-13671",
+   "product": "Drupal core 7.x / 8.8.x / 8.9.x / 9.0.x / 9.1+ (git.drupalcode.org/project/drupal.git)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "7352bf1fa16f1b4a2b7495340e34a1eebca9620b",
+   "fix_commits": [
+    "0263ea89cfff630262b8c0bc6d9c629c42aa7a84",
+    "a4e9d62a9a5d508dd950f6bf96d0c399701fde54",
+    "7352bf1fa16f1b4a2b7495340e34a1eebca9620b",
+    "3da1bf499b913093f7e2618dc616098364091967",
+    "104250f4ea2f130e7e604f259bf37a2ad811e0a6",
+    "1994ca5ccb67007684ee7faf0c3481345d5b4f71"
+   ],
+   "fix_commit_source": "https://git.drupalcode.org/project/drupal/-/commit/7352bf1fa16f1b4a2b7495340e34a1eebca9620b",
+   "fix_commit_source_kind": "release diff: `git log 8.9.8..8.9.9` (per-line copies on 7, 8.8, 9.0, 9.1, 9.2) in the official public repository; the SA names the fixed releases and no commit",
+   "advisory_artifact_url": "https://www.drupal.org/sa-core-2020-012",
+   "repo": "https://git.drupalcode.org/project/drupal.git",
+   "fixed_release": "8.9.9",
+   "fixed_releases_by_line": {
+    "7": "7.74",
+    "8.8": "8.8.11",
+    "8.9": "8.9.9",
+    "9.0": "9.0.8",
+    "9.1": "9.1.0",
+    "9.2": "9.2.0"
+   },
+   "trace_method": "git -C drupal.git log --oneline 8.9.8..8.9.9 ; git -C drupal.git show --stat 7352bf1fa1 ; git -C drupal.git log --all --grep='SA-CORE-2020-012' ; git -C drupal.git tag --contains <commit> ; git -C drupal.git merge-base --is-ancestor <commit> <prev>/<fixed tag>",
+   "trace_evidence": [
+    "8.9.8..8.9.9 contains exactly 2 commits: 'Drupal 8.9.9' and 7352bf1fa1 'SA-CORE-2020-012 by ufku, mrf, ...'",
+    "the hunk changes filename validation/munging on every upload path (core/includes/file.inc, core/modules/file/file.module, FileUploadResource, TemporaryJsonapiFileFieldUploader) - 'does not properly sanitize certain filenames on uploaded files'",
+    "per-line commits and first-containing tags: 7 -> 0263ea89cf -> 7.74 ; 8.8 -> a4e9d62a9a -> 8.8.11 ; 8.9 -> 7352bf1fa1 -> 8.9.9 ; 9.0 -> 3da1bf499b -> 9.0.8 ; 9.1 -> 104250f4ea -> 9.1.0 ; 9.2 -> 1994ca5ccb -> 9.2.0"
+   ],
+   "ranges": [
+    {
+     "line": "7",
+     "end_excluding": "7.74",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "8.8",
+     "end_excluding": "8.8.11",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "8.9",
+     "end_excluding": "8.9.9",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "9.0",
+     "end_excluding": "9.0.8",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "9.1",
+     "end_excluding": "9.1.0",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "9.2",
+     "end_excluding": "9.2.0",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "Six release lines recorded. 9.1/9.2 are genuinely fixed from their first release (the fix predates them), so their bound is the line's own .0 release."
+  },
+  "CVE-2020-25213": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2020-25213",
+   "product": "WordPress plugin WP File Manager (wordpress.org SVN)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "r2373068",
+   "fix_commits": null,
+   "fix_commit_source": "https://plugins.trac.wordpress.org/changeset/2373068",
+   "fix_commit_source_kind": "NVD references[] tagged 'Patch' (nvd.json)",
+   "advisory_artifact_url": null,
+   "repo": "https://plugins.svn.wordpress.org/wp-file-manager",
+   "fixed_release": "6.9",
+   "fixed_releases_by_line": null,
+   "trace_method": "svn log -v -r 2373068 https://plugins.svn.wordpress.org/wp-file-manager ; svn cat -r 2373068 .../trunk/readme.txt@2373068 | grep '^Stable tag'",
+   "trace_evidence": [
+    "r2373068 (2020-09-01, 'fixed security issues') modifies trunk/file_folder_manager.php and DELETES the elFinder connector php files (lib/php/connector.minimal.php, connector.maximal.php-dist, connector.php-dist) - the unauthenticated upload/exec sink",
+    "the same revision sets trunk readme 'Stable tag: 6.9' -> the fix commit is released as 6.9",
+    "wordpress.org keeps no tags/6.9 directory (tags stop at 6.0); the release mapping therefore uses the 'Stable tag' field of the same commit"
+   ],
+   "ranges": [
+    {
+     "end_excluding": "6.9"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "Single release line; the plugin adapter is removed outright rather than bounded. Upper bound only."
+  },
+  "CVE-2021-23017": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2021-23017",
+   "product": "nginx (github.com/nginx/nginx - the official repository; hg.nginx.org was decommissioned and redirects there)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "7199ebc203f74fd9e44595474de6bdc41740c5cf",
+   "fix_commits": [
+    "7199ebc203f74fd9e44595474de6bdc41740c5cf",
+    "9f1dcb0c0473641730b871dee984016ff19d2c53"
+   ],
+   "fix_commit_source": "https://github.com/nginx/nginx/commit/7199ebc203f74fd9e44595474de6bdc41740c5cf",
+   "fix_commit_source_kind": "release diff: `git log release-1.20.0..release-1.20.1` in the official public repository, cross-checked against the advisory's patch file http://nginx.org/download/patch.2021.resolver.txt (the advisory names no revision id)",
+   "advisory_artifact_url": "https://ubuntu.com/security/CVE-2021-23017",
+   "repo": "https://github.com/nginx/nginx",
+   "fixed_release": "1.20.1",
+   "fixed_releases_by_line": {
+    "1.20": "1.20.1",
+    "1.21": "1.21.0"
+   },
+   "trace_method": "curl -sS http://nginx.org/download/patch.2021.resolver.txt ; git clone --bare --filter=blob:none https://github.com/nginx/nginx ; git -C nginx.git log --format='%H %ad %s' --date=short release-1.20.0..release-1.20.1 ; git -C nginx.git show 7199ebc2 ; git -C nginx.git tag --contains 7199ebc2 ; git -C nginx.git log --all --grep='off-by-one write'",
+   "trace_evidence": [
+    "release-1.20.0..release-1.20.1 contains 8 commits; the security change is 7199ebc2 'Resolver: fixed off-by-one write in ngx_resolver_copy()' (the other resolver commits in the range are the follow-up hardening of the same function)",
+    "the commit diff (src/core/ngx_resolver.c: write the '.' separator before copying the label, `if (dst != name->data) *dst++ = '.'`) is byte-identical to the hunk in the advisory's patch file patch.2021.resolver.txt",
+    "containment: 7199ebc2 is an ancestor of release-1.20.1 / 1.20.2 and not of release-1.20.0",
+    "the mainline copy is 9f1dcb0c (identical diff), first contained in release-1.21.0 (nginx keeps stable and mainline branches, so the two lines carry distinct commit ids for the same fix)"
+   ],
+   "ranges": [
+    {
+     "line": "1.20",
+     "end_excluding": "1.20.1",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "1.21",
+     "end_excluding": "1.21.0",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "Two upstream lines recorded (stable 1.20.1, mainline 1.21.0). A distro build such as '1.18.0-6ubuntu14.21' is outside both lines -> Unknown, never 'outside the range': the distro backport is not determined by this source (the R2 limitation)."
+  },
+  "CVE-2021-24917": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2021-24917",
+   "product": "WordPress plugin WPS Hide Login (plugins.svn.wordpress.org/wps-hide-login)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "r2623553",
+   "fix_commits": null,
+   "fix_commit_source": "https://plugins.trac.wordpress.org/changeset/2623553",
+   "fix_commit_source_kind": "release diff / changeset: r2623553 publishes tags/1.9.1 and modifies trunk (the WPScan entry names only the fixed version 1.9.1)",
+   "advisory_artifact_url": "https://wpscan.com/vulnerability/15bb711a-7d70-4891-b7a2-c473e3e8b375",
+   "repo": "https://plugins.svn.wordpress.org/wps-hide-login",
+   "fixed_release": "1.9.1",
+   "fixed_releases_by_line": null,
+   "trace_method": "svn diff --summarize https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v --stop-on-copy -l 3 https://plugins.svn.wordpress.org/wps-hide-login/tags/1.9.1 ; svn log -v -r 2623553 https://plugins.svn.wordpress.org/wps-hide-login ; svn diff .../tags/1.9/classes/plugin.php .../tags/1.9.1/classes/plugin.php",
+   "trace_evidence": [
+    "r2623553 (2021-11-02) adds tags/1.9.1 and modifies trunk/classes/plugin.php; its log message is 'Fix : by-pass security issue allowing an unauthenticated user to get login page by setting a random referer string via curl request.'",
+    "the diff adds `if ( ! is_user_logged_in() && $request['path'] === '/wp-admin/options.php' ) { header('Location: ' . $this->new_redirect_url() ); die; }` - the /wp-admin/options.php referer path the advisory describes",
+    "diff 1.9 -> 1.9.1 touches only classes/plugin.php, readme.txt and the version header"
+   ],
+   "ranges": [
+    {
+     "end_excluding": "1.9.1"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "Single-mainline plugin: upper bound only (< 1.9.1)."
+  },
+  "CVE-2021-29447": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2021-29447",
+   "product": "WordPress core 5.7 (develop.svn.wordpress.org; git mirror github.com/WordPress/wordpress-develop)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "c34e753c88caaeefdf12ca45d151d14073e26197",
+   "fix_commits": null,
+   "fix_commit_source": "https://github.com/WordPress/wordpress-develop/commit/c34e753c88caaeefdf12ca45d151d14073e26197",
+   "fix_commit_source_kind": "release diff: `git log 2b54128958..5.7.1` in the official public repository (svn r50715 on branches/5.7); the GitHub advisory names 'patched versions 5.7.1' and no commit",
+   "advisory_artifact_url": "https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-rv47-pc52-qrhh",
+   "repo": "https://github.com/WordPress/wordpress-develop",
+   "fixed_release": "5.7.1",
+   "fixed_releases_by_line": {
+    "5.7": "5.7.1"
+   },
+   "trace_method": "git -C wpdev.git log --oneline 5.7.1 -60 ; for c in $(git -C wpdev.git rev-list 2b54128958..5.7.1); do git -C wpdev.git show $c | grep -cE 'LIBXML|simplexml|XXE'; done ; git -C wpdev.git show c34e753c88 ; git -C wpdev.git merge-base --is-ancestor c34e753c88 5.7.1 / 5.7.0",
+   "trace_evidence": [
+    "c34e753c88 'External libraries: Include upstream GetID3 fix for PHP 8' (svn r50715, branches/5.7) is the only commit in the 5.7.1 release range that touches the XML parser",
+    "the hunk makes getid3_lib::XML2array() call libxml_disable_entity_loader(true) unconditionally (the PHP<8.0 conditional is removed) while still parsing with LIBXML_NOENT - i.e. external entities are disabled again on PHP 8, the XXE the advisory describes",
+    "containment: c34e753c88 is an ancestor of 5.7.1 and not of 5.7.0"
+   ],
+   "ranges": [
+    {
+     "line": "5.7",
+     "end_excluding": "5.7.1",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "5.7 line only (the issue exists on PHP 8 installs of 5.7, where the pre-8.0 entity-loader guard had been removed)."
+  },
+  "CVE-2021-41773": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2021-41773",
+   "product": "Apache HTTP Server 2.4.x (svn.apache.org)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "r1893775",
+   "fix_commits": null,
+   "fix_commit_source": "https://httpd.apache.org/security/vulnerabilities_24.html",
+   "fix_commit_source_kind": "advisory artifact (Apache 2.4 vulnerabilities page: 'fixed by r1893775 in 2.4.x ... Update 2.4.50 released 2021-10-04')",
+   "advisory_artifact_url": null,
+   "repo": "https://svn.apache.org/repos/asf/httpd/httpd",
+   "fixed_release": "2.4.50",
+   "fixed_releases_by_line": null,
+   "trace_method": "svn log -q -r 1893775:HEAD https://svn.apache.org/repos/asf/httpd/httpd/tags/2.4.50 ; same query on tags/2.4.49",
+   "trace_evidence": [
+    "tags/2.4.50: r1893775 (2021-10-01) appears in the tag's history -> contained",
+    "tags/2.4.49: the r1893775:HEAD query returns no revision -> not contained"
+   ],
+   "ranges": [
+    {
+     "line": "2.4",
+     "end_excluding": "2.4.50",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "Upper bound only; the advisory's 'affects 2.4.49 only' lower bound is not pinned, so 2.4.48 also falls inside the patch range. Non-2.4 versions are out of this trace's scope -> Unknown."
+  },
+  "CVE-2021-42013": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2021-42013",
+   "product": "Apache HTTP Server 2.4.x (svn.apache.org)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "r1893977",
+   "fix_commits": [
+    "r1893977",
+    "r1893980",
+    "r1893982"
+   ],
+   "fix_commit_source": "https://httpd.apache.org/security/vulnerabilities_24.html",
+   "fix_commit_source_kind": "advisory artifact (Apache 2.4 vulnerabilities page: 'fixed by r1893977, r1893980, r1893982 in 2.4.x ... Update 2.4.51 released 2021-10-07')",
+   "advisory_artifact_url": null,
+   "repo": "https://svn.apache.org/repos/asf/httpd/httpd",
+   "fixed_release": "2.4.51",
+   "fixed_releases_by_line": null,
+   "trace_method": "svn log -q -r 1893977:HEAD https://svn.apache.org/repos/asf/httpd/httpd/tags/2.4.51 ; same query on tags/2.4.50 and tags/2.4.52",
+   "trace_evidence": [
+    "tags/2.4.51: r1893977 (2021-10-07) appears in the tag's history -> contained",
+    "tags/2.4.50: the same query returns no revision -> not contained",
+    "tags/2.4.52 (sanity): r1893977 present -> containment query behaves as expected"
+   ],
+   "ranges": [
+    {
+     "line": "2.4",
+     "end_excluding": "2.4.51",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "Only the first of the three advisory revisions (r1893977) is used for containment; the three are one fix series in 2.4.x. Upper bound only."
+  },
+  "CVE-2021-44026": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2021-44026",
+   "product": "Roundcube Webmail (github.com/roundcube/roundcubemail)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "c8947ecb762d9e89c2091bda28d49002817263f1",
+   "fix_commits": [
+    "c8947ecb762d9e89c2091bda28d49002817263f1",
+    "ee809bde2dcaa04857a919397808a7296681dcfa"
+   ],
+   "fix_commit_source": "https://github.com/roundcube/roundcubemail/commit/c8947ecb762d9e89c2091bda28d49002817263f1",
+   "fix_commit_source_kind": "NVD references[] tagged 'Patch' (nvd.json: two commits)",
+   "advisory_artifact_url": null,
+   "repo": "https://github.com/roundcube/roundcubemail",
+   "fixed_release": "1.4.12",
+   "fixed_releases_by_line": {
+    "1.3": "1.3.17",
+    "1.4": "1.4.12"
+   },
+   "trace_method": "git clone --bare --filter=tree:0 https://github.com/roundcube/roundcubemail ; git tag --contains <each commit>",
+   "trace_evidence": [
+    "c8947ecb (2021-09-13, 'Rename session items search/search_params to contact_search...') -> first tag 1.4.12",
+    "ee809bde (same message, the 1.3 backport) -> first tag 1.3.17"
+   ],
+   "ranges": [
+    {
+     "line": "1.3",
+     "end_excluding": "1.3.17",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "1.4",
+     "end_excluding": "1.4.12",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "Both commits are named by the same NVD record; 1.5/1.6 lines are not covered by either -> Unknown."
+  },
+  "CVE-2022-21661": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2022-21661",
+   "product": "WordPress core 5.8 (github.com/WordPress/wordpress-develop)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "17efac8c8ec64555eff5cf51a3eff81e06317214",
+   "fix_commits": null,
+   "fix_commit_source": "https://github.com/WordPress/wordpress-develop/commit/17efac8c8ec64555eff5cf51a3eff81e06317214",
+   "fix_commit_source_kind": "NVD references[] tagged 'Patch' (nvd.json)",
+   "advisory_artifact_url": null,
+   "repo": "https://github.com/WordPress/wordpress-develop",
+   "fixed_release": "5.8.3",
+   "fixed_releases_by_line": null,
+   "trace_method": "git clone --bare --filter=tree:0 https://github.com/WordPress/wordpress-develop ; git tag --contains 17efac8c8ec64555eff5cf51a3eff81e06317214",
+   "trace_evidence": [
+    "commit 2022-01-06 'Query: Improve sanitization within WP_Tax_Query'",
+    "git tag --contains -> first tags 5.8.3, 5.8.4, 5.8.5 ... (no 5.8.2, no 5.9.x: the 5.9 line carries a separate backport)"
+   ],
+   "ranges": [
+    {
+     "line": "5.8",
+     "end_excluding": "5.8.3",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "The commit is not an ancestor of the 5.9 branch tags (that line was fixed by a backport not named by the advisory), so only the 5.8 line is pinned; other lines -> Unknown."
+  },
+  "CVE-2023-23752": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2023-23752",
+   "product": "Joomla! CMS 4.x (github.com/joomla/joomla-cms)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "5897df8ee39056fbd37624eeeeff1b81e24d84ef",
+   "fix_commits": null,
+   "fix_commit_source": "https://github.com/joomla/joomla-cms/commit/5897df8ee39056fbd37624eeeeff1b81e24d84ef",
+   "fix_commit_source_kind": "release diff: `git diff 4.2.7 4.2.8` in the official public repository (the security centre entry names the fixed release 4.2.8 and no hash)",
+   "advisory_artifact_url": "https://developer.joomla.org/security-centre/894-20230201-core-improper-access-check-in-webservice-endpoints.html",
+   "repo": "https://github.com/joomla/joomla-cms",
+   "fixed_release": "4.2.8",
+   "fixed_releases_by_line": {
+    "4": "4.2.8"
+   },
+   "trace_method": "git clone --bare --filter=blob:none https://github.com/joomla/joomla-cms ; git -C joomla.git diff --stat 4.2.7 4.2.8 ; git -C joomla.git diff 4.2.7 4.2.8 -- libraries/src/Router/ApiRouter.php ; git -C joomla.git log --oneline 4.2.7..4.2.8 -- libraries/src/Router/ApiRouter.php",
+   "trace_evidence": [
+    "diff 4.2.7 -> 4.2.8 has exactly one functional change (10 of the 11 changed files are version/language metadata): libraries/src/Router/ApiRouter.php drops the `public` query key before route matching (`if (array_key_exists('public', $query)) unset($query['public'])`)",
+    "that key was merged into the route variables, which is the access-check bypass the advisory describes ('improper access check allows unauthorized access to webservice endpoints')",
+    "the change is introduced by 5897df8ee3 'Joomla! 4.2.8 Stable' itself: `git log 4.2.7..4.2.8 -- libraries/src/Router/ApiRouter.php` lists only that commit (Joomla applies security fixes inside the release commit)"
+   ],
+   "ranges": [
+    {
+     "line": "4",
+     "end_excluding": "4.2.8",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "Joomla 4 line only (advisory scope 4.0.0-4.2.7); a 3.x/5.x observation is out of scope -> Unknown."
+  },
+  "CVE-2023-2745": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2023-2745",
+   "product": "WordPress core 6.2 (develop.svn.wordpress.org)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "r55765",
+   "fix_commits": null,
+   "fix_commit_source": "https://core.trac.wordpress.org/changeset?old=55765%40%2F&new=55765%40%2F",
+   "fix_commit_source_kind": "NVD references[] tagged 'Patch' (nvd.json)",
+   "advisory_artifact_url": null,
+   "repo": "https://develop.svn.wordpress.org",
+   "fixed_release": "6.2.1",
+   "fixed_releases_by_line": null,
+   "trace_method": "svn log -v -r 55765 https://develop.svn.wordpress.org/ ; svn log -q -r 55765:HEAD https://develop.svn.wordpress.org/tags/6.2.1",
+   "trace_evidence": [
+    "r55765 (2023-05-16, 'I18N: Introduce sanitization function for locale ... Merges [55760] to branch 6.2') modifies branches/6.2/src/wp-includes/formatting.php + l10n.php and adds the sanitizeLocaleName test",
+    "tags/6.2.1 history contains r55765 -> the fix is in 6.2.1"
+   ],
+   "ranges": [
+    {
+     "line": "6.2",
+     "end_excluding": "6.2.1",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "The advisory/NVD reference is the 6.2-branch merge; the trunk commit (r55760) and the older branches got separate backports, so only the 6.2 line is pinned."
+  },
+  "CVE-2023-28121": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2023-28121",
+   "product": "WooCommerce Payments plugin (plugins.svn.wordpress.org/woocommerce-payments)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "r2885357",
+   "fix_commits": null,
+   "fix_commit_source": "https://plugins.trac.wordpress.org/changeset/2885357",
+   "fix_commit_source_kind": "release diff / changeset: r2885357 tags the patched release of every line (4.8.2 ... 5.6.2); the vendor advisory names fixed versions only",
+   "advisory_artifact_url": "https://developer.woocommerce.com/2023/03/23/critical-vulnerability-detected-in-woocommerce-payments-what-you-need-to-know/",
+   "repo": "https://plugins.svn.wordpress.org/woocommerce-payments",
+   "fixed_release": "5.6.2",
+   "fixed_releases_by_line": {
+    "4.8": "4.8.2",
+    "4.9": "4.9.1",
+    "5.0": "5.0.4",
+    "5.1": "5.1.3",
+    "5.2": "5.2.2",
+    "5.3": "5.3.1",
+    "5.4": "5.4.1",
+    "5.5": "5.5.2",
+    "5.6": "5.6.2"
+   },
+   "trace_method": "svn log -v --stop-on-copy -l 2 https://plugins.svn.wordpress.org/woocommerce-payments/tags/5.6.2 ; svn log -v -r 2885357 https://plugins.svn.wordpress.org/woocommerce-payments ; svn diff --summarize .../tags/5.6.1 .../tags/5.6.2 ; svn cat .../tags/5.6.1/includes/platform-checkout/class-platform-checkout-session.php",
+   "trace_evidence": [
+    "r2885357 'Tagging versions 4.8.2 4.9.1 5.0.4 5.1.3 5.2.2 5.3.1 5.4.1 5.5.2 5.6.2': every new tag is a copy of the previous tag of its line with `includes/platform-checkout/class-platform-checkout-session.php` deleted",
+    "the deleted file hooked `determine_current_user` and `woocommerce_cookie` so a request carrying the platform-checkout session cookie was executed as the user named in the request - the unauthenticated impersonation the advisory describes",
+    "diff 5.6.1 -> 5.6.2 touches only changelog.txt, readme.txt, the version header and that deletion; changelog 5.6.2 = 'Update - Security update.'"
+   ],
+   "ranges": [
+    {
+     "line": "4.8",
+     "end_excluding": "4.8.2",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "4.9",
+     "end_excluding": "4.9.1",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "5.0",
+     "end_excluding": "5.0.4",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "5.1",
+     "end_excluding": "5.1.3",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "5.2",
+     "end_excluding": "5.2.2",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "5.3",
+     "end_excluding": "5.3.1",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "5.4",
+     "end_excluding": "5.4.1",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "5.5",
+     "end_excluding": "5.5.2",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "5.6",
+     "end_excluding": "5.6.2",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "Nine release lines recorded because the vendor shipped a patched release per line in one revision. Line-scoped union with out_of_scope='unknown': an observation on a covered line that does not match its own bound stays Unknown unless every other line is decidable."
+  },
+  "CVE-2023-32243": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2023-32243",
+   "product": "WordPress plugin Essential Addons for Elementor (wordpress.org SVN)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "r2910988",
+   "fix_commits": null,
+   "fix_commit_source": "https://plugins.trac.wordpress.org/changeset?old_path=%2Fessential-addons-for-elementor-lite%2Ftags%2F5.7.1%2Fincludes%2FTraits%2FLogin_Registration.php&old=2911002&new_path=%2Fessential-addons-for-elementor-lite%2Ftags%2F5.7.2%2Fincludes%2FTraits%2FLogin_Registration.php&new=2911002",
+   "fix_commit_source_kind": "advisory artifact (Patchstack article, raw HTML: the 5.7.1 -> 5.7.2 changeset link for includes/Traits/Login_Registration.php)",
+   "advisory_artifact_url": null,
+   "repo": "https://plugins.svn.wordpress.org/essential-addons-for-elementor-lite",
+   "fixed_release": "5.7.2",
+   "fixed_releases_by_line": null,
+   "trace_method": "svn log -v -r 2910988 https://plugins.svn.wordpress.org/essential-addons-for-elementor-lite ; svn cat -r 2910988 .../tags/5.7.2/includes/Traits/Login_Registration.php@2910988 ; svn cat -r 2910987 .../tags/5.7.1/includes/Traits/Login_Registration.php@2910987",
+   "trace_evidence": [
+    "r2910988 (2023-05-11, 'Update to version 5.7.2 from GitHub') adds tags/5.7.2 (from trunk:2910987) and MODIFIES trunk + tags/5.7.2 includes/Traits/Login_Registration.php -> the release commit carries the fix",
+    "diff tags/5.7.1@2910987 vs tags/5.7.2@2910988: +check_password_reset_key($rp_data_db['rp_key'], $rp_data_db['rp_login']) and +hash_equals($rp_data_db['rp_key'], $rp_key) on the reset-password path, i.e. exactly the missing reset-key validation the advisory describes",
+    "tag 5.7.1 was deleted by the vendor later (svn info tags/5.7.1 fails at HEAD); it was read with a peg revision at r2910987, where it still existed (svn ls -r 2910987 tags/ | grep 5.7.1)"
+   ],
+   "ranges": [
+    {
+     "end_excluding": "5.7.2"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "Off-by-one demonstration against the CPE channel: cpe.json says versionEndExcluding=5.7.1 (excludes the still-vulnerable 5.7.1); the advisory says <=5.7.1 and this patch trace says <5.7.2. Upper bound only: the advisory's introduced release 5.4.0 is not pinned, so 5.3.x also falls inside the patch range."
+  },
+  "CVE-2023-3460": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2023-3460",
+   "product": "WordPress plugin Ultimate Member (plugins.svn.wordpress.org/ultimate-member)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "r2932894",
+   "fix_commits": null,
+   "fix_commit_source": "https://plugins.trac.wordpress.org/changeset/2932894",
+   "fix_commit_source_kind": "release diff / changeset: r2932894 'Version 2.6.7' publishes the patched tree; the NVD 'Patch' reference is a vulnerability-database page, not a code revision",
+   "advisory_artifact_url": "https://wpscan.com/vulnerability/694235c7-4469-4ffd-a722-9225b19e98d7",
+   "repo": "https://plugins.svn.wordpress.org/ultimate-member",
+   "fixed_release": "2.6.7",
+   "fixed_releases_by_line": null,
+   "trace_method": "svn diff --summarize .../tags/2.6.6 .../tags/2.6.7 ; svn log -q -r '{2023-06-20}:{2023-08-15}' .../trunk ; svn log -r 2932894 ... ; svn diff .../tags/2.6.6/includes/core/class-form.php .../tags/2.6.7/includes/core/class-form.php ; svn cat .../tags/2.6.7/readme.txt",
+   "trace_evidence": [
+    "readme 2.6.7: 'IMPORTANT: ... VERSION 2.6.7 PATCHES SECURITY PRIVILEGE ESCALATION VULNERABILITY' and 'Fixed: A privilege escalation vulnerability used through UM Forms ... allowed strangers to create administrator-level WordPress users'",
+    "includes/core/class-form.php adds the role filtering ('Validate and filter role submitted data to avoid handling roles with admin privileges') and removes role_select/role_radio/role/user_pass from the accepted custom-field metakeys - the arbitrary-capability registration the advisory describes",
+    "r2932894 'Version 2.6.7' (2023-07-01) is the single commit that publishes the whole 2.6.7 tree (the vendor squashes the release), so the commit contains the fix hunk rather than isolating it"
+   ],
+   "ranges": [
+    {
+     "end_excluding": "2.6.7"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "Single-mainline plugin: upper bound only (< 2.6.7)."
+  },
+  "CVE-2023-5631": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2023-5631",
+   "product": "Roundcube Webmail (github.com/roundcube/roundcubemail)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "41756cc3331b495cc0b71886984474dc529dd31d",
+   "fix_commits": [
+    "41756cc3331b495cc0b71886984474dc529dd31d",
+    "6ee6e7ae301e165e2b2cb703edf75552e5376613"
+   ],
+   "fix_commit_source": "https://github.com/roundcube/roundcubemail/commit/41756cc3331b495cc0b71886984474dc529dd31d",
+   "fix_commit_source_kind": "NVD references[] tagged 'Patch' (nvd.json: two commits)",
+   "advisory_artifact_url": "https://roundcube.net/news/2023/10/16/security-update-1.6.4-released",
+   "repo": "https://github.com/roundcube/roundcubemail",
+   "fixed_release": "1.6.4",
+   "fixed_releases_by_line": {
+    "1.6": "1.6.4",
+    "1.7": "1.7.0"
+   },
+   "trace_method": "git clone --bare --filter=tree:0 https://github.com/roundcube/roundcubemail ; git tag --contains <each commit>",
+   "trace_evidence": [
+    "41756cc3 (2023-10-14, 'Fix XSS in handling of SVG in HTML messages (#9168)') -> first tag 1.6.4",
+    "6ee6e7ae (same message) -> first tag 1.7-beta (first stable 1.7.0)",
+    "the frozen advisory artifact is the Roundcube 'Security update 1.6.4 released' page -> it names 1.6.4 only"
+   ],
+   "ranges": [
+    {
+     "line": "1.6",
+     "end_excluding": "1.6.4",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "1.7",
+     "end_excluding": "1.7.0",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "The 1.4/1.5 lines were also fixed (1.4.15 / 1.5.5 - the benchmark's fixed control), but neither the advisory artifact nor the NVD references name those backport commits, so they stay out of scope -> Unknown. This is recorded rather than guessed."
+  },
+  "CVE-2023-5798": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2023-5798",
+   "product": "WordPress plugin Assistant (plugins.svn.wordpress.org/assistant)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "r2944304",
+   "fix_commits": null,
+   "fix_commit_source": "https://plugins.trac.wordpress.org/changeset/2944304",
+   "fix_commit_source_kind": "release diff / changeset: r2944304 '1.4.4 trunk' publishes the patched tree; the advisory names the fixed version only",
+   "advisory_artifact_url": "https://wpscan.com/vulnerability/bbb4c98c-4dd7-421e-9666-98f15acde761",
+   "repo": "https://plugins.svn.wordpress.org/assistant",
+   "fixed_release": "1.4.4",
+   "fixed_releases_by_line": null,
+   "trace_method": "svn diff --summarize .../tags/1.4.3 .../tags/1.4.4 ; svn log -v -r 2944304 ... ; svn diff .../tags/1.4.3/backend/src/Hooks/ImageProxy.php .../tags/1.4.4/backend/src/Hooks/ImageProxy.php ; svn cat .../tags/1.4.4/readme.txt",
+   "trace_evidence": [
+    "r2944304 '1.4.4 trunk' (2023-07-27) is the single release commit for 1.4.4",
+    "the SSRF hunk in backend/src/Hooks/ImageProxy.php: `urldecode($_GET['url'])` + `wp_remote_get($url)` becomes `esc_url_raw(...)` + `wp_safe_remote_get($url)` (WordPress's private-network-blocking request function)",
+    "readme 1.4.4: 'Fixed potential SSRF vulnerability with taking library item screenshots' - the wp_remote_get() parameter the advisory describes"
+   ],
+   "ranges": [
+    {
+     "end_excluding": "1.4.4"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "Single-mainline plugin: upper bound only (< 1.4.4)."
+  },
+  "CVE-2023-6553": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2023-6553",
+   "product": "WordPress plugin Backup Migration / backup-backup (wordpress.org SVN)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "r3006541",
+   "fix_commits": null,
+   "fix_commit_source": "https://plugins.trac.wordpress.org/changeset?old=3006541%40backup-backup&new=3006541%40backup-backup",
+   "fix_commit_source_kind": "NVD references[] tagged 'Patch' (nvd.json); the same NVD record also links the vulnerable code in tags/1.3.7/includes/backup-heart.php",
+   "advisory_artifact_url": null,
+   "repo": "https://plugins.svn.wordpress.org/backup-backup",
+   "fixed_release": "1.3.8",
+   "fixed_releases_by_line": null,
+   "trace_method": "svn log -v -r 3006541 https://plugins.svn.wordpress.org/backup-backup",
+   "trace_evidence": [
+    "r3006541 (2023-12-07, 'Version 1.3.8') adds tags/1.3.8 and modifies trunk/readme.txt -> the release commit carries the fix",
+    "the NVD 'Patch' references point at the vulnerable sink in tags/1.3.7/includes/backup-heart.php (1.3.7 = affected)"
+   ],
+   "ranges": [
+    {
+     "end_excluding": "1.3.8"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "Single release line. Upper bound only."
+  },
+  "CVE-2024-10924": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2024-10924",
+   "product": "WordPress plugin Really Simple Security (wordpress.org SVN)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "r3188431",
+   "fix_commits": null,
+   "fix_commit_source": "https://plugins.trac.wordpress.org/changeset/3188431/really-simple-ssl",
+   "fix_commit_source_kind": "NVD references[] tagged 'Patch' (nvd.json)",
+   "advisory_artifact_url": null,
+   "repo": "https://plugins.svn.wordpress.org/really-simple-ssl",
+   "fixed_release": "9.1.2",
+   "fixed_releases_by_line": null,
+   "trace_method": "svn log -v -r 3188431 https://plugins.svn.wordpress.org/really-simple-ssl ; svn log -q -r 3188431:3188460 .../trunk ; svn cat -r <rev> .../trunk/readme.txt@<rev> | grep '^Stable tag'",
+   "trace_evidence": [
+    "r3188431 (2024-11-14, 'prepare for update') modifies trunk/security/wordpress/two-fa/class-rsssl-two-factor-on-board-api.php + class-rsssl-two-factor.php + class-rsssl-request-parameters.php (the 2FA skip-onboarding REST handling)",
+    "readme 'Stable tag' is still 9.1.1.1 at r3188431 and becomes 9.1.2 at r3188444 (2024-11-14 15:35, 13 min later) -> the fix commit is contained in release 9.1.2",
+    "tags/9.1.2 no longer exists on wordpress.org (vendor cleanup: only 9.5.9+ tags remain), so the release mapping uses the trunk 'Stable tag' bump rather than tag containment"
+   ],
+   "ranges": [
+    {
+     "end_excluding": "9.1.2"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "Single release line. Upper bound only."
+  },
+  "CVE-2024-28000": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2024-28000",
+   "product": "WordPress plugin LiteSpeed Cache (plugins.svn.wordpress.org/litespeed-cache)",
+   "status": "resolved",
+   "provenance_kind": "release_diff_located",
+   "fix_commit": "r3135111",
+   "fix_commits": null,
+   "fix_commit_source": "https://plugins.trac.wordpress.org/changeset/3135111",
+   "fix_commit_source_kind": "release diff / changeset: r3135111 'Release v6.4' (the SVN tags 6.3.0.1 / 6.4 were deleted by the vendor, so the previous state is the release commit's parent r3135110)",
+   "advisory_artifact_url": "https://patchstack.com/database/Wordpress/Plugin/litespeed-cache/vulnerability/wordpress-litespeed-cache-plugin-6-3-0-1-unauthenticated-privilege-escalation-vulnerability",
+   "repo": "https://plugins.svn.wordpress.org/litespeed-cache",
+   "fixed_release": "6.4",
+   "fixed_releases_by_line": null,
+   "trace_method": "svn log -q -r '{2024-08-01}:{2024-09-05}' .../trunk ; svn log -v -r 3135111 ... ; svn diff -c 3135111 .../trunk/src/router.cls.php ; svn cat -r 3135110 .../trunk/src/router.cls.php",
+   "trace_evidence": [
+    "r3135111 'Release v6.4' (2024-08-14) is the single release commit for 6.4; the public tags 6.3.0.1 / 6.4 have been deleted by the vendor (svn ls tags/ keeps 26 historical tags only), so the pre-fix state is read at r3135110",
+    "the fix hunk in src/router.cls.php replaces the static option hash comparison (`$hash = get_option(ITEM_HASH); if ($_COOKIE['litespeed_hash'] != $hash)`) with a `{hash, ts, uid}` record: 32-char hash (`Str::rrand(32)`, previously `Str::rrand(6)`), an expiry window (crawler run duration), an IP binding, and a single-use 120 s flash hash",
+    "i.e. the long-lived, brute-forceable 6-char hash the advisory describes is no longer accepted indefinitely"
+   ],
+   "ranges": [
+    {
+     "end_excluding": "6.4"
+    }
+   ],
+   "extraction_kind": "release_diff_to_fix_commit",
+   "null_reason": null,
+   "scope_note": "Single-mainline plugin: upper bound only (< 6.4)."
+  },
+  "CVE-2024-37383": {
+   "artifact": "experiments/patch/patch_traces.json#CVE-2024-37383",
+   "product": "Roundcube Webmail (github.com/roundcube/roundcubemail)",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "43aaaa528646877789ec028d87924ba1accf5242",
+   "fix_commits": null,
+   "fix_commit_source": "https://github.com/roundcube/roundcubemail/commit/43aaaa528646877789ec028d87924ba1accf5242",
+   "fix_commit_source_kind": "NVD references[] tagged 'Patch' (nvd.json)",
+   "advisory_artifact_url": "https://github.com/roundcube/roundcubemail/releases/tag/1.5.7",
+   "repo": "https://github.com/roundcube/roundcubemail",
+   "fixed_release": "1.5.7",
+   "fixed_releases_by_line": {
+    "1.5": "1.5.7",
+    "1.6": "1.6.7"
+   },
+   "trace_method": "git clone --bare --filter=tree:0 https://github.com/roundcube/roundcubemail ; git tag --contains 43aaaa528646877789ec028d87924ba1accf5242",
+   "trace_evidence": [
+    "commit 2024-05-19 'Fix XSS vulnerability in handling SVG animate attributes' -> first tag 1.6.7 (the mainline)",
+    "the frozen advisory artifact is the GitHub release page 'Roundcube Webmail 1.5.7', i.e. the advisory-named fix release for the 1.5 line"
+   ],
+   "ranges": [
+    {
+     "line": "1.5",
+     "end_excluding": "1.5.7",
+     "out_of_scope": "unknown"
+    },
+    {
+     "line": "1.6",
+     "end_excluding": "1.6.7",
+     "out_of_scope": "unknown"
+    }
+   ],
+   "extraction_kind": "fix_commit_to_release",
+   "null_reason": null,
+   "scope_note": "1.5.7 is the release the advisory artifact names; the commit's own containment pins 1.6.7 on the mainline."
+  }
+ }
+}

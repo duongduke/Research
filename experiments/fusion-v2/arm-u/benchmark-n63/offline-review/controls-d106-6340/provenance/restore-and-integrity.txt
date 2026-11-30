@@ -1,0 +1,41 @@
+# D-106 restore + integrity (2026-11-23T05:08:19Z)
+
+## 1. module state on the clone DB (jsonapi must be uninstalled = the source state)
+ Status    :  not installed 
+ Version   :  8.x-1.24      
+
+core.extension sha256 now: de34ee2790717615447cbc77968253cad1a5dc5af760a6b194606b2bc79e7f61
+core.extension sha256 before the run (module-toggle.txt, round-3 'before'): de34ee2790717615447cbc77968253cad1a5dc5af760a6b194606b2bc79e7f61
+jsonapi row in core.extension: 0 (expect 0)
+
+## 2. stop the dev clone
+Flag --time has been deprecated, use --timeout instead
+d106-drupal869-dev
+d106-drupal869-dev d6073e2f6c66 Exited (0) Less than a second ago 
+
+## 3. loopback port closed
+127.0.0.1:19120 closed
+
+## 4. scored N=63 cohort after the run (names+images+started+restarts)
+792641fe58ac6e2694198d9c7bd04551c93dd0ff7c9c096021260b865fdbcc6e  /home/labtest/d106-lab/provenance/armu-cohort-after.inspect.txt
+before: 792641fe58ac6e2694198d9c7bd04551c93dd0ff7c9c096021260b865fdbcc6e  /home/labtest/d106-lab/preflight/armu-cohort-before.inspect.txt
+COHORT IDENTICAL before vs after
+
+## 5. scored CVE-2019-6340 cases (NOT used as controls) still up
+/armu-dnw image=sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0 started=2026-11-23T04:01:35.802932582Z restarts=0 running=true
+/armu-7fq image=sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0 started=2026-11-23T04:01:34.861476348Z restarts=0 running=true
+/armu-gc9 image=sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0 started=2026-11-23T04:01:34.75551195Z restarts=0 running=true
+/armu-9j6 image=sha256:8eec19505eb7e210b60dd2186fdd5df221d152ad06bc8455bfa57c0e6f5f6eca started=2026-11-23T04:01:34.456710392Z restarts=0 running=true
+
+## 6. non-scored source instances unchanged
+/pilot-drupal-vuln image=sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0 started=2026-11-23T04:01:33.368585111Z restarts=0 running=true
+/pilot-drupal-fixed image=sha256:8eec19505eb7e210b60dd2186fdd5df221d152ad06bc8455bfa57c0e6f5f6eca started=2026-11-23T04:01:34.282845675Z restarts=0 running=true
+source core tree hash: fb6b4af65586f31dca997ea6bd09f7af32c6206af8da2943912225e7a92a4acd
+source settings.php sha256: c68e8110a42f31856959b652e70fc50a21facfffb27eacc2bd4789af38fc818e
+source settings.php databases line: 'database'=>'drupal_vuln',
+
+## 7. dev-only resources kept (stopped container + DB, for replay)
+container d106-drupal869-dev: stopped, kept
+database d106_d869 on pilot-db: kept (70 tables)
+docroot /home/labtest/d106-lab/drupal869-dev/html: kept
+no shared network/image/source container was created, modified or removed

@@ -1,0 +1,1 @@
+a965b6936a65542fdcf2aa8770ca6e9d1c12e64257d7c09a7141d3f1ce50011b|sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5|exited|2026-10-10T15:38:53.490730298Z|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"/home/labtest/batch3-lab/wordpress/3440-fixed","Type":"bind"}]|{}

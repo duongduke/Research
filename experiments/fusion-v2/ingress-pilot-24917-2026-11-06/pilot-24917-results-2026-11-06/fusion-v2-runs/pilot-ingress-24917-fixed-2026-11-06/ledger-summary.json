@@ -1,0 +1,71 @@
+{
+ "assertions": {
+  "asm-c0d5c9b5e315b6080f751d4a": {
+   "CVE-2021-24917|{\"access_mod": {
+    "B": {
+     "acceptance": "pending",
+     "assertion_id": "B",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2021-24917",
+     "evidence": [],
+     "reason": "initial state (no evidence yet)",
+     "record_id": "rec-000001",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-c0d5c9b5e315b6080f751d4a\",\"component\":\"WP plugin WPS Hide Login\",\"cve_id\":\"CVE-2021-24917\",\"target_id\":\"tgt-0b1dbec62c0507a434abd5b8\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-0b1dbec62c0507a434abd5b8\"}}",
+     "supersedes": null,
+     "value": "Unknown"
+    },
+    "p_secret_login_configured": {
+     "acceptance": "pending",
+     "assertion_id": "p_secret_login_configured",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2021-24917",
+     "evidence": [],
+     "reason": "initial state (no evidence yet)",
+     "record_id": "rec-000003",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-c0d5c9b5e315b6080f751d4a\",\"component\":\"WP plugin WPS Hide Login\",\"cve_id\":\"CVE-2021-24917\",\"target_id\":\"tgt-0b1dbec62c0507a434abd5b8\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-0b1dbec62c0507a434abd5b8\"}}",
+     "supersedes": null,
+     "value": "Unknown"
+    },
+    "p_version_observed": {
+     "acceptance": "accepted",
+     "assertion_id": "p_version_observed",
+     "conflict": false,
+     "conflicts": [],
+     "cve_id": "CVE-2021-24917",
+     "evidence": [
+      {
+       "artifact_sha256": [
+        "f5b9ab4e294ca375d8687ac9cb6cb86b71dda8c23881000d0e5b95bfe9a90959"
+       ],
+       "check_id": "observe_plugin_readme_version",
+       "claim_id": "claim-e615077e878ae4bc4b2b",
+       "claim_record": "rec-000007",
+       "excerpt_sha256": "7a8cb9d9a2be52295a23afdd3f9fcab530035a83dce202eb4f18f7681b39d9e1",
+       "observation_id": "obs-f6a329e804263de76ab8",
+       "value": "True"
+      }
+     ],
+     "reason": "Contract true_when: body contains 'Stable tag:' with a parseable version token. The excerpt (HTTP 200) shows the plugin readme line 'Stable tag: 1.9.1', so the observed version is 1.9.1. No product prefix token appears in the raw version string, hence product is null. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "record_id": "rec-000008",
+     "scope_key": "{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"assessment_id\":\"asm-c0d5c9b5e315b6080f751d4a\",\"component\":\"WP plugin WPS Hide Login\",\"cve_id\":\"CVE-2021-24917\",\"target_id\":\"tgt-0b1dbec62c0507a434abd5b8\",\"target_state\":{\"access_model\":\"U\",\"actor_scope\":\"unauth\",\"target_id\":\"tgt-0b1dbec62c0507a434abd5b8\"}}",
+     "supersedes": "rec-000002",
+     "value": "True"
+    }
+   }
+  }
+ },
+ "fingerprints": [
+  {
+   "accepted_claims_at_run": 0,
+   "assessment_id": "asm-c0d5c9b5e315b6080f751d4a",
+   "fingerprint": "cfadb8f5da4146a34201ca759ba6b712ca49d67312e4f4efbf3ffd330f8b8079",
+   "first_seq": 4,
+   "task_id": "task-71fe258de2ae54cd15cd"
+  }
+ ],
+ "n_records": 9,
+ "run_id": "pilot-ingress-24917-fixed-2026-11-06",
+ "version": "fusion-v2/ledger-2"
+}

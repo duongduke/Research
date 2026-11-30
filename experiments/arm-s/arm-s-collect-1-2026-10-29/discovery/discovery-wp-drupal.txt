@@ -1,0 +1,341 @@
+== date: 2026-10-29T15:47:49Z
+== host: labtest kernel: 6.8.0-146-generic docker: Docker version 29.8.2, build 7fc2dff
+== ss -tlnp (all listeners)
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0 4096 127.0.0.1:8712 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8711 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8830 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8831 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8848 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8842 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8843 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8841 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8846 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8847 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8844 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8845 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8930 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8920 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8921 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8912 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8906 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8907 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8904 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8905 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8910 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8911 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8908 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8909 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8902 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8903 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8901 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:13306 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:13310 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:13311 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:13309 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.53%lo:53 0.0.0.0:* 
+LISTEN 0 4096 0.0.0.0:22 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:13312 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:13313 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.54:53 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:3026 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:3025 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8082 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8083 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8081 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8086 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8084 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8085 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:8190 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:3144 0.0.0.0:* 
+LISTEN 0 4096 127.0.0.1:3143 0.0.0.0:* 
+LISTEN 0 4096 [::]:22 [::]:* 
+
+########## b2-wp-v
+-- inspect
+b742f5b475abb90911c11952f03bb2d790db100f01e5183b06bc9d8ac9c212cc|sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009|running|2026-10-29T14:19:26.961497286Z|wordpress@sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"<HOME>/batch2-lab/wordpress/v","Type":"bind"}]|{"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8830"}]}
+-- tools (command -v)
+wp=MISSING
+drush=MISSING
+php=/usr/local/bin/php
+mysql=MISSING
+mariadb=MISSING
+httpd=MISSING
+apache2ctl=/usr/sbin/apache2ctl
+nginx=MISSING
+dpkg=/usr/bin/dpkg
+msgunfmt=MISSING
+msgfmt=MISSING
+curl=/usr/bin/curl
+sed=/bin/sed
+grep=/bin/grep
+sha256sum=/usr/bin/sha256sum
+readlink=/bin/readlink
+file=/usr/bin/file
+ps=/bin/ps
+-- docroot apache (2 lines max)
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.23.0.3. Set the 'ServerName' directive globally to suppress this message
+VirtualHost configuration:
+*:80                   172.23.0.3 (/etc/apache2/sites-enabled/000-default.conf:1)
+ServerRoot: "/etc/apache2"
+Main DocumentRoot: "/var/www/html"
+Main ErrorLog: "/var/log/apache2/error.log"
+Mutex default: dir="/var/run/apache2/" mechanism=default 
+Mutex mpm-accept: using_defaults
+-- ls /var/www/html (first 15)
+total 260
+drwxr-xr-x  5 www-data www-data  4096 Oct 10 16:02 .
+drwxr-xr-x  1 root     root      4096 Nov 15  2022 ..
+-rw-r--r--  1 www-data www-data   329 Oct 10 16:07 .htaccess
+-rw-r--r--  1 www-data www-data   261 Oct 10 16:02 .htaccess.bk
+-rw-r--r--  1 www-data www-data   405 Feb  6  2020 index.php
+-rw-r--r--  1 www-data www-data 19915 Jan  1  2022 license.txt
+-rw-r--r--  1 www-data www-data  7389 Sep 16  2022 readme.html
+-rw-r--r--  1 www-data www-data  7205 Sep 16  2022 wp-activate.php
+drwxr-xr-x  9 www-data www-data  4096 Oct 10 16:02 wp-admin
+-rw-r--r--  1 www-data www-data   351 Feb  6  2020 wp-blog-header.php
+-rw-r--r--  1 www-data www-data  2338 Nov  9  2021 wp-comments-post.php
+-rw-rw-r--  1 www-data www-data  5480 Nov 16  2022 wp-config-docker.php
+-rw-r--r--  1 www-data www-data  3001 Dec 14  2021 wp-config-sample.php
+-rw-r--r--  1 www-data www-data  5585 Oct 10 16:07 wp-config.php
+
+########## b2-wp-f
+-- inspect
+d65b27bd1ef651a0031e9e504752f5913fc0c4a6a5927eadab3c45c908aeeffe|sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009|running|2026-10-29T14:19:26.982088147Z|wordpress@sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"<HOME>/batch2-lab/wordpress/f","Type":"bind"}]|{"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8831"}]}
+-- tools (command -v)
+wp=MISSING
+drush=MISSING
+php=/usr/local/bin/php
+mysql=MISSING
+mariadb=MISSING
+httpd=MISSING
+apache2ctl=/usr/sbin/apache2ctl
+nginx=MISSING
+dpkg=/usr/bin/dpkg
+msgunfmt=MISSING
+msgfmt=MISSING
+curl=/usr/bin/curl
+sed=/bin/sed
+grep=/bin/grep
+sha256sum=/usr/bin/sha256sum
+readlink=/bin/readlink
+file=/usr/bin/file
+ps=/bin/ps
+-- docroot apache (2 lines max)
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.23.0.2. Set the 'ServerName' directive globally to suppress this message
+VirtualHost configuration:
+*:80                   172.23.0.2 (/etc/apache2/sites-enabled/000-default.conf:1)
+ServerRoot: "/etc/apache2"
+Main DocumentRoot: "/var/www/html"
+Main ErrorLog: "/var/log/apache2/error.log"
+Mutex mpm-accept: using_defaults
+Mutex watchdog-callback: using_defaults
+-- ls /var/www/html (first 15)
+total 260
+drwxr-xr-x  5 www-data www-data  4096 Oct 10 16:02 .
+drwxr-xr-x  1 root     root      4096 Nov 15  2022 ..
+-rw-r--r--  1 www-data www-data   329 Oct 10 16:07 .htaccess
+-rw-r--r--  1 www-data www-data   261 Oct 10 16:02 .htaccess.bk
+-rw-r--r--  1 www-data www-data   405 Feb  6  2020 index.php
+-rw-r--r--  1 www-data www-data 19915 Jan  1  2022 license.txt
+-rw-r--r--  1 www-data www-data  7389 Sep 16  2022 readme.html
+-rw-r--r--  1 www-data www-data  7205 Sep 16  2022 wp-activate.php
+drwxr-xr-x  9 www-data www-data  4096 Nov 15  2022 wp-admin
+-rw-r--r--  1 www-data www-data   351 Feb  6  2020 wp-blog-header.php
+-rw-r--r--  1 www-data www-data  2338 Nov  9  2021 wp-comments-post.php
+-rw-rw-r--  1 www-data www-data  5480 Nov 16  2022 wp-config-docker.php
+-rw-r--r--  1 www-data www-data  3001 Dec 14  2021 wp-config-sample.php
+-rw-r--r--  1 www-data www-data  5585 Oct 10 16:07 wp-config.php
+
+########## b3-wp-1701-vuln
+-- inspect
+2264fac0bcc4e89ca286aa3abce7616b7c392556df290d3b221123eabc6fe572|sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5|running|2026-10-29T14:19:26.972395997Z|wordpress@sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"<HOME>/batch3-lab/wordpress/1701-vuln","Type":"bind"}]|{"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8711"}]}
+-- tools (command -v)
+wp=MISSING
+drush=MISSING
+php=/usr/local/bin/php
+mysql=MISSING
+mariadb=MISSING
+httpd=MISSING
+apache2ctl=/usr/sbin/apache2ctl
+nginx=MISSING
+dpkg=/usr/bin/dpkg
+msgunfmt=MISSING
+msgfmt=MISSING
+curl=/usr/bin/curl
+sed=/bin/sed
+grep=/bin/grep
+sha256sum=/usr/bin/sha256sum
+readlink=/bin/readlink
+file=/usr/bin/file
+ps=/bin/ps
+-- docroot apache (2 lines max)
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.22.0.4. Set the 'ServerName' directive globally to suppress this message
+VirtualHost configuration:
+*:80                   172.22.0.4 (/etc/apache2/sites-enabled/000-default.conf:1)
+ServerRoot: "/etc/apache2"
+Main DocumentRoot: "/var/www/html"
+Main ErrorLog: "/var/log/apache2/error.log"
+Mutex rewrite-map: using_defaults
+Mutex default: dir="/var/lock/apache2" mechanism=fcntl 
+-- ls /var/www/html (first 15)
+total 204
+drwxr-xr-x  5 www-data www-data  4096 Oct 29 14:19 .
+drwxr-xr-x  1 root     root      4096 Jan 17  2017 ..
+-rw-r--r--  1 www-data www-data   234 Oct 10 15:38 .htaccess
+-rw-r--r--  1 www-data www-data   418 Sep 25  2013 index.php
+-rw-r--r--  1 www-data www-data 19935 Jan  2  2017 license.txt
+-rw-r--r--  1 www-data www-data  7433 Jan 11  2017 readme.html
+-rw-r--r--  1 www-data www-data  5447 Sep 27  2016 wp-activate.php
+drwxr-xr-x  9 www-data www-data  4096 Jan 11  2017 wp-admin
+-rw-r--r--  1 www-data www-data   364 Dec 19  2015 wp-blog-header.php
+-rw-r--r--  1 www-data www-data  1627 Aug 29  2016 wp-comments-post.php
+-rw-r--r--  1 www-data www-data  2764 Oct 29 14:19 wp-config-sample.php
+-rw-r--r--  1 www-data www-data  3153 Oct 29 14:19 wp-config.php
+drwxr-xr-x  5 www-data www-data  4096 Oct 10 15:39 wp-content
+-rw-r--r--  1 www-data www-data  3286 May 24  2015 wp-cron.php
+
+########## b3-wp-1701-fixed
+-- inspect
+e6e3d514f5dd6dd814450c5d9060b9b253f617cb89ec84138fb4efb9d7959172|sha256:498509cc3778374f65037f8dae67bb660d4fe650e8ac2129135224d5d2d81726|running|2026-10-29T14:19:26.191457087Z|wordpress@sha256:498509cc3778374f65037f8dae67bb660d4fe650e8ac2129135224d5d2d81726|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"<HOME>/batch3-lab/wordpress/1701-fixed","Type":"bind"}]|{"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8712"}]}
+-- tools (command -v)
+wp=MISSING
+drush=MISSING
+php=/usr/local/bin/php
+mysql=MISSING
+mariadb=MISSING
+httpd=MISSING
+apache2ctl=/usr/sbin/apache2ctl
+nginx=MISSING
+dpkg=/usr/bin/dpkg
+msgunfmt=MISSING
+msgfmt=MISSING
+curl=/usr/bin/curl
+sed=/bin/sed
+grep=/bin/grep
+sha256sum=/usr/bin/sha256sum
+readlink=/bin/readlink
+file=/usr/bin/file
+ps=/bin/ps
+-- docroot apache (2 lines max)
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.22.0.2. Set the 'ServerName' directive globally to suppress this message
+VirtualHost configuration:
+*:80                   172.22.0.2 (/etc/apache2/sites-enabled/000-default.conf:1)
+ServerRoot: "/etc/apache2"
+Main DocumentRoot: "/var/www/html"
+Main ErrorLog: "/var/log/apache2/error.log"
+Mutex default: dir="/var/lock/apache2" mechanism=fcntl 
+Mutex mpm-accept: using_defaults
+-- ls /var/www/html (first 15)
+total 204
+drwxr-xr-x  5 www-data www-data  4096 Oct 29 14:19 .
+drwxr-xr-x  1 root     root      4096 Feb 28  2017 ..
+-rw-r--r--  1 www-data www-data   234 Oct 10 15:38 .htaccess
+-rw-r--r--  1 www-data www-data   418 Sep 25  2013 index.php
+-rw-r--r--  1 www-data www-data 19935 Jan  2  2017 license.txt
+-rw-r--r--  1 www-data www-data  7433 Jan 11  2017 readme.html
+-rw-r--r--  1 www-data www-data  5447 Sep 27  2016 wp-activate.php
+drwxr-xr-x  9 www-data www-data  4096 Jan 26  2017 wp-admin
+-rw-r--r--  1 www-data www-data   364 Dec 19  2015 wp-blog-header.php
+-rw-r--r--  1 www-data www-data  1627 Aug 29  2016 wp-comments-post.php
+-rw-r--r--  1 www-data www-data  2764 Oct 29 14:19 wp-config-sample.php
+-rw-r--r--  1 www-data www-data  3154 Oct 29 14:19 wp-config.php
+drwxr-xr-x  5 www-data www-data  4096 Oct 10 15:39 wp-content
+-rw-r--r--  1 www-data www-data  3286 May 24  2015 wp-cron.php
+
+########## pilot-drupal-vuln
+-- inspect
+a661ae3dae73ebad4ff5530adfb10fd711f9798ff0e1898aeba34ece343b4a49|sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0|running|2026-10-29T14:19:26.338036686Z|drupal@sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"<HOME>/pilot-lab/drupal/vuln/html","Type":"bind"}]|{"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8083"}]}
+-- tools (command -v)
+wp=MISSING
+drush=/usr/local/bin/drush
+php=/usr/local/bin/php
+mysql=MISSING
+mariadb=MISSING
+httpd=MISSING
+apache2ctl=/usr/sbin/apache2ctl
+nginx=MISSING
+dpkg=/usr/bin/dpkg
+msgunfmt=MISSING
+msgfmt=MISSING
+curl=/usr/bin/curl
+sed=/bin/sed
+grep=/bin/grep
+sha256sum=/usr/bin/sha256sum
+readlink=/bin/readlink
+file=/usr/bin/file
+ps=/bin/ps
+-- docroot apache (2 lines max)
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.8. Set the 'ServerName' directive globally to suppress this message
+VirtualHost configuration:
+*:80                   172.18.0.8 (/etc/apache2/sites-enabled/000-default.conf:1)
+ServerRoot: "/etc/apache2"
+Main DocumentRoot: "/var/www/html"
+Main ErrorLog: "/var/log/apache2/error.log"
+Mutex default: dir="/var/run/apache2/" mechanism=default 
+Mutex mpm-accept: using_defaults
+-- ls /var/www/html (first 15)
+total 292
+drwxrwxrwx  8 www-data www-data   4096 Feb  9  2019 .
+drwxr-xr-x  1 root     root       4096 Feb  6  2019 ..
+-rw-r--r--  1 www-data www-data   1025 Feb  8  2019 .csslintrc
+-rw-r--r--  1 www-data www-data    357 Feb  8  2019 .editorconfig
+-rw-r--r--  1 www-data www-data    151 Feb  8  2019 .eslintignore
+-rw-r--r--  1 www-data www-data     41 Feb  8  2019 .eslintrc.json
+-rw-r--r--  1 www-data www-data   3858 Feb  8  2019 .gitattributes
+-rw-r--r--  1 www-data www-data   2314 Feb  8  2019 .ht.router.php
+-rw-r--r--  1 www-data www-data   7866 Feb  8  2019 .htaccess
+-rw-r--r--  1 www-data www-data     95 Feb  8  2019 INSTALL.txt
+-rw-r--r--  1 www-data www-data  18092 Nov 16  2016 LICENSE.txt
+-rw-r--r--  1 www-data www-data   5889 Feb  8  2019 README.txt
+-rw-r--r--  1 www-data www-data    262 Feb  8  2019 autoload.php
+-rw-r--r--  1 www-data www-data   2770 Feb  8  2019 composer.json
+
+########## pilot-drupal-fixed
+-- inspect
+ed63f209250e7c5fb382071a64781b1609588ae568c18cd568e1e9636829635c|sha256:8eec19505eb7e210b60dd2186fdd5df221d152ad06bc8455bfa57c0e6f5f6eca|running|2026-10-29T14:19:27.056276451Z|drupal@sha256:8eec19505eb7e210b60dd2186fdd5df221d152ad06bc8455bfa57c0e6f5f6eca|[{"Destination":"/var/www/html","Mode":"rw","Propagation":"rprivate","RW":true,"Source":"<HOME>/pilot-lab/drupal/fixed/html","Type":"bind"}]|{"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"8084"}]}
+-- tools (command -v)
+wp=MISSING
+drush=/usr/local/bin/drush
+php=/usr/local/bin/php
+mysql=MISSING
+mariadb=MISSING
+httpd=MISSING
+apache2ctl=/usr/sbin/apache2ctl
+nginx=MISSING
+dpkg=/usr/bin/dpkg
+msgunfmt=MISSING
+msgfmt=MISSING
+curl=/usr/bin/curl
+sed=/bin/sed
+grep=/bin/grep
+sha256sum=/usr/bin/sha256sum
+readlink=/bin/readlink
+file=/usr/bin/file
+ps=/bin/ps
+-- docroot apache (2 lines max)
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.5. Set the 'ServerName' directive globally to suppress this message
+VirtualHost configuration:
+*:80                   172.18.0.5 (/etc/apache2/sites-enabled/000-default.conf:1)
+ServerRoot: "/etc/apache2"
+Main DocumentRoot: "/var/www/html"
+Main ErrorLog: "/var/log/apache2/error.log"
+Mutex watchdog-callback: using_defaults
+Mutex rewrite-map: using_defaults
+-- ls /var/www/html (first 15)
+total 292
+drwxrwxrwx  8 www-data www-data   4096 Mar  9  2019 .
+drwxr-xr-x  1 root     root       4096 Mar  5  2019 ..
+-rw-r--r--  1 www-data www-data   1025 Feb 20  2019 .csslintrc
+-rw-r--r--  1 www-data www-data    357 Feb 20  2019 .editorconfig
+-rw-r--r--  1 www-data www-data    151 Feb 20  2019 .eslintignore
+-rw-r--r--  1 www-data www-data     41 Feb 20  2019 .eslintrc.json
+-rw-r--r--  1 www-data www-data   3858 Feb 20  2019 .gitattributes
+-rw-r--r--  1 www-data www-data   2314 Feb 20  2019 .ht.router.php
+-rw-r--r--  1 www-data www-data   7866 Feb 20  2019 .htaccess
+-rw-r--r--  1 www-data www-data     95 Feb 20  2019 INSTALL.txt
+-rw-r--r--  1 www-data www-data  18092 Nov 16  2016 LICENSE.txt
+-rw-r--r--  1 www-data www-data   5889 Feb 20  2019 README.txt
+-rw-r--r--  1 www-data www-data    262 Feb 20  2019 autoload.php
+-rw-r--r--  1 www-data www-data   2770 Feb 20  2019 composer.json
+

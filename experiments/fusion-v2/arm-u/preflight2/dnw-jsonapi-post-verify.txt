@@ -1,0 +1,39 @@
+# dnw JSON:API state fix — POST verify (ingress on labtest + direct backend)
+# captured: 2026-11-09T11:35:11Z
+
+== via ingress (127.0.0.1:80, Host: case-dnw.lab.test:18080) ==
+--- GET /jsonapi/node/article
+http_code=200 bytes=5016
+content-type: Content-Type: application/vnd.api+json
+body head: {"data":[{"type":"node--article","id":"f2688837-f90f-4d53-aa51-6a1f5cb03e31","attributes":{"nid":1,"uuid":"f2688837-f90f-4d53-aa51-6a1f5cb03e31","vid":1,"langcode":"en","revision_timestamp":1791333506,"revision_log":null
+
+--- GET /node/1?_format=hal_json
+http_code=406 bytes=45
+content-type: Content-Type: application/hal+json
+body head: {"message":"Not acceptable format: hal_json"}
+
+== direct backend (127.0.0.1:19014) ==
+GET /jsonapi/node/article -> 200
+GET /node/1?_format=hal_json -> 406
+
+== port-leak sanity: does any ingress body contain backend/DB ports? ==
+absent 19014 in jsonapi body
+absent 13340 in jsonapi body
+absent 13306 in jsonapi body
+
+== module state (ground truth) ==
+jsonapi=ON rest=OFF
+
+== appendix: fixture precondition (field_link on article) + node 1 (2026-11-09T11:36:27Z) ==
+-- jsonapi body attributes keys --
+nid= 1 title= Pilot article has field_link: True
+nid= 2 title= rq-benign has field_link: True
+-- drush ground truth: field_link config + node count --
+field_link=exists type=link
+nodes=2
+
+== appendix: persistence across clone container restart (2026-11-09T11:37:11Z) ==
+root after restart -> 200
+GET /jsonapi/node/article -> 200
+GET /node/1?_format=hal_json -> 406
+port: 80/tcp -> 127.0.0.1:19014

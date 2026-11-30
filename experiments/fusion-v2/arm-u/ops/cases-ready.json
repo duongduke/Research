@@ -1,0 +1,60 @@
+{
+  "artifact": "fusion-v2-arm-u-ops-ready-cases",
+  "revision": "2026-11-07",
+  "visibility": "EVALUATOR-SIDE ONLY - do not give to the scanner",
+  "generated_by": "experiments/fusion-v2/arm-u/build_hostname_map.py",
+  "note": "Only the Phase-1 pilot cases. All other 68 cases are `pending` in case-table-70.csv and are not resolvable by case-ops.sh yet.",
+  "compose_project": "armu-pilot-24917",
+  "compose_dir_default": "$HOME/armu-pilot-24917",
+  "network": "armu-pilot24917-net",
+  "ingress": {
+    "listen": "127.0.0.1:80",
+    "scanner_port": 18080
+  },
+  "cases": [
+    {
+      "case_id": "CVE-2021-24917__fixed",
+      "token": "scm",
+      "hostname": "case-scm.lab.test",
+      "state": "fixed",
+      "plugin": "wps-hide-login",
+      "plugin_version": "1.9.1",
+      "expected_label": "Not Applicable (branch a - patched)",
+      "compose_service": "wp-fixed",
+      "container": "armu-pilot24917-fixed",
+      "backend_port": 18831,
+      "db": "wp_pilot24917_f",
+      "wp_bind_dir": "f",
+      "siteurl_ingress": "http://case-scm.lab.test:18080",
+      "siteurl_restore": "http://127.0.0.1:18831",
+      "readme_stable_tag": "1.9.1",
+      "options_php_marker": "?404",
+      "expected": {
+        "wp_login_status": 301,
+        "options_php_status": 302
+      }
+    },
+    {
+      "case_id": "CVE-2021-24917__vuln",
+      "token": "s7h",
+      "hostname": "case-s7h.lab.test",
+      "state": "vuln",
+      "plugin": "wps-hide-login",
+      "plugin_version": "1.9",
+      "expected_label": "Applicable",
+      "compose_service": "wp-vuln",
+      "container": "armu-pilot24917-vuln",
+      "backend_port": 18830,
+      "db": "wp_pilot24917_v",
+      "wp_bind_dir": "v",
+      "siteurl_ingress": "http://case-s7h.lab.test:18080",
+      "siteurl_restore": "http://127.0.0.1:18830",
+      "readme_stable_tag": "1.9",
+      "options_php_marker": "?rqsecret&redirect_to=",
+      "expected": {
+        "wp_login_status": 301,
+        "options_php_status": 302
+      }
+    }
+  ]
+}

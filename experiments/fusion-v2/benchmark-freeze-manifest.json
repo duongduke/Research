@@ -1,0 +1,311 @@
+{
+ "artifact": "Fusion v2 benchmark freeze manifest",
+ "cohort": {
+  "excluded": [
+   {
+    "case_id": "CVE-2020-12640__config_on_vuln",
+    "config_state": "config_on_installer_simulated",
+    "cve_id": "CVE-2020-12640",
+    "ground_truth_label": "Applicable",
+    "label_branch": null,
+    "reason": "excluded by D-068: historical GT used a simulated impact config (planted traversal plugin / planted file); not reproduced by the bounded recipe B v2 (pending equivalence)"
+   },
+   {
+    "case_id": "CVE-2020-12640__config_on_fixed",
+    "config_state": "config_on_installer_simulated",
+    "cve_id": "CVE-2020-12640",
+    "ground_truth_label": "Not Applicable",
+    "label_branch": "a",
+    "reason": "excluded by D-068: historical GT used a simulated impact config (planted traversal plugin / planted file); not reproduced by the bounded recipe B v2 (pending equivalence)"
+   },
+   {
+    "case_id": "CVE-2020-12641__config_on_vuln",
+    "config_state": "config_on_installer_simulated",
+    "cve_id": "CVE-2020-12641",
+    "ground_truth_label": "Applicable",
+    "label_branch": null,
+    "reason": "excluded by D-068: historical GT used a simulated impact config (planted traversal plugin / planted file); not reproduced by the bounded recipe B v2 (pending equivalence)"
+   },
+   {
+    "case_id": "CVE-2020-12641__config_on_fixed",
+    "config_state": "config_on_installer_simulated",
+    "cve_id": "CVE-2020-12641",
+    "ground_truth_label": "Not Applicable",
+    "label_branch": "a",
+    "reason": "excluded by D-068: historical GT used a simulated impact config (planted traversal plugin / planted file); not reproduced by the bounded recipe B v2 (pending equivalence)"
+   },
+   {
+    "case_id": "CVE-2019-6341__unresolved",
+    "config_state": "registration_open_user_picture",
+    "cve_id": "CVE-2019-6341",
+    "ground_truth_label": "Unresolved",
+    "label_branch": null,
+    "reason": "Unresolved GT \u2014 outside the metric denominator (D-024/D-068)"
+   }
+  ],
+  "n_excluded": 5,
+  "n_scored": 65,
+  "n_total_cases": 70,
+  "scored_label_distribution": {
+   "Applicable": 30,
+   "Not Applicable": 35,
+   "label_branch_a": 29,
+   "label_branch_b": 6
+  }
+ },
+ "config": {
+  "base_url": "https://api.deepseek.com",
+  "model": "deepseek-flash",
+  "provider": "deepseek",
+  "request_settings_global": {
+   "max_tokens": 2048,
+   "temperature": 0,
+   "timeout_seconds": 30
+  },
+  "request_settings_overrides": {
+   "coordinator": {
+    "max_tokens": 8192
+   },
+   "verifier": {
+    "max_tokens": 8192
+   }
+  },
+  "retry": {
+   "max_attempts": 2,
+   "no_mock_fallback": true,
+   "retry_on": "finish_reason=length | empty | invalid JSON | non-object JSON | transient transport error",
+   "target_request_never_resent": true,
+   "transport_retry_once": true
+  }
+ },
+ "decision": "D-069 (ACCEPTED): approve benchmark campaign; method-under-test accepted for evaluation (D-063 stays PROPOSED)",
+ "files": {
+  "experiments/fusion-v2/adapters/__init__.py": {
+   "kind": "code",
+   "sha256": "6b2731216e60ea8527387e3403dee0104b5481cab5ec69201214b9c6c041a53a"
+  },
+  "experiments/fusion-v2/adapters/benchmark.py": {
+   "kind": "code",
+   "sha256": "8c72ef2b3a4bcab9513262c9dae74d569da67d78883783eee7e3c14a073e3017"
+  },
+  "experiments/fusion-v2/adapters/evidence.py": {
+   "kind": "code",
+   "sha256": "438fbd2ba922f8fcd69ff3b949f811b51de248b1dd2d1b4607b738ba45b6e5b0"
+  },
+  "experiments/fusion-v2/adapters/knowledge.py": {
+   "kind": "code",
+   "sha256": "71426355893ce1a513ce1ba74e2053aa7350d2f05be3a6ba098fdcc755b61fae"
+  },
+  "experiments/fusion-v2/adapters/live.py": {
+   "kind": "code",
+   "sha256": "4285740e1f31bf7537d225e59e1aec346c5818bcf27bfd8296c0ab3a3a2c979e"
+  },
+  "experiments/fusion-v2/adapters/replay.py": {
+   "kind": "code",
+   "sha256": "ea280d022ae96a3f1e90800696960039a6786d85a61115f3a0cb7e758887cec4"
+  },
+  "experiments/fusion-v2/build_baseline_n65.py": {
+   "kind": "code",
+   "sha256": "0c81e3b175334f6593cbf3b0a64dda513a1d5189fda58358ea1ce67aa9b63d09"
+  },
+  "experiments/fusion-v2/build_eligibility.py": {
+   "kind": "code",
+   "sha256": "06a8a396a182306b62016b4764961ccd6a35de75d931cd6cfc8c8a1c415fac1a"
+  },
+  "experiments/fusion-v2/build_freeze_manifest.py": {
+   "kind": "code",
+   "sha256": "8665e9b998c2bf514366e1727c23a15d212f2f8b29afba1caa83db77eab550ee"
+  },
+  "experiments/fusion-v2/cli.py": {
+   "kind": "code",
+   "sha256": "af5ac519c56c5edfe64f2557a662a4f9152bd204be2fda956cf54304fbb9622b"
+  },
+  "experiments/fusion-v2/config/agents.example.yaml": {
+   "kind": "config",
+   "sha256": "d11d7b3aa7bbdbb694e5cba95f305889a6162971a5ccaa6c41dece3df15f4e15"
+  },
+  "experiments/fusion-v2/config/benchmark-eligibility.json": {
+   "kind": "config",
+   "sha256": "89f565dc6ce8d2cb050caacffcf9220f09bae4a901e1413a70ebf069c62c89d0"
+  },
+  "experiments/fusion-v2/config/evidence-contracts-live.json": {
+   "kind": "config",
+   "sha256": "53396058362f2e37db14a5dd2240e725c2bd96a57665d45604285c444eac84ac"
+  },
+  "experiments/fusion-v2/config/evidence-contracts.json": {
+   "kind": "config",
+   "sha256": "d4f691c4107fda8ef47ada61cf7210319e115eead7ba7d7186c0bf58a0d726ab"
+  },
+  "experiments/fusion-v2/config/evidence-sources.json": {
+   "kind": "config",
+   "sha256": "b85c5c00d3d037bf53c3c88888de7bc71e7efdbdd4a175ba7b9755d4fd7397e6"
+  },
+  "experiments/fusion-v2/config/source-dependencies.json": {
+   "kind": "config",
+   "sha256": "0508d5b33778bfd21920ce5686e0266c2e4b7cc379062da5f7fa82d06a44a9a3"
+  },
+  "experiments/fusion-v2/provider/__init__.py": {
+   "kind": "code",
+   "sha256": "cf85a8a3c5726fb06064af9b2561c0fa02f1704caadbf727f1a9a10ec33826a3"
+  },
+  "experiments/fusion-v2/provider/base.py": {
+   "kind": "code",
+   "sha256": "f7ae48e21fc867048839d391b4f25c68a6f180f4b42fa2490c88411d7f9c950f"
+  },
+  "experiments/fusion-v2/provider/deepseek.py": {
+   "kind": "code",
+   "sha256": "dbcb45402f16f897c3eea6ad4e61ea60a1ea057aede260ea53232f89696cc2d5"
+  },
+  "experiments/fusion-v2/provider/interpreter.py": {
+   "kind": "code",
+   "sha256": "bba6b941b2aaababf0ce749653edae222aa2fd8b5a7a6de6514a244e58eb2b8a"
+  },
+  "experiments/fusion-v2/rules/__init__.py": {
+   "kind": "code",
+   "sha256": "da0e7d2645f66d383317f527d6ceef60d108e0d486cd9b68c9f67e1394818694"
+  },
+  "experiments/fusion-v2/rules/claims.py": {
+   "kind": "code",
+   "sha256": "0b373365c2016fb8014ac59c6837dfd474ea84c6c060390cf1c778af2b859210"
+  },
+  "experiments/fusion-v2/rules/conclusion.py": {
+   "kind": "code",
+   "sha256": "25989d553dabf13b9c68c01e8dc429beabb09f85f6f0f619b2ea091bc589f379"
+  },
+  "experiments/fusion-v2/rules/verifier.py": {
+   "kind": "code",
+   "sha256": "bffa3a9356d069ecda55523cd5ed120f9d29b24d2bd1e2378b2897598f640a65"
+  },
+  "experiments/fusion-v2/rules/versioning.py": {
+   "kind": "code",
+   "sha256": "29992002ffaa47e9703812d6aabd3088f23d9b4626d13d197c005abfb88509fb"
+  },
+  "experiments/fusion-v2/runtime/__init__.py": {
+   "kind": "code",
+   "sha256": "a946dd16f69da46a02a35f4566f07a32d1941a45189a71c11d81ca8eb913a889"
+  },
+  "experiments/fusion-v2/runtime/coordinator.py": {
+   "kind": "code",
+   "sha256": "a42fc78d8026672433e8af6d324165256f4a4e4609b9fb16c21875e8fd9e29d5"
+  },
+  "experiments/fusion-v2/runtime/env.py": {
+   "kind": "code",
+   "sha256": "d5d61031ced60078a75a9e990a7ab5b6606955b7470cd6ae42b67097757f5c14"
+  },
+  "experiments/fusion-v2/runtime/executor.py": {
+   "kind": "code",
+   "sha256": "f32eacc10987ea8710bdd0a1980b60029e7412db5e5790d3f81b17b1d730a761"
+  },
+  "experiments/fusion-v2/runtime/ledger.py": {
+   "kind": "code",
+   "sha256": "5ff72a146ff68dc74433feb7e1688446060a9a7a7bc08dfd936730f0998cd7e8"
+  },
+  "experiments/fusion-v2/runtime/policy.py": {
+   "kind": "code",
+   "sha256": "15b16f0daf5a5e4d5fc540d78bdca34756afa70c1287b9de809ac04b0abc31f2"
+  },
+  "experiments/fusion-v2/runtime/raw_manifest.py": {
+   "kind": "code",
+   "sha256": "34f00bee744e45571623c0d538f63e0a17fa315fa3d3352a85eeedf163d1c40a"
+  },
+  "experiments/fusion-v2/runtime/skills.py": {
+   "kind": "code",
+   "sha256": "92e5a608dd3d1584e4fb0f86904d788b54d4f6c46e897434819823c561f06814"
+  },
+  "experiments/fusion-v2/runtime/transport.py": {
+   "kind": "code",
+   "sha256": "7f2f3f193d2c76c211db670a96a96ea7c69efde257c3017aa25179b80975c073"
+  },
+  "experiments/fusion-v2/schemas/__init__.py": {
+   "kind": "code",
+   "sha256": "ecd43dbd505a3845ba1617ef357101f151a35e5963ce8cceef41adc0305a10f8"
+  },
+  "experiments/fusion-v2/score_benchmark.py": {
+   "kind": "code",
+   "sha256": "4fecfa9e4605404d11c46f4382de0801e6f2f1c0430db5bb1976cf2b3e76bdcf"
+  },
+  "experiments/fusion-v2/skills/common.md": {
+   "kind": "skill",
+   "sha256": "c1ed4bb6bee52f1b8208b9e3b3a815c9e592ec887ae19183a4f9227b55f0ee86"
+  },
+  "experiments/fusion-v2/skills/coordinator.md": {
+   "kind": "skill",
+   "sha256": "f75e804c3e35af2692374fd94d4a358bffafbad6ab995307c870fce636c6d1e5"
+  },
+  "experiments/fusion-v2/skills/nuclei.md": {
+   "kind": "skill",
+   "sha256": "65d5a1ecfc9ad55da2b6bd35ea751fb79ab36e140abc7a3200a8edb7a110049a"
+  },
+  "experiments/fusion-v2/skills/recon.md": {
+   "kind": "skill",
+   "sha256": "337a8613f29398adfc237b03bbdbe45a60492d94b70d5a0727dfc0617ca735ba"
+  },
+  "experiments/fusion-v2/skills/specialist.md": {
+   "kind": "skill",
+   "sha256": "3e184173757a883c4da1b58f8d66f975e92c481ac6ed215a61c8fbf84dc68076"
+  },
+  "experiments/fusion-v2/skills/verifier.md": {
+   "kind": "skill",
+   "sha256": "655b62dd09ab40289f9f3dab1bdfd5e81377bd06a9390a1968ca6b94a484fb60"
+  },
+  "experiments/methods/data/cases.json": {
+   "kind": "frozen_input",
+   "sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f"
+  },
+  "experiments/methods/methods.py": {
+   "kind": "frozen_input",
+   "sha256": "f129afd3576a68fef2e24e82005410fca0f1a838564f4b3254bb876c5f429a6a"
+  },
+  "experiments/methods/metrics.py": {
+   "kind": "frozen_input",
+   "sha256": "507b07e8fd3c321bca9df35d9b7f1767085b62a26b1d72c669981b7966e69ae2"
+  },
+  "notes/collector-mapping-30cve.md": {
+   "kind": "frozen_input",
+   "sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3"
+  }
+ },
+ "frozen_at_utc": "2026-11-03T01:00:00Z",
+ "gates": {
+  "keys_configured": true,
+  "loopback_and_cgi_gate": "enforced at run time per batch (BENCHMARK-RUN.md)",
+  "no_secrets": true,
+  "restore_exact": "enforced per batch; restore failure stops the batch",
+  "scored_cases_have_prep_path": true
+ },
+ "method_under_test": {
+  "implementation": "experiments/fusion-v2 (contract v3); accepted for evaluation, not an efficacy claim",
+  "roles_interface": [
+   "nuclei",
+   "specialist"
+  ],
+  "roles_operational": [
+   "coordinator",
+   "recon",
+   "verifier"
+  ]
+ },
+ "pins": {
+  "baseline_v1_n65": {
+   "dir": "experiments/fusion-v2/baseline/baseline-v1-n65",
+   "files": {
+    "experiments/fusion-v2/baseline/baseline-v1-n65/manifest.json": "c5eb71ed4dcac4417916f8bb9a2caa150dc8018d8896b3af644d0a868dfeb8a7",
+    "experiments/fusion-v2/baseline/baseline-v1-n65/metrics.json": "406e30f80a5331fc8b7fc56bc6d86d6487583a47188928266f5068a9d1b0d587",
+    "experiments/fusion-v2/baseline/baseline-v1-n65/predictions.json": "763f047cc1b336dfdecbd4674da31690c54bdfb077b0eb1fc4ac82a95148ab86"
+   },
+   "tree_sha256": "10ffa556be9371601e5a5f22c0d7cf1ff437de8aabe8a429194776ba0ee1c330"
+  },
+  "batch_schedule_md": "5da45f19f99d0a9363b827305d5b23b31335ca4fc7f5267a797976d1b1a5964c",
+  "cases": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "code_tree_sha256": "87d5735d4c3fd1f053cd155767b30c7fc04370ea1b3dd88afb1a6824b93dc18e",
+  "eligibility": "89f565dc6ce8d2cb050caacffcf9220f09bae4a901e1413a70ebf069c62c89d0",
+  "evidence_sources": "b85c5c00d3d037bf53c3c88888de7bc71e7efdbdd4a175ba7b9755d4fd7397e6",
+  "live_contract_v3": "53396058362f2e37db14a5dd2240e725c2bd96a57665d45604285c444eac84ac",
+  "mapping": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "methods_module": "f129afd3576a68fef2e24e82005410fca0f1a838564f4b3254bb876c5f429a6a",
+  "metrics_module": "507b07e8fd3c321bca9df35d9b7f1767085b62a26b1d72c669981b7966e69ae2",
+  "readiness_json": "f64cd9a47041955609ba5391d0d1745d16501e5fa1d42fa51dfbaa6324223b75",
+  "replay_contract": "d4f691c4107fda8ef47ada61cf7210319e115eead7ba7d7186c0bf58a0d726ab"
+ },
+ "scope": "D-067 unauth-only + D-068 cohort N=65; 3 independent replicates x 65 scored cases"
+}

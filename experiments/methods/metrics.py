@@ -80,7 +80,12 @@ def predicted_vector(predictions: dict, cases: list) -> tuple:
 
 
 def duplicate_vectors(per_method_predictions: dict, cases: list) -> list:
-    """Report identical prediction vectors (CPE≈NVD≈HTTP at level 1) — never hide them."""
+    """Report identical prediction vectors — never hide them.
+
+    (Historically this caught CPE≈NVD≈HTTP at level 1; since D-044/D-046 the method set
+    is cpe_only / advisory_only / patch_only / advisory_observed / fusion, and a
+    duplicate is still reported, not hidden.)
+    """
     seen = {}
     for method, preds in per_method_predictions.items():
         vec = predicted_vector(preds, cases)

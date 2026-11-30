@@ -1,0 +1,25 @@
+### D-107 capture — clone provenance (recorded 2026-11-23T15:27:33Z)
+
+## dev clone used: d105-wp420-dev (NON-SCORED; built for the D-105 3440 comment-form control)
+name=/d105-wp420-dev
+status=running
+started=2026-11-23T14:41:39.190974079Z
+image_id=sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5
+ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"19110"}]}
+binds=["/home/labtest/d105-lab/wp420-dev/html:/var/www/html"]
+
+## image (base only; WordPress code is the bind-mounted docroot)
+RepoTags=["wordpress:4.7.1-apache"]
+RepoDigests=["wordpress@sha256:9e397d900023f0ca04b8ce3ac61b1b212e8ea1487d78da2dea89a9bda87c70c5"]
+
+## docroot source: copy of /home/labtest/batch3-lab/wordpress/3440-vuln (batch3 lab, non-scored)
+version.php: $wp_version = '4.2-src';
+HTTP generator: content="WordPress 4.2-src"
+DB: 10.11.19-MariaDB-ubu2204 database d105_wp420 (cloned from wp_3440_vuln)
+
+## SCORED clones — NOT read, NOT copied, NOT restarted, NOT modified by this capture
+armu-dkg: status=running started=2026-11-23T14:34:23.627983237Z ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"19004"}]}
+armu-8r5: status=running started=2026-11-23T14:33:14.299438764Z ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"19003"}]}
+
+NOTE: armu-dkg/armu-8r5 StartedAt (14:33–14:34Z) predates the dev clone start (14:41Z)
+      and the probe POST (15:06Z); they were never sent a request in this capture.

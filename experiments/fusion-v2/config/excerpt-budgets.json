@@ -1,0 +1,56 @@
+{
+ "schema": "fusion-v2/excerpt-budgets-1",
+ "created": "2026-11-23",
+ "status": "offline fix, pending researcher sign-off / re-measure (D-113 entry added 2026-11-26 alongside the D-107/D-106 entry)",
+ "note": [
+  "Bounded per-(cve_id, check_id) exception to adapters/live.py::DEFAULT_MAX_CHARS (8,000).",
+  "The GLOBAL default is NOT raised: every probe that is not listed here keeps the 8,000-char",
+  "head plus the contract-anchor signal windows (D-070 §2a), exactly as before.  An entry may",
+  "only WIDEN the default, is capped by MAX_EXCERPT_CHARS_CEILING (262,144 chars) and must",
+  "carry a rationale.  This is a *view* budget: it changes what the worker/verifier may read,",
+  "never a predicate value, B, a verdict, or the frozen mapping."
+ ],
+ "budgets": [
+  {
+   "cve_id": "CVE-2015-3440",
+   "check_id": "probe_comment_form",
+   "max_chars": 96000,
+   "rationale": [
+    "Prose-only recon probe: the frozen mapping declares interpret.true_when/false_when as",
+    "text (no machine-readable pattern), so _anchor_patterns() has nothing to place a signal",
+    "window on and the view is the 8,000-char head only.",
+    "Measured 2026-11-23 (D-105 control pair, non-scored 4.2-src clone): the decisive token",
+    "id=\"commentform\" first occurs at byte 78,574 of an 81,417-byte body (closed control:",
+    "78,769 B, both tokens absent over the whole body); the targeted-measure runtime raw",
+    "artifact for dkg was 82,092 B.  96,000 chars covers the largest measured artifact with",
+    "~17% margin and is still a hard bound: a larger page stays truncated (fail-closed",
+    "abstention, coverage flags unchanged).",
+    "Effect: the worker/verifier can now see the comment-form region the contract talks about.",
+    "It does NOT make CVE-2015-3440 decidable: p_content_column_is_text_64k is",
+    "observable:false in the frozen mapping, so P_i stays Unknown (separate mapping decision,",
+    "out of scope here)."
+   ]
+  },
+  {
+   "cve_id": "CVE-2018-7602",
+   "check_id": "probe_authenticated_session",
+   "max_chars": 16000,
+   "rationale": [
+    "Prose-only auth probe (D-113): the frozen mapping declares interpret.true_when as text",
+    "(HTTP 200 + `form_build_id` + `user_cancel_confirm_form`), so _anchor_patterns() has no",
+    "contract pattern to place a signal window on and the view is the 8,000-char head only.",
+    "Measured (loopback, n=1/state): the token `user_cancel_confirm_form` first occurs at",
+    "offset 11,717 chars of the response text in the preflight capture",
+    "(gd4-preflight-2026-11-25/7602-d7/7602-d758-04-auth-user-1-cancel.http.txt, 12,222 B)",
+    "and at 11,867 in the P4 runtime raw artifact",
+    "(targeted-gd4-p4-2026-11-25/raw/zm4/zm4-probe_authenticated_session.txt, 12,332 B);",
+    "the P4 observation excerpt was 7,988 chars and stopped before the form.",
+    "16,000 chars covers the measured token in both artifacts with ~35% margin and stays a",
+    "hard bound: a larger page is still truncated (coverage flags unchanged, fail-closed",
+    "abstention).  This is a VIEW budget only — it changes no predicate value, B or verdict.",
+    "The sibling probe `observe_changelog_version` keeps the default: its decisive token is",
+    "the second line of a ~112 KB text file and the CHANGELOG head is enough."
+   ]
+  }
+ ]
+}

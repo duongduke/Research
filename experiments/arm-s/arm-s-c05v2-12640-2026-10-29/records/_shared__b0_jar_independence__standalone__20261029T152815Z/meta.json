@@ -1,0 +1,34 @@
+{
+  "record_id": "_shared__b0_jar_independence__standalone__20261029T152815Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "http",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T15:28:15Z",
+  "utc_end": "2026-10-29T15:28:16Z",
+  "tool": {},
+  "component": {},
+  "state_note": "jars: b0_c143, m1_c143, m2_c143, b0_c144, m1_c144, m2_c144",
+  "status": "value",
+  "status_reason": "rc=0; six jars with six distinct PHPSESSID values; no measurement reused another measurement's session",
+  "state_effect": "observed",
+  "supports": "every HTTP measurement used its own fresh unauth cookie jar, so no probe inherited the session that step 2 sets ($_SESSION['allowinstaller']=true)",
+  "limitations": [
+    "distinct PHPSESSID values show separate sessions; they do not by themselves prove the allowinstaller flag is absent before step 2 (that is argued from the fresh jar plus source behaviour)"
+  ],
+  "raw": {
+    "stdout_bytes": 979,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  },
+  "run_id": "arm-s-c05v2-12640-2026-10-29",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "spec_d055_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540"
+}

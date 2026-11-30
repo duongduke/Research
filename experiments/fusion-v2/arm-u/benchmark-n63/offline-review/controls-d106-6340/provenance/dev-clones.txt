@@ -1,0 +1,50 @@
+# D-106 dev-clone provenance (2026-11-23T05:07:01Z)
+
+## container: d106-drupal869-dev
+image_ref=drupal@sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0
+image_id=sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0
+created=2026-11-23T04:27:52.594313433Z
+started=2026-11-23T04:27:52.68040105Z
+running=true
+restart_count=0
+ports={"80/tcp":[{"HostIp":"127.0.0.1","HostPort":"19120"}]}
+networks={"pilot-net":{"IPAMConfig":null,"Links":null,"Aliases":null,"DriverOpts":null,"GwPriority":0,"NetworkID":"459264fa8a39edbd087d6ab51f1f6292e9bdcb8f4cf7c91c00079ae0a22efa88","EndpointID":"5c394f67cb13560715cec5843f8df00a813757a688f096e2a98696bc44aae54b","Gateway":"172.18.0.1","IPAddress":"172.18.0.10","MacAddress":"b2:0e:f5:dc:35:54","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["d106-drupal869-dev","8f17fff7b1d5"]}}
+mounts=[{"Type":"bind","Source":"/home/labtest/d106-lab/drupal869-dev/html","Destination":"/var/www/html","Mode":"","RW":true,"Propagation":"rprivate"}]
+
+## image digest
+id=sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0
+repo_digests=["drupal@sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0"]
+created=2019-02-09T03:56:13.227277452Z
+image env DRUPAL_VERSION: DRUPAL_VERSION=8.6.9
+PHP env: PHP_VERSION=7.2.15
+
+## core + contrib version markers (clone docroot)
+  const VERSION = '8.6.9';
+version: '8.x-1.24'
+core: '8.x'
+docroot: /home/labtest/d106-lab/drupal869-dev/html
+
+## content identity: clone vs non-scored source (per-tree sha256 of file hashes)
+  core             source=fb6b4af65586f31dca997ea6bd09f7af32c6206af8da2943912225e7a92a4acd clone=fb6b4af65586f31dca997ea6bd09f7af32c6206af8da2943912225e7a92a4acd IDENTICAL
+  modules/jsonapi  source=1a0b93636a93de70a884914fcc6a288eea3a3a7d389b91a65fc64679cef3e422 clone=1a0b93636a93de70a884914fcc6a288eea3a3a7d389b91a65fc64679cef3e422 IDENTICAL
+
+## settings.php difference (expected: the dev DB name only)
+1c1
+<   'database' => 'drupal_vuln',
+---
+>   'database' => 'd106_d869',
+
+## dev DB
+d106_d869 tables: 70
+core.extension sha256 (current): de34ee2790717615447cbc77968253cad1a5dc5af760a6b194606b2bc79e7f61  -
+schema installed: node
+schema installed: system
+
+## source instances (read-only; the scored armu-dnw/7fq/gc9/9j6 are NOT used as controls)
+/pilot-drupal-vuln image=sha256:d6073e2f6c662a9406cbe0b00215276ca206ded5e170268a29faa104bf2b97f0 started=2026-11-23T04:01:33.368585111Z restarts=0 running=true
+/pilot-drupal-fixed image=sha256:8eec19505eb7e210b60dd2186fdd5df221d152ad06bc8455bfa57c0e6f5f6eca started=2026-11-23T04:01:34.282845675Z restarts=0 running=true
+/pilot-db image=sha256:7db29378d4fdab73f8123bbc2b48905c90d1a4b00cf848b028f1e81e623257f2 started=2026-11-23T04:01:34.562726106Z restarts=0 running=true
+
+## source docroot identity (must be unchanged by this run)
+source core: fb6b4af65586f31dca997ea6bd09f7af32c6206af8da2943912225e7a92a4acd  -
+source sites/default/settings.php sha256: c68e8110a42f31856959b652e70fc50a21facfffb27eacc2bd4789af38fc818e

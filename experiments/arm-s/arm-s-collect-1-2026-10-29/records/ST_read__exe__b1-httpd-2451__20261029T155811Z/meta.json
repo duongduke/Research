@@ -1,0 +1,45 @@
+{
+ "case_id": null,
+ "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+ "channel": "server-read",
+ "executed_on": "labtest@192.168.153.141",
+ "fact_ids": [],
+ "instance": {
+  "container": "b1-httpd-2451",
+  "container_id": "e2b037794c31083f82a7c5f01fb6e9aa5570db7de2f2d6962ec63dbb0f506e6d",
+  "docroot_served": "/var/www/html",
+  "image_digest": "sha256:0c8dd1d9f90f0da8a29a25dcc092aed76b09a1c9e5e6e93c8db3903c8ce6ef29",
+  "mounts": [
+   {
+    "Destination": "/usr/local/apache2/conf/httpd.conf",
+    "Mode": "ro",
+    "Propagation": "rprivate",
+    "RW": false,
+    "Source": "/home/labtest/batch1a-lab/httpd51.conf",
+    "Type": "bind"
+   }
+  ],
+  "ports": {},
+  "realpath": null,
+  "status_at_read": "exited",
+  "tree_record": "ST_before__inspect__b1-httpd-2451__20261029T155806Z"
+ },
+ "limitations": [],
+ "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+ "phase": "standalone",
+ "record_id": "ST_read__exe__b1-httpd-2451__20261029T155811Z",
+ "spec_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540",
+ "state_effect": "none (read-only)",
+ "status": "value",
+ "status_reason": null,
+ "supports": "binary serving the instance (pid1 exe) + sha256",
+ "tool": {
+  "name": "st_exe"
+ },
+ "utc_end": "2026-10-29T15:58:11Z",
+ "utc_start": "2026-10-29T15:58:11Z",
+ "value": {
+  "binary_sha256": "0ce81ceed3e4061061f1b2e3d3c9832834f3a53cb884d3e82b494c4c987eb91c",
+  "raw": "/usr/local/apache2/bin/httpd\n0ce81ceed3e4061061f1b2e3d3c9832834f3a53cb884d3e82b494c4c987eb91c  /usr/local/apache2/bin/httpd"
+ }
+}

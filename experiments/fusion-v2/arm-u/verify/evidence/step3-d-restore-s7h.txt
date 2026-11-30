@@ -1,0 +1,15 @@
+### STEP-3 RESTORE (on labtest): re-activate wps-hide-login on s7h
+--- s7h: wp plugin activate wps-hide-login ---
+Plugin 'wps-hide-login' activated.
+Success: Activated 1 of 1 plugins.
+s7h plugin status : active
+s7h plugin version: 1.9
+s7h siteurl       : http://case-s7h.lab.test:18080
+s7h home          : http://case-s7h.lab.test:18080
+s7h whl_page      : rqsecret
+
+--- SIBLING (scm) after restoring s7h ---
+scm plugin status : active
+scm plugin version: 1.9.1
+scm siteurl       : http://case-scm.lab.test:18080
+scm home          : http://case-scm.lab.test:18080

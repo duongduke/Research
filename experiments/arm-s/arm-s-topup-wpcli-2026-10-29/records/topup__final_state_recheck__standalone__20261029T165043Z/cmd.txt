@@ -1,0 +1,3 @@
+target=HOST
+argv=["sh", "-c", "echo \"--- rq-topup containers:\"; docker ps -a --filter name=rq-topup- --format \"{{.Names}}|{{.Status}}\" | wc -l ; echo \"--- db/app states\"; docker ps -a --format \"{{.Names}}|{{.Status}}\" | grep -E \"^(b0-db|brepl-db|b2-db|b0-wp-8942|b0-wp-29447|brepl-wp|b2-wp)\"; echo \"--- loopback listener count\"; ss -tln | grep -c \"127.0.0.1\""]
+note=re-check after the three read-only WP-CLI version probes: no helper container, DBs back to exited, same listener set

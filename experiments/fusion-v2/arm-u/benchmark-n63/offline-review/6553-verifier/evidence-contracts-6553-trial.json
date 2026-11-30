@@ -1,0 +1,141 @@
+{
+  "version": "fusion-v2/evidence-contracts-6553-trial-1",
+  "document_kind": "derived-trial-overlay",
+  "status": "TRIAL — NOT FROZEN, NOT LOADED BY THE RUNTIME",
+  "date_utc": "2026-11-10",
+  "purpose": "Executable (regex) form of the frozen mapping's prose interpretation for CVE-2023-6553 probe_direct_file_reachable, so that the predicate can be decided deterministically on a raw excerpt instead of by free-text reasoning. Offline review artifact only: it exists to test whether the recon signal already decides p_plugin_files_present, before any D-081 proposal to widen the nuclei scope.",
+  "notes": [
+    "SEPARATE DOCUMENT ON PURPOSE. config/evidence-contracts-live.json (v5, sha256 bf2ddee0…), config/evidence-contracts.json (replay, d4f691c4…), config/evidence-contracts-nuclei.json (27029d9e…), the frozen mapping (02eede51…) and the pinned nuclei template are NOT amended.",
+    "The runtime does NOT load this file: cli.py/runtime has no code path for it. Nothing in the D-080 run (freeze 0728dc9e…) used it. Any live use requires a new decision (D-081) AND a code change to merge the overlay — neither is done here.",
+    "One check only: probe_direct_file_reachable -> p_plugin_files_present. It is VERSION-INDEPENDENT by design: 1.3.7 and the 1.3.8 fixed control both answer 200 + 0 B, because the file is present in both releases (D-036 'installed is enough').",
+    "false_when is null (mapping ruling #7, one-sided). A 404/403, a blocked direct access, a rewrite front page or an unreadable body is NOT evidence that the plugin files are absent.",
+    "true_when needs the WHOLE response: status 200 AND a genuinely empty body. An IncompleteRead (received 0 of N declared bytes) is not an empty body; the excerpt builder appends '...[response incomplete: ...]' precisely so this cannot be confused with emptiness.",
+    "Reader note on the excerpt format: LiveAdapter._excerpt strips the joined text, so a 0-byte body excerpt ends at its last header line (no trailing blank line). true_when therefore anchors on '200 + only whitespace after the header block' instead of on a trailing blank line.",
+    "No reference predicate_value, label, B or prediction appears here.",
+    "2026-11-10 addendum: the check now also declares empty_body_required: true and expected_path, so rules/verifier.py::verify can decide the signature from observation metadata (status/response_complete/received_bytes/redirect fields) instead of trusting the excerpt regex. Gate H is implemented and tested offline (tests/test_phase19_6553_gate.py) but the runtime still does not load this overlay or the flag; wiring it into runtime is a separate decision (D-081)."
+  ],
+  "derived_from": {
+    "mapping": {
+      "path": "notes/collector-mapping-30cve.md",
+      "sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+      "section": "## CVE-2023-6553 (TOP-UP 2026-10-17)",
+      "anchor": "method.probes[id=probe_direct_file_reachable].interpret",
+      "prose_true_when": "HTTP 200 với body RỖNG 0 byte — một file PHP tại đúng path đó ĐÃ thực thi và bỏ output; Content-Dir benign trỏ vào thư mục plugin thật, KHÔNG chứa filter chain, KHÔNG ghi marker (đo 2026-10-17 trên cả 3 state)",
+      "prose_false_when": null,
+      "prose_ambiguity_when": "404/403 với trang lỗi Apache/nginx (file thiếu HAY direct access bị chặn — không phân biệt được); 200 + body là trang WordPress/front-page (rewrite) = dấu hiệu file VẮNG, KHÔNG phải 404 (control d-137-nonexistent-path-absent-file.raw.txt: path không tồn tại → 200 + 49,717 B trang chủ); 500 (file chạy nhưng die, vd thiếu header); 200 với body PHP-error không rỗng; response của WAF/rate-limit",
+      "prose_otherwise": "Unknown"
+    },
+    "mapping_validation": {
+      "status": "verified",
+      "control_state_ids": [
+        "bb137_active",
+        "bb137_inactive",
+        "bb138_active"
+      ],
+      "status_source": "frozen mapping probe_direct_file_reachable.validation.status (unchanged here)"
+    },
+    "control_captures": [
+      {
+        "artifact": "experiments/topup-2026-10-17/cases/CVE-2023-6553/artifacts/d-137-active-benign-include.raw.txt",
+        "sha256": "13da33d733b9e95502ae72bcdc81c7d26de4ac5d9e23404a8fd1f8daa10eb49c",
+        "bytes": 1466,
+        "control_state": "bb137_active",
+        "shape": "200 + 0 B (chunked, complete)"
+      },
+      {
+        "artifact": "experiments/topup-2026-10-17/cases/CVE-2023-6553/artifacts/d-137-inactive-benign-include.raw.txt",
+        "sha256": "5d1d6f01eff267db8598b9c3e99d4acaa53b0315a6bdce41b092f90806393b25",
+        "bytes": 1466,
+        "control_state": "bb137_inactive",
+        "shape": "200 + 0 B (chunked, complete)"
+      },
+      {
+        "artifact": "experiments/topup-2026-10-17/cases/CVE-2023-6553/artifacts/c-138-active-benign-include-control.raw.txt",
+        "sha256": "374bcfe0c66ad18551fa40e31e87e7709c4ba44a03f446e8d3670a6535e8a86d",
+        "bytes": 1468,
+        "control_state": "bb138_active",
+        "shape": "200 + 0 B (version-independent control)"
+      },
+      {
+        "artifact": "experiments/topup-2026-10-17/cases/CVE-2023-6553/artifacts/d-137-nonexistent-path-absent-file.raw.txt",
+        "sha256": "dc75aeaa9b81c07c88e34f138e6fdb3885cff09f30238ad6da38dac231a5004e",
+        "bytes": 3709,
+        "control_state": "absent_file_control",
+        "shape": "200 + rewrite page (negative control)"
+      }
+    ],
+    "live_observation_example": {
+      "run": "arm-u/benchmark-n63/fusion-v2-live/runs/amh",
+      "record": "rec-000011",
+      "observation_id": "obs-6de5158e00c473ad62c9",
+      "artifact_sha256": "9a2fab9e46a08029b747c66d208f69972640a693ae0492b7677d38f6d934a376",
+      "excerpt_sha256": "ca939f3cb06d8317723d7d11b14155aed44f34f21c0b6227d4c7658e23ea487d",
+      "note": "200 + Content-Length: 63 + IncompleteRead(0 of 63) → the shape true_when must reject"
+    }
+  },
+  "frozen_inputs_not_amended": {
+    "config/evidence-contracts-live.json": "bf2ddee0ce97035def8415d7726f5c9fae725587db68c1d3a6a7f756ab8fae22",
+    "config/evidence-contracts.json": "d4f691c4107fda8ef47ada61cf7210319e115eead7ba7d7186c0bf58a0d726ab",
+    "config/evidence-contracts-nuclei.json": "27029d9edd8e1753eede016ae70f5d7994de48e9104e047f995cf36cde36dd7f",
+    "notes/collector-mapping-30cve.md": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+    "arm-u/benchmark-n63/freeze-manifest-n63-2026-11-09.json (D-080)": "0728dc9efffb2db1eddaadc8b5eeb221619af9a83a6a8e8387a61c726270b551"
+  },
+  "checks": {
+    "probe_direct_file_reachable": {
+      "assertion": "p_plugin_files_present",
+      "extract": null,
+      "version_from": null,
+      "redirect": "follow",
+      "body_required": true,
+      "empty_body_required": true,
+      "expected_path": "/wp-content/plugins/backup-backup/includes/backup-heart.php",
+      "true_when": {
+        "pattern": "(?s:\\A(?!HTTP/1\\.[01][ \\t]+200\\b[^\\r\\n]*\\r?\\n(?:(?!\\r?\\n\\r?\\n).)*?\\r?\\nContent-Length:[ \\t]*[1-9][0-9]*)HTTP/1\\.[01][ \\t]+200\\b[^\\r\\n]*(?:\\r?\\n(?!\\r?\\n)[^\\r\\n]*)*\\r?\\n*(?:[ \\t]*\\r?\\n)?[ \\t]*\\Z)",
+        "on": "excerpt"
+      },
+      "false_when": null,
+      "ambiguity_when": {
+        "pattern": "(?m)^HTTP/1\\.[01]\\s+(?:403|404|500)\\b|^\\.\\.\\.\\[(?:response incomplete|excerpt)|(?s:\\AHTTP/1\\.[01]\\s+200\\b(?:(?!\\r?\\n\\r?\\n).)*\\r?\\n\\r?\\n[ \\t]*\\r?\\n?\\S)",
+        "on": "excerpt"
+      },
+      "otherwise": "Unknown",
+      "validation_status": "verified",
+      "validation_status_source": "mapping 02eede51… probe_direct_file_reachable.validation.status = verified (3 control states, 2026-10-17 captures). This overlay adds ONLY the deterministic regex; it does not re-validate or re-grade the probe.",
+      "contract_ref": "notes/collector-mapping-30cve.md#CVE-2023-6553 .probe_direct_file_reachable.interpret (mapping sha256 02eede51…) · D-036 (installed-is-enough) · mapping ruling #7 (one-sided)"
+    }
+  },
+  "body_required": {
+    "probe_direct_file_reachable": true
+  },
+  "empty_body_required": {
+    "probe_direct_file_reachable": true
+  },
+  "semantics": {
+    "precedence": [
+      "true_when",
+      "false_when",
+      "ambiguity_when",
+      "otherwise"
+    ],
+    "otherwise": "Unknown",
+    "one_sided": true,
+    "true_when_meaning": "True = HTTP 200 AND the response body is genuinely empty (0 byte) AND the response was read completely. This is the observable signature of 'a PHP file at that exact path executed and printed nothing' — the benign Content-Dir control.",
+    "ambiguity_meaning": "Ambiguous = the excerpt cannot decide the predicate: 403/404/500, a 200 carrying a non-empty body (rewrite/front page, PHP error, 'Incorrect parameters.', WAF page), or a truncated / incomplete read. Ambiguity is REPORTED, never promoted to True or False. Note that ambiguity_when and true_when are disjoint by construction (checked by the trial test).",
+    "false_meaning": "Unreachable for this check: false_when is null, so no excerpt can produce False. A missing file, a blocked direct access or a non-empty response stays Unknown by design.",
+    "completeness_gate": "Independent of this file, rules/verifier.py gate F1 treats probe_direct_file_reachable as body-dependent (no declared body_required in v5 → conservative default True) and downgrades a decisive value from a response_complete=false observation to Unknown. This overlay declares body_required: true explicitly, i.e. the same behaviour, now stated rather than defaulted.",
+    "complete_empty_gate": "OFFLINE (2026-11-10): rules/verifier.py gate H, declared here by empty_body_required: true + expected_path, decides the excerpt's blind spot from observation metadata. A True value needs status 200 AND response_complete is true AND received_bytes == 0 AND no non-zero declared Content-Length AND no recorded redirect to a different endpoint. Missing metadata → Unknown. Undeclared checks are unaffected (v5 has no empty_body_required entry), and the runtime still does not load this file, so the gate only runs when a caller passes these checks to rules.verifier.verify()."
+  },
+  "known_limits": [
+    "A body made only of whitespace is indistinguishable from a genuinely empty body once LiveAdapter._excerpt has applied strip(), and only when the response declares no Content-Length (chunked). The regex alone therefore cannot close this gap: with a declared 'Content-Length: <n>0..' the true_when lookahead rejects it, but 'Transfer-Encoding: chunked' + whitespace-only body passes. This is exactly why the complete-empty gate (empty_body_required) reads received_bytes from the observation metadata instead. NOTE: the gate only runs for callers that pass this overlay's checks to rules.verifier.verify(); the runtime does not load this file, so on the normal runtime path the gap is still open.",
+    "No regex can see metadata that is not in the excerpt. received_bytes / declared_content_length / response_complete live in the observation result, not in the excerpt text, so a transport that reports complete=true with a short body cannot be caught here. The runtime gate F1 uses that metadata; the excerpt contract is the second, independent check; the complete-empty gate H is the third and is the only one that can reject a chunked whitespace-only body.",
+    "Endpoint identity: the frozen mapping pins the request path, but the observation result carries no request path field (the live adapter records it in provenance, not in the record). The gate therefore checks the endpoint only from what a record does carry — request_path/request_url/url and redirect_followed/redirect_target. When none is present the gate records endpoint.limit and does not fail; a *followed* redirect is also left as redirect_followed=None by adapters/live.py (only redirect:evidence mode records a not-followed 3xx), so a followed cross-endpoint redirect cannot be detected from live metadata. Recovering it would require an adapter change, which is out of scope for this offline round.",
+    "The '49,717 B rewrite page' control is recorded as a 49,717-byte response, but the stored capture keeps only the first 2,000 characters of the body repr; the trial test therefore uses the stored prefix verbatim plus a clearly labelled synthetic padding variant to exercise the truncation path.",
+    "Values were checked against the 3 stored 2026-10-17 captures and the two amh/s8k live excerpts; no fresh request was made (OFFLINE)."
+  ],
+  "runtime_integration": {
+    "loaded_by_runtime": false,
+    "load_path": null,
+    "merge_rule_if_ever_enabled": "By analogy with config/evidence-contracts-nuclei.json: a flag-gated overlay whose checks are merged in memory only, with the frozen documents left byte-identical. Implementing that merge is a runtime change and is OUT OF SCOPE for this offline round (PLAN §Ràng buộc cứng).",
+    "unblocked_offline_use": "tests/test_phase18_6553_verifier.py calls rules.verifier._contract_verdict(excerpt, contract) directly. tests/test_phase19_6553_gate.py calls rules.verifier.verify(...) with this overlay's checks, i.e. the real acceptance path, now that gate H exists."
+  }
+}

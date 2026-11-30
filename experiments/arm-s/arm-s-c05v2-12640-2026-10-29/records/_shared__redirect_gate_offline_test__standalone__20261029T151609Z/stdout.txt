@@ -1,0 +1,27 @@
+1e4290da0382ce50ef9be10b0be24f21d6ad3b8c6386f7631d78a18f014073e6  redirect_gate.py
+14668dde08164bcdc56cf14ca7c5e452a8e1e9ccb9ea15b0073a55d416469ba7  redirect_gate_test.py
+PASS: 23
+  ok  resolver[relative same-origin] (target=http://127.0.0.1:8851/installer/?_step=1 ok=True why=same_origin)
+  ok  resolver[absolute same-origin] (target=http://127.0.0.1:8851/installer/?_step=1 ok=True why=same_origin)
+  ok  resolver[other port] (target=http://127.0.0.1:8852/installer/?_step=1 ok=False why=port_mismatch)
+  ok  resolver[other scheme] (target=https://127.0.0.1:8851/installer/?_step=1 ok=False why=scheme_mismatch)
+  ok  resolver[other host] (target=http://evil.example/x ok=False why=host_mismatch)
+  ok  resolver[scheme-relative other host] (target=http://evil.example/x ok=False why=host_mismatch)
+  ok  resolver[userinfo] (target=http://user:pw@127.0.0.1:8851/x ok=False why=userinfo_in_location)
+  ok  resolver[trailing-dot host] (target=http://127.0.0.1.:8851/x ok=False why=host_mismatch)
+  ok  resolver[localhost alias] (target=http://localhost:8851/x ok=False why=host_mismatch)
+  ok  resolver[userinfo trick] (target=http://127.0.0.1:8851@evil.example/x ok=False why=userinfo_in_location)
+  ok  normalize[default port] http://127.0.0.1/Installer/
+  ok  302 same-origin followed http://127.0.0.1:8851/installer/?_step=1
+  ok  off-origin stopped (requests=1)
+  ok  other-port stopped 
+  ok  no-location ambiguous 
+  ok  4-hop budget (requests=4 redirects=3)
+  ok  timeout unavailable 
+  ok  transport unavailable 
+  ok  cumulative budget 
+  ok  request budget 
+  ok  200 value 
+  ok  304 ambiguous 
+  ok  no off-origin request sent ['http://127.0.0.1:8851/installer/', 'http://127.0.0.1:8851/installer/?_step=1']
+ALL OFFLINE REDIRECT-GATE TESTS PASSED

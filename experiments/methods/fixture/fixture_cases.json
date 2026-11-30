@@ -1,122 +1,1455 @@
 {
  "_comment": "Synthetic fixture cases + expectations (step 3 phase C). Same case shape as data/cases.json. Labels here exist only so the metric step can be exercised; the runner asserts that methods never see them.",
  "cases": [
-  {"case_id": "CVE-9000-0001__f_below", "cve_id": "CVE-9000-0001", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.9.9", "config_state": "default", "ground_truth_label": "Not Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0001__f_in", "cve_id": "CVE-9000-0001", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "2.5.0", "config_state": "default", "ground_truth_label": "Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0001__f_start", "cve_id": "CVE-9000-0001", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "2.0", "config_state": "default", "ground_truth_label": "Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0001__f_end", "cve_id": "CVE-9000-0001", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "3.0", "config_state": "default", "ground_truth_label": "Not Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0001__f_noversion", "cve_id": "CVE-9000-0001", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "2.5.0", "config_state": "default", "ground_truth_label": "Applicable", "scenario_tags": ["ẩn-version"]},
-  {"case_id": "CVE-9000-0002__f_exact", "cve_id": "CVE-9000-0002", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.4", "config_state": "default", "ground_truth_label": "Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0002__f_decoy", "cve_id": "CVE-9000-0002", "product": "Other Thing", "cpe_vendor_product": ["other:thing"], "identity_tokens": ["other"], "identity_family": null, "build": "9.9", "config_state": "default", "ground_truth_label": "Not Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0002__f_unknown_product", "cve_id": "CVE-9000-0002", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["nosuchproduct"], "identity_family": null, "build": "1.4", "config_state": "default", "ground_truth_label": "Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0003__f_blocked", "cve_id": "CVE-9000-0003", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.5", "config_state": "feature_off", "ground_truth_label": "Not Applicable", "scenario_tags": ["config-tắt"]},
-  {"case_id": "CVE-9000-0003__f_blocked_noversion", "cve_id": "CVE-9000-0003", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.5", "config_state": "feature_off", "ground_truth_label": "Not Applicable", "scenario_tags": ["config-tắt", "ẩn-version"]},
-  {"case_id": "CVE-9000-0003__f_ok", "cve_id": "CVE-9000-0003", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.5", "config_state": "feature_on", "ground_truth_label": "Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0003__f_needs_control_bogus", "cve_id": "CVE-9000-0003", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.5", "config_state": "feature_on", "ground_truth_label": "Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0004__f_precedence", "cve_id": "CVE-9000-0004", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.2", "config_state": "default", "ground_truth_label": "Not Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0005__f_tier_conflict", "cve_id": "CVE-9000-0005", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.2", "config_state": "default", "ground_truth_label": "Not Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0006__f_no_range", "cve_id": "CVE-9000-0006", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.5 (patched revision)", "config_state": "default", "ground_truth_label": "Not Applicable", "scenario_tags": ["backport"]},
-  {"case_id": "CVE-9000-0007__f_empty_path", "cve_id": "CVE-9000-0007", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.5", "config_state": "default", "ground_truth_label": "Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0008__f_pending_bogus", "cve_id": "CVE-9000-0008", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.5", "config_state": "feature_on", "ground_truth_label": "Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0009__f_unresolved", "cve_id": "CVE-9000-0009", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.5", "config_state": "default", "ground_truth_label": "Unresolved", "scenario_tags": []},
-  {"case_id": "CVE-9000-0010__f_empty_ranges", "cve_id": "CVE-9000-0010", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.5", "config_state": "default", "ground_truth_label": "Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0011__f_e4_linked", "cve_id": "CVE-9000-0011", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.5 (patched revision)", "config_state": "default", "ground_truth_label": "Not Applicable", "scenario_tags": ["backport", "ẩn-version"]},
-  {"case_id": "CVE-9000-0011__f_e4_unlinked", "cve_id": "CVE-9000-0011", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "1.5", "config_state": "default", "ground_truth_label": "Applicable", "scenario_tags": ["ẩn-version"]},
-  {"case_id": "CVE-9000-0012__f_branch_vuln", "cve_id": "CVE-9000-0012", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "5.5.1", "config_state": "default", "ground_truth_label": "Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0012__f_branch_patched", "cve_id": "CVE-9000-0012", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "5.5.2", "config_state": "default", "ground_truth_label": "Not Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0013__f_out_of_line", "cve_id": "CVE-9000-0013", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "4.1.37", "config_state": "default", "ground_truth_label": "Applicable", "scenario_tags": ["advisory-partial-scope"]},
-  {"case_id": "CVE-9000-0013__f_in_line", "cve_id": "CVE-9000-0013", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "6.2.0", "config_state": "default", "ground_truth_label": "Applicable", "scenario_tags": []},
-  {"case_id": "CVE-9000-0013__f_line_patched", "cve_id": "CVE-9000-0013", "product": "Widget Web", "cpe_vendor_product": ["widget:web"], "identity_tokens": ["widget"], "identity_family": null, "build": "6.2.1", "config_state": "default", "ground_truth_label": "Not Applicable", "scenario_tags": []}
+  {
+   "case_id": "CVE-9000-0001__f_below",
+   "cve_id": "CVE-9000-0001",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.9.9",
+   "config_state": "default",
+   "ground_truth_label": "Not Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0001__f_in",
+   "cve_id": "CVE-9000-0001",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "2.5.0",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0001__f_start",
+   "cve_id": "CVE-9000-0001",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "2.0",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0001__f_end",
+   "cve_id": "CVE-9000-0001",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "3.0",
+   "config_state": "default",
+   "ground_truth_label": "Not Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0001__f_noversion",
+   "cve_id": "CVE-9000-0001",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "2.5.0",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": [
+    "\u1ea9n-version"
+   ]
+  },
+  {
+   "case_id": "CVE-9000-0002__f_exact",
+   "cve_id": "CVE-9000-0002",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.4",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0002__f_decoy",
+   "cve_id": "CVE-9000-0002",
+   "product": "Other Thing",
+   "cpe_vendor_product": [
+    "other:thing"
+   ],
+   "identity_tokens": [
+    "other"
+   ],
+   "identity_family": null,
+   "build": "9.9",
+   "config_state": "default",
+   "ground_truth_label": "Not Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0002__f_unknown_product",
+   "cve_id": "CVE-9000-0002",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "nosuchproduct"
+   ],
+   "identity_family": null,
+   "build": "1.4",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0003__f_blocked",
+   "cve_id": "CVE-9000-0003",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.5",
+   "config_state": "feature_off",
+   "ground_truth_label": "Not Applicable",
+   "scenario_tags": [
+    "config-t\u1eaft"
+   ]
+  },
+  {
+   "case_id": "CVE-9000-0003__f_blocked_noversion",
+   "cve_id": "CVE-9000-0003",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.5",
+   "config_state": "feature_off",
+   "ground_truth_label": "Not Applicable",
+   "scenario_tags": [
+    "config-t\u1eaft",
+    "\u1ea9n-version"
+   ]
+  },
+  {
+   "case_id": "CVE-9000-0003__f_ok",
+   "cve_id": "CVE-9000-0003",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.5",
+   "config_state": "feature_on",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0003__f_needs_control_bogus",
+   "cve_id": "CVE-9000-0003",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.5",
+   "config_state": "feature_on",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0004__f_precedence",
+   "cve_id": "CVE-9000-0004",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.2",
+   "config_state": "default",
+   "ground_truth_label": "Not Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0005__f_tier_conflict",
+   "cve_id": "CVE-9000-0005",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.2",
+   "config_state": "default",
+   "ground_truth_label": "Not Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0006__f_no_range",
+   "cve_id": "CVE-9000-0006",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.5 (patched revision)",
+   "config_state": "default",
+   "ground_truth_label": "Not Applicable",
+   "scenario_tags": [
+    "backport"
+   ]
+  },
+  {
+   "case_id": "CVE-9000-0007__f_empty_path",
+   "cve_id": "CVE-9000-0007",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.5",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0008__f_pending_bogus",
+   "cve_id": "CVE-9000-0008",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.5",
+   "config_state": "feature_on",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0009__f_unresolved",
+   "cve_id": "CVE-9000-0009",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.5",
+   "config_state": "default",
+   "ground_truth_label": "Unresolved",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0010__f_empty_ranges",
+   "cve_id": "CVE-9000-0010",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.5",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0011__f_e4_linked",
+   "cve_id": "CVE-9000-0011",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.5 (patched revision)",
+   "config_state": "default",
+   "ground_truth_label": "Not Applicable",
+   "scenario_tags": [
+    "backport",
+    "\u1ea9n-version"
+   ]
+  },
+  {
+   "case_id": "CVE-9000-0011__f_e4_unlinked",
+   "cve_id": "CVE-9000-0011",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.5",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": [
+    "\u1ea9n-version"
+   ]
+  },
+  {
+   "case_id": "CVE-9000-0012__f_branch_vuln",
+   "cve_id": "CVE-9000-0012",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "5.5.1",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0012__f_branch_patched",
+   "cve_id": "CVE-9000-0012",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "5.5.2",
+   "config_state": "default",
+   "ground_truth_label": "Not Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0013__f_out_of_line",
+   "cve_id": "CVE-9000-0013",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "4.1.37",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": [
+    "advisory-partial-scope"
+   ]
+  },
+  {
+   "case_id": "CVE-9000-0013__f_in_line",
+   "cve_id": "CVE-9000-0013",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "6.2.0",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0013__f_line_patched",
+   "cve_id": "CVE-9000-0013",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "6.2.1",
+   "config_state": "default",
+   "ground_truth_label": "Not Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0014__f_fold_freetext",
+   "cve_id": "CVE-9000-0014",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.5",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": []
+  },
+  {
+   "case_id": "CVE-9000-0015__f_patch_in",
+   "cve_id": "CVE-9000-0015",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "3.1.0",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": [
+    "fixture-patch"
+   ]
+  },
+  {
+   "case_id": "CVE-9000-0015__f_patch_fixed",
+   "cve_id": "CVE-9000-0015",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "3.2.0",
+   "config_state": "default",
+   "ground_truth_label": "Not Applicable",
+   "scenario_tags": [
+    "fixture-patch"
+   ]
+  },
+  {
+   "case_id": "CVE-9000-0016__f_patch_missing",
+   "cve_id": "CVE-9000-0016",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "4.1.0",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": [
+    "fixture-patch"
+   ]
+  },
+  {
+   "case_id": "CVE-9000-0017__f_patch_empty",
+   "cve_id": "CVE-9000-0017",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "5.1.0",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": [
+    "fixture-patch"
+   ]
+  },
+  {
+   "case_id": "CVE-9000-0018__f_adv_patch_conflict",
+   "cve_id": "CVE-9000-0018",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.2",
+   "config_state": "default",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": [
+    "fixture-patch"
+   ]
+  },
+  {
+   "case_id": "CVE-9000-0019__f_patch_beats_cpe",
+   "cve_id": "CVE-9000-0019",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "1.2",
+   "config_state": "default",
+   "ground_truth_label": "Not Applicable",
+   "scenario_tags": [
+    "fixture-patch"
+   ]
+  },
+  {
+   "cve_id": "CVE-9000-0020",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "2.4.0",
+   "config_state": "default",
+   "scenario_tags": [
+    "fixture-nuclei"
+   ],
+   "case_id": "CVE-9000-0020__f_nuclei_match",
+   "ground_truth_label": "Applicable"
+  },
+  {
+   "cve_id": "CVE-9000-0020",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "2.5.0",
+   "config_state": "default",
+   "scenario_tags": [
+    "fixture-nuclei"
+   ],
+   "case_id": "CVE-9000-0020__f_nuclei_silent",
+   "ground_truth_label": "Not Applicable"
+  },
+  {
+   "cve_id": "CVE-9000-0020",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "2.4.0",
+   "config_state": "exploit-template-only",
+   "scenario_tags": [
+    "fixture-nuclei"
+   ],
+   "case_id": "CVE-9000-0020__f_nuclei_not_run",
+   "ground_truth_label": "Applicable"
+  },
+  {
+   "cve_id": "CVE-9000-0020",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "2.4.0",
+   "config_state": "no-scan-record",
+   "scenario_tags": [
+    "fixture-nuclei"
+   ],
+   "case_id": "CVE-9000-0020__f_nuclei_missing",
+   "ground_truth_label": "Applicable"
+  },
+  {
+   "cve_id": "CVE-9000-0020",
+   "product": "Widget Web",
+   "cpe_vendor_product": [
+    "widget:web"
+   ],
+   "identity_tokens": [
+    "widget"
+   ],
+   "identity_family": null,
+   "build": "2.4.0",
+   "config_state": "no-template-cve",
+   "ground_truth_label": "Applicable",
+   "scenario_tags": [
+    "fixture-nuclei"
+   ],
+   "case_id": "CVE-9000-0020__f_nuclei_no_template"
+  }
  ],
  "expectations": [
-  {"case_id": "CVE-9000-0001__f_below", "method": "cpe_only", "expect": "Not Applicable", "why": "1.9.9 < inclusive start 2.0"},
-  {"case_id": "CVE-9000-0001__f_in", "method": "cpe_only", "expect": "Applicable", "why": "inside the range"},
-  {"case_id": "CVE-9000-0001__f_start", "method": "cpe_only", "expect": "Applicable", "why": "inclusive start boundary"},
-  {"case_id": "CVE-9000-0001__f_end", "method": "cpe_only", "expect": "Not Applicable", "why": "exclusive end boundary"},
-  {"case_id": "CVE-9000-0001__f_noversion", "method": "cpe_only", "expect": "Unknown", "why": "no accepted version -> missing data is not 'outside the range'"},
-  {"case_id": "CVE-9000-0001__f_noversion", "method": "advisory_only", "expect": "Unknown", "why": "same"},
-  {"case_id": "CVE-9000-0001__f_noversion", "method": "fusion", "expect": "Unknown", "why": "same"},
-  {"case_id": "CVE-9000-0001__f_in", "method": "advisory_only", "expect": "Unknown", "why": "in range but advisory-only has no E6 for the named precondition"},
-  {"case_id": "CVE-9000-0001__f_in", "method": "fusion", "expect": "Applicable", "why": "B=True and P_i=True"},
-  {"case_id": "CVE-9000-0001__f_end", "method": "fusion", "expect": "Not Applicable", "why": "branch a (B=False)"},
-  {"case_id": "CVE-9000-0002__f_exact", "method": "cpe_only", "expect": "Applicable", "why": "exact CPE version match"},
-  {"case_id": "CVE-9000-0002__f_exact", "method": "advisory_only", "expect": "Applicable", "why": "in range and no precondition in scope (§3.3 step 5)"},
-  {"case_id": "CVE-9000-0002__f_exact", "method": "fusion", "expect": "Applicable", "why": "empty impact path = True"},
-  {"case_id": "CVE-9000-0002__f_decoy", "method": "cpe_only", "expect": "Unknown", "why": "product filter drops the non-vulnerable decoy entry -> no range record"},
-  {"case_id": "CVE-9000-0002__f_decoy", "method": "advisory_only", "expect": "Not Applicable", "why": "9.9 outside the advisory range"},
-  {"case_id": "CVE-9000-0002__f_decoy", "method": "fusion", "expect": "Not Applicable", "why": "advisory precedence -> B=False"},
-  {"case_id": "CVE-9000-0002__f_unknown_product", "method": "cpe_only", "expect": "Unknown", "why": "product identity not matched from accepted evidence"},
-  {"case_id": "CVE-9000-0002__f_unknown_product", "method": "advisory_only", "expect": "Unknown", "why": "same"},
-  {"case_id": "CVE-9000-0002__f_unknown_product", "method": "fusion", "expect": "Unknown", "why": "same"},
-  {"case_id": "CVE-9000-0003__f_blocked", "method": "cpe_only", "expect": "Applicable", "why": "level 1 only sees the version"},
-  {"case_id": "CVE-9000-0003__f_blocked", "method": "fusion", "expect": "Not Applicable", "why": "branch b: every impact path has a precondition False"},
-  {"case_id": "CVE-9000-0003__f_blocked_noversion", "method": "fusion", "expect": "Not Applicable", "why": "branch b does NOT require B=True"},
-  {"case_id": "CVE-9000-0003__f_blocked_noversion", "method": "cpe_only", "expect": "Unknown", "why": "no accepted version"},
-  {"case_id": "CVE-9000-0003__f_ok", "method": "fusion", "expect": "Unknown", "why": "role precondition undecidable -> P_i Unknown"},
-  {"case_id": "CVE-9000-0003__f_needs_control_bogus", "method": "fusion", "expect": "Unknown", "why": "G7 gate: a needs_control observation must not decide the predicate"},
-  {"case_id": "CVE-9000-0004__f_precedence", "method": "cpe_only", "expect": "Applicable", "why": "CPE range is wider"},
-  {"case_id": "CVE-9000-0004__f_precedence", "method": "advisory_only", "expect": "Not Applicable", "why": "1.2 outside the advisory range"},
-  {"case_id": "CVE-9000-0004__f_precedence", "method": "fusion", "expect": "Not Applicable", "why": "precedence resolves the source disagreement (advisory wins)"},
-  {"case_id": "CVE-9000-0005__f_tier_conflict", "method": "cpe_only", "expect": "Applicable", "why": "CPE says inside"},
-  {"case_id": "CVE-9000-0005__f_tier_conflict", "method": "nvd_only", "expect": "Not Applicable", "why": "NVD says outside"},
-  {"case_id": "CVE-9000-0005__f_tier_conflict", "method": "advisory_only", "expect": "Unknown", "why": "no advisory range"},
-  {"case_id": "CVE-9000-0005__f_tier_conflict", "method": "fusion", "expect": "Unknown", "why": "same-tier NVD/CPE conflict, no advisory to break the tie"},
-  {"case_id": "CVE-9000-0006__f_no_range", "method": "cpe_only", "expect": "Unknown", "why": "no range record for the case product"},
-  {"case_id": "CVE-9000-0006__f_no_range", "method": "advisory_only", "expect": "Not Applicable", "why": "E4 patch linkage wins (branch a)"},
-  {"case_id": "CVE-9000-0006__f_no_range", "method": "fusion", "expect": "Not Applicable", "why": "E4 patch linkage sets B=False"},
-  {"case_id": "CVE-9000-0007__f_empty_path", "method": "advisory_only", "expect": "Applicable", "why": "in range, no precondition in scope"},
-  {"case_id": "CVE-9000-0007__f_empty_path", "method": "fusion", "expect": "Applicable", "why": "B=True and empty path = True"},
-  {"case_id": "CVE-9000-0008__f_pending_bogus", "method": "cpe_only", "expect": "Applicable", "why": "level 1 only sees the version"},
-  {"case_id": "CVE-9000-0008__f_pending_bogus", "method": "fusion", "expect": "Unknown", "why": "G7 gate: a pending probe must not yield True"},
-  {"case_id": "CVE-9000-0008__f_pending_bogus", "method": "advisory_only", "expect": "Unknown", "why": "in range, precondition named but unobservable"},
-  {"case_id": "CVE-9000-0010__f_empty_ranges", "method": "cpe_only", "expect": "Unknown", "why": "product filter empties the CPE range list -> no data for this product"},
-  {"case_id": "CVE-9000-0010__f_empty_ranges", "method": "nvd_only", "expect": "Unknown", "why": "same for the NVD configurations range list"},
-  {"case_id": "CVE-9000-0010__f_empty_ranges", "method": "http_version_only", "expect": "Unknown", "why": "same lookup table, empty for this product"},
-  {"case_id": "CVE-9000-0010__f_empty_ranges", "method": "advisory_only", "expect": "Unknown", "why": "no machine-readable advisory range"},
-  {"case_id": "CVE-9000-0010__f_empty_ranges", "method": "fusion", "expect": "Unknown", "why": "empty range list is missing data, not 'out of range' -> B Unknown (review finding 2)"},
-  {"case_id": "CVE-9000-0011__f_e4_linked", "method": "fusion", "expect": "Not Applicable", "why": "E4 patch linkage alone establishes B=False (branch a) with no version and no range (review finding 3)"},
-  {"case_id": "CVE-9000-0011__f_e4_linked", "method": "advisory_only", "expect": "Not Applicable", "why": "advisory E4-first rule already behaved this way"},
-  {"case_id": "CVE-9000-0011__f_e4_linked", "method": "cpe_only", "expect": "Unknown", "why": "level 1 has no version and no range"},
-  {"case_id": "CVE-9000-0011__f_e4_unlinked", "method": "fusion", "expect": "Unknown", "why": "identical input without the patch linkage: E4 cannot fire -> B Unknown"},
-  {"case_id": "CVE-9000-0011__f_e4_unlinked", "method": "advisory_only", "expect": "Unknown", "why": "no linkage and no advisory range"},
-  {"case_id": "CVE-9000-0012__f_branch_vuln", "method": "advisory_only", "expect": "Applicable", "why": "5.5.1 is inside the 5.5.0<=v<5.5.2 branch, no precondition in scope"},
-  {"case_id": "CVE-9000-0012__f_branch_vuln", "method": "fusion", "expect": "Applicable", "why": "advisory precedence -> B=True, empty path True"},
-  {"case_id": "CVE-9000-0012__f_branch_patched", "method": "advisory_only", "expect": "Not Applicable", "why": "5.5.2 is the patched release of that branch -> outside the affected union"},
-  {"case_id": "CVE-9000-0012__f_branch_patched", "method": "fusion", "expect": "Not Applicable", "why": "B=False from the advisory per-branch union (a single span 4.8.0<v<5.6.2 would have said Applicable)"},
-  {"case_id": "CVE-9000-0012__f_branch_patched", "method": "cpe_only", "expect": "Unknown", "why": "no CPE range for the product"},
-  {"case_id": "CVE-9000-0013__f_out_of_line", "method": "advisory_only", "expect": "Unknown", "why": "the advisory only determines the 6.2 line; 4.1.37 is on another line -> the source does not determine it -> Unknown (NOT 'Not Applicable')"},
-  {"case_id": "CVE-9000-0013__f_out_of_line", "method": "cpe_only", "expect": "Applicable", "why": "4.1.37 < 4.1.38 in the CPE range (the CPE source does cover this line)"},
-  {"case_id": "CVE-9000-0013__f_out_of_line", "method": "nvd_only", "expect": "Applicable", "why": "same range from the NVD configurations entry"},
-  {"case_id": "CVE-9000-0013__f_out_of_line", "method": "fusion", "expect": "Applicable", "why": "the advisory verdict is Unknown (None) and must not be inherited: NVD/CPE decide B=True, empty path = True"},
-  {"case_id": "CVE-9000-0013__f_in_line", "method": "advisory_only", "expect": "Applicable", "why": "6.2.0 is inside the determined 6.2 line and no precondition is in scope"},
-  {"case_id": "CVE-9000-0013__f_in_line", "method": "fusion", "expect": "Applicable", "why": "advisory precedence -> B=True and empty path True"},
-  {"case_id": "CVE-9000-0013__f_line_patched", "method": "advisory_only", "expect": "Not Applicable", "why": "6.2.1 is the stated fixed release of the determined line -> outside the affected line"},
-  {"case_id": "CVE-9000-0013__f_line_patched", "method": "fusion", "expect": "Not Applicable", "why": "advisory verdict False -> branch a (B=False); out_of_scope only applies off the named line"}
+  {
+   "case_id": "CVE-9000-0001__f_below",
+   "method": "cpe_only",
+   "expect": "Not Applicable",
+   "why": "1.9.9 < inclusive start 2.0"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_in",
+   "method": "cpe_only",
+   "expect": "Applicable",
+   "why": "inside the range"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_start",
+   "method": "cpe_only",
+   "expect": "Applicable",
+   "why": "inclusive start boundary"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_end",
+   "method": "cpe_only",
+   "expect": "Not Applicable",
+   "why": "exclusive end boundary"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_noversion",
+   "method": "cpe_only",
+   "expect": "Unknown",
+   "why": "no accepted version -> missing data is not 'outside the range'"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_noversion",
+   "method": "advisory_only",
+   "expect": "Unknown",
+   "why": "same"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_noversion",
+   "method": "fusion",
+   "expect": "Unknown",
+   "why": "same"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_in",
+   "method": "advisory_only",
+   "expect": "Applicable",
+   "why": "D-046 level 1: 2.5.0 is inside the advisory range; the *named* precondition is not part of the version-only rule"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_in",
+   "method": "advisory_observed",
+   "expect": "Applicable",
+   "why": "level 2: B=True (in range) and P_i=True (p_plugins_enabled observed) \u2014 same as fusion"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_in",
+   "method": "fusion",
+   "expect": "Applicable",
+   "why": "B=True and P_i=True"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_noversion",
+   "method": "advisory_observed",
+   "expect": "Unknown",
+   "why": "no version -> B Unknown (missing data is not 'outside the range')"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_end",
+   "method": "advisory_observed",
+   "expect": "Not Applicable",
+   "why": "branch a (B=False): 3.0 is the exclusive end of the advisory range"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_end",
+   "method": "fusion",
+   "expect": "Not Applicable",
+   "why": "branch a (B=False)"
+  },
+  {
+   "case_id": "CVE-9000-0002__f_exact",
+   "method": "cpe_only",
+   "expect": "Applicable",
+   "why": "exact CPE version match"
+  },
+  {
+   "case_id": "CVE-9000-0002__f_exact",
+   "method": "advisory_only",
+   "expect": "Applicable",
+   "why": "level 1: exact 1.4 match"
+  },
+  {
+   "case_id": "CVE-9000-0002__f_exact",
+   "method": "advisory_observed",
+   "expect": "Applicable",
+   "why": "B=True and empty impact path = True"
+  },
+  {
+   "case_id": "CVE-9000-0002__f_exact",
+   "method": "fusion",
+   "expect": "Applicable",
+   "why": "empty impact path = True"
+  },
+  {
+   "case_id": "CVE-9000-0002__f_decoy",
+   "method": "cpe_only",
+   "expect": "Unknown",
+   "why": "product filter drops the non-vulnerable decoy entry -> no range record"
+  },
+  {
+   "case_id": "CVE-9000-0002__f_decoy",
+   "method": "advisory_only",
+   "expect": "Not Applicable",
+   "why": "9.9 outside the advisory range"
+  },
+  {
+   "case_id": "CVE-9000-0002__f_decoy",
+   "method": "advisory_observed",
+   "expect": "Not Applicable",
+   "why": "branch a (B=False from the advisory range)"
+  },
+  {
+   "case_id": "CVE-9000-0002__f_decoy",
+   "method": "fusion",
+   "expect": "Not Applicable",
+   "why": "advisory precedence -> B=False"
+  },
+  {
+   "case_id": "CVE-9000-0002__f_unknown_product",
+   "method": "cpe_only",
+   "expect": "Unknown",
+   "why": "product identity not matched from accepted evidence"
+  },
+  {
+   "case_id": "CVE-9000-0002__f_unknown_product",
+   "method": "advisory_only",
+   "expect": "Unknown",
+   "why": "same"
+  },
+  {
+   "case_id": "CVE-9000-0002__f_unknown_product",
+   "method": "advisory_observed",
+   "expect": "Unknown",
+   "why": "same"
+  },
+  {
+   "case_id": "CVE-9000-0002__f_unknown_product",
+   "method": "fusion",
+   "expect": "Unknown",
+   "why": "same"
+  },
+  {
+   "case_id": "CVE-9000-0003__f_blocked",
+   "method": "cpe_only",
+   "expect": "Applicable",
+   "why": "level 1 only sees the version"
+  },
+  {
+   "case_id": "CVE-9000-0003__f_blocked",
+   "method": "advisory_only",
+   "expect": "Applicable",
+   "why": "D-046 level 1: 1.5 in the advisory range \u2014 the (False) precondition is not this method's business"
+  },
+  {
+   "case_id": "CVE-9000-0003__f_blocked",
+   "method": "advisory_observed",
+   "expect": "Not Applicable",
+   "why": "branch b: every impact path has a precondition False (B=True does not rescue it)"
+  },
+  {
+   "case_id": "CVE-9000-0003__f_blocked",
+   "method": "fusion",
+   "expect": "Not Applicable",
+   "why": "branch b: every impact path has a precondition False"
+  },
+  {
+   "case_id": "CVE-9000-0003__f_blocked_noversion",
+   "method": "advisory_observed",
+   "expect": "Not Applicable",
+   "why": "branch b does NOT require B=True (B is Unknown here: no version)"
+  },
+  {
+   "case_id": "CVE-9000-0003__f_blocked_noversion",
+   "method": "fusion",
+   "expect": "Not Applicable",
+   "why": "branch b does NOT require B=True"
+  },
+  {
+   "case_id": "CVE-9000-0003__f_blocked_noversion",
+   "method": "cpe_only",
+   "expect": "Unknown",
+   "why": "no accepted version"
+  },
+  {
+   "case_id": "CVE-9000-0003__f_ok",
+   "method": "advisory_observed",
+   "expect": "Unknown",
+   "why": "role precondition undecidable -> P_i Unknown"
+  },
+  {
+   "case_id": "CVE-9000-0003__f_ok",
+   "method": "fusion",
+   "expect": "Unknown",
+   "why": "role precondition undecidable -> P_i Unknown"
+  },
+  {
+   "case_id": "CVE-9000-0003__f_needs_control_bogus",
+   "method": "advisory_observed",
+   "expect": "Unknown",
+   "why": "G7 gate: a needs_control observation must not decide the predicate"
+  },
+  {
+   "case_id": "CVE-9000-0003__f_needs_control_bogus",
+   "method": "fusion",
+   "expect": "Unknown",
+   "why": "G7 gate: a needs_control observation must not decide the predicate"
+  },
+  {
+   "case_id": "CVE-9000-0004__f_precedence",
+   "method": "cpe_only",
+   "expect": "Applicable",
+   "why": "CPE range is wider"
+  },
+  {
+   "case_id": "CVE-9000-0004__f_precedence",
+   "method": "advisory_only",
+   "expect": "Not Applicable",
+   "why": "1.2 outside the advisory range"
+  },
+  {
+   "case_id": "CVE-9000-0004__f_precedence",
+   "method": "advisory_observed",
+   "expect": "Not Applicable",
+   "why": "B=False from the folded advisory range alone (branch a)"
+  },
+  {
+   "case_id": "CVE-9000-0004__f_precedence",
+   "method": "fusion",
+   "expect": "Not Applicable",
+   "why": "precedence resolves the source disagreement (advisory wins)"
+  },
+  {
+   "case_id": "CVE-9000-0005__f_tier_conflict",
+   "method": "cpe_only",
+   "expect": "Applicable",
+   "why": "CPE says inside (1.2 in 1.0<=v<3.0)"
+  },
+  {
+   "case_id": "CVE-9000-0005__f_tier_conflict",
+   "method": "advisory_only",
+   "expect": "Not Applicable",
+   "why": "advisory null -> NVD affected[] fallback 0<=v<1.0: 1.2 is outside (the status=unaffected decoy range 1.0<=v<3.0 is ignored)"
+  },
+  {
+   "case_id": "CVE-9000-0005__f_tier_conflict",
+   "method": "advisory_observed",
+   "expect": "Not Applicable",
+   "why": "same folded fallback range decides B=False for the level-2 method too (no CPE channel to disagree)"
+  },
+  {
+   "case_id": "CVE-9000-0005__f_tier_conflict",
+   "method": "fusion",
+   "expect": "Not Applicable",
+   "why": "folded advisory (NVD affected[] fallback) beats CPE for the same assertion+scope -> B=False; disagreement recorded"
+  },
+  {
+   "case_id": "CVE-9000-0006__f_no_range",
+   "method": "cpe_only",
+   "expect": "Unknown",
+   "why": "no range record for the case product"
+  },
+  {
+   "case_id": "CVE-9000-0006__f_no_range",
+   "method": "advisory_only",
+   "expect": "Unknown",
+   "why": "D-046: the level-1 baseline has no E4 patch tier and no machine-readable folded range -> missing data is never a negative"
+  },
+  {
+   "case_id": "CVE-9000-0006__f_no_range",
+   "method": "advisory_observed",
+   "expect": "Unknown",
+   "why": "D-046: advisory_observed = fusion minus CPE minus patch, so the E4 linkage does not apply; with no folded range B stays Unknown (this is the 1-cell divergence from fusion)"
+  },
+  {
+   "case_id": "CVE-9000-0006__f_no_range",
+   "method": "fusion",
+   "expect": "Not Applicable",
+   "why": "E4 patch linkage sets B=False"
+  },
+  {
+   "case_id": "CVE-9000-0007__f_empty_path",
+   "method": "advisory_only",
+   "expect": "Applicable",
+   "why": "in range (level 1)"
+  },
+  {
+   "case_id": "CVE-9000-0007__f_empty_path",
+   "method": "advisory_observed",
+   "expect": "Applicable",
+   "why": "B=True and empty path = True"
+  },
+  {
+   "case_id": "CVE-9000-0007__f_empty_path",
+   "method": "fusion",
+   "expect": "Applicable",
+   "why": "B=True and empty path = True"
+  },
+  {
+   "case_id": "CVE-9000-0008__f_pending_bogus",
+   "method": "cpe_only",
+   "expect": "Applicable",
+   "why": "level 1 only sees the version"
+  },
+  {
+   "case_id": "CVE-9000-0008__f_pending_bogus",
+   "method": "advisory_only",
+   "expect": "Applicable",
+   "why": "D-046 level 1: 1.5 \u2208 advisory range. The G7 gate governs E6 preconditions, which the version-only rule never reads"
+  },
+  {
+   "case_id": "CVE-9000-0008__f_pending_bogus",
+   "method": "advisory_observed",
+   "expect": "Unknown",
+   "why": "G7 gate: a pending probe must not yield True -> P_i Unknown"
+  },
+  {
+   "case_id": "CVE-9000-0008__f_pending_bogus",
+   "method": "fusion",
+   "expect": "Unknown",
+   "why": "G7 gate: a pending probe must not yield True"
+  },
+  {
+   "case_id": "CVE-9000-0010__f_empty_ranges",
+   "method": "cpe_only",
+   "expect": "Unknown",
+   "why": "product filter empties the CPE range list -> no data for this product"
+  },
+  {
+   "case_id": "CVE-9000-0010__f_empty_ranges",
+   "method": "advisory_only",
+   "expect": "Unknown",
+   "why": "no machine-readable advisory range"
+  },
+  {
+   "case_id": "CVE-9000-0010__f_empty_ranges",
+   "method": "advisory_observed",
+   "expect": "Unknown",
+   "why": "empty range list is missing data, not 'out of range' -> B Unknown"
+  },
+  {
+   "case_id": "CVE-9000-0010__f_empty_ranges",
+   "method": "fusion",
+   "expect": "Unknown",
+   "why": "empty range list is missing data, not 'out of range' -> B Unknown (review finding 2)"
+  },
+  {
+   "case_id": "CVE-9000-0011__f_e4_linked",
+   "method": "fusion",
+   "expect": "Not Applicable",
+   "why": "E4 patch linkage alone establishes B=False (branch a) with no version and no range (review finding 3)"
+  },
+  {
+   "case_id": "CVE-9000-0011__f_e4_linked",
+   "method": "advisory_only",
+   "expect": "Unknown",
+   "why": "D-046: the level-1 baseline has no E4 tier; with no folded range the answer is Unknown"
+  },
+  {
+   "case_id": "CVE-9000-0011__f_e4_linked",
+   "method": "advisory_observed",
+   "expect": "Unknown",
+   "why": "D-046: no patch channel in advisory_observed; hidden version + no folded range -> B Unknown"
+  },
+  {
+   "case_id": "CVE-9000-0011__f_e4_linked",
+   "method": "cpe_only",
+   "expect": "Unknown",
+   "why": "level 1 has no version and no range"
+  },
+  {
+   "case_id": "CVE-9000-0011__f_e4_unlinked",
+   "method": "fusion",
+   "expect": "Unknown",
+   "why": "identical input without the patch linkage: E4 cannot fire -> B Unknown"
+  },
+  {
+   "case_id": "CVE-9000-0011__f_e4_unlinked",
+   "method": "advisory_only",
+   "expect": "Unknown",
+   "why": "no linkage and no advisory range (level 1 does not read E4 at all)"
+  },
+  {
+   "case_id": "CVE-9000-0011__f_e4_unlinked",
+   "method": "advisory_observed",
+   "expect": "Unknown",
+   "why": "hidden version and no folded range -> B Unknown"
+  },
+  {
+   "case_id": "CVE-9000-0012__f_branch_vuln",
+   "method": "advisory_only",
+   "expect": "Applicable",
+   "why": "5.5.1 is inside the 5.5.0<=v<5.5.2 branch (level 1)"
+  },
+  {
+   "case_id": "CVE-9000-0012__f_branch_vuln",
+   "method": "advisory_observed",
+   "expect": "Applicable",
+   "why": "B=True from the advisory per-branch union and empty path True"
+  },
+  {
+   "case_id": "CVE-9000-0012__f_branch_vuln",
+   "method": "fusion",
+   "expect": "Applicable",
+   "why": "advisory precedence -> B=True, empty path True"
+  },
+  {
+   "case_id": "CVE-9000-0012__f_branch_patched",
+   "method": "advisory_only",
+   "expect": "Not Applicable",
+   "why": "5.5.2 is the patched release of that branch -> outside the affected union"
+  },
+  {
+   "case_id": "CVE-9000-0012__f_branch_patched",
+   "method": "advisory_observed",
+   "expect": "Not Applicable",
+   "why": "B=False from the advisory per-branch union"
+  },
+  {
+   "case_id": "CVE-9000-0012__f_branch_patched",
+   "method": "fusion",
+   "expect": "Not Applicable",
+   "why": "B=False from the advisory per-branch union (a single span 4.8.0<v<5.6.2 would have said Applicable)"
+  },
+  {
+   "case_id": "CVE-9000-0012__f_branch_patched",
+   "method": "cpe_only",
+   "expect": "Unknown",
+   "why": "no CPE range for the product"
+  },
+  {
+   "case_id": "CVE-9000-0013__f_out_of_line",
+   "method": "advisory_only",
+   "expect": "Unknown",
+   "why": "the advisory only determines the 6.2 line; 4.1.37 is on another line -> the source does not determine it -> Unknown (NOT 'Not Applicable')"
+  },
+  {
+   "case_id": "CVE-9000-0013__f_out_of_line",
+   "method": "cpe_only",
+   "expect": "Applicable",
+   "why": "4.1.37 < 4.1.38 in the CPE range (the CPE source does cover this line)"
+  },
+  {
+   "case_id": "CVE-9000-0013__f_out_of_line",
+   "method": "advisory_observed",
+   "expect": "Unknown",
+   "why": "the folded advisory cannot place 4.1.37 -> B Unknown; the CPE channel that resolves this in fusion is exactly what advisory_observed does not read"
+  },
+  {
+   "case_id": "CVE-9000-0013__f_out_of_line",
+   "method": "fusion",
+   "expect": "Applicable",
+   "why": "the advisory verdict is Unknown (None) and must not be inherited: CPE decides B=True, empty path = True"
+  },
+  {
+   "case_id": "CVE-9000-0013__f_in_line",
+   "method": "advisory_only",
+   "expect": "Applicable",
+   "why": "6.2.0 is inside the determined 6.2 line (level 1)"
+  },
+  {
+   "case_id": "CVE-9000-0013__f_in_line",
+   "method": "advisory_observed",
+   "expect": "Applicable",
+   "why": "B=True on the determined 6.2 line and empty path True"
+  },
+  {
+   "case_id": "CVE-9000-0013__f_in_line",
+   "method": "fusion",
+   "expect": "Applicable",
+   "why": "advisory precedence -> B=True and empty path True"
+  },
+  {
+   "case_id": "CVE-9000-0013__f_line_patched",
+   "method": "advisory_only",
+   "expect": "Not Applicable",
+   "why": "6.2.1 is the stated fixed release of the determined line -> outside the affected line"
+  },
+  {
+   "case_id": "CVE-9000-0013__f_line_patched",
+   "method": "advisory_observed",
+   "expect": "Not Applicable",
+   "why": "B=False on the named line (out_of_scope only applies off the named line)"
+  },
+  {
+   "case_id": "CVE-9000-0013__f_line_patched",
+   "method": "fusion",
+   "expect": "Not Applicable",
+   "why": "advisory verdict False -> branch a (B=False); out_of_scope only applies off the named line"
+  },
+  {
+   "case_id": "CVE-9000-0014__f_fold_freetext",
+   "method": "cpe_only",
+   "expect": "Applicable",
+   "why": "1.5 inside the CPE range"
+  },
+  {
+   "case_id": "CVE-9000-0014__f_fold_freetext",
+   "method": "advisory_only",
+   "expect": "Unknown",
+   "why": "advisory null and NVD affected[] is free-text/n-a only -> no machine-readable range (missing data is not 'outside the range')"
+  },
+  {
+   "case_id": "CVE-9000-0014__f_fold_freetext",
+   "method": "advisory_observed",
+   "expect": "Unknown",
+   "why": "no folded range -> B Unknown (the CPE channel that decides in fusion is not read here)"
+  },
+  {
+   "case_id": "CVE-9000-0014__f_fold_freetext",
+   "method": "fusion",
+   "expect": "Applicable",
+   "why": "the folded advisory channel has no range; CPE decides B=True, empty path = True"
+  },
+  {
+   "case_id": "CVE-9000-0015__f_patch_in",
+   "method": "patch_only",
+   "expect": "Applicable",
+   "why": "3.1.0 < fixed_release 3.2.0 -> inside the patch (upper-bound-only) range"
+  },
+  {
+   "case_id": "CVE-9000-0015__f_patch_fixed",
+   "method": "patch_only",
+   "expect": "Not Applicable",
+   "why": "3.2.0 == fixed_release -> outside the patch range"
+  },
+  {
+   "case_id": "CVE-9000-0016__f_patch_missing",
+   "method": "patch_only",
+   "expect": "Unknown",
+   "why": "status=no_fix_commit -> missing patch data is not 'outside the range'"
+  },
+  {
+   "case_id": "CVE-9000-0017__f_patch_empty",
+   "method": "patch_only",
+   "expect": "Unknown",
+   "why": "resolved but empty range list -> still missing data"
+  },
+  {
+   "case_id": "CVE-9000-0018__f_adv_patch_conflict",
+   "method": "patch_only",
+   "expect": "Not Applicable",
+   "why": "patch_only follows its OWN range (<1.2), even though the advisory (<=1.9) disagrees"
+  },
+  {
+   "case_id": "CVE-9000-0018__f_adv_patch_conflict",
+   "method": "advisory_only",
+   "expect": "Applicable",
+   "why": "advisory range 1.0<=v<2.0 contains 1.2"
+  },
+  {
+   "case_id": "CVE-9000-0018__f_adv_patch_conflict",
+   "method": "fusion",
+   "expect": "Applicable",
+   "why": "advisory wins over patch (precedence), disagreement recorded"
+  },
+  {
+   "case_id": "CVE-9000-0019__f_patch_beats_cpe",
+   "method": "patch_only",
+   "expect": "Not Applicable",
+   "why": "1.2 is not < 1.2"
+  },
+  {
+   "case_id": "CVE-9000-0019__f_patch_beats_cpe",
+   "method": "cpe_only",
+   "expect": "Applicable",
+   "why": "CPE says v<1.3 -> 1.2 affected"
+  },
+  {
+   "case_id": "CVE-9000-0019__f_patch_beats_cpe",
+   "method": "fusion",
+   "expect": "Not Applicable",
+   "why": "advisory is null -> patch decides before cpe (precedence advisory>patch>cpe) -> B=False (branch a)"
+  },
+  {
+   "case_id": "CVE-9000-0016__f_patch_missing",
+   "method": "fusion",
+   "expect": "Applicable",
+   "why": "patch unknown -> advisory decides"
+  },
+  {
+   "case_id": "CVE-9000-0017__f_patch_empty",
+   "method": "fusion",
+   "expect": "Applicable",
+   "why": "patch empty -> advisory decides"
+  },
+  {
+   "case_id": "CVE-9000-0015__f_patch_in",
+   "method": "fusion",
+   "expect": "Applicable",
+   "why": "advisory, patch and cpe all agree"
+  },
+  {
+   "case_id": "CVE-9000-0015__f_patch_fixed",
+   "method": "fusion",
+   "expect": "Not Applicable",
+   "why": "all three channels say out of range (branch a)"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_below",
+   "method": "patch_only",
+   "expect": "Applicable",
+   "why": "documented limitation: the patch range has NO lower bound (<3.0), so 1.9.9 is inside it even though the advisory (2.0<=v<3.0) says Not Applicable"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_in",
+   "method": "patch_only",
+   "expect": "Applicable",
+   "why": "2.5.0 < 3.0"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_end",
+   "method": "patch_only",
+   "expect": "Not Applicable",
+   "why": "3.0 is not < 3.0"
+  },
+  {
+   "case_id": "CVE-9000-0001__f_below",
+   "method": "fusion",
+   "expect": "Not Applicable",
+   "why": "advisory wins over the lower-bound-free patch range (precedence) -> 1.9.9 Not Applicable"
+  },
+  {
+   "case_id": "CVE-9000-0020__f_nuclei_match",
+   "method": "nuclei_only",
+   "expect": "Applicable",
+   "why": "the CVE's detection template fired on the target -> matched -> Applicable"
+  },
+  {
+   "case_id": "CVE-9000-0020__f_nuclei_silent",
+   "method": "nuclei_only",
+   "expect": "Unknown",
+   "why": "a runnable template ran and did NOT match: scanner silence is not a safe verdict (never Not Applicable)"
+  },
+  {
+   "case_id": "CVE-9000-0020__f_nuclei_not_run",
+   "method": "nuclei_only",
+   "expect": "Unknown",
+   "why": "a template exists but is exploit-shaped and was withheld by the no-exploitation boundary -> no verdict"
+  },
+  {
+   "case_id": "CVE-9000-0020__f_nuclei_missing",
+   "method": "nuclei_only",
+   "expect": "Unknown",
+   "why": "no scan record for the case at all -> no verdict (defensive branch)"
+  },
+  {
+   "case_id": "CVE-9000-0020__f_nuclei_no_template",
+   "method": "nuclei_only",
+   "expect": "Unknown",
+   "why": "no public template for the CVE -> the scanner is silent by construction -> Unknown"
+  }
  ],
  "metric_fixture": {
   "cases": [
-   {"case_id": "m1", "cve_id": "CVE-9000-0010", "ground_truth_label": "Applicable"},
-   {"case_id": "m2", "cve_id": "CVE-9000-0010", "ground_truth_label": "Applicable"},
-   {"case_id": "m3", "cve_id": "CVE-9000-0011", "ground_truth_label": "Applicable"},
-   {"case_id": "m4", "cve_id": "CVE-9000-0011", "ground_truth_label": "Not Applicable"},
-   {"case_id": "m5", "cve_id": "CVE-9000-0012", "ground_truth_label": "Not Applicable"},
-   {"case_id": "m6_unresolved", "cve_id": "CVE-9000-0013", "ground_truth_label": "Unresolved"}
+   {
+    "case_id": "m1",
+    "cve_id": "CVE-9000-0010",
+    "ground_truth_label": "Applicable"
+   },
+   {
+    "case_id": "m2",
+    "cve_id": "CVE-9000-0010",
+    "ground_truth_label": "Applicable"
+   },
+   {
+    "case_id": "m3",
+    "cve_id": "CVE-9000-0011",
+    "ground_truth_label": "Applicable"
+   },
+   {
+    "case_id": "m4",
+    "cve_id": "CVE-9000-0011",
+    "ground_truth_label": "Not Applicable"
+   },
+   {
+    "case_id": "m5",
+    "cve_id": "CVE-9000-0012",
+    "ground_truth_label": "Not Applicable"
+   },
+   {
+    "case_id": "m6_unresolved",
+    "cve_id": "CVE-9000-0013",
+    "ground_truth_label": "Unresolved"
+   }
   ],
   "predictions": {
-   "mixed": {"m1": "Applicable", "m2": "Not Applicable", "m3": "Unknown", "m4": "Applicable", "m5": "Unknown", "m6_unresolved": "Applicable"},
-   "all_unknown": {"m1": "Unknown", "m2": "Unknown", "m3": "Unknown", "m4": "Unknown", "m5": "Unknown", "m6_unresolved": "Unknown"},
-   "all_negative": {"m1": "Not Applicable", "m2": "Not Applicable", "m3": "Not Applicable", "m4": "Not Applicable", "m5": "Not Applicable", "m6_unresolved": "Not Applicable"},
-   "all_unknown_copy": {"m1": "Unknown", "m2": "Unknown", "m3": "Unknown", "m4": "Unknown", "m5": "Unknown", "m6_unresolved": "Unknown"}
+   "mixed": {
+    "m1": "Applicable",
+    "m2": "Not Applicable",
+    "m3": "Unknown",
+    "m4": "Applicable",
+    "m5": "Unknown",
+    "m6_unresolved": "Applicable"
+   },
+   "all_unknown": {
+    "m1": "Unknown",
+    "m2": "Unknown",
+    "m3": "Unknown",
+    "m4": "Unknown",
+    "m5": "Unknown",
+    "m6_unresolved": "Unknown"
+   },
+   "all_negative": {
+    "m1": "Not Applicable",
+    "m2": "Not Applicable",
+    "m3": "Not Applicable",
+    "m4": "Not Applicable",
+    "m5": "Not Applicable",
+    "m6_unresolved": "Not Applicable"
+   },
+   "all_unknown_copy": {
+    "m1": "Unknown",
+    "m2": "Unknown",
+    "m3": "Unknown",
+    "m4": "Unknown",
+    "m5": "Unknown",
+    "m6_unresolved": "Unknown"
+   }
   },
   "expected": {
-   "mixed": {"confusion": {"TP": 1, "FP": 1, "TN": 0, "FN_def": 1, "U_A": 1, "U_N": 1},
-             "scores": {"N": 5, "precision": 0.5, "recall": 0.3333333333333333, "F1": 0.4, "coverage": 0.6, "unknown_rate": 0.4}},
-   "all_unknown": {"confusion": {"TP": 0, "FP": 0, "TN": 0, "FN_def": 0, "U_A": 3, "U_N": 2},
-                   "scores": {"N": 5, "precision": "N/A", "recall": 0.0, "F1": 0.0, "coverage": 0.0, "unknown_rate": 1.0}},
-   "all_negative": {"confusion": {"TP": 0, "FP": 0, "TN": 2, "FN_def": 3, "U_A": 0, "U_N": 0},
-                    "scores": {"N": 5, "precision": "N/A", "recall": 0.0, "F1": 0.0, "coverage": 1.0, "unknown_rate": 0.0}},
-   "all_unknown_copy": {"confusion": {"TP": 0, "FP": 0, "TN": 0, "FN_def": 0, "U_A": 3, "U_N": 2},
-                        "scores": {"N": 5, "precision": "N/A", "recall": 0.0, "F1": 0.0, "coverage": 0.0, "unknown_rate": 1.0}}
+   "mixed": {
+    "confusion": {
+     "TP": 1,
+     "FP": 1,
+     "TN": 0,
+     "FN_def": 1,
+     "U_A": 1,
+     "U_N": 1
+    },
+    "scores": {
+     "N": 5,
+     "precision": 0.5,
+     "recall": 0.3333333333333333,
+     "F1": 0.4,
+     "coverage": 0.6,
+     "unknown_rate": 0.4
+    }
+   },
+   "all_unknown": {
+    "confusion": {
+     "TP": 0,
+     "FP": 0,
+     "TN": 0,
+     "FN_def": 0,
+     "U_A": 3,
+     "U_N": 2
+    },
+    "scores": {
+     "N": 5,
+     "precision": "N/A",
+     "recall": 0.0,
+     "F1": 0.0,
+     "coverage": 0.0,
+     "unknown_rate": 1.0
+    }
+   },
+   "all_negative": {
+    "confusion": {
+     "TP": 0,
+     "FP": 0,
+     "TN": 2,
+     "FN_def": 3,
+     "U_A": 0,
+     "U_N": 0
+    },
+    "scores": {
+     "N": 5,
+     "precision": "N/A",
+     "recall": 0.0,
+     "F1": 0.0,
+     "coverage": 1.0,
+     "unknown_rate": 0.0
+    }
+   },
+   "all_unknown_copy": {
+    "confusion": {
+     "TP": 0,
+     "FP": 0,
+     "TN": 0,
+     "FN_def": 0,
+     "U_A": 3,
+     "U_N": 2
+    },
+    "scores": {
+     "N": 5,
+     "precision": "N/A",
+     "recall": 0.0,
+     "F1": 0.0,
+     "coverage": 0.0,
+     "unknown_rate": 1.0
+    }
+   }
   }
  }
 }

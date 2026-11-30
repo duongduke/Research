@@ -1,0 +1,28 @@
+# record_id: _shared__cleanup_4_runroot_rm__standalone__20261029T152919Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'R=/tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+echo -n '"'"'resolved RUN_ROOT: '"'"'; readlink -f "$R"
+if [ "$(readlink -f "$R")" = '"'"'/tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29'"'"' ]; then rm -rf -- "$R"; echo "rm_runroot_rc=$?"; else echo '"'"'REFUSED: resolved path mismatch'"'"'; fi
+rmdir /tmp/rc12640-v2 2>/dev/null || true
+echo -n '"'"'RUN_ROOT still exists: '"'"'; test -e "$R"; echo "test_rc=$?"
+echo -n '"'"'/tmp/rc12640-v2 still exists: '"'"'; test -d /tmp/rc12640-v2; echo "test_rc=$?"
+echo '"'"'--- no leftover run scratch in /tmp'"'"'
+ls -d /tmp/rc12640* /tmp/arm-s* 2>/dev/null || echo '"'"'none'"'"'
+echo '"'"'--- retained source bundle must still be present'"'"'
+ls -l /home/labtest/rc12640-v2-source/arm-s-c05v2-12640-2026-10-29/src | head -5'
+
+# executed command string:
+R=/tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+echo -n 'resolved RUN_ROOT: '; readlink -f "$R"
+if [ "$(readlink -f "$R")" = '/tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29' ]; then rm -rf -- "$R"; echo "rm_runroot_rc=$?"; else echo 'REFUSED: resolved path mismatch'; fi
+rmdir /tmp/rc12640-v2 2>/dev/null || true
+echo -n 'RUN_ROOT still exists: '; test -e "$R"; echo "test_rc=$?"
+echo -n '/tmp/rc12640-v2 still exists: '; test -d /tmp/rc12640-v2; echo "test_rc=$?"
+echo '--- no leftover run scratch in /tmp'
+ls -d /tmp/rc12640* /tmp/arm-s* 2>/dev/null || echo 'none'
+echo '--- retained source bundle must still be present'
+ls -l /home/labtest/rc12640-v2-source/arm-s-c05v2-12640-2026-10-29/src | head -5

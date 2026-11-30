@@ -1,0 +1,34 @@
+{
+  "record_id": "_shared__installer_source_host_search__standalone__20261029T130452Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T13:04:52Z",
+  "utc_end": "2026-10-29T13:04:52Z",
+  "tool": {
+    "name": "find",
+    "version": "GNU findutils",
+    "sha256": ""
+  },
+  "component": {},
+  "state_note": "D-056 5: read-only search of the lab VM filesystem for any pre-existing, version-matched Roundcube release archive that could serve as INSTALLER_SOURCE; nothing is copied",
+  "status": "negative",
+  "status_reason": "rc=0 and empty stdout: no Roundcube release archive under /home /srv /opt /var/tmp (depth 5) => no pre-existing local version-matched installer source",
+  "state_effect": "observed",
+  "supports": "P-B gate: existence of a same-release installer source outside the image",
+  "limitations": [
+    "bounded search; does not prove absence everywhere on the VM"
+  ],
+  "raw": {
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  }
+}

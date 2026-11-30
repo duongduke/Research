@@ -1,0 +1,8 @@
+### plugin error-log target check (read-only, after the D-081 round)
+### why: backup-heart.php @ini_set('error_log', BMI_CONFIG_DIR.'/background-errors.log')
+=== amh ===
+ls: cannot access '/var/www/html/wp-content/backup-backup-config': No such file or directory
+=== s8k ===
+ls: cannot access '/var/www/html/wp-content/backup-backup-config': No such file or directory
+=== 24w ===
+ls: cannot access '/var/www/html/wp-content/backup-backup-config': No such file or directory

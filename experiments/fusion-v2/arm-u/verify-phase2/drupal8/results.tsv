@@ -1,0 +1,7 @@
+tp8	drupal8	PASS	http=200	scan=0	ver=8.5.1	exp=8.5.1	xgen=d8;core=8.5.1	no	
+bpv	drupal8	PASS	http=200	scan=0	ver=8.5.0	exp=8.5.0	xgen=d8;core=8.5.0	no	
+gc9	drupal8	PASS	http=200	scan=0	ver=8.6.9	exp=8.6.9	xgen=d8;core=8.6.9	no	
+dnw	drupal8	PASS	http=200	scan=0	ver=8.6.9	exp=8.6.9	xgen=d8;core=8.6.9	no	
+9j6	drupal8	PASS	http=200	scan=0	ver=8.6.10	exp=8.6.10	xgen=d8;core=8.6.10	no	
+7fq	drupal8	PASS	http=200	scan=0	ver=8.6.9	exp=8.6.9	xgen=d8;core=8.6.9	no	
+epb	drupal8	PASS	http=200	scan=0	ver=8.9.8	exp=8.9.8	xgen=d8;core=8.9.8	no	

@@ -1,0 +1,116 @@
+== date ==
+2026-11-03T00:16:22Z
+== boot ==
+2026-11-02 23:39:27
+== docker ps -a ==
+topup-wp	Up 36 minutes	43693c77589b	127.0.0.1:8930->80/tcp
+topup-db	Up 36 minutes (healthy)	7db29378d4fd	127.0.0.1:13313->3306/tcp
+topup-jl428	Up 36 minutes	91c0b3c0c293	127.0.0.1:8921->80/tcp
+topup-jl427	Up 36 minutes	91c0b3c0c293	127.0.0.1:8920->80/tcp
+b1-d7-759	Up 36 minutes	d6073e2f6c66	127.0.0.1:8912->80/tcp
+b1-d7-758	Up 36 minutes	d6073e2f6c66	127.0.0.1:8911->80/tcp
+b1-d8-852	Up 36 minutes	d6073e2f6c66	127.0.0.1:8905->80/tcp
+b1-d8-8612	Up 36 minutes	d6073e2f6c66	127.0.0.1:8909->80/tcp
+b1-d8-853	Up 36 minutes	d6073e2f6c66	127.0.0.1:8906->80/tcp
+b1-d7-731	Up 36 minutes	d6073e2f6c66	127.0.0.1:8901->80/tcp
+b1-d8-899	Up 36 minutes	d6073e2f6c66	127.0.0.1:8908->80/tcp
+b1-d7-732	Up 36 minutes	d6073e2f6c66	127.0.0.1:8902->80/tcp
+b1-d8-851	Up 36 minutes	d6073e2f6c66	127.0.0.1:8904->80/tcp
+b1-d8-898	Up 36 minutes	d6073e2f6c66	127.0.0.1:8907->80/tcp
+b1-d8-850	Up 36 minutes	d6073e2f6c66	127.0.0.1:8903->80/tcp
+b1-d8-8613	Up 36 minutes	d6073e2f6c66	127.0.0.1:8910->80/tcp
+b1-db	Up 36 minutes (healthy)	7db29378d4fd	127.0.0.1:13312->3306/tcp
+b1-httpd-2450	Exited (0) 4 days ago	b73a8591d3f1	
+b1-httpd-2451	Exited (0) 4 days ago	0c8dd1d9f90f	
+b4-rc-157	Up 36 minutes	5b4d3f1979e6	127.0.0.1:8848->80/tcp
+b4-rc-1443	Up 36 minutes	0ee2f1b7a008	127.0.0.1:8841->80/tcp
+b4-rc-155	Up 36 minutes	323c25b9bc28	127.0.0.1:8846->80/tcp
+b4-rc-1444	Up 36 minutes	de8facfa4558	127.0.0.1:8842->80/tcp
+b4-rc-1411	Up 36 minutes	72d1ace3b200	127.0.0.1:8843->80/tcp
+b4-rc-1412	Up 36 minutes	8fbf7251c54a	127.0.0.1:8844->80/tcp
+b4-rc-156	Up 36 minutes	2a0da9d91765	127.0.0.1:8847->80/tcp
+b4-rc-153	Up 36 minutes	a8ea6fd751dc	127.0.0.1:8845->80/tcp
+b4-db	Up 36 minutes (healthy)	7db29378d4fd	127.0.0.1:13311->3306/tcp
+b4-imap	Up 36 minutes	d6db42a4fc25	3110/tcp, 3465/tcp, 3993/tcp, 3995/tcp, 8080/tcp, 127.0.0.1:3026->3025/tcp, 127.0.0.1:3144->3143/tcp
+b2-wp-f	Up 36 minutes	7e46cf337375	127.0.0.1:8831->80/tcp
+b2-wp-v	Up 36 minutes	7e46cf337375	127.0.0.1:8830->80/tcp
+b2-attacker	Exited (137) 3 weeks ago	1b668429b351	
+b2-db	Up 36 minutes (healthy)	7db29378d4fd	127.0.0.1:13310->3306/tcp
+b3-wp-2745-vuln	Exited (0) 6 days ago	06b3c3b2fdc1	
+b3-wp-3440-vuln	Exited (0) 3 weeks ago	9e397d900023	
+b3-wp-2745-fixed	Exited (0) 6 days ago	f3b8d54fe9b8	
+b3-wp-1701-vuln	Up 36 minutes	9e397d900023	127.0.0.1:8711->80/tcp
+b3-wp-3440-fixed	Exited (0) 3 weeks ago	9e397d900023	
+b3-wp-1701-fixed	Up 36 minutes	498509cc3778	127.0.0.1:8712->80/tcp
+b3-db	Up 36 minutes (healthy)	7db29378d4fd	127.0.0.1:13309->3306/tcp
+brepl-wp-fixed	Exited (0) 3 weeks ago	43693c77589b	
+brepl-wp-vuln	Exited (0) 3 weeks ago	43693c77589b	
+brepl-attacker	Exited (137) 3 weeks ago	1b668429b351	
+brepl-db	Exited (0) 4 days ago	7db29378d4fd	
+b0-nginx-jammy	Up 36 minutes	rq-c1/nginx-jammy-backport:1.18.0	127.0.0.1:8190->80/tcp
+b0-wp-8942-vuln	Exited (0) 3 weeks ago	871ae0ebe72e	
+b0-wp-8942-fixed	Exited (0) 3 weeks ago	33da10a3c3fb	
+b0-wp-29447-vuln	Exited (0) 3 weeks ago	0632e5687c13	
+b0-wp-21661-vuln	Exited (0) 6 days ago	fc33b796b041	
+b0-wp-21661-fixed	Exited (0) 6 days ago	70246a8dc828	
+b0-wp-29447-fixed	Exited (0) 3 weeks ago	fb3de10a2019	
+b0-attacker	Exited (137) 3 weeks ago	1b668429b351	
+b0-db	Exited (0) 4 days ago	7db29378d4fd	
+pilot-drupal-fixed	Up 36 minutes	8eec19505eb7	127.0.0.1:8084->80/tcp
+pilot-drupal-vuln	Up 36 minutes	d6073e2f6c66	127.0.0.1:8083->80/tcp
+pilot-wp-fixed	Up 36 minutes	43693c77589b	127.0.0.1:8082->80/tcp
+pilot-wp-vuln	Up 36 minutes	43693c77589b	127.0.0.1:8081->80/tcp
+pilot-roundcube-vuln	Up 36 minutes	0ee2f1b7a008	127.0.0.1:8085->80/tcp
+pilot-roundcube-fixed	Up 36 minutes	de8facfa4558	127.0.0.1:8086->80/tcp
+pilot-db	Up 36 minutes (healthy)	7db29378d4fd	127.0.0.1:13306->3306/tcp
+pilot-imap	Up 36 minutes	d6db42a4fc25	127.0.0.1:3025->3025/tcp, 3110/tcp, 3465/tcp, 3993/tcp, 3995/tcp, 127.0.0.1:3143->3143/tcp, 8080/tcp
+== ss -tlnp ==
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.1:8086       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8084       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8085       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8082       0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8083       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8081       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8190       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:3144       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:3143       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:3026       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:3025       0.0.0.0:*          
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*          
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13312      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13313      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8846       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8847       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8844       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8845       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8842       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8843       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8841       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8848       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8910       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8911       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8908       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8909       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8906       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8907       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8904       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8905       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8902       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8903       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8901       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8920       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8921       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8912       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8930       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8712       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8711       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8830       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8831       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13310      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13311      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13309      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13306      0.0.0.0:*          
+LISTEN 0      4096            [::]:22            [::]:*          

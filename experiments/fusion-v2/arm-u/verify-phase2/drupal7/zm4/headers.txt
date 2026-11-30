@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Date: Fri, 06 Nov 2026 19:50:19 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 7652
+Connection: keep-alive
+Server: Apache/2.4.25 (Debian)
+X-Powered-By: PHP/7.2.15
+Expires: Sun, 19 Nov 1978 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate
+X-Content-Type-Options: nosniff
+Content-Language: en
+X-Frame-Options: SAMEORIGIN
+X-Generator: Drupal 7 (http://drupal.org)
+Vary: Accept-Encoding
+

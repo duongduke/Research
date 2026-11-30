@@ -1,0 +1,46 @@
+{
+ "contract": {
+  "ambiguity_when_on": "excerpt",
+  "assertion": "p_version_observed",
+  "assertion_kind": "version",
+  "check_id": "draft_cve_2017_1001000_wp_rest_id",
+  "match": "status == 200 && regex(body, '(?i)<meta[^>]*name=.generator.[^>]*content=.WordPress 4\\.7(\\.1)?[\"\\s/>]')",
+  "schema_errors": [],
+  "true_when_keys": [
+   "on",
+   "pattern"
+  ],
+  "true_when_on": "extracted",
+  "true_when_pattern": "^4\\.7(\\.0|\\.1)?$"
+ },
+ "cve_id": "CVE-2017-1001000",
+ "decision": "D-086 §4 native diagnostic — pinned candidate (same artifact for both targets)",
+ "draft": {
+  "bytes": 1636,
+  "matches_d086_replay_pin": true,
+  "path": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/draft-CVE-2017-1001000.yaml",
+  "sha256": "d4534b26721db9c9e6e01b8828541e5187f4c94c1fc52f8c8ee4366981900bee"
+ },
+ "generation_provenance": {
+  "assess_report": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D085-resmoke-1001000/generations/gen7/assess-report.json",
+  "attempts_saved": 1,
+  "gen": "gen7",
+  "model": "deepseek-flash",
+  "not_a_real_model": false,
+  "note": "saved D-085 model output re-processed after the D-086 parser fix; this is NOT a new generation",
+  "provider": "deepseek",
+  "raw_envelope_sha256": "4b6fa0d126ed4a77728d18e92e9338fc2344ce8e08d8dc407bbef26e5a8c764c",
+  "raw_envelope_sha256_matches_pin": true,
+  "run_id": "d085-q7r-gen7-2026-11-12"
+ },
+ "hand_written_draft": false,
+ "model_called": false,
+ "new_generation": false,
+ "projection": {
+  "bytes": 946,
+  "path": "experiments/fusion-v2/arm-u/benchmark-n63/offline-review/D086-native-gen7/candidate/template-CVE-2017-1001000.yaml",
+  "sha256": "9fbf002663d5c898e4932638b2849a6db7f060ad2a44050260e061f43d79c0a8",
+  "template_id": "draft_cve_2017_1001000_wp_rest_id_version"
+ },
+ "scripted_diagnostic": true
+}

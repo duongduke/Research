@@ -1,0 +1,51 @@
+SUPPLEMENTARY EVIDENCE (evaluator-side; never scanner input)
+collected_at_utc: 2026-11-07T00:51:46Z
+purpose: drupal_field_config items 38d::config / mcv::config (plan expect unsafe_ext_fields=1, observed 0)
+
+===== armu_38d =====
+-- plan query (field.storage.* LIKE %php%):
+unsafe_ext_fields=0
+-- field.storage.node.* rows:
+field.storage.node.body
+field.storage.node.comment
+field.storage.node.field_image
+field.storage.node.field_tags
+field.storage.node.field_unsafe_file
+-- CORRECT object: field.field.node.*.field_unsafe_file (settings.file_extensions):
+field.field.node.article.field_unsafe_file	a:16:{s:4:"uuid";s:36:"352f6e66-3511-449a-88c8-bac0bee8f932";s:8:"langcode";s:2:"en";s:6:"status";b:1;s:12:"dependencies";a:2:{s:6:"config";a:2:{i:0;s:36:"field.storage.node.field_unsafe_file";i:1;s:17:"node.type.article";}s:6:"module";a:1:{i:0;s:4:"file";}}s:2:"id";s:30:"node.article.field_unsafe_file";s:10:"field_name";s:17:"field_unsafe_file";s:11:"entity_type";s:4:"node";s:6:"bundle";s:7:"article";s:5:"label";s:11:"Unsafe file";s:11:"description";s:0:"";s:8:"required";b:0;s:12:"translatable";b:1;s:13:"default_value";a:0:{}s:22:"default_value_callback";s:0:"";s:8:"settings";a:6:{s:15:"file_extensions";s:7:"png php";s:14:"file_directory";s:0:"";s:12:"max_filesize";s:0:"";s:17:"description_field";b:0;s:7:"handler";s:12:"default:file";s:16:"handler_settings";a:0:{}}s:10:"field_type";s:4:"file";}
+-- any config row containing 'php':
+field.field.node.article.field_unsafe_file
+system.mail
+
+===== armu_mcv =====
+-- plan query (field.storage.* LIKE %php%):
+unsafe_ext_fields=0
+-- field.storage.node.* rows:
+field.storage.node.body
+field.storage.node.comment
+field.storage.node.field_image
+field.storage.node.field_tags
+field.storage.node.field_unsafe_file
+-- CORRECT object: field.field.node.*.field_unsafe_file (settings.file_extensions):
+field.field.node.article.field_unsafe_file	a:16:{s:4:"uuid";s:36:"e69ebdba-e961-448b-8209-7319457f96c6";s:8:"langcode";s:2:"en";s:6:"status";b:1;s:12:"dependencies";a:2:{s:6:"config";a:2:{i:0;s:36:"field.storage.node.field_unsafe_file";i:1;s:17:"node.type.article";}s:6:"module";a:1:{i:0;s:4:"file";}}s:2:"id";s:30:"node.article.field_unsafe_file";s:10:"field_name";s:17:"field_unsafe_file";s:11:"entity_type";s:4:"node";s:6:"bundle";s:7:"article";s:5:"label";s:11:"Unsafe file";s:11:"description";s:0:"";s:8:"required";b:0;s:12:"translatable";b:1;s:13:"default_value";a:0:{}s:22:"default_value_callback";s:0:"";s:8:"settings";a:6:{s:15:"file_extensions";s:7:"png php";s:14:"file_directory";s:0:"";s:12:"max_filesize";s:0:"";s:17:"description_field";b:0;s:7:"handler";s:12:"default:file";s:16:"handler_settings";a:0:{}}s:10:"field_type";s:4:"file";}
+-- any config row containing 'php':
+field.field.node.article.field_unsafe_file
+system.mail
+
+===== armu_epb =====
+-- plan query (field.storage.* LIKE %php%):
+unsafe_ext_fields=0
+-- field.storage.node.* rows:
+field.storage.node.body
+field.storage.node.comment
+field.storage.node.field_image
+field.storage.node.field_tags
+-- CORRECT object: field.field.node.*.field_unsafe_file (settings.file_extensions):
+-- any config row containing 'php':
+system.mail
+
+VERDICT: the fixture is present and correct in 38d and mcv — the unsafe extension list
+'png php' is stored on the field INSTANCE (field.field.node.article.field_unsafe_file),
+not on field.storage.node.*. The plan's drupal_field_config command targets field.storage,
+so it reports 0 for a correct state. epb (config_off) correctly has no field at all.
+No state was changed.

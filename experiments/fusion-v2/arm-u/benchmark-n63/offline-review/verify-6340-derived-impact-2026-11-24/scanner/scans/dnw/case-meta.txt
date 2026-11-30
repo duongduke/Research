@@ -1,0 +1,3 @@
+case_token: dnw
+target: http://case-dnw.lab.test:18080
+scan_utc: 2026-11-24T15:38:37Z

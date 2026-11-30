@@ -1,0 +1,14 @@
+# record_id: _shared__b0_6_tools_host__standalone__20261029T151515Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'echo "--- host tool presence (rc per check, nothing hidden)"; for t in gpg tar curl timeout nc getent sha256sum docker python3 jq diff stat; do printf "%s: " "$t"; command -v "$t" || echo MISSING; done
+echo "--- versions"; gpg --version | head -1; curl --version | head -1; tar --version | head -1; docker version --format "client={{.Client.Version}} server={{.Server.Version}}"
+echo "--- host os"; . /etc/os-release; echo "$PRETTY_NAME"'
+
+# executed command string:
+echo "--- host tool presence (rc per check, nothing hidden)"; for t in gpg tar curl timeout nc getent sha256sum docker python3 jq diff stat; do printf "%s: " "$t"; command -v "$t" || echo MISSING; done
+echo "--- versions"; gpg --version | head -1; curl --version | head -1; tar --version | head -1; docker version --format "client={{.Client.Version}} server={{.Server.Version}}"
+echo "--- host os"; . /etc/os-release; echo "$PRETTY_NAME"

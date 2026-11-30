@@ -1,11 +1,11 @@
 {
  "mode": "load-check (no benchmark run)",
- "generated_at_utc": "2026-10-17T15:44:01Z",
+ "generated_at_utc": "2026-11-06T23:20:28Z",
  "harness": "experiments/methods/harness.py",
  "mapping": {
   "path": "notes/collector-mapping-30cve.md",
-  "sha256": "c186250ea27797c7203161aa113e6484cbab3bd877cdfe979ba0174d2500e42c",
-  "expected_sha256": "c186250ea27797c7203161aa113e6484cbab3bd877cdfe979ba0174d2500e42c",
+  "sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "expected_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
   "n_cve_blocks": 32
  },
  "snapshot": {
@@ -66,39 +66,106 @@
  "method_inputs": {
   "cases": {
    "path": "experiments/methods/data/cases.json",
-   "sha256": "2edb0e5a4ff03ac894e506ecf9634cb57d589e24be822f52fe619f045f2dd1ae"
+   "sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f"
   },
   "observations": {
    "path": "experiments/methods/data/observations.json",
-   "sha256": "f23917d381eab85a7b59e823250e69371453354e745a03c7b1db60ad67751bee"
+   "sha256": "f5946923dc1a2c0444e47fed006ede1594961f7497d04abe5187770b01b424d7"
   },
   "advisory_ranges": {
    "path": "experiments/methods/data/advisory_ranges.json",
-   "sha256": "70b57821353bf35421cb470c2857d05f222b43d1e47c70ab88212c5ef519bb7c"
+   "sha256": "73426ca1c20fd3dd87953a7edac31f8635ebb6942948b5e0cf8de7b285f75562"
+  },
+  "patch_ranges": {
+   "path": "experiments/methods/data/patch_ranges.json",
+   "sha256": "195c172042802444ca54239f394b7bf3ec0f7b948adeded43d1e0cf75c642454",
+   "expected_sha256": "195c172042802444ca54239f394b7bf3ec0f7b948adeded43d1e0cf75c642454",
+   "coverage": {
+    "n_cves": 32,
+    "resolved": 32,
+    "no_fix_commit": 0,
+    "untraced": 0,
+    "by_provenance": {
+     "advisory_named": 18,
+     "release_diff_located": 14
+    }
+   }
+  },
+  "nuclei_scan": {
+   "scan_version": "v10",
+   "path": "experiments/methods/data/nuclei_scan.json",
+   "sha256": "ced9f8f113f59406366b2b5cb2959e3c60159bf39cfeac1bd52674e7bcc18cd8",
+   "expected_sha256": "ced9f8f113f59406366b2b5cb2959e3c60159bf39cfeac1bd52674e7bcc18cd8",
+   "scanner": {
+    "name": "ProjectDiscovery nuclei",
+    "version": "v3.11.1",
+    "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+    "release_zip": "nuclei_3.11.1_linux_amd64.zip",
+    "release_zip_sha256": "ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6",
+    "templates_commit": "ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5",
+    "templates_tarball_sha256": "155ba263819ec51121b724c0e8c7858bd180f3d05a64a23e080c1b1b030124f4",
+    "templates_source": "https://codeload.github.com/projectdiscovery/nuclei-templates/tar.gz/ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5",
+    "templates_snapshot_sha256": "6d63f0434000e4ffe7526fd2113eecdf92ea65d5a1cc5d8a15e9ef76e7a3a34c",
+    "scan_flags": [
+     "-jsonl",
+     "-nc",
+     "-duc",
+     "-ni",
+     "-nh",
+     "-timeout 10",
+     "-retries 1",
+     "-rl 5",
+     "-stats=false"
+    ],
+    "safety_boundary": "targets = http://127.0.0.1:<port> on the lab VM only; read-only / non-destructive templates only (no command execution, no file write, no user/credential/config change); -ni disables interactsh (no OOB callbacks); -nh disables the httpx preflight"
+   },
+   "coverage": {
+    "n_cves": 32,
+    "n_cves_with_template": 19,
+    "n_cves_without_template": 13,
+    "n_cves_runnable": 7,
+    "n_cves_not_run_exploit_shape": 12,
+    "template_type_counts": {
+     "payload": 19,
+     "version_matcher": 0
+    }
+   },
+   "run": {
+    "n_cases": 70,
+    "n_cases_scanned": 13,
+    "n_cases_matched": 1,
+    "n_cases_scanned_state_invalid": 4
+   },
+   "case_coverage": {
+    "n_cases": 70,
+    "n_scan_records": 70,
+    "missing": [],
+    "extra": []
+   }
   }
  },
  "counts": {
   "n_unique_cves": 32,
-  "n_cases": 69,
+  "n_cases": 70,
   "n_labels": {
-   "Applicable": 31,
-   "Not Applicable": 36,
-   "Unresolved": 2
+   "Applicable": 32,
+   "Not Applicable": 37,
+   "Unresolved": 1
   },
-  "n_unresolved_cves": 2,
+  "n_unresolved_cves": 1,
   "unresolved_cves": [
-   "CVE-2019-6341",
-   "CVE-2023-5631"
+   "CVE-2019-6341"
   ],
-  "n_cases_excluded_from_metrics": 2,
-  "n_observation_cases": 69
+  "n_cases_excluded_from_metrics": 1,
+  "n_observation_cases": 70
  },
  "methods": [
   "cpe_only",
-  "nvd_only",
   "advisory_only",
-  "http_version_only",
-  "fusion"
+  "patch_only",
+  "advisory_observed",
+  "fusion",
+  "nuclei_only"
  ],
  "installed_package_metadata_used": false,
  "labels_visible_to_methods": false

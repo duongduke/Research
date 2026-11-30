@@ -1,38 +1,33 @@
 {
  "unit": "case",
  "labels_attached_after_prediction": true,
- "n_unique_cves": 13,
- "n_cases": 26,
+ "n_unique_cves": 20,
+ "n_cases": 38,
  "n_labels": {
-  "Not Applicable": 11,
-  "Applicable": 14,
+  "Not Applicable": 14,
+  "Applicable": 23,
   "Unresolved": 1
  },
- "duplicate_prediction_vectors": [
-  [
-   "cpe_only",
-   "http_version_only"
-  ]
- ],
+ "duplicate_prediction_vectors": [],
  "methods": {
   "cpe_only": {
    "confusion": {
-    "TP": 8,
-    "FP": 3,
-    "TN": 3,
+    "TP": 13,
+    "FP": 4,
+    "TN": 4,
     "FN_def": 1,
-    "U_A": 5,
-    "U_N": 5
+    "U_A": 9,
+    "U_N": 6
    },
    "scores": {
-    "N": 25,
-    "n_determined": 15,
-    "n_abstained": 10,
-    "precision": 0.7272727272727273,
-    "recall": 0.5714285714285714,
-    "F1": 0.64,
-    "coverage": 0.6,
-    "unknown_rate": 0.4
+    "N": 37,
+    "n_determined": 22,
+    "n_abstained": 15,
+    "precision": 0.7647058823529411,
+    "recall": 0.5652173913043478,
+    "F1": 0.65,
+    "coverage": 0.5945945945945946,
+    "unknown_rate": 0.40540540540540543
    },
    "excluded_unresolved": [
     {
@@ -51,84 +46,24 @@
      "CVE-9000-0003__f_needs_control_bogus",
      "CVE-9000-0007__f_empty_path",
      "CVE-9000-0008__f_pending_bogus",
-     "CVE-9000-0013__f_out_of_line"
+     "CVE-9000-0013__f_out_of_line",
+     "CVE-9000-0014__f_fold_freetext",
+     "CVE-9000-0015__f_patch_in",
+     "CVE-9000-0016__f_patch_missing",
+     "CVE-9000-0017__f_patch_empty",
+     "CVE-9000-0018__f_adv_patch_conflict"
     ],
     "FP": [
      "CVE-9000-0003__f_blocked",
      "CVE-9000-0004__f_precedence",
-     "CVE-9000-0005__f_tier_conflict"
-    ],
-    "TN": [
-     "CVE-9000-0001__f_below",
-     "CVE-9000-0001__f_end",
-     "CVE-9000-0013__f_line_patched"
-    ],
-    "FN_def": [
-     "CVE-9000-0013__f_in_line"
-    ],
-    "U_A": [
-     "CVE-9000-0001__f_noversion",
-     "CVE-9000-0002__f_unknown_product",
-     "CVE-9000-0010__f_empty_ranges",
-     "CVE-9000-0011__f_e4_unlinked",
-     "CVE-9000-0012__f_branch_vuln"
-    ],
-    "U_N": [
-     "CVE-9000-0002__f_decoy",
-     "CVE-9000-0003__f_blocked_noversion",
-     "CVE-9000-0006__f_no_range",
-     "CVE-9000-0011__f_e4_linked",
-     "CVE-9000-0012__f_branch_patched"
-    ]
-   }
-  },
-  "nvd_only": {
-   "confusion": {
-    "TP": 8,
-    "FP": 2,
-    "TN": 4,
-    "FN_def": 1,
-    "U_A": 5,
-    "U_N": 5
-   },
-   "scores": {
-    "N": 25,
-    "n_determined": 15,
-    "n_abstained": 10,
-    "precision": 0.8,
-    "recall": 0.5714285714285714,
-    "F1": 0.6666666666666666,
-    "coverage": 0.6,
-    "unknown_rate": 0.4
-   },
-   "excluded_unresolved": [
-    {
-     "case_id": "CVE-9000-0009__f_unresolved",
-     "cve_id": "CVE-9000-0009",
-     "ground_truth_label": "Unresolved",
-     "reason": "label outside the metric denominator (Unresolved)"
-    }
-   ],
-   "case_ids": {
-    "TP": [
-     "CVE-9000-0001__f_in",
-     "CVE-9000-0001__f_start",
-     "CVE-9000-0002__f_exact",
-     "CVE-9000-0003__f_ok",
-     "CVE-9000-0003__f_needs_control_bogus",
-     "CVE-9000-0007__f_empty_path",
-     "CVE-9000-0008__f_pending_bogus",
-     "CVE-9000-0013__f_out_of_line"
-    ],
-    "FP": [
-     "CVE-9000-0003__f_blocked",
-     "CVE-9000-0004__f_precedence"
-    ],
-    "TN": [
-     "CVE-9000-0001__f_below",
-     "CVE-9000-0001__f_end",
      "CVE-9000-0005__f_tier_conflict",
-     "CVE-9000-0013__f_line_patched"
+     "CVE-9000-0019__f_patch_beats_cpe"
+    ],
+    "TN": [
+     "CVE-9000-0001__f_below",
+     "CVE-9000-0001__f_end",
+     "CVE-9000-0013__f_line_patched",
+     "CVE-9000-0015__f_patch_fixed"
     ],
     "FN_def": [
      "CVE-9000-0013__f_in_line"
@@ -138,35 +73,40 @@
      "CVE-9000-0002__f_unknown_product",
      "CVE-9000-0010__f_empty_ranges",
      "CVE-9000-0011__f_e4_unlinked",
-     "CVE-9000-0012__f_branch_vuln"
+     "CVE-9000-0012__f_branch_vuln",
+     "CVE-9000-0020__f_nuclei_match",
+     "CVE-9000-0020__f_nuclei_not_run",
+     "CVE-9000-0020__f_nuclei_missing",
+     "CVE-9000-0020__f_nuclei_no_template"
     ],
     "U_N": [
      "CVE-9000-0002__f_decoy",
      "CVE-9000-0003__f_blocked_noversion",
      "CVE-9000-0006__f_no_range",
      "CVE-9000-0011__f_e4_linked",
-     "CVE-9000-0012__f_branch_patched"
+     "CVE-9000-0012__f_branch_patched",
+     "CVE-9000-0020__f_nuclei_silent"
     ]
    }
   },
   "advisory_only": {
    "confusion": {
-    "TP": 4,
-    "FP": 0,
+    "TP": 13,
+    "FP": 1,
     "TN": 8,
     "FN_def": 0,
     "U_A": 10,
-    "U_N": 3
+    "U_N": 5
    },
    "scores": {
-    "N": 25,
-    "n_determined": 12,
-    "n_abstained": 13,
-    "precision": 1.0,
-    "recall": 0.2857142857142857,
-    "F1": 0.4444444444444444,
-    "coverage": 0.48,
-    "unknown_rate": 0.52
+    "N": 37,
+    "n_determined": 22,
+    "n_abstained": 15,
+    "precision": 0.9285714285714286,
+    "recall": 0.5652173913043478,
+    "F1": 0.7027027027027027,
+    "coverage": 0.5945945945945946,
+    "unknown_rate": 0.40540540540540543
    },
    "excluded_unresolved": [
     {
@@ -178,26 +118,189 @@
    ],
    "case_ids": {
     "TP": [
+     "CVE-9000-0001__f_in",
+     "CVE-9000-0001__f_start",
+     "CVE-9000-0002__f_exact",
+     "CVE-9000-0003__f_ok",
+     "CVE-9000-0003__f_needs_control_bogus",
+     "CVE-9000-0007__f_empty_path",
+     "CVE-9000-0008__f_pending_bogus",
+     "CVE-9000-0012__f_branch_vuln",
+     "CVE-9000-0013__f_in_line",
+     "CVE-9000-0015__f_patch_in",
+     "CVE-9000-0016__f_patch_missing",
+     "CVE-9000-0017__f_patch_empty",
+     "CVE-9000-0018__f_adv_patch_conflict"
+    ],
+    "FP": [
+     "CVE-9000-0003__f_blocked"
+    ],
+    "TN": [
+     "CVE-9000-0001__f_below",
+     "CVE-9000-0001__f_end",
+     "CVE-9000-0002__f_decoy",
+     "CVE-9000-0004__f_precedence",
+     "CVE-9000-0005__f_tier_conflict",
+     "CVE-9000-0012__f_branch_patched",
+     "CVE-9000-0013__f_line_patched",
+     "CVE-9000-0015__f_patch_fixed"
+    ],
+    "FN_def": [],
+    "U_A": [
+     "CVE-9000-0001__f_noversion",
+     "CVE-9000-0002__f_unknown_product",
+     "CVE-9000-0010__f_empty_ranges",
+     "CVE-9000-0011__f_e4_unlinked",
+     "CVE-9000-0013__f_out_of_line",
+     "CVE-9000-0014__f_fold_freetext",
+     "CVE-9000-0020__f_nuclei_match",
+     "CVE-9000-0020__f_nuclei_not_run",
+     "CVE-9000-0020__f_nuclei_missing",
+     "CVE-9000-0020__f_nuclei_no_template"
+    ],
+    "U_N": [
+     "CVE-9000-0003__f_blocked_noversion",
+     "CVE-9000-0006__f_no_range",
+     "CVE-9000-0011__f_e4_linked",
+     "CVE-9000-0019__f_patch_beats_cpe",
+     "CVE-9000-0020__f_nuclei_silent"
+    ]
+   }
+  },
+  "patch_only": {
+   "confusion": {
+    "TP": 3,
+    "FP": 1,
+    "TN": 3,
+    "FN_def": 1,
+    "U_A": 19,
+    "U_N": 10
+   },
+   "scores": {
+    "N": 37,
+    "n_determined": 8,
+    "n_abstained": 29,
+    "precision": 0.75,
+    "recall": 0.13043478260869565,
+    "F1": 0.2222222222222222,
+    "coverage": 0.21621621621621623,
+    "unknown_rate": 0.7837837837837838
+   },
+   "excluded_unresolved": [
+    {
+     "case_id": "CVE-9000-0009__f_unresolved",
+     "cve_id": "CVE-9000-0009",
+     "ground_truth_label": "Unresolved",
+     "reason": "label outside the metric denominator (Unresolved)"
+    }
+   ],
+   "case_ids": {
+    "TP": [
+     "CVE-9000-0001__f_in",
+     "CVE-9000-0001__f_start",
+     "CVE-9000-0015__f_patch_in"
+    ],
+    "FP": [
+     "CVE-9000-0001__f_below"
+    ],
+    "TN": [
+     "CVE-9000-0001__f_end",
+     "CVE-9000-0015__f_patch_fixed",
+     "CVE-9000-0019__f_patch_beats_cpe"
+    ],
+    "FN_def": [
+     "CVE-9000-0018__f_adv_patch_conflict"
+    ],
+    "U_A": [
+     "CVE-9000-0001__f_noversion",
+     "CVE-9000-0002__f_exact",
+     "CVE-9000-0002__f_unknown_product",
+     "CVE-9000-0003__f_ok",
+     "CVE-9000-0003__f_needs_control_bogus",
+     "CVE-9000-0007__f_empty_path",
+     "CVE-9000-0008__f_pending_bogus",
+     "CVE-9000-0010__f_empty_ranges",
+     "CVE-9000-0011__f_e4_unlinked",
+     "CVE-9000-0012__f_branch_vuln",
+     "CVE-9000-0013__f_out_of_line",
+     "CVE-9000-0013__f_in_line",
+     "CVE-9000-0014__f_fold_freetext",
+     "CVE-9000-0016__f_patch_missing",
+     "CVE-9000-0017__f_patch_empty",
+     "CVE-9000-0020__f_nuclei_match",
+     "CVE-9000-0020__f_nuclei_not_run",
+     "CVE-9000-0020__f_nuclei_missing",
+     "CVE-9000-0020__f_nuclei_no_template"
+    ],
+    "U_N": [
+     "CVE-9000-0002__f_decoy",
+     "CVE-9000-0003__f_blocked",
+     "CVE-9000-0003__f_blocked_noversion",
+     "CVE-9000-0004__f_precedence",
+     "CVE-9000-0005__f_tier_conflict",
+     "CVE-9000-0006__f_no_range",
+     "CVE-9000-0011__f_e4_linked",
+     "CVE-9000-0012__f_branch_patched",
+     "CVE-9000-0013__f_line_patched",
+     "CVE-9000-0020__f_nuclei_silent"
+    ]
+   }
+  },
+  "advisory_observed": {
+   "confusion": {
+    "TP": 10,
+    "FP": 0,
+    "TN": 10,
+    "FN_def": 0,
+    "U_A": 13,
+    "U_N": 4
+   },
+   "scores": {
+    "N": 37,
+    "n_determined": 20,
+    "n_abstained": 17,
+    "precision": 1.0,
+    "recall": 0.43478260869565216,
+    "F1": 0.6060606060606061,
+    "coverage": 0.5405405405405406,
+    "unknown_rate": 0.4594594594594595
+   },
+   "excluded_unresolved": [
+    {
+     "case_id": "CVE-9000-0009__f_unresolved",
+     "cve_id": "CVE-9000-0009",
+     "ground_truth_label": "Unresolved",
+     "reason": "label outside the metric denominator (Unresolved)"
+    }
+   ],
+   "case_ids": {
+    "TP": [
+     "CVE-9000-0001__f_in",
+     "CVE-9000-0001__f_start",
      "CVE-9000-0002__f_exact",
      "CVE-9000-0007__f_empty_path",
      "CVE-9000-0012__f_branch_vuln",
-     "CVE-9000-0013__f_in_line"
+     "CVE-9000-0013__f_in_line",
+     "CVE-9000-0015__f_patch_in",
+     "CVE-9000-0016__f_patch_missing",
+     "CVE-9000-0017__f_patch_empty",
+     "CVE-9000-0018__f_adv_patch_conflict"
     ],
     "FP": [],
     "TN": [
      "CVE-9000-0001__f_below",
      "CVE-9000-0001__f_end",
      "CVE-9000-0002__f_decoy",
+     "CVE-9000-0003__f_blocked",
+     "CVE-9000-0003__f_blocked_noversion",
      "CVE-9000-0004__f_precedence",
-     "CVE-9000-0006__f_no_range",
-     "CVE-9000-0011__f_e4_linked",
+     "CVE-9000-0005__f_tier_conflict",
      "CVE-9000-0012__f_branch_patched",
-     "CVE-9000-0013__f_line_patched"
+     "CVE-9000-0013__f_line_patched",
+     "CVE-9000-0015__f_patch_fixed"
     ],
     "FN_def": [],
     "U_A": [
-     "CVE-9000-0001__f_in",
-     "CVE-9000-0001__f_start",
      "CVE-9000-0001__f_noversion",
      "CVE-9000-0002__f_unknown_product",
      "CVE-9000-0003__f_ok",
@@ -205,100 +308,39 @@
      "CVE-9000-0008__f_pending_bogus",
      "CVE-9000-0010__f_empty_ranges",
      "CVE-9000-0011__f_e4_unlinked",
-     "CVE-9000-0013__f_out_of_line"
+     "CVE-9000-0013__f_out_of_line",
+     "CVE-9000-0014__f_fold_freetext",
+     "CVE-9000-0020__f_nuclei_match",
+     "CVE-9000-0020__f_nuclei_not_run",
+     "CVE-9000-0020__f_nuclei_missing",
+     "CVE-9000-0020__f_nuclei_no_template"
     ],
     "U_N": [
-     "CVE-9000-0003__f_blocked",
-     "CVE-9000-0003__f_blocked_noversion",
-     "CVE-9000-0005__f_tier_conflict"
-    ]
-   }
-  },
-  "http_version_only": {
-   "confusion": {
-    "TP": 8,
-    "FP": 3,
-    "TN": 3,
-    "FN_def": 1,
-    "U_A": 5,
-    "U_N": 5
-   },
-   "scores": {
-    "N": 25,
-    "n_determined": 15,
-    "n_abstained": 10,
-    "precision": 0.7272727272727273,
-    "recall": 0.5714285714285714,
-    "F1": 0.64,
-    "coverage": 0.6,
-    "unknown_rate": 0.4
-   },
-   "excluded_unresolved": [
-    {
-     "case_id": "CVE-9000-0009__f_unresolved",
-     "cve_id": "CVE-9000-0009",
-     "ground_truth_label": "Unresolved",
-     "reason": "label outside the metric denominator (Unresolved)"
-    }
-   ],
-   "case_ids": {
-    "TP": [
-     "CVE-9000-0001__f_in",
-     "CVE-9000-0001__f_start",
-     "CVE-9000-0002__f_exact",
-     "CVE-9000-0003__f_ok",
-     "CVE-9000-0003__f_needs_control_bogus",
-     "CVE-9000-0007__f_empty_path",
-     "CVE-9000-0008__f_pending_bogus",
-     "CVE-9000-0013__f_out_of_line"
-    ],
-    "FP": [
-     "CVE-9000-0003__f_blocked",
-     "CVE-9000-0004__f_precedence",
-     "CVE-9000-0005__f_tier_conflict"
-    ],
-    "TN": [
-     "CVE-9000-0001__f_below",
-     "CVE-9000-0001__f_end",
-     "CVE-9000-0013__f_line_patched"
-    ],
-    "FN_def": [
-     "CVE-9000-0013__f_in_line"
-    ],
-    "U_A": [
-     "CVE-9000-0001__f_noversion",
-     "CVE-9000-0002__f_unknown_product",
-     "CVE-9000-0010__f_empty_ranges",
-     "CVE-9000-0011__f_e4_unlinked",
-     "CVE-9000-0012__f_branch_vuln"
-    ],
-    "U_N": [
-     "CVE-9000-0002__f_decoy",
-     "CVE-9000-0003__f_blocked_noversion",
      "CVE-9000-0006__f_no_range",
      "CVE-9000-0011__f_e4_linked",
-     "CVE-9000-0012__f_branch_patched"
+     "CVE-9000-0019__f_patch_beats_cpe",
+     "CVE-9000-0020__f_nuclei_silent"
     ]
    }
   },
   "fusion": {
    "confusion": {
-    "TP": 7,
+    "TP": 12,
     "FP": 0,
-    "TN": 10,
+    "TN": 13,
     "FN_def": 0,
-    "U_A": 7,
+    "U_A": 11,
     "U_N": 1
    },
    "scores": {
-    "N": 25,
-    "n_determined": 17,
-    "n_abstained": 8,
+    "N": 37,
+    "n_determined": 25,
+    "n_abstained": 12,
     "precision": 1.0,
-    "recall": 0.5,
-    "F1": 0.6666666666666666,
-    "coverage": 0.68,
-    "unknown_rate": 0.32
+    "recall": 0.5217391304347826,
+    "F1": 0.6857142857142857,
+    "coverage": 0.6756756756756757,
+    "unknown_rate": 0.32432432432432434
    },
    "excluded_unresolved": [
     {
@@ -316,7 +358,12 @@
      "CVE-9000-0007__f_empty_path",
      "CVE-9000-0012__f_branch_vuln",
      "CVE-9000-0013__f_out_of_line",
-     "CVE-9000-0013__f_in_line"
+     "CVE-9000-0013__f_in_line",
+     "CVE-9000-0014__f_fold_freetext",
+     "CVE-9000-0015__f_patch_in",
+     "CVE-9000-0016__f_patch_missing",
+     "CVE-9000-0017__f_patch_empty",
+     "CVE-9000-0018__f_adv_patch_conflict"
     ],
     "FP": [],
     "TN": [
@@ -326,10 +373,13 @@
      "CVE-9000-0003__f_blocked",
      "CVE-9000-0003__f_blocked_noversion",
      "CVE-9000-0004__f_precedence",
+     "CVE-9000-0005__f_tier_conflict",
      "CVE-9000-0006__f_no_range",
      "CVE-9000-0011__f_e4_linked",
      "CVE-9000-0012__f_branch_patched",
-     "CVE-9000-0013__f_line_patched"
+     "CVE-9000-0013__f_line_patched",
+     "CVE-9000-0015__f_patch_fixed",
+     "CVE-9000-0019__f_patch_beats_cpe"
     ],
     "FN_def": [],
     "U_A": [
@@ -339,10 +389,90 @@
      "CVE-9000-0003__f_needs_control_bogus",
      "CVE-9000-0008__f_pending_bogus",
      "CVE-9000-0010__f_empty_ranges",
-     "CVE-9000-0011__f_e4_unlinked"
+     "CVE-9000-0011__f_e4_unlinked",
+     "CVE-9000-0020__f_nuclei_match",
+     "CVE-9000-0020__f_nuclei_not_run",
+     "CVE-9000-0020__f_nuclei_missing",
+     "CVE-9000-0020__f_nuclei_no_template"
     ],
     "U_N": [
-     "CVE-9000-0005__f_tier_conflict"
+     "CVE-9000-0020__f_nuclei_silent"
+    ]
+   }
+  },
+  "nuclei_only": {
+   "confusion": {
+    "TP": 1,
+    "FP": 0,
+    "TN": 0,
+    "FN_def": 0,
+    "U_A": 22,
+    "U_N": 14
+   },
+   "scores": {
+    "N": 37,
+    "n_determined": 1,
+    "n_abstained": 36,
+    "precision": 1.0,
+    "recall": 0.043478260869565216,
+    "F1": 0.08333333333333333,
+    "coverage": 0.02702702702702703,
+    "unknown_rate": 0.972972972972973
+   },
+   "excluded_unresolved": [
+    {
+     "case_id": "CVE-9000-0009__f_unresolved",
+     "cve_id": "CVE-9000-0009",
+     "ground_truth_label": "Unresolved",
+     "reason": "label outside the metric denominator (Unresolved)"
+    }
+   ],
+   "case_ids": {
+    "TP": [
+     "CVE-9000-0020__f_nuclei_match"
+    ],
+    "FP": [],
+    "TN": [],
+    "FN_def": [],
+    "U_A": [
+     "CVE-9000-0001__f_in",
+     "CVE-9000-0001__f_start",
+     "CVE-9000-0001__f_noversion",
+     "CVE-9000-0002__f_exact",
+     "CVE-9000-0002__f_unknown_product",
+     "CVE-9000-0003__f_ok",
+     "CVE-9000-0003__f_needs_control_bogus",
+     "CVE-9000-0007__f_empty_path",
+     "CVE-9000-0008__f_pending_bogus",
+     "CVE-9000-0010__f_empty_ranges",
+     "CVE-9000-0011__f_e4_unlinked",
+     "CVE-9000-0012__f_branch_vuln",
+     "CVE-9000-0013__f_out_of_line",
+     "CVE-9000-0013__f_in_line",
+     "CVE-9000-0014__f_fold_freetext",
+     "CVE-9000-0015__f_patch_in",
+     "CVE-9000-0016__f_patch_missing",
+     "CVE-9000-0017__f_patch_empty",
+     "CVE-9000-0018__f_adv_patch_conflict",
+     "CVE-9000-0020__f_nuclei_not_run",
+     "CVE-9000-0020__f_nuclei_missing",
+     "CVE-9000-0020__f_nuclei_no_template"
+    ],
+    "U_N": [
+     "CVE-9000-0001__f_below",
+     "CVE-9000-0001__f_end",
+     "CVE-9000-0002__f_decoy",
+     "CVE-9000-0003__f_blocked",
+     "CVE-9000-0003__f_blocked_noversion",
+     "CVE-9000-0004__f_precedence",
+     "CVE-9000-0005__f_tier_conflict",
+     "CVE-9000-0006__f_no_range",
+     "CVE-9000-0011__f_e4_linked",
+     "CVE-9000-0012__f_branch_patched",
+     "CVE-9000-0013__f_line_patched",
+     "CVE-9000-0015__f_patch_fixed",
+     "CVE-9000-0019__f_patch_beats_cpe",
+     "CVE-9000-0020__f_nuclei_silent"
     ]
    }
   }

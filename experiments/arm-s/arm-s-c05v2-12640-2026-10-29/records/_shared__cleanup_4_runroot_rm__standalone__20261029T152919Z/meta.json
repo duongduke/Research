@@ -1,0 +1,32 @@
+{
+  "record_id": "_shared__cleanup_4_runroot_rm__standalone__20261029T152919Z",
+  "fact_ids": [],
+  "case_id": "_shared",
+  "instance": {
+    "container": "",
+    "port": "",
+    "image_digest": ""
+  },
+  "channel": "deployment-definition",
+  "phase": "standalone",
+  "utc_start": "2026-10-29T15:29:19Z",
+  "utc_end": "2026-10-29T15:29:20Z",
+  "tool": {},
+  "component": {},
+  "state_note": "removes only the absolute run directory after verifying its resolved path; the retained source bundle outside RUN_ROOT is kept",
+  "status": "value",
+  "status_reason": "rc=0; resolved path verified before deletion; RUN_ROOT and /tmp/rc12640-v2 gone; retained source bundle still present",
+  "state_effect": "changed",
+  "supports": "run scratch removed without wildcards; retained archive/signature bytes survive the cleanup",
+  "limitations": [],
+  "raw": {
+    "stdout_bytes": 579,
+    "stderr_bytes": 0,
+    "rc": 0,
+    "artifacts": []
+  },
+  "run_id": "arm-s-c05v2-12640-2026-10-29",
+  "mapping_sha256": "02eede519ef1d3e00d9d8cda90ad58eb9042294c526f9c1518f5f6dbfeadf3a3",
+  "cases_sha256": "504ecf9294a44d7cec07e20ca1727d8c50c280e6431515bf1068a38d31be6d5f",
+  "spec_d055_sha256": "de3ff7e53bcad4876c8aa9d619a8df2f10140ea5f19302be8353468b2a47e540"
+}

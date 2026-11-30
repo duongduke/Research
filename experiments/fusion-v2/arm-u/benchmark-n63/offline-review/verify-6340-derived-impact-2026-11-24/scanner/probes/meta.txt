@@ -1,0 +1,2 @@
+scan_utc: 2026-11-24T15:46:36Z
+note: empty {} body, no gadget, no credentials; diagnostic only

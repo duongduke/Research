@@ -1,0 +1,32 @@
+# record_id: _shared__cleanup_2_rm_apps__standalone__20261029T152836Z
+# host: labtest@192.168.153.141 (ssh; password via SSHPASS env, never persisted)
+# remote shell: /bin/sh -c
+# remote cwd: /   remote user: labtest
+# container: -
+# record argv:
+sshpass -e ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password -o PubkeyAuthentication=no labtest@192.168.153.141 -- 'cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+docker rm -fv $(cat app143.cid) $(cat app144.cid); echo "rm_rc=$?"
+echo '"'"'--- containers from this run still present (must be empty)'"'"'
+docker ps -a --filter name=rc12640-v2-arm-s-c05v2-12640-2026-10-29 --format '"'"'{{.ID}} {{.Names}}'"'"'
+echo '"'"'--- the six anonymous volumes belonging to this run must be gone'"'"'
+for v in 13447b48f914266a2e39a1f75c537ce89efa59ecfaacbb123ed169a21e8b5a51 921aaeb573629b2fed0f80cc2e635f7682b0ce074ca6c633c1fe6372ccab2de7 469b4bb76c958c3c18eb4cfd4d4f7d34df1aff7aa433bc586782c59f3e6621f7 fbe08c697a6ec87b9acc5626723a5f41bb64763ce6acb82af825fa18fb6fd994 13ff92b68ace4f495b28e5c5674693c5ee68b5c3d8027fc8c1993ad1e9c6f687 f8162f468844e61fb8cb6ab55541f7e7de01ff4a233420ea7006b58473b965b8; do
+  docker volume inspect "$v" >/dev/null 2>&1; echo "$v rc=$?"
+done
+echo '"'"'--- volume count after removal (baseline was 32)'"'"'
+docker volume ls -q | wc -l
+echo '"'"'--- ports 8851/8852 released'"'"'
+ss -tln | grep -E '"'"':8851|:8852'"'"' || echo '"'"'FREE: no listener on 8851/8852'"'"''
+
+# executed command string:
+cd /tmp/rc12640-v2/arm-s-c05v2-12640-2026-10-29
+docker rm -fv $(cat app143.cid) $(cat app144.cid); echo "rm_rc=$?"
+echo '--- containers from this run still present (must be empty)'
+docker ps -a --filter name=rc12640-v2-arm-s-c05v2-12640-2026-10-29 --format '{{.ID}} {{.Names}}'
+echo '--- the six anonymous volumes belonging to this run must be gone'
+for v in 13447b48f914266a2e39a1f75c537ce89efa59ecfaacbb123ed169a21e8b5a51 921aaeb573629b2fed0f80cc2e635f7682b0ce074ca6c633c1fe6372ccab2de7 469b4bb76c958c3c18eb4cfd4d4f7d34df1aff7aa433bc586782c59f3e6621f7 fbe08c697a6ec87b9acc5626723a5f41bb64763ce6acb82af825fa18fb6fd994 13ff92b68ace4f495b28e5c5674693c5ee68b5c3d8027fc8c1993ad1e9c6f687 f8162f468844e61fb8cb6ab55541f7e7de01ff4a233420ea7006b58473b965b8; do
+  docker volume inspect "$v" >/dev/null 2>&1; echo "$v rc=$?"
+done
+echo '--- volume count after removal (baseline was 32)'
+docker volume ls -q | wc -l
+echo '--- ports 8851/8852 released'
+ss -tln | grep -E ':8851|:8852' || echo 'FREE: no listener on 8851/8852'

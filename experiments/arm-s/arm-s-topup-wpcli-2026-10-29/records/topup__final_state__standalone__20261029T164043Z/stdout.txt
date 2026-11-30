@@ -1,0 +1,65 @@
+b2-wp-f|Up 2 hours|7e46cf337375
+b2-wp-v|Up 2 hours|7e46cf337375
+b2-attacker|Exited (137) 2 weeks ago|1b668429b351
+b2-db|Up 2 hours (healthy)|7db29378d4fd
+brepl-wp-fixed|Exited (0) 2 weeks ago|43693c77589b
+brepl-wp-vuln|Exited (0) 2 weeks ago|43693c77589b
+brepl-attacker|Exited (137) 2 weeks ago|1b668429b351
+brepl-db|Exited (0) 3 minutes ago|7db29378d4fd
+b0-nginx-jammy|Up 2 hours|rq-c1/nginx-jammy-backport:1.18.0
+b0-wp-8942-vuln|Exited (0) 2 weeks ago|871ae0ebe72e
+b0-wp-8942-fixed|Exited (0) 2 weeks ago|33da10a3c3fb
+b0-wp-29447-vuln|Exited (0) 2 weeks ago|0632e5687c13
+b0-wp-21661-vuln|Exited (0) 2 days ago|fc33b796b041
+b0-wp-21661-fixed|Exited (0) 2 days ago|70246a8dc828
+b0-wp-29447-fixed|Exited (0) 2 weeks ago|fb3de10a2019
+b0-attacker|Exited (137) 2 weeks ago|1b668429b351
+b0-db|Exited (0) 3 minutes ago|7db29378d4fd
+--- helper containers left:
+0
+--- ss -tlnp (loopback listeners)
+LISTEN 127.0.0.1:8712
+LISTEN 127.0.0.1:8711
+LISTEN 127.0.0.1:8830
+LISTEN 127.0.0.1:8831
+LISTEN 127.0.0.1:8848
+LISTEN 127.0.0.1:8842
+LISTEN 127.0.0.1:8843
+LISTEN 127.0.0.1:8841
+LISTEN 127.0.0.1:8846
+LISTEN 127.0.0.1:8847
+LISTEN 127.0.0.1:8844
+LISTEN 127.0.0.1:8845
+LISTEN 127.0.0.1:8930
+LISTEN 127.0.0.1:8920
+LISTEN 127.0.0.1:8921
+LISTEN 127.0.0.1:8912
+LISTEN 127.0.0.1:8906
+LISTEN 127.0.0.1:8907
+LISTEN 127.0.0.1:8904
+LISTEN 127.0.0.1:8905
+LISTEN 127.0.0.1:8910
+LISTEN 127.0.0.1:8911
+LISTEN 127.0.0.1:8908
+LISTEN 127.0.0.1:8909
+LISTEN 127.0.0.1:8902
+LISTEN 127.0.0.1:8903
+LISTEN 127.0.0.1:8901
+LISTEN 127.0.0.1:13306
+LISTEN 127.0.0.1:13310
+LISTEN 127.0.0.1:13311
+LISTEN 127.0.0.1:13309
+LISTEN 127.0.0.1:13312
+LISTEN 127.0.0.1:13313
+LISTEN 127.0.0.1:3026
+LISTEN 127.0.0.1:3025
+LISTEN 127.0.0.1:8082
+LISTEN 127.0.0.1:8083
+LISTEN 127.0.0.1:8081
+LISTEN 127.0.0.1:8086
+LISTEN 127.0.0.1:8084
+LISTEN 127.0.0.1:8085
+LISTEN 127.0.0.1:8190
+LISTEN 127.0.0.1:3144
+LISTEN 127.0.0.1:3143
+LISTEN [::]:22

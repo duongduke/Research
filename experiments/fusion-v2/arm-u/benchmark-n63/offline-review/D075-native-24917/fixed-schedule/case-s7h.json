@@ -1,0 +1,97 @@
+{
+ "template_id": "CVE-2021-24917",
+ "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+ "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+ "runner": "nuclei-subprocess",
+ "is_live": true,
+ "argv": [
+  "/home/walkzz/nuclei-pinned/nuclei",
+  "-u",
+  "http://case-s7h.lab.test:18080/",
+  "-t",
+  "/home/walkzz/armu/experiments/methods/nuclei/templates/CVE-2021-24917.yaml",
+  "-jsonl",
+  "-nc",
+  "-duc",
+  "-ni",
+  "-nh",
+  "-o",
+  "/home/walkzz/d075-out/fixed-schedule/case-s7h/nuclei-fixed-24917-case-s7h/assessment-fixed-schedule/attempt-01/nuclei.jsonl",
+  "-timeout",
+  "10",
+  "-retries",
+  "1",
+  "-rl",
+  "5",
+  "-stats=false",
+  "-sresp",
+  "-srd",
+  "/home/walkzz/d075-out/fixed-schedule/case-s7h/nuclei-fixed-24917-case-s7h/assessment-fixed-schedule/attempt-01/rr"
+ ],
+ "policy": {
+  "ok": true,
+  "target": "http://case-s7h.lab.test:18080/",
+  "target_origin": "http://case-s7h.lab.test:18080",
+  "allowed_origin": "http://case-s7h.lab.test:18080",
+  "loopback": true,
+  "templates": [
+   {
+    "path": "/home/walkzz/armu/experiments/methods/nuclei/templates/CVE-2021-24917.yaml",
+    "sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21"
+   }
+  ],
+  "redirects_followed": false,
+  "id_filter_alone": false
+ },
+ "returncode": 0,
+ "attempt": 1,
+ "attempt_id": "attempt-01",
+ "output_dir": "/home/walkzz/d075-out/fixed-schedule/case-s7h/nuclei-fixed-24917-case-s7h/assessment-fixed-schedule/attempt-01",
+ "matcher_status": true,
+ "matcher_branch": "dsl:pass,word:pass",
+ "matcher_source": "nuclei -jsonl + rr/http dump (cross-checked)",
+ "evidence_inconsistent": false,
+ "evidence_inconsistency_reason": null,
+ "request": "GET /wp-admin/options.php HTTP/1.1",
+ "response_status": 302,
+ "response_reason": "Found",
+ "response_headers": {
+  "Cache-Control": "no-cache, must-revalidate, max-age=0",
+  "Connection": "keep-alive",
+  "Content-Type": "text/html; charset=UTF-8",
+  "Date": "Tue, 10 Nov 2026 15:58:01 GMT",
+  "Expires": "Wed, 11 Jan 1984 05:00:00 GMT",
+  "Location": "http://case-s7h.lab.test:18080/?[REDACTED]&redirect_to=%2Fwp-admin%2Fsomething&reauth=1",
+  "Server": "Apache/2.4.54 (Debian)",
+  "X-Powered-By": "PHP/7.4.33",
+  "X-Redirect-By": "WordPress",
+  "Content-Length": "0"
+ },
+ "location": "http://case-s7h.lab.test:18080/?[REDACTED]&redirect_to=%2Fwp-admin%2Fsomething&reauth=1",
+ "location_origin": "http://case-s7h.lab.test:18080",
+ "extracted_results": [
+  "http://case-s7h.lab.test:18080/?[REDACTED]&redirect_to=%2Fwp-admin%2Fsomething&reauth=1"
+ ],
+ "response_complete": true,
+ "declared_content_length": 0,
+ "received_bytes": 0,
+ "excerpt": "HTTP/1.1 302 Found\nCache-Control: no-cache, must-revalidate, max-age=0\nConnection: keep-alive\nContent-Type: text/html; charset=UTF-8\nDate: Tue, 10 Nov 2026 15:58:01 GMT\nExpires: Wed, 11 Jan 1984 05:00:00 GMT\nLocation: http://case-s7h.lab.test:18080/?[REDACTED]&redirect_to=%2Fwp-admin%2Fsomething&reauth=1\nServer: Apache/2.4.54 (Debian)\nX-Powered-By: PHP/7.4.33\nX-Redirect-By: WordPress\nContent-Length: 0",
+ "excerpt_sha256": "d9e512f2439444d631c50bb56f777d0c845329dd1716b5afa3a745ec140badda",
+ "excerpt_offset": 428,
+ "raw_ref": "/home/walkzz/d075-out/fixed-schedule/case-s7h/nuclei-fixed-24917-case-s7h/assessment-fixed-schedule/attempt-01/rr/http/case_s7h_lab_test:18080__CVE_2021_24917.txt",
+ "raw_sha256": "d81752eb125de6ec2dd2733e66158150e70827156fc08e6713f1fd11981b7417",
+ "raw_bytes": 845,
+ "fixture_files": [
+  {
+   "path": "/home/walkzz/d075-out/fixed-schedule/case-s7h/nuclei-fixed-24917-case-s7h/assessment-fixed-schedule/attempt-01/rr/http/case_s7h_lab_test:18080__CVE_2021_24917.txt",
+   "sha256": "d81752eb125de6ec2dd2733e66158150e70827156fc08e6713f1fd11981b7417",
+   "bytes": 845
+  },
+  {
+   "path": "/home/walkzz/d075-out/fixed-schedule/case-s7h/nuclei-fixed-24917-case-s7h/assessment-fixed-schedule/attempt-01/nuclei.jsonl",
+   "sha256": "8205bcf07f2c2804f4fc45e39cbb3a1b180d02cdab57f8aca1d1812f9cdd8d97",
+   "bytes": 2938
+  }
+ ],
+ "target_url_recorded": "http://case-s7h.lab.test:18080/"
+}

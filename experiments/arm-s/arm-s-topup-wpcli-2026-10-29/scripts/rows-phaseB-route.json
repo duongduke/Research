@@ -1,0 +1,285 @@
+[
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "docker inspect -f \"name={{.Name}} state={{.State.Status}} started={{.State.StartedAt}} restart={{json .HostConfig.RestartPolicy}} ports={{json .NetworkSettings.Ports}}\" b2-db; docker ps -a --format \"{{.Names}}|{{.Status}}\" | grep -E \"^(b0-|brepl-|b2-)\""
+  ],
+  "timeout": 600,
+  "note": "container state before the minimal DB start; app containers are NOT started",
+  "state_effect": null,
+  "record_id": "CVE-2019-10692__vuln__db_state_before__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "docker",
+   "exec",
+   "b2-db",
+   "sh",
+   "-c",
+   "MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e 'show databases'"
+  ],
+  "timeout": 600,
+  "note": "databases present (no database created by this run)",
+  "state_effect": null,
+  "record_id": "CVE-2019-10692__vuln__db_inventory__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "mkdir -p /home/labtest/rq-topup-wpcli/prep/db ; docker exec b2-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --routines --triggers --databases wp_b2_v' > /home/labtest/rq-topup-wpcli/prep/db/wp_b2_v.sql ; docker exec b2-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mysqldump -uroot --single-transaction --routines --triggers --databases wp_b2_f' > /home/labtest/rq-topup-wpcli/prep/db/wp_b2_f.sql ; echo -n \"wp_b2_v \"; wc -c < /home/labtest/rq-topup-wpcli/prep/db/wp_b2_v.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_b2_v.sql ; echo -n \"wp_b2_f \"; wc -c < /home/labtest/rq-topup-wpcli/prep/db/wp_b2_f.sql; sha256sum /home/labtest/rq-topup-wpcli/prep/db/wp_b2_f.sql"
+  ],
+  "timeout": 900,
+  "note": "recovery dumps taken BEFORE any WP bootstrap read; DB password expanded inside the container, never in argv",
+  "state_effect": null,
+  "record_id": "CVE-2019-10692__vuln__db_dump_pre__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "host",
+  "argv": [
+   "sh",
+   "-c",
+   "echo \"-- wp_b2_v\" ; docker exec b2-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_b2_v.wp_options; checksum table wp_b2_v.wp_options; select count(*) from wp_b2_v.wp_users; checksum table wp_b2_v.wp_users\"' ; echo \"-- wp_b2_f\" ; docker exec b2-db sh -c 'MYSQL_PWD=\"$MARIADB_ROOT_PASSWORD\" mariadb -uroot -N -e \"select count(*) from wp_b2_f.wp_options; checksum table wp_b2_f.wp_options; select count(*) from wp_b2_f.wp_users; checksum table wp_b2_f.wp_users\"'"
+  ],
+  "timeout": 600,
+  "note": "option/user table row counts + CHECKSUM TABLE before the bootstrap reads",
+  "state_effect": null,
+  "record_id": "CVE-2019-10692__vuln__db_option_checksum_pre__standalone__20261029T1645Z"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-10692__vuln__rest_routes__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+   "name": "rq-topup-c1-rest-routes",
+   "network": "b2-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch2-lab/wordpress/v:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-b2-v.env",
+   "args": [
+    "eval",
+    "$s=rest_get_server();$rs=$s->get_routes();echo 'routes_total='.count($rs).\"\\n\";$n=0;foreach($rs as $r=>$h){if(strpos($r,'wpgmza')===0){$n++;echo 'route='.$r.\"\\n\";}}echo 'wpgmza_route_count='.$n.\"\\n\";",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "route table enumerated after full bootstrap (C-02); the plugin state is whatever the instance has, no activation"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-10692__vuln__permalink__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+   "name": "rq-topup-c1-permalink",
+   "network": "b2-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch2-lab/wordpress/v:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-b2-v.env",
+   "args": [
+    "option",
+    "get",
+    "permalink_structure",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": null
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-10692__vuln__active_plugins__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+   "name": "rq-topup-c1-active-plugins",
+   "network": "b2-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch2-lab/wordpress/v:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-b2-v.env",
+   "args": [
+    "option",
+    "get",
+    "active_plugins",
+    "--format=json",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "component evidence only, not the route predicate"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-10692__vuln__plugin_list__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+   "name": "rq-topup-c1-plugin-list",
+   "network": "b2-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch2-lab/wordpress/v:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-b2-v.env",
+   "args": [
+    "plugin",
+    "list",
+    "--format=json",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "plugin state (active/inactive) for the 10692 state gate"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-10692__vuln__plugin_version__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+   "name": "rq-topup-c1-plugin-version",
+   "network": "b2-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch2-lab/wordpress/v:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-b2-v.env",
+   "args": [
+    "plugin",
+    "get",
+    "wp-google-maps",
+    "--field=version",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "component identity through WP-CLI (cross-check of the C-01a header read)"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-10692__fixed__rest_routes__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+   "name": "rq-topup-c2-rest-routes",
+   "network": "b2-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch2-lab/wordpress/f:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-b2-f.env",
+   "args": [
+    "eval",
+    "$s=rest_get_server();$rs=$s->get_routes();echo 'routes_total='.count($rs).\"\\n\";$n=0;foreach($rs as $r=>$h){if(strpos($r,'wpgmza')===0){$n++;echo 'route='.$r.\"\\n\";}}echo 'wpgmza_route_count='.$n.\"\\n\";",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "route table enumerated after full bootstrap (C-02); the plugin state is whatever the instance has, no activation"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-10692__fixed__permalink__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+   "name": "rq-topup-c2-permalink",
+   "network": "b2-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch2-lab/wordpress/f:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-b2-f.env",
+   "args": [
+    "option",
+    "get",
+    "permalink_structure",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": null
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-10692__fixed__active_plugins__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+   "name": "rq-topup-c2-active-plugins",
+   "network": "b2-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch2-lab/wordpress/f:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-b2-f.env",
+   "args": [
+    "option",
+    "get",
+    "active_plugins",
+    "--format=json",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "component evidence only, not the route predicate"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-10692__fixed__plugin_list__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+   "name": "rq-topup-c2-plugin-list",
+   "network": "b2-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch2-lab/wordpress/f:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-b2-f.env",
+   "args": [
+    "plugin",
+    "list",
+    "--format=json",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "plugin state (active/inactive) for the 10692 state gate"
+ },
+ {
+  "kind": "helper",
+  "record_id": "CVE-2019-10692__fixed__plugin_version__standalone__20261029T1645Z",
+  "helper": {
+   "image": "sha256:7e46cf3373751b6d62b7a0fc3a7d6686f641a34a2a0eb18947da5375c55fd009",
+   "name": "rq-topup-c2-plugin-version",
+   "network": "b2-net",
+   "user": "33",
+   "mounts": [
+    "/home/labtest/batch2-lab/wordpress/f:/var/www/html:ro",
+    "/tmp/opencode/topup-wpcli/wp-cli-2.7.1.phar:/opt/wp-cli.phar:ro"
+   ],
+   "env_file": "/tmp/opencode/topup-wpcli/env-b2-f.env",
+   "args": [
+    "plugin",
+    "get",
+    "wp-google-maps",
+    "--field=version",
+    "--allow-root"
+   ]
+  },
+  "timeout": 300,
+  "note": "component identity through WP-CLI (cross-check of the C-01a header read)"
+ }
+]

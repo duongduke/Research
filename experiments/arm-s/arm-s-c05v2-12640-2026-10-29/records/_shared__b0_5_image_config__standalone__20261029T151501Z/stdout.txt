@@ -1,0 +1,20 @@
+=== roundcube/roundcubemail:1.4.3-apache
+Id=sha256:0ee2f1b7a008b719ec8e0a36020e9a4e773acc5ca9dde787742e180d7c78628c
+RepoDigests=["roundcube/roundcubemail@sha256:0ee2f1b7a008b719ec8e0a36020e9a4e773acc5ca9dde787742e180d7c78628c"]
+Entrypoint=["/docker-entrypoint.sh"]
+Cmd=["apache2-foreground"]
+Volumes={"/tmp/roundcube-temp":{},"/var/roundcube/config":{},"/var/roundcube/db":{},"/var/www/html":{}}
+ExposedPorts={"80/tcp":{}}
+WorkingDir="/var/www/html"
+User=null
+Healthcheck=null
+=== roundcube/roundcubemail:1.4.4-apache
+Id=sha256:de8facfa45587614756327fb6e47e866a2faf9e111f6afa60568e51ab45357cc
+RepoDigests=["roundcube/roundcubemail@sha256:de8facfa45587614756327fb6e47e866a2faf9e111f6afa60568e51ab45357cc"]
+Entrypoint=["/docker-entrypoint.sh"]
+Cmd=["apache2-foreground"]
+Volumes={"/tmp/roundcube-temp":{},"/var/roundcube/config":{},"/var/roundcube/db":{},"/var/www/html":{}}
+ExposedPorts={"80/tcp":{}}
+WorkingDir="/var/www/html"
+User=null
+Healthcheck=null

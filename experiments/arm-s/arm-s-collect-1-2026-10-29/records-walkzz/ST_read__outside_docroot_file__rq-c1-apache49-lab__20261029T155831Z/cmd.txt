@@ -1,0 +1,2 @@
+target=rq-c1-apache49-lab
+argv=ls -l /usr/local/apache2/lab-marker.txt; sha256sum /usr/local/apache2/lab-marker.txt; readlink -f /usr/local/apache2/htdocs

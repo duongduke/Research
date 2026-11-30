@@ -1,0 +1,4 @@
+## crawler option (armu-wvn)
++ wp option get litespeed.conf.crawler
+1
+rc=0

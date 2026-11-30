@@ -1,0 +1,18 @@
+{
+  "_README": [
+    "OFFLINE DEMO fixture, pair with config/live-demo-fake-responses.json. Not a real target map and not a measurement.",
+    "The ports are the pilot-plan demo values, so the fake responses can be keyed per case; no service is contacted.",
+    "python3 cli.py live --transport fake --provider mock --target-config config/live-demo-targets.json --fake-responses config/live-demo-fake-responses.json",
+    "For the real run, copy config/live-targets.example.json to config/live-targets.json (gitignored) and fill the ports."
+  ],
+  "CVE-2021-41773__weakened_249": {"base_url": "http://127.0.0.1:8083", "transport_location": "offline-fake"},
+  "CVE-2021-41773__default_249": {"base_url": "http://127.0.0.1:8081", "transport_location": "offline-fake"},
+  "CVE-2021-41773__fixed_251": {"base_url": "http://127.0.0.1:8082", "transport_location": "offline-fake"},
+  "CVE-2024-10924__9_1_1_1_2fa_on": {"base_url": "http://127.0.0.1:8091", "transport_location": "offline-fake"},
+  "CVE-2024-10924__9_1_1_1_2fa_off": {"base_url": "http://127.0.0.1:8092", "transport_location": "offline-fake"},
+  "CVE-2024-10924__9_1_2_2fa_on_fixed": {"base_url": "http://127.0.0.1:8093", "transport_location": "offline-fake"},
+  "CVE-2023-23752__4_2_7_default": {"base_url": "http://127.0.0.1:8920", "transport_location": "offline-fake"},
+  "CVE-2023-23752__4_2_8_default_fixed": {"base_url": "http://127.0.0.1:8921", "transport_location": "offline-fake"},
+  "CVE-2017-1001000__vuln": {"base_url": "http://127.0.0.1:8711", "transport_location": "offline-fake"},
+  "CVE-2017-1001000__fixed": {"base_url": "http://127.0.0.1:8712", "transport_location": "offline-fake"}
+}

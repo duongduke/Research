@@ -1,0 +1,27 @@
+== dnw
+-- user.role.anonymous --
+a:10:{s:4:"uuid";s:36:"5ceb2aef-858f-4c32-991b-168001d670b3";s:8:"langcode";s:2:"en";s:6:"status";b:1;s:12:"dependencies";a:0:{}s:5:"_core";a:1:{s:19:"default_config_hash";s:43:"j5zLMOdJBqC0bMvSdth5UebkprJB8g_2FXHqhfpJzow";}s:2:"id";s:9:"anonymous";s:5:"label";s:14:"Anonymous user";s:6:"weight";i:0;s:8:"is_admin";b:0;s:11:"permissions";a:5:{i:0;s:15:"access comments";i:1;s:14:"access content";i:2;s:29:"access site-wide contact form";i:3;s:14:"search content";i:4;s:31:"use text format restricted_html";}}
+-- user.role.authenticated (permission list trimmed) --
+uuid,langcode,en,status,dependencies,id,authenticated,label,weight,permissions,access comments,access content,access shortcuts,post comments,search content,skip comment approval
+-- node 1 field_link rows --
+2	0	http://example.com/benign
+== 7fq
+-- user.role.anonymous --
+a:10:{s:4:"uuid";s:36:"5ceb2aef-858f-4c32-991b-168001d670b3";s:8:"langcode";s:2:"en";s:6:"status";b:1;s:12:"dependencies";a:0:{}s:5:"_core";a:1:{s:19:"default_config_hash";s:43:"j5zLMOdJBqC0bMvSdth5UebkprJB8g_2FXHqhfpJzow";}s:2:"id";s:9:"anonymous";s:5:"label";s:14:"Anonymous user";s:6:"weight";i:0;s:8:"is_admin";b:0;s:11:"permissions";a:5:{i:0;s:15:"access comments";i:1;s:14:"access content";i:2;s:29:"access site-wide contact form";i:3;s:14:"search content";i:4;s:31:"use text format restricted_html";}}
+-- user.role.authenticated (permission list trimmed) --
+uuid,langcode,en,status,dependencies,id,authenticated,label,weight,permissions,access comments,access content,access shortcuts,post comments,search content,skip comment approval
+-- node 1 field_link rows --
+2	0	http://example.com/benign
+== gc9
+-- user.role.anonymous --
+a:10:{s:4:"uuid";s:36:"5ceb2aef-858f-4c32-991b-168001d670b3";s:8:"langcode";s:2:"en";s:6:"status";b:1;s:12:"dependencies";a:0:{}s:5:"_core";a:1:{s:19:"default_config_hash";s:43:"j5zLMOdJBqC0bMvSdth5UebkprJB8g_2FXHqhfpJzow";}s:2:"id";s:9:"anonymous";s:5:"label";s:14:"Anonymous user";s:6:"weight";i:0;s:8:"is_admin";b:0;s:11:"permissions";a:5:{i:0;s:15:"access comments";i:1;s:14:"access content";i:2;s:29:"access site-wide contact form";i:3;s:14:"search content";i:4;s:31:"use text format restricted_html";}}
+-- user.role.authenticated (permission list trimmed) --
+uuid,langcode,en,status,dependencies,id,authenticated,label,weight,permissions,access comments,access content,access shortcuts,post comments,search content,skip comment approval
+-- node 1 field_link rows --
+2	0	http://example.com/benign
+== 9j6
+-- user.role.anonymous --
+a:10:{s:4:"uuid";s:36:"de3eee58-565a-4545-83a3-3371ab1520a0";s:8:"langcode";s:2:"en";s:6:"status";b:1;s:12:"dependencies";a:0:{}s:5:"_core";a:1:{s:19:"default_config_hash";s:43:"j5zLMOdJBqC0bMvSdth5UebkprJB8g_2FXHqhfpJzow";}s:2:"id";s:9:"anonymous";s:5:"label";s:14:"Anonymous user";s:6:"weight";i:0;s:8:"is_admin";b:0;s:11:"permissions";a:5:{i:0;s:15:"access comments";i:1;s:14:"access content";i:2;s:29:"access site-wide contact form";i:3;s:14:"search content";i:4;s:31:"use text format restricted_html";}}
+-- user.role.authenticated (permission list trimmed) --
+uuid,langcode,en,status,dependencies,id,authenticated,label,weight,permissions,access comments,access content,access shortcuts,post comments,search content,skip comment approval
+-- node 1 field_link rows --

@@ -1,0 +1,106 @@
+{
+ "_comment": "Synthetic fixture patch ranges (D-044 step 2, patch_only). Same shape as experiments/methods/data/patch_ranges.json: one entry per CVE, upper-bound-only ranges, status in {resolved, no_fix_commit, untraced}. Fake CVE ids, fake commits. The fixture mirrors the frozen schema including `provenance_kind` (D-048: advisory_named vs release_diff_located).",
+ "_policy": "status != resolved or an empty range list => patch_only Unknown (missing data is not 'outside the range')",
+ "cves": {
+  "CVE-9000-0001": {
+   "artifact": "fixture/fixture_patch_ranges.json#CVE-9000-0001",
+   "product": "fixture widget web",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "fixture-r0001",
+   "fix_commits": null,
+   "fix_commit_source": "fixture://advisory/CVE-9000-0001#changeset",
+   "fixed_release": "3.0",
+   "trace_method": "fixture: tag --contains fixture-r0001 (synthetic)",
+   "ranges": [
+    {
+     "end_excluding": "3.0"
+    }
+   ],
+   "null_reason": null,
+   "scope_note": "upper bound only: the fixture advisory's lower bound 2.0 is deliberately NOT pinned (see the patch_only expectation for f_below)"
+  },
+  "CVE-9000-0015": {
+   "artifact": "fixture/fixture_patch_ranges.json#CVE-9000-0015",
+   "product": "fixture widget web",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "fixture-r0015",
+   "fix_commits": null,
+   "fix_commit_source": "fixture://advisory/CVE-9000-0015#commit",
+   "fixed_release": "3.2.0",
+   "trace_method": "fixture: tag --contains fixture-r0015 (synthetic)",
+   "ranges": [
+    {
+     "end_excluding": "3.2.0"
+    }
+   ],
+   "null_reason": null,
+   "scope_note": null
+  },
+  "CVE-9000-0016": {
+   "artifact": "fixture/fixture_patch_ranges.json#CVE-9000-0016",
+   "product": "fixture widget web",
+   "status": "no_fix_commit",
+   "provenance_kind": "advisory_named",
+   "fix_commit": null,
+   "fix_commits": null,
+   "fix_commit_source": null,
+   "fixed_release": null,
+   "trace_method": null,
+   "ranges": [],
+   "null_reason": "fixture: the advisory names a fixed version but no code revision",
+   "scope_note": null
+  },
+  "CVE-9000-0017": {
+   "artifact": "fixture/fixture_patch_ranges.json#CVE-9000-0017",
+   "product": "fixture widget web",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "fixture-r0017",
+   "fix_commits": null,
+   "fix_commit_source": "fixture://advisory/CVE-9000-0017#commit",
+   "fixed_release": null,
+   "trace_method": null,
+   "ranges": [],
+   "null_reason": null,
+   "scope_note": "malformed on purpose: resolved but no range (defensive guard)"
+  },
+  "CVE-9000-0018": {
+   "artifact": "fixture/fixture_patch_ranges.json#CVE-9000-0018",
+   "product": "fixture widget web",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "fixture-r0018",
+   "fix_commits": null,
+   "fix_commit_source": "fixture://advisory/CVE-9000-0018#commit",
+   "fixed_release": "1.2",
+   "trace_method": "fixture: tag --contains fixture-r0018 (synthetic)",
+   "ranges": [
+    {
+     "end_excluding": "1.2"
+    }
+   ],
+   "null_reason": null,
+   "scope_note": "conflicts with the fixture advisory (<=1.9) on purpose: advisory must win in fusion, patch_only follows its own range"
+  },
+  "CVE-9000-0019": {
+   "artifact": "fixture/fixture_patch_ranges.json#CVE-9000-0019",
+   "product": "fixture widget web",
+   "status": "resolved",
+   "provenance_kind": "advisory_named",
+   "fix_commit": "fixture-r0019",
+   "fix_commits": null,
+   "fix_commit_source": "fixture://advisory/CVE-9000-0019#commit",
+   "fixed_release": "1.2",
+   "trace_method": "fixture: tag --contains fixture-r0019 (synthetic)",
+   "ranges": [
+    {
+     "end_excluding": "1.2"
+    }
+   ],
+   "null_reason": null,
+   "scope_note": "advisory is null here: patch must decide before cpe"
+  }
+ }
+}

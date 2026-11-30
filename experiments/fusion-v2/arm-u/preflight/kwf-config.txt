@@ -1,0 +1,12 @@
+item: kwf::config
+check_type: wpcli_plugin_list
+command: set -o pipefail; docker run --rm --network armu-phase2-net -e WORDPRESS_DB_HOST=armu-db:3306 -e WORDPRESS_DB_USER=armu_kwf -e WORDPRESS_DB_PASSWORD="$ARMU_CLONE_DB_PASS" -e WORDPRESS_DB_NAME=armu_kwf -e WORDPRESS_TABLE_PREFIX=wp_ -v "$ARMU_CLONE_ROOT/cases/kwf/html:/var/www/html" wordpress:cli-php7.4 wp --allow-root plugin list --fields=name,status,version --format=csv | grep -E '^(elementor|essential-addons-for-elementor-lite),' | sort
+rc: 0
+
+--- stdout ---
+elementor,inactive,3.5.6
+essential-addons-for-elementor-lite,inactive,5.7.1
+
+--- stderr ---
+
+--- end ---

@@ -1,0 +1,44 @@
+{
+ "version": "fusion-v2/evidence-sources-demo-1",
+ "notes": [
+  "DEMO-ONLY evidence-source index for the recon step of the CVE-2021-24917 demo (spec §1 step 1, §7).",
+  "It is a SEPARATE document: config/evidence-sources.json (the frozen evidence-replay index) is not amended. Only cli.py demo --replay loads this file.",
+  "The recon step reads the REAL captured readme response of the D-042 captures-v4 pair (Stable tag: 1.9 / 1.9.1). It is a saved HTTP capture, not a simulated document. The WPScan step reads a SIMULATED fixture (fixtures/wpscan-24917/, labelled) because no captured WPScan output exists yet.",
+  "The decoy login-page capture (…-GET-wp-login-no-referer.txt) is deliberately NOT indexed: the decoy only shows that the default login is hidden (true on both builds) and must not be presented as the disclosure marker. The marker comes from the nuclei template only (spec §5).",
+  "No predicate value, label, B or prediction appears here."
+ ],
+ "cases": {
+  "CVE-2021-24917__vuln": {
+   "observe_plugin_readme_version": {
+    "artifact": "experiments/methods/captures-v4/CVE-2021-24917-vuln-19-GET-readme.txt",
+    "conditions": [
+     "p_version_observed"
+    ],
+    "include_lines_containing": [
+     "HTTP/1.1 200",
+     "Server:",
+     "=== WPS Hide Login ===",
+     "Stable tag:"
+    ],
+    "max_chars": 2000,
+    "source": "captures-v4 readme capture (D-042)"
+   }
+  },
+  "CVE-2021-24917__fixed": {
+   "observe_plugin_readme_version": {
+    "artifact": "experiments/methods/captures-v4/CVE-2021-24917-fixed-191-GET-readme.txt",
+    "conditions": [
+     "p_version_observed"
+    ],
+    "include_lines_containing": [
+     "HTTP/1.1 200",
+     "Server:",
+     "=== WPS Hide Login ===",
+     "Stable tag:"
+    ],
+    "max_chars": 2000,
+    "source": "captures-v4 readme capture (D-042)"
+   }
+  }
+ }
+}

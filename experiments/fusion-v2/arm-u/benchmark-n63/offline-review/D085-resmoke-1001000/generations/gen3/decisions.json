@@ -1,0 +1,63 @@
+{
+ "decisions": [
+  {
+   "B": "True",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_rest_reachable",
+       "value": "True"
+      }
+     ],
+     "path_id": "path_rest_content_injection",
+     "value": "True"
+    }
+   ],
+   "assessment_id": "asm-77ad25ecd06601ee59c2c7c2",
+   "conflicts": [],
+   "cve_id": "CVE-2017-1001000",
+   "decision_id": "dec-07af19da48730b183959",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "aacec6ef0b0603ad40b7f5a6e6d1b15e49910e19a0ba74701a1f39cba963fc83"
+     ],
+     "assertion_id": "p_rest_reachable",
+     "claims": [
+      "claim-036887adaded598f4a34"
+     ],
+     "observations": [
+      "obs-29bbbd3a59729162c4f4"
+     ],
+     "reason": "Status line 'HTTP/1.1 200 OK' with 'Content-Type: application/json; charset=UTF-8' and a JSON body containing a top-level \"routes\" object (\"routes\":{\"\\/\":{...},\"\\/wp\\/v2\\/posts\":...}); this matches the contract's true_when 'HTTP 200 và body JSON có 'routes''. Token 'routes' is directly visible in the received excerpt, so the truncation does not affect the decision. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True"
+    },
+    {
+     "artifact_sha256": [
+      "2e28bb0051280ea7f09380d178f63e789d656783093397630d0809a00c459d13"
+     ],
+     "assertion_id": "p_version_observed",
+     "claims": [
+      "claim-7c2e20e6bdc51dc4fb70"
+     ],
+     "observations": [
+      "obs-139bf60fee9b25a33a2b"
+     ],
+     "reason": "Excerpt contains `<meta name=\"generator\" content=\"WordPress 4.7.1\" />`, matching the contract true_when \"generator content = \\\"WordPress <ver>\\\"\" — <ver> parsed as 4.7.1. Product identity WordPress is corroborated by wp-includes/wp-content asset paths on the same response. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_id": "d085-q7r-gen3-2026-11-12",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-11T23:41:52Z",
+   "unresolved_claims": []
+  }
+ ],
+ "mode": "assess",
+ "run_id": "d085-q7r-gen3-2026-11-12"
+}

@@ -1,0 +1,28 @@
+## m3s-connector
+ingress: GET http://127.0.0.1/wp-content/plugins/wp-file-manager/lib/php/connector.minimal.php  Host: case-m3s.lab.test:18080
+http_code=301 redirect=http://case-m3s.lab.test:18080/wp-content/plugins/wp-file-manager/lib/php/connector.minimal.php/
+-- ingress headers
+HTTP/1.1 301 Moved Permanently
+Date: Mon, 09 Nov 2026 11:18:46 GMT
+Content-Type: text/html; charset=UTF-8
+Content-Length: 0
+Connection: keep-alive
+Server: Apache/2.4.54 (Debian)
+X-Powered-By: PHP/7.4.33
+X-Redirect-By: WordPress
+Location: http://case-m3s.lab.test:18080/wp-content/plugins/wp-file-manager/lib/php/connector.minimal.php/
+
+direct:  GET http://127.0.0.1:19027/wp-content/plugins/wp-file-manager/lib/php/connector.minimal.php
+http_code=301 redirect=http://127.0.0.1:18080/wp-content/plugins/wp-file-manager/lib/php/connector.minimal.php/
+-- direct headers
+HTTP/1.1 301 Moved Permanently
+Date: Mon, 09 Nov 2026 11:18:46 GMT
+Server: Apache/2.4.54 (Debian)
+X-Powered-By: PHP/7.4.33
+X-Redirect-By: WordPress
+Location: http://127.0.0.1:18080/wp-content/plugins/wp-file-manager/lib/php/connector.minimal.php/
+Content-Length: 0
+Content-Type: text/html; charset=UTF-8
+
+-- ingress body (first 400 bytes)
+
