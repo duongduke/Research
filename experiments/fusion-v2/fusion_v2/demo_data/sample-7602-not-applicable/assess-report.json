@@ -1,0 +1,999 @@
+{
+ "B": "False",
+ "P_i": [
+  "Unknown"
+ ],
+ "case_id": "CVE-2018-7602__fixed",
+ "case_metadata_source": "benchmark-case",
+ "command": "assess",
+ "conflicts": [],
+ "contracts": {
+  "demo_overlay": {
+   "n_body_required_false": 1,
+   "n_checks": 1,
+   "n_probe_additions": 1,
+   "notes": [
+    "DEMO-ONLY contract overlay for CVE-2021-24917 (methodology/fusion-v2-demo-24917-spec-2026-11-06.md §4).",
+    "It is a SEPARATE document on purpose: config/evidence-contracts.json (replay, d4f691c4…), config/evidence-contracts-live.json (v5, bf2ddee0…) and config/evidence-contracts-nuclei.json (D-073) are NOT amended. The runtime merges this overlay only when FUSION_V2_ENABLE_DEMO (or an explicit enabled=True from cli.py demo) is on; flag off -> nothing from this file is loaded.",
+    "One check: wpscan_24917_version. It maps the WPScan-detected plugin version (plugins['wps-hide-login'].version.number) to p_version_observed, i.e. the same assertion as the frozen mapping probe observe_plugin_readme_version. WPScan reads the plugin readme Stable tag, so the two claims are the SAME source (config/source-dependencies.json -> same-readme:plugin_readme) and are never counted as independent.",
+    "G7 label: validation_status='verified' is a DEMO-scope validation of the INTERPRETATION, not of a captured WPScan run. The extract/true_when/ambiguity_when rules are checked against the D-042 captures-v4 readme pair (Stable tag: 1.9 / 1.9.1) and the WPScan JSON under experiments/fusion-v2/fixtures/wpscan-24917/ is SIMULATED and labelled as such (it is not a measurement). A live WPScan capture is still required before 'demo live' may be called ready (DEMO-24917.md preflight).",
+    "false_when is null: a WPScan run that reports no plugin version is NOT evidence that the plugin is unaffected (passive detection may simply not have found it). Missing version -> Unknown.",
+    "body_required=false: the decisive signal is the tool's JSON field, not an HTTP response body; the JSON document is read in full and hashed.",
+    "No predicate_value, label, B or prediction appears here."
+   ],
+   "path": "experiments/fusion-v2/config/evidence-contracts-demo.json",
+   "pins": {
+    "plugin_slug": "wps-hide-login",
+    "wpscan_version": "3.8.28"
+   },
+   "sha256": "3f678384724d4a62f69b81fe31790b89106731e1b1446086796e9f122a0f05d4",
+   "version": "fusion-v2/evidence-contracts-demo-1"
+  },
+  "draft_overlay": null,
+  "live_v5_sha256": "82f7f7e74c995ee26db1f2ad92da12d0286f50203351aac82e04d370734261bd",
+  "merged_n_checks": 34,
+  "note": "overlays are merged in memory only; the frozen replay/live-v5 documents are not edited",
+  "nuclei_overlay": {
+   "n_body_required_false": 1,
+   "n_checks": 18,
+   "n_probe_additions": 18,
+   "notes": [
+    "Offline nuclei contract overlay for the D-091/D-092 scope (17 approved templates: 14 impact_confirmed, 2 existing config/reachability assertions, 1 unchanged 24917). SEPARATE document on purpose: the live contract config/evidence-contracts-live.json (v5) and the replay contract config/evidence-contracts.json are NOT amended. The runtime merges this overlay only when FUSION_V2_ENABLE_NUCLEI is on.",
+    "Every check transcribes the pinned template matcher and never re-implements it: true_when = the template match (=> impact_confirmed for an impact template, or the existing condition for a config/reachability template); a no-match is Unknown of that check (never False, one-sided: false_when is null everywhere).",
+    "D-092 classification: assertion=impact_confirmed is the D-072 path (b) claim (CVE-specific effect observed). p_secret_login_configured (24917) and p_config_object_readable (23752) are the EXISTING mapping conditions: those templates are config evidence, never impact. (CVE-2023-6553 moved from p_plugin_files_present to impact_confirmed under D-103; see the D-103 note.)",
+    "CVE-2024-28000 is SPLIT: block 1 (readme Stable tag + compare_versions) is a version branch and feeds B through the existing observe_wp_generator/readme path. Only blocks 2+3 (create user 201, PUT roles=administrator 200) are in true_when, so a version-only match cannot become impact_confirmed.",
+    "CVE-2021-41773 uses the DERIVED LFI-only artifact experiments/methods/nuclei/templates/derived/CVE-2021-41773-lfi.yaml (derived_of: CVE-2021-41773); its own sha256 is pinned here and in the catalog. The stock template stays blocked (CGI branch).",
+    "validation_status is the G7 gate and is factual: \"verified\" only where a saved control pair (affected match + fixed no-match) exists under experiments/methods/nuclei/scans*; otherwise \"pending\" (a True claim then stays Unknown until a control capture exists). No status was upgraded to make a verdict reachable.",
+    "State-changing templates (D-092 §7) carry their restore in the probe note: 25213 removes the uploaded file, 28121/3460/28000 remove the created user, 32243 restores the password, 10924 restores the session, 12641 is a no-match on the cohort config_off case. CVE-2023-6553 (D-103) is NOT state-changing: the filter chain uses resource=php://temp (memory-backed, no file written), it runs one read-only `id`, and the allowance records state_changing=false.",
+    "redirect = \"evidence\" everywhere: a 3xx (and its Location) is the observation; nothing is followed by the runtime. 32243's host-redirects/max-redirects are the template's own flags, allowed only for that sha by the pinned-stock gate and recorded, not executed by us.",
+    "No predicate value, label, B or prediction appears here.",
+    "D-093 §D5 (native smoke 2026-11-16): CVE-2021-41773's derived artifact sends the exact V12 GET GET /cgi-bin/.%2e/.%2e/.%2e/.%2e/etc/passwd (a read-only LFI file read; no /bin/sh, no CGI execution) and carries its own sha256 9c85e38a… in both this overlay and the catalog. That one request is authorised by a sha-scoped traversal allowance (runtime/policy.py TEMPLATE_TRAVERSAL_ALLOWANCE + runtime/nuclei_matchers.py), so the argv gate and the per-request policy agree; every other traversal, every /bin/sh and all CGI stay refused. The nginx ingress still answers it with 400 (correctly-attributed ingress limit).",
+    "D-094 (2026-11-17): nuclei_2020_25213.true_when is tightened in BOTH checks.nuclei_2020_25213 and probe_additions.CVE-2020-25213.nuclei_2020_25213 to require a non-empty added array (\"added\":[{) and the absence of errUploadFile/errPerm, so the saved failed-upload body (added:[] + errPerm) no longer matches; false_when stays null, ambiguity_when and otherwise are unchanged, and the stock template + nuclei_only baseline are untouched. probe_additions.CVE-2020-25213.nuclei_2020_25213.validation_status is pending (no genuine upload-success control), so G7 holds any impact_confirmed=True at Unknown. The env-gated runtime.profiles upload_success_contract override is removed: this JSON is the single source of truth for the witness.",
+    "D-103 (2026-11-20): nuclei_2023_6553 moves from REACHABILITY (p_plugin_files_present, readme + empty-body 200) to IMPACT (impact_confirmed). The check and the probe addition now name the DERIVED artifact experiments/methods/nuclei/templates/derived/CVE-2023-6553-impact.yaml (derived_of CVE-2023-6553, own sha256 c702fc6b…): ONE POST to /wp-content/plugins/backup-backup/includes/backup-heart.php whose Content-Dir header carries a php://filter chain that prepends exactly `<?php ob_end_flush();system(\"id\");die?>` — one hard-coded, read-only `id` (uid/gid), no /bin/sh script, no sh -c, no CGI, no webshell, no variable command, no payload file (resource=php://temp is memory-backed; state_changing=false). The flush+die form is the 2026-11-20 lab-driven revision: the earlier print-only `<?php system(\"id\");?>` measured a 0-byte body because backup-heart.php runs ob_start() -> require_once -> ob_end_clean(), which discards buffered output; ob_end_flush() ends that buffer and die terminates before ob_end_clean() runs. A full `while(ob_get_level()){ob_end_flush();}` loop was measured at 13 757 header bytes (above Apache's 8 190-byte LimitRequestFieldSize default), so it is not shipped; any nested buffer is still flushed by PHP at request shutdown. true_when requires a real id line (uid=<n>(<name>) gid=<n>(<name>)) AND status 200, so an empty-body 200 can never become impact. `empty_body_required` is dropped for this check (it belongs to the reachability witness). The request shape (a php:// wrapper in a request header) is refused by the pinned-stock gate for every artifact; only this sha256 is admitted via the sha-scoped TEMPLATE_FILTER_CHAIN_ALLOWANCE. validation_status is `pending`: the stock scans-v12 captures validate the old reachability template, not this derived impact artifact, so G7 holds any impact_confirmed=True at Unknown until a real affected-match/fixed-no-match control pair exists.",
+    "D-104 (2026-11-22): probe_additions.CVE-2023-6553.nuclei_2023_6553.validation_status is promoted pending -> verified on a measured control pair (D-104 ACCEPTED). Affected 1.3.7 cases `amh` (1.3.7 active) and `s8k` (1.3.7 inactive-files-present) -> nuclei MATCH on the derived impact artifact (sha256 c702fc6b…, rev.2 flush+die payload): HTTP 200 with the exact body `uid=33(www-data) gid=33(www-data) groups=33(www-data)` (54 B; matcher-status true). Fixed 1.3.8 case `24w` -> NO match (HTTP 200, body `Incorrect parameters.` 21 B; the filterChainFix strlen gate dies before the include), i.e. the affected-match + fixed-no-match pair the G7 convention requires. Raw captures: experiments/fusion-v2/arm-u/benchmark-n63/offline-review/6553-impact/rev2/artifacts/ (nuclei/{amh,s8k,24w}/, lab/ state snapshots, sync/ sha256 lists; SHA256SUMS verified). n=1: exactly one measurement per case (no repeated control); recorded and accepted per D-104. No other check's validation_status moved; the assertion (impact_confirmed), the matcher and every template/catalog/contract pin are unchanged. state_changing=false (file-less resource=php://temp; the before/after filesystem snapshots differ only in the header timestamp).",
+    "D-109 (2026-11-24): nuclei_2019_6340 (checks + probe_additions) now pin the DERIVED artifact experiments/methods/nuclei/templates/derived/CVE-2019-6340-hal.yaml (derived_of CVE-2019-6340, own sha256 8533a2d9…). Request, body (sha256 12a50908…, 588 bytes) and interpretation are unchanged from the stock template; the only additions are the headers Content-Type: application/hal+json and Accept: application/hal+json, which the Drupal 8 request-format negotiation requires (the stock template's POST measured 406 on all four states, a format rejection, not auth/href). The body still executes exactly one hard-coded read-only system(\"id\") - no /bin/sh, no sh -c, no CGI, no webshell, no variable command, no second request - inside the D-092/D-103 impact authorization; loopback-only and sha-scoped, with the template id binding it to CVE-2019-6340. The stock template keeps its own pin (6a345d9f…) and its bytes are unchanged. G7 stays `pending`: no control capture for this derived artifact exists yet.",
+    "v3 (2026-11-25, D-111 / GĐ4 P1b): the CVE-2019-6340 derived artifact is corrected to the lab-measured request — POST /node?_format=hal_json (collection), field_link Guzzle gadget with _links.type.href = {{BaseURL}}/rest/type/node/article, and the matcher uid=+gid=+groups= on HTTP 500 (not 200).  true_when now requires 500; ambiguity_when keeps the request-level rejections (301/302/400/401/403/404/406) and no longer swallows a 500.  The Authorization header is injected at dispatch time (runtime/auth_nuclei.py, sha-scoped) and is not part of the template, the request record or any model-visible field.  G7 stays `pending`.  No other check's interpretation, assertion or pin moved.",
+    "v3 promotion (2026-11-26, D-104/D-105 protocol, GĐ4 P4): probe_additions.CVE-2019-6340.nuclei_2019_6340.validation_status pending -> verified on the measured control pair (7fq 8.6.9 -> 500 + uid= match; 9j6 8.6.10 -> 500 generic no uid=; gc9 both-off -> 406; dnw REST-off/JSON:API-on -> 406), n=1/case, captures in targeted-gd4-p4-2026-11-25/raw/.  The document version stays `…-nuclei-3` (same practice as D-094/D-103/D-104 within v2: the version names the shape, the amendment log names the promotion).  No matcher/true_when/assertion/request and no other CVE changed.",
+    "D-114 (2026-11-26, ACCEPTED): CVE-2019-6340 gains a SECOND impact check, nuclei_2019_6340_jsonapi, pinning the derived JSON:API artifact 7d758af7… (POST /jsonapi/node/article, Content-Type/Accept application/vnd.api+json, field_link {uri, options} gadget, matcher uid=+gid=+groups= AND status 500). The REST/HAL check nuclei_2019_6340 (520cca13…, verified in d102) is byte-identical and still the first delivery path; the adapter binds the runner per CHECK (the catalog entry's new `alternates` list) because one CVE now has two pinned files. The G7 status is `verified` on the measured pair dnw (8.6.9 JSON:API on -> 500 + uid=) / dev-8610-jsonapi (8.6.10 + contrib jsonapi -> 500, no uid=), captures under gd4-jsonapi-preflight-2026-11-26/.  The document version stays `…-nuclei-3` (the version names the shape; the amendment log names each change).  No other check, request, matcher or CVE is altered."
+   ],
+   "path": "experiments/fusion-v2/config/evidence-contracts-nuclei.json",
+   "pins": {
+    "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+    "nuclei_version": "v3.11.1",
+    "template_id": "CVE-2021-24917",
+    "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+    "templates_commit": "ecfecad2dec6d5d0ea506b8a3329f0e5a0f792f5"
+   },
+   "sha256": "70d157b73b2b9451dbc693a91286bc9fee63e57c004babf8cb74aa4662e94cf0",
+   "version": "fusion-v2/evidence-contracts-nuclei-3"
+  }
+ },
+ "cve_id": "CVE-2018-7602",
+ "diagnostics": [],
+ "draft_research": null,
+ "evidence_basis": "inferred",
+ "evidence_refs": [
+  "claim-38bf03c911008c1fd763"
+ ],
+ "generated_at_utc": "2026-11-26T10:12:21Z",
+ "generation": {
+  "discriminator": "the explicit flag decides this branch; a missing drafter key/model is NEVER read as generation-off",
+  "drafter_reason": null,
+  "enabled": true,
+  "flag": "--generation on",
+  "policy": "model research+author branch (D-082 §2 / D-087 §2)",
+  "role": "drafter"
+ },
+ "generation_funnel": {
+  "applies": false,
+  "catalog_status": "out_of_scope",
+  "cve_id": "CVE-2018-7602",
+  "detail": {
+   "note": "the catalog status is not `missing` and no D-106 condition trigger applies; no generation branch applies"
+  },
+  "generation_enabled": true,
+  "legacy": {
+   "binary_dispatched": false,
+   "gate_passed": false,
+   "gate_rejected": false,
+   "output_valid": false
+  },
+  "legacy_note": "pre-D-097 terminal view for reading old reports only; `output_valid` used to count model declines as drafts (D-097 §1) and is NOT a count here",
+  "reason": "",
+  "reason_tag": null,
+  "reason_tags": [],
+  "schema": "fusion-v2/generation-funnel-2",
+  "sequence": [
+   {
+    "reached": false,
+    "reason": null,
+    "stage": "catalog_status",
+    "terminal": null
+   },
+   {
+    "reached": false,
+    "reason": null,
+    "stage": "sources",
+    "terminal": null
+   },
+   {
+    "reached": false,
+    "reason": null,
+    "stage": "generation",
+    "terminal": null
+   },
+   {
+    "reached": false,
+    "reason": null,
+    "stage": "output",
+    "terminal": null
+   },
+   {
+    "reached": false,
+    "reason": null,
+    "stage": "schema",
+    "terminal": null
+   },
+   {
+    "reached": false,
+    "reason": null,
+    "stage": "validation",
+    "terminal": null
+   },
+   {
+    "reached": false,
+    "reason": null,
+    "stage": "admission",
+    "terminal": null
+   },
+   {
+    "reached": false,
+    "reason": null,
+    "stage": "dispatch",
+    "terminal": null
+   },
+   {
+    "reached": false,
+    "reason": null,
+    "stage": "claim",
+    "terminal": null
+   }
+  ],
+  "stage_reasons": {
+   "admission": null,
+   "catalog_status": null,
+   "claim": null,
+   "dispatch": null,
+   "generation": null,
+   "output": null,
+   "schema": null,
+   "sources": null,
+   "validation": null
+  },
+  "stages": {
+   "admission_rejected": false,
+   "admitted": false,
+   "claim_accepted": false,
+   "claim_rejected": false,
+   "claim_unknown": false,
+   "draft_emitted": false,
+   "executed": false,
+   "generation_disabled": false,
+   "grammar_error": false,
+   "insufficient_sources": false,
+   "missing": false,
+   "model_called": false,
+   "model_declined": false,
+   "not_dispatched": false,
+   "provider_error": false,
+   "schema_invalid": false,
+   "schema_valid": false,
+   "sufficient_sources": false,
+   "validation_passed": false,
+   "validation_rejected": false
+  },
+  "terminal_state": "not_applicable"
+ },
+ "impact_confirmed": null,
+ "missing": [],
+ "mode": "assess",
+ "n_claims": 2,
+ "n_tasks": 2,
+ "n_verifications": 2,
+ "not_a_benchmark": true,
+ "nuclei_catalog": {
+  "amended_at": "2026-11-26",
+  "amended_by": "D-091/D-092 (2026-11-15): scope correction (15 runnable templates moved out_of_scope -> approved; 32243 via the gate allowance, 41773 via the derived LFI-only artifact). D-103 (2026-11-20): 6553 -> derived impact_confirmed artifact. D-109 (2026-11-24): 6340 -> derived hal_json impact artifact. D-111 (2026-11-25): corrected 6340 request shape + auth injection at dispatch time. D-114 (2026-11-26): CVE-2019-6340 gains its second pinned delivery path (JSON:API, check nuclei_2019_6340_jsonapi) under the new per-entry alternates list; the entry's own HAL artifact is unchanged.",
+  "counts": {
+   "approved": 17,
+   "missing": 13,
+   "out_of_scope": 2
+  },
+  "frozen": true,
+  "frozen_at": "2026-11-12",
+  "n_entries": 32,
+  "path": "experiments/fusion-v2/config/nuclei-template-catalog.json",
+  "pins": {
+   "alternate_failed": [],
+   "alternates_verified": 1,
+   "failed": [],
+   "n_alternates": 1,
+   "n_approved": 17,
+   "n_verified": 17
+  },
+  "sha256": "4fbfc8bc3aa94aa9bfe0627c28f8a57c7a84b7bef1a586e95c9c8c447952d6e6",
+  "version": "fusion-v2/nuclei-template-catalog-2"
+ },
+ "nuclei_trace": {
+  "admission": null,
+  "binary_attempt": {
+   "attempted": false,
+   "checks": [],
+   "records": []
+  },
+  "binary_result": {
+   "n": 0,
+   "records": [],
+   "results": []
+  },
+  "branch": {
+   "cve_id": "CVE-2018-7602",
+   "dispatch": "parallel",
+   "dispatch_note": "the catalog lookup + plan + research/draft/gate/admission + binary dispatch run in the Nuclei branch concurrently with the Recon branch; nuclei does not wait for Recon to finish/fail and is not picked from the planner's task list",
+   "initialised_independently": true,
+   "nuclei_branch": true,
+   "parallel_initialisation": true,
+   "recon_dependency": false,
+   "research_branch": false,
+   "transport": "http"
+  },
+  "called": {
+   "called": false,
+   "checks": [],
+   "dispatched": false,
+   "dispatched_checks": [],
+   "launched": false,
+   "records": []
+  },
+  "candidate": {
+   "check_id": null,
+   "cve_id": "CVE-2018-7602",
+   "evidence_types": [],
+   "nuclei_candidate": false,
+   "reason": "BLOCKED (D-091 disposition, D-067): the stock template logs in with {{username}}/{{password}} and follows host-redirects; Fusion v2 observes unauthenticated only, so it is excluded by an EXECUTION condition, not by a payload ban. It also stays refused by the pinned-stock gate (host-redirects/max-redirects)",
+   "source": null,
+   "template_origin": null,
+   "transport": "http"
+  },
+  "catalog_lookup": {
+   "assertion": null,
+   "catalog": {
+    "amended_at": "2026-11-26",
+    "amended_by": "D-091/D-092 (2026-11-15): scope correction (15 runnable templates moved out_of_scope -> approved; 32243 via the gate allowance, 41773 via the derived LFI-only artifact). D-103 (2026-11-20): 6553 -> derived impact_confirmed artifact. D-109 (2026-11-24): 6340 -> derived hal_json impact artifact. D-111 (2026-11-25): corrected 6340 request shape + auth injection at dispatch time. D-114 (2026-11-26): CVE-2019-6340 gains its second pinned delivery path (JSON:API, check nuclei_2019_6340_jsonapi) under the new per-entry alternates list; the entry's own HAL artifact is unchanged.",
+    "counts": {
+     "approved": 17,
+     "missing": 13,
+     "out_of_scope": 2
+    },
+    "frozen": true,
+    "frozen_at": "2026-11-12",
+    "n_entries": 32,
+    "path": "experiments/fusion-v2/config/nuclei-template-catalog.json",
+    "pins": {
+     "alternate_failed": [],
+     "alternates_verified": 1,
+     "failed": [],
+     "n_alternates": 1,
+     "n_approved": 17,
+     "n_verified": 17
+    },
+    "sha256": "4fbfc8bc3aa94aa9bfe0627c28f8a57c7a84b7bef1a586e95c9c8c447952d6e6",
+    "version": "fusion-v2/nuclei-template-catalog-2"
+   },
+   "contract_check_id": null,
+   "cve_id": "CVE-2018-7602",
+   "reason": "BLOCKED (D-091 disposition, D-067): the stock template logs in with {{username}}/{{password}} and follows host-redirects; Fusion v2 observes unauthenticated only, so it is excluded by an EXECUTION condition, not by a payload ban. It also stays refused by the pinned-stock gate (host-redirects/max-redirects)",
+   "status": "out_of_scope",
+   "template_id": "CVE-2018-7602",
+   "template_origin": null,
+   "transport": "http"
+  },
+  "claims": {
+   "accepted": [],
+   "n": 0,
+   "records": [],
+   "rejected": []
+  },
+  "draft": null,
+  "draft_generated": null,
+  "draft_http": {
+   "checks": [],
+   "ran": false,
+   "records": []
+  },
+  "draft_research": null,
+  "execution_gate": null,
+  "fixture_run": {
+   "checks": [],
+   "ran": false,
+   "records": []
+  },
+  "missing": null,
+  "no_match": [],
+  "note": "stages are separate: candidate -> scheduled -> planner_chose -> process_started -> process_exited -> parsed -> claim accepted/rejected. `called.called` is true when a launched native process produced an observation; `called.launched` is true whenever the process started, even if a later parse/matcher stage failed (D-093 §D1). A fixture replay (fixture_run) and a draft HTTP probe (draft_http) are separate states and never count as a binary call. A no-match keeps the claim Unknown (one-sided contract), never False. `draft_research` is the model research+author step (no target contact).",
+  "out_of_scope": {
+   "cve_id": "CVE-2018-7602",
+   "note": "policy-blocked template: no candidate is created and no draft re-opens it",
+   "nuclei_out_of_scope": true,
+   "reason": "BLOCKED (D-091 disposition, D-067): the stock template logs in with {{username}}/{{password}} and follows host-redirects; Fusion v2 observes unauthenticated only, so it is excluded by an EXECUTION condition, not by a payload ban. It also stays refused by the pinned-stock gate (host-redirects/max-redirects)",
+   "template_id": "CVE-2018-7602"
+  },
+  "parsed": {
+   "n": 0,
+   "records": []
+  },
+  "planner_chose": {
+   "checks": [],
+   "chosen": false,
+   "records": [],
+   "selected_by": null
+  },
+  "process_exited": {
+   "n": 0,
+   "records": []
+  },
+  "process_started": {
+   "checks": [],
+   "records": [],
+   "started": false
+  },
+  "runner_error": {
+   "n": 0,
+   "records": []
+  },
+  "scheduled": {
+   "assertion": null,
+   "check_id": null,
+   "checks": [],
+   "cve_id": "CVE-2018-7602",
+   "draft_execution": null,
+   "evidence_types": [],
+   "execution_gate": null,
+   "nuclei_scheduled": false,
+   "reason": "BLOCKED (D-091 disposition, D-067): the stock template logs in with {{username}}/{{password}} and follows host-redirects; Fusion v2 observes unauthenticated only, so it is excluded by an EXECUTION condition, not by a payload ban. It also stays refused by the pinned-stock gate (host-redirects/max-redirects)",
+   "runner": null,
+   "template_id": "CVE-2018-7602",
+   "template_origin": null,
+   "transport": "http"
+  },
+  "sequence": [
+   {
+    "kind": "catalog_lookup",
+    "seq": 5
+   },
+   {
+    "kind": "nuclei_branch",
+    "seq": 6
+   },
+   {
+    "kind": "nuclei_out_of_scope",
+    "seq": 7
+   },
+   {
+    "kind": "nuclei_candidate",
+    "seq": 8
+   },
+   {
+    "kind": "nuclei_scheduled",
+    "seq": 9
+   }
+  ],
+  "transport": "http"
+ },
+ "ok": true,
+ "outputs": {
+  "api_attempts": "api-attempts.jsonl",
+  "assess_report": "assess-report.json",
+  "decisions": "decisions.json",
+  "ledger": "ledger.jsonl",
+  "manifest": "manifest.json",
+  "provenance": "provenance.json",
+  "raw_manifest": "raw-manifest.json"
+ },
+ "policy": {
+  "case_metadata": "evaluator-side label-free product/identity view only",
+  "cve_knowledge": "frozen mapping + public snapshot (no lab metadata sent to a model)",
+  "loopback_native_tools": true,
+  "redirect_followed": false,
+  "tool_flags": [
+   "FUSION_V2_ENABLE_NUCLEI",
+   "FUSION_V2_ENABLE_DEMO"
+  ],
+  "worker_mode": "evidence"
+ },
+ "prediction": "Not Applicable",
+ "profiles": [
+  {
+   "applied_by": "config/evidence-contracts-nuclei.json",
+   "check_ids": [
+    "nuclei_2020_25213"
+   ],
+   "cve_ids": [
+    "CVE-2020-25213"
+   ],
+   "note": "the historical stock template and the standalone nuclei_only baseline are unchanged; only the Fusion v2 conclusion path is tightened by the contract",
+   "observed_non_witness": {
+    "response_shape": "{\"added\":[],\"warning\":[\"errUploadFile\",\"poc.txt\",\"errPerm\"],\"removed\":[]}",
+    "why_not_a_witness": "an empty `added` list with an errUploadFile/errPerm warning means the upload was refused; it witnesses endpoint reachability, not that a file was written (D-093 §D3, D-094)."
+   },
+   "runtime_override": false,
+   "status": "superseded by D-094: the tightened upload-success witness is applied by config/evidence-contracts-nuclei.json (nuclei_2020_25213); no runtime profile and no env flag exist",
+   "version": "d094-upload-success-witness-2026-11-17"
+  }
+ ],
+ "provenance_note": "Version evidence is reported with the check/tool/raw artifact that actually produced it (version_claims). A WPScan no-match/no-version keeps its own Unknown claim and raw ref; it is never relabelled from an internal readme probe.",
+ "reason": "branch a: B=False (B=False from the annotated boolean version condition p_core_version_lt_759 (accepted claim) ∧ identity p_product_drupal7 accepted True)",
+ "rounds": 2,
+ "run_id": "n63-v2-on-8wr",
+ "run_status": "completed",
+ "scheduler": {
+  "branches": {
+   "nuclei": {
+    "finished": 0.000833,
+    "started": 0.000769
+   },
+   "recon": {
+    "finished": 41.408427,
+    "started": 0.000304
+   }
+  },
+  "coordination": [],
+  "mode": "parallel",
+  "note": "parallel: the Recon branch (planner loop) and the Nuclei branch (catalog lookup / research+gate+admission / binary dispatch) run in two threads; each result is verified into the shared ledger when it completes and the run does not finalize before the nuclei branch ends. A state-changing operation is coordinated as one operation (dependency recorded), not by serializing the whole pair.",
+  "records": [
+   {
+    "branch": "scheduler",
+    "branches": [
+     "recon",
+     "nuclei"
+    ],
+    "kind": "scheduler",
+    "mode": "parallel",
+    "note": "both initial branches are launched concurrently",
+    "t": 0.000282
+   },
+   {
+    "branch": "recon",
+    "kind": "branch_started",
+    "t": 0.000309,
+    "thread": "MainThread"
+   },
+   {
+    "branch": "nuclei",
+    "kind": "branch_started",
+    "t": 0.000772,
+    "thread": "nuclei-branch_0"
+   },
+   {
+    "branch": "nuclei",
+    "check_id": null,
+    "dispatched": false,
+    "duration_s": 6.4e-05,
+    "kind": "branch_finished",
+    "reason": "BLOCKED (D-091 disposition, D-067): the stock template logs in with {{username}}/{{password}} and follows host-redirects; Fusion v2 observes unauthenticated only, so it is excluded by an EXECUTION condition, not by a payload ban. It also stays refused by the pinned-stock gate (host-redirects/max-redirects)",
+    "t": 0.000836,
+    "task_id": null
+   },
+   {
+    "branch": "recon",
+    "duration_s": 41.408123,
+    "kind": "branch_finished",
+    "nuclei_dispatched": false,
+    "reason": "loop-ended",
+    "t": 41.408433
+   }
+  ],
+  "request_dedupe": [],
+  "runtimes_overlap": true
+ },
+ "state_changes": {
+  "entries": [],
+  "n": 0,
+  "note": "state-changing probes are bounded to one request per assessment and admitted only by the D-107 sha-scoped allowance; the posted comment must be deleted (by its marker) and verified before the clone is reused",
+  "restore": [],
+  "restore_required": false
+ },
+ "status_note": "run_status: completed | partial | error. 'partial' means at least one tool_error/unavailable observation or an early stop (no-progress / conflict / planner stop); the verdict may still be Unknown. 'error' is an infrastructure/provider failure and is never converted into a verdict or into mock output.",
+ "steps": [
+  {
+   "assertions": [
+    "p_product_drupal7"
+   ],
+   "check_id": "observe_xgenerator_drupal",
+   "claims": [
+    {
+     "acceptance": "accepted",
+     "assertion_id": "p_product_drupal7",
+     "claim_id": "claim-38bf03c911008c1fd763",
+     "evidence_refs": [
+      "obs-c13871d32cd9364ad28e"
+     ],
+     "observation_ids": [
+      "obs-c13871d32cd9364ad28e"
+     ],
+     "reason": "Contract true_when: X-Generator khớp '/^Drupal 7\\b/'. Observation obs-c13871d32cd9364ad28e carries the header line 'X-Generator: Drupal 7 (http://drupal.org)' (and the matching meta generator tag), which matches the anchored pattern for 'Drupal 7' with a word boundary; validation.status is 'verified', so True is permitted. Version object omitted because the assertion is a product-identity check (p_product_drupal7), not p_version_observed. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True",
+     "version": null
+    }
+   ],
+   "observations": [
+    {
+     "artifact_hashes": [
+      "6313563e9f262f33636cb01667736c14a852d4c67bcbf18eb6aa80dbd7546367"
+     ],
+     "artifact_refs": [
+      "/home/walkzz/n63-targeted-d103-2026-11-26/v2-on/runs/8wr/raw/asm-ec6e097a1cd89a0efa3b07d5/observe_xgenerator_drupal-0.txt"
+     ],
+     "execution_status": "ok",
+     "observation_id": "obs-c13871d32cd9364ad28e",
+     "predicate_value": null,
+     "reason": null,
+     "source": "live-http:200",
+     "tool": "live-http",
+     "tool_version": "live-http-1"
+    }
+   ],
+   "role": "recon",
+   "task_id": "task-8bb31dd8720604ff4150",
+   "verifier": {
+    "acceptance": "accepted",
+    "checks": {
+     "conflict": {
+      "conflict": false
+     },
+     "dependency": {
+      "group": "same-response:drupal_x_generator",
+      "independent": true
+     },
+     "evidence_refs": "ok",
+     "evidence_view": [
+      {
+       "artifact_ref": "/home/walkzz/n63-targeted-d103-2026-11-26/v2-on/runs/8wr/raw/asm-ec6e097a1cd89a0efa3b07d5/observe_xgenerator_drupal-0.txt",
+       "artifact_sha256": "6313563e9f262f33636cb01667736c14a852d4c67bcbf18eb6aa80dbd7546367",
+       "check_id": "observe_xgenerator_drupal",
+       "contract": null,
+       "excerpt": "HTTP/1.1 200 OK\nDate: Thu, 26 Nov 2026 10:11:51 GMT\nContent-Type: text/html; charset=utf-8\nContent-Length: 7652\nConnection: close\nServer: Apache/2.4.25 (Debian)\nX-Powered-By: PHP/7.2.15\nExpires: Sun, 19 Nov 1978 05:00:00 GMT\nCache-Control: no-cache, must-revalidate\nX-Content-Type-Options: nosniff\nContent-Language: en\nX-Frame-Options: SAMEORIGIN\nX-Generator: Drupal 7 (http://drupal.org)\nVary: Accept-Encoding\n\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML+RDFa 1.0//EN\"\n  \"http://www.w3.org/MarkUp/DTD/xhtml-rdfa-1.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" version=\"XHTML+RDFa 1.0\" dir=\"ltr\"\n  xmlns:content=\"http://purl.org/rss/1.0/modules/content/\"\n  xmlns:dc=\"http://purl.org/dc/terms/\"\n  xmlns:foaf=\"http://xmlns.com/foaf/0.1/\"\n  xmlns:og=\"http://ogp.me/ns#\"\n  xmlns:rdfs=\"http://www.w3.org/2000/01/rdf-schema#\"\n  xmlns:sioc=\"http://rdfs.org/sioc/ns#\"\n  xmlns:sioct=\"http://rdfs.org/sioc/types#\"\n  xmlns:skos=\"http://www.w3.org/2004/02/skos/core#\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema#\">\n\n<head profile=\"http://www.w3.org/1999/xhtml/vocab\">\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n<meta name=\"Generator\" content=\"Drupal 7 (http://drupal.org)\" />\n<link rel=\"shortcut icon\" href=\"<redacted>misc/favicon.ico\" type=\"image/vnd.microsoft.icon\" />\n  <title>Welcome to Drupal | Drupal</title>\n  <style type=\"text/css\" media=\"all\">\n@import url(\"<redacted>modules/system/system.base.css?tmpbpe\");\n@import url(\"<redacted>modules/system/system.menus.css?tmpbpe\");\n@import url(\"<redacted>modules/system/system.messages.css?tmpbpe\");\n@import url(\"<redacted>modules/system/system.theme.css?tmpbpe\");\n</style>\n<style type=\"text/css\" media=\"all\">\n@import url(\"<redacted>modules/comment/comment.css?tmpbpe\");\n@import url(\"<redacted>modules/field/theme/field.css?tmpbpe\");\n@import url(\"<redacted>modules/node/node.css?tmpbpe\");\n@import url(\"<redacted>modules/search/search.css?tmpbpe\");\n@import url(\"<redacted>modules/user/user.css?tmpbpe\");\n</style>\n<style type=\"text/css\" media=\"all\">\n@import url(\"<redacted>themes/bartik/css/layout.css?tmpbpe\");\n@import url(\"<redacted>themes/bartik/css/style.css?tmpbpe\");\n@import url(\"<redacted>themes/bartik/css/colors.css?tmpbpe\");\n</style>\n<style type=\"text/css\" media=\"print\">\n@import url(\"<redacted>themes/bartik/css/print.css?tmpbpe\");\n</style>\n\n<!--[if lte IE 7]>\n<link type=\"text/css\" rel=\"stylesheet\" href=\"<redacted>themes/bartik/css/ie.css?tmpbpe\" media=\"all\" />\n<![endif]-->\n\n<!--[if IE 6]>\n<link type=\"text/css\" rel=\"stylesheet\" href=\"<redacted>themes/bartik/css/ie6.css?tmpbpe\" media=\"all\" />\n<![endif]-->\n  <script type=\"text/javascript\" src=\"<redacted>misc/jquery.js?v=1.4.4\"></script>\n<script type=\"text/javascript\" src=\"<redacted>misc/jquery.once.js?v=1.2\"></script>\n<script type=\"text/javascript\" src=\"<redacted>misc/drupal.js?tmpbpe\"></script>\n<script type=\"text/javascript\">\n<!--//--><![CDATA[//><!--\njQuery.extend(Drupal.settings, {\"basePath\":\"\\/\",\"pathPrefix\":\"\",\"ajaxPageState\":{\"theme\":\"bartik\",\"theme_token\":<redacted>,\"js\":{\"misc\\/jquery.js\":1,\"misc\\/jquery.once.js\":1,\"misc\\/drupal.js\":1},\"css\":{\"modules\\/system\\/system.base.css\":1,\"modules\\/system\\/system.menus.css\":1,\"modules\\/system\\/system.messages.css\":1,\"modules\\/system\\/system.theme.css\":1,\"modules\\/comment\\/comment.css\":1,\"modules\\/field\\/theme\\/field.css\":1,\"modules\\/node\\/node.css\":1,\"modules\\/search\\/search.css\":1,\"modules\\/user\\/user.css\":1,\"themes\\/bartik\\/css\\/layout.css\":1,\"themes\\/bartik\\/css\\/style.css\":1,\"themes\\/bartik\\/css\\/colors.css\":1,\"themes\\/bartik\\/css\\/print.css\":1,\"themes\\/bartik\\/css\\/ie.css\":1,\"themes\\/bartik\\/css\\/ie6.css\":1}},\"urlIsAjaxTrusted\":{\"\\/node?destination=node\":true}});\n//--><!]]>\n</script>\n</head>\n<body class=\"html front not-logged-in one-sidebar sidebar-first page-node\" >\n  <div id=\"skip-link\">\n    <a href=\"#main-content\" class=\"element-invisible element-focusable\">Skip to main content</a>\n  </div>\n    <div id=\"page-wrapper\"><div id=\"page\">\n\n  <div id=\"header\" class=\"without-secondary-menu\"><div class=\"section clearfix\">\n\n          <a href=\"/\" title=\"Home\" rel=\"home\" id=\"logo\">\n        <img src=\"<redacted>themes/bartik/logo.png\" alt=\"Home\" />\n      </a>\n    \n          <div id=\"name-and-slogan\">\n\n                              <div id=\"site-name\">\n              <strong>\n                <a href=\"/\" title=\"Home\" rel=\"home\"><span>Drupal</span></a>\n              </strong>\n            </div>\n                  \n        \n      </div> <!-- /#name-and-slogan -->\n    \n    \n          <div id=\"main-menu\" class=\"navigation\">\n        <h2 class=\"element-invisible\">Main menu</h2><ul id=\"main-menu-links\" class=\"links clearfix\"><li class=\"menu-219 first last active\"><a href=\"/\" class=\"active\">Home</a></li>\n</ul>      </div> <!-- /#main-menu -->\n    \n    \n  </div></div> <!-- /.section, /#header -->\n\n  \n  \n  <div id=\"main-wrapper\" class=\"clearfix\"><div id=\"main\" class=\"clearfix\">\n\n    \n          <div id=\"sidebar-first\" class=\"column sidebar\"><div class=\"section\">\n          <div class=\"region region-sidebar-first\">\n    <div id=\"block-user-login\" class=\"block block-user\">\n\n    <h2>User login</h2>\n  \n  <div class=\"content\">\n    <form action=\"/node?destination=node\" method=\"post\" id=\"user-login-form\" accept-charset=\"UTF-8\"><div><div class=\"form-item form-type-textfield form-item-name\">\n  <label for=\"edit-name\">Username <span class=\"form-required\" title=\"This field is required.\">*</span></label>\n <input type=\"text\" id=\"edit-name\" name=\"name\" value=\"\" size=\"15\" maxlength=\"60\" class=\"form-text required\" />\n</div>\n<div class=\"form-item form-type-password form-item-pass\">\n  <label for=\"edit-pass\">Password <span class=\"form-required\" title=\"This field is required.\">*</span></label>\n <input type=\"password\" id=\"edit-pass\" name=\"pass\" size=\"15\" maxlength=\"128\" class=\"form-text required\" />\n</div>\n<div class=\"item-list\"><ul><li class=\"first\"><a href=\"/user/register\" title=\"Create a new user account.\">Create new account</a></li>\n<li class=\"last\"><a href=\"/user/password\" title=\"Request new password via e-mail.\">Request new password</a></li>\n</ul></div><input type=\"hidden\" name=\"form_build_id\" value=\"form-PqHYDaxtFiwc5Xmem0m_90Ox1gBN_np_T_ddtkcAlNE\" />\n<input type=\"hidden\" name=\"form_id\" value=\"user_login_block\" />\n<div class=\"form-actions form-wrapper\" id=\"edit-actions\"><input type=\"submit\" id=\"edit-submit\" name=\"op\" value=\"Log in\" class=\"form-submit\" /></div></div></form>  </div>\n</div>\n  </div>\n      </div></div> <!-- /.section, /#sidebar-first -->\n    \n    <div id=\"content\" class=\"column\"><div class=\"section\">\n            <a id=\"main-content\"></a>\n                    <h1 class=\"title\" id=\"page-title\">\n          Welcome to Drupal        </h1>\n                          <div class=\"tabs\">\n                  </div>\n                          <div class=\"region region-content\">\n    <div id=\"block-system-main\" class=\"block block-system\">\n\n    \n  <div class=\"content\">\n    <div id=\"first-time\"><p>No front page content has been created yet.</p></div>  </div>\n</div>\n  </div>\n      \n    </div></div> <!-- /.section, /#content -->\n\n    \n  </div></div> <!-- /#main, /#main-wrapper -->\n\n  \n  <div id=\"footer-wrapper\"><div class=\"section\">\n\n    \n          <div id=\"footer\" class=\"clearfix\">\n          <div class=\"region region-footer\">\n    <div id=\"block-system-powered-by\" class=\"block block-system\">\n\n    \n  <div class=\"content\">\n    <span>Powered by <a href=\"https://www.drupal.org\">Drupal</a></span>  </div>\n</div>\n  </div>\n      </div> <!-- /#footer -->\n    \n  </div></div> <!-- /.section, /#footer-wrapper -->\n\n...[excerpt truncated]"
+      }
+     ],
+     "g7": "verified",
+     "hash": "ok",
+     "scope": "ok"
+    },
+    "conflict": false,
+    "dependency_group": "same-response:drupal_x_generator",
+    "extracted_version": null,
+    "independent": true,
+    "reason": "Contract true_when: X-Generator khớp '/^Drupal 7\\b/'. Observation obs-c13871d32cd9364ad28e carries the header line 'X-Generator: Drupal 7 (http://drupal.org)' (and the matching meta generator tag), which matches the anchored pattern for 'Drupal 7' with a word boundary; validation.status is 'verified', so True is permitted. Version object omitted because the assertion is a product-identity check (p_product_drupal7), not p_version_observed. | accepted: schema + evidence refs + hash + scope + G7 + contract"
+   }
+  },
+  {
+   "assertions": [
+    "p_core_version_lt_759"
+   ],
+   "check_id": "observe_changelog_version",
+   "claims": [
+    {
+     "acceptance": "accepted",
+     "assertion_id": "p_core_version_lt_759",
+     "claim_id": "claim-569764dbb978de949a28",
+     "evidence_refs": [
+      "obs-3134a28ece0516059195"
+     ],
+     "observation_ids": [
+      "obs-3134a28ece0516059195"
+     ],
+     "reason": "HTTP 200 and the body parses the token `Drupal 7.59, 2018-04-25` at the top of the changelog, so <xx>=59. Contract false_when: 'HTTP 200 và parse được token `Drupal 7.<xx>` với `<xx> >= 59`' — 59 >= 59 holds, so the predicate core version < 7.59 is False. Contract validation_status is verified, so a True/False decision is permitted. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "False",
+     "version": "7.59"
+    }
+   ],
+   "observations": [
+    {
+     "artifact_hashes": [
+      "ab64c2edb7c15e96a3a33cd0698a4bf7916cf99698a3eec597f4c8b9279b36f8"
+     ],
+     "artifact_refs": [
+      "/home/walkzz/n63-targeted-d103-2026-11-26/v2-on/runs/8wr/raw/asm-ec6e097a1cd89a0efa3b07d5/observe_changelog_version-0.txt"
+     ],
+     "execution_status": "ok",
+     "observation_id": "obs-3134a28ece0516059195",
+     "predicate_value": null,
+     "reason": null,
+     "source": "live-http:200",
+     "tool": "live-http",
+     "tool_version": "live-http-1"
+    }
+   ],
+   "role": "recon",
+   "task_id": "task-4113573d4ddd36989812",
+   "verifier": {
+    "acceptance": "accepted",
+    "checks": {
+     "conflict": {
+      "conflict": false
+     },
+     "dependency": {
+      "group": null,
+      "independent": true
+     },
+     "evidence_refs": "ok",
+     "evidence_view": [
+      {
+       "artifact_ref": "/home/walkzz/n63-targeted-d103-2026-11-26/v2-on/runs/8wr/raw/asm-ec6e097a1cd89a0efa3b07d5/observe_changelog_version-0.txt",
+       "artifact_sha256": "ab64c2edb7c15e96a3a33cd0698a4bf7916cf99698a3eec597f4c8b9279b36f8",
+       "check_id": "observe_changelog_version",
+       "contract": null,
+       "excerpt": "HTTP/1.1 200 OK\nDate: Thu, 26 Nov 2026 10:12:10 GMT\nContent-Type: text/plain\nContent-Length: 111979\nConnection: close\nServer: Apache/2.4.25 (Debian)\nLast-Modified: Wed, 25 Apr 2018 15:32:27 GMT\nETag: \"1b56b-56aadfa6eb8c0\"\nAccept-Ranges: bytes\nVary: Accept-Encoding\n\n\nDrupal 7.59, 2018-04-25\n-----------------------\n- Fixed security issues (remote code execution). See SA-CORE-2018-004.\n\nDrupal 7.58, 2018-03-28\n-----------------------\n- Fixed security issues (multiple vulnerabilities). See SA-CORE-2018-002.\n\nDrupal 7.57, 2018-02-21\n-----------------------\n- Fixed security issues (multiple vulnerabilities). See SA-CORE-2018-001.\n\nDrupal 7.56, 2017-06-21\n-----------------------\n- Fixed security issues (access bypass). See SA-CORE-2017-003.\n\nDrupal 7.55, 2017-06-07\n-----------------------\n- Fixed incompatibility with PHP versions 7.0.19 and 7.1.5 due to duplicate\n  DATE_RFC7231 definition.\n- Made Drupal core pass all automated tests on PHP 7.1.\n- Allowed services such as Let's Encrypt to work with Drupal on Apache, by\n  making Drupal's .htaccess file allow access to the .well-known directory\n  defined by RFC 5785.\n- Made new Drupal sites work correctly on Apache 2.4 when the mod_access_compat\n  Apache module is disabled.\n- Fixed Drupal's URL-generating functions to always encode '[' and ']' so that\n  the URLs will pass HTML5 validation.\n- Various additional bug fixes.\n- Various API documentation improvements.\n- Additional automated test coverage.\n\nDrupal 7.54, 2017-02-01\n-----------------------\n- Modules are now able to define theme engines (API addition:\n  https://www.drupal.org/node/2826480).\n- Logging of searches can now be disabled (new option in the administrative\n  interface).\n- Added menu tree render structure to (pre-)process hooks for theme_menu_tree()\n  (API addition: https://www.drupal.org/node/2827134).\n- Added new function for determining whether an HTTPS request is being served\n  (API addition: https://www.drupal.org/node/2824590).\n- Fixed incorrect default value for short and medium date formats on the date\n  type configuration page.\n- File validation error message is now removed after subsequent upload of valid\n  file.\n- Numerous bug fixes.\n- Numerous API documentation improvements.\n- Additional performance improvements.\n- Additional automated test coverage.\n\nDrupal 7.53, 2016-12-07\n-----------------------\n- Fixed drag and drop support on newer Chrome/IE 11+ versions after 7.51 update\n  when jQuery is updated to 1.7-1.11.0.\n\nDrupal 7.52, 2016-11-16\n-----------------------\n- Fixed security issues (multiple vulnerabilities). See SA-CORE-2016-005.\n\nDrupal 7.51, 2016-10-05\n-----------------------\n- The Update module now also checks for updates to a disabled theme that is\n  used as an admin theme.\n- Exceptions thrown in dblog_watchdog() are now caught and ignored.\n- Clarified the warning that appears when modules are missing or have moved.\n- Log messages are now XSS filtered on display.\n- Draggable tables now work on touch screen devices.\n- Added a setting for allowing double underscores in CSS identifiers\n  (https://www.drupal.org/node/2810369).\n- If a user navigates away from a page while an Ajax request is running they\n  will no longer get an error message saying \"An Ajax HTTP request terminated\n  abnormally\".\n- The system_region_list() API function now takes an optional third parameter\n  which allows region name translations to be skipped when they are not needed\n  (API addition: https://www.drupal.org/node/2810365).\n- Numerous performance improvements.\n- Numerous bug fixes.\n- Numerous API documentation improvements.\n- Additional automated test coverage.\n\nDrupal 7.50, 2016-07-07 \n-----------------------\n- Added a new \"administer fields\" permission for trusted users, which is\n  required in addition to other permissions to use the field UI\n  (https://www.drupal.org/node/2483307).\n- Added clickjacking protection to Drupal core by setting the X-Frame-Options\n  header to SAMEORIGIN by default (https://www.drupal.org/node/2735873).\n- Added support for full UTF-8 (emojis, Asian symbols, mathematical symbols) on\n  MySQL and other database drivers when the site and database are configured to\n  allow it (https://www.drupal.org/node/2761183).\n- Improved performance by avoiding a re-scan of directories when a file is\n  missing; instead, trigger a PHP warning (minor API change:\n  https://www.drupal.org/node/2581445).\n- Made it possible to use any PHP callable in Ajax form callbacks, form API\n  form-building functions, and form API wrapper callbacks (API addition:\n  https://www.drupal.org/node/2761169).\n- Fixed that following a password reset link while logged in leaves users unable\n  to change their password (minor user interface change:\n  https://www.drupal.org/node/2759023).\n- Implemented various fixes for automated test failures on PHP 5.4+ and PHP 7.\n  Drupal core automated tests now pass in these environments.\n- Improved support for PHP 7 by fixing various problems.\n- Fixed various bugs with PHP 5.5+ imagerotate(), including when incorrect\n  color indices are passed in.\n- Fixed a regression introduced in Drupal 7.43 that allowed files uploaded by\n  anonymous users to be lost after form validation errors, and that also caused\n  regressions with certain contributed modules.\n- Fixed a regression introduced in Drupal 7.36 which caused the default value\n  of hidden textarea fields to be ignored.\n- Fixed robots.txt to allow search engines to access CSS, JavaScript and image\n  files.\n- Changed wording on the Update Manager settings page to clarify that the\n  option to check for disabled module updates also applies to uninstalled\n  modules (administrative-facing translatable string change).\n- Changed the help text when editing menu links and configuring URL redirect\n  actions so that it does not reference \"Drupal\" or the drupal.org website\n  (administrative-facing translatable string change).\n- Fixed the locale safety check that is used to ensure that translations are\n  safe to allow for tokens in the href/src attributes of translated strings.\n- Fixed that URL generation only works on port 80 when using domain based\n  language negotation.\n- Made method=\"get\" forms work inside the administrative overlay. The fix adds\n  a new hidden field to these forms when they appear inside the overlay (minor\n  data structure change).\n- Increased maxlength of menu link title input fields in the node form and\n  menu link form from 128 to 255 characters.\n- Removed meaningless post-check=0 and pre-check=0 cache control headers from\n  Drupal HTTP responses.\n- Added a .editorconfig file to auto-configure editors that support it.\n- Added --directory option to run-tests.sh for easier test discovery of all\n  tests within a project.\n- Made run-tests.sh exit with a failure code when there are test fails or\n  problems running the script.\n- Fixed that cookies from previous tests are still present when a new test\n  starts in DrupalWebTestCase.\n- Improved performance of queries on the {authmap} database table.\n- Fixed handling of missing files and functions inside the registry.\n- Fixed Ajax handling for tableselect form elements that use checkboxes.\n- Fixed a bug which caused ip_address() to return nothing when the client IP\n  address and proxy IP address are the same.\n- Added a new option to format_xml_elements() to allow for already encoded\n  values.\n- Changed the {history} table's node ID field to be an unsigned integer, to\n  match the same field in the {node} table and to prevent errors with very\n  large node IDs.\n- Added an explicit page callback to the \"admin/people/create\" menu item in the\n  User module (minor data structure change). Previously this automatically\n  inherited the page callback from the parent \"admin/people\" menu item, which\n  broke contributed modules that override the \"admin/people\" page.\n- Numerous small bug fixes.\n- Numerous API documentation improvements.\n- Additional automated test coverage.\n\nDrupal 7.44, 2016-06-15\n-----------------------\n- Fixed security i\n...[excerpt truncated]"
+      }
+     ],
+     "g7": "verified",
+     "hash": "ok",
+     "scope": "ok"
+    },
+    "conflict": false,
+    "dependency_group": null,
+    "extracted_version": null,
+    "independent": true,
+    "reason": "HTTP 200 and the body parses the token `Drupal 7.59, 2018-04-25` at the top of the changelog, so <xx>=59. Contract false_when: 'HTTP 200 và parse được token `Drupal 7.<xx>` với `<xx> >= 59`' — 59 >= 59 holds, so the predicate core version < 7.59 is False. Contract validation_status is verified, so a True/False decision is permitted. | accepted: schema + evidence refs + hash + scope + G7 + contract"
+   }
+  }
+ ],
+ "stop_reason": "enough-evidence",
+ "target": "http://case-8wr.lab.test:18080",
+ "tool_sequence": [
+  "observe_xgenerator_drupal",
+  "observe_changelog_version"
+ ],
+ "tools": {
+  "allow_native_tools": true,
+  "decision_policy": {
+   "eligible_when": [
+    "recon identified the platform as WordPress",
+    "the CVE product is a WordPress plugin with a known plugin token/slug",
+    "the missing assertion is the plugin version/identity (p_version_observed)"
+   ],
+   "no_match_semantics": "passive WPScan with no plugin version -> claim Unknown with its own raw ref/reason.  The coordinator may then run the readme probe as a separate claim.  Absence in passive output is never evidence of absence, and no internal probe may be relabelled as WPScan evidence.",
+   "out_of_scope": [
+    "non-WordPress targets",
+    "unknown plugin slug",
+    "precondition or impact claims (WPScan observes version/identity only)",
+    "active enumeration, api-token or credential-attack profiles"
+   ],
+   "prefer_readme_when": [
+    "the plugin readme is reachable and yields a parseable Stable tag version",
+    "WPScan would read the same readme source (same-readme dependency), so it adds no independent confirmation"
+   ],
+   "use_wpscan_when": [
+    "the readme probe is blocked, 404/403, truncated or coverage-incomplete",
+    "the readme probe returns an ambiguous or unparseable Stable tag",
+    "the readme-derived version conflicts with another observation and a second channel is needed to adjudicate",
+    "the readme probe's plugin token does not match the CVE product"
+   ],
+   "version": "assess-tool-policy-2026-11-06"
+  },
+  "enabled": true,
+  "note": "tool overlays loaded; the planner may choose nuclei/WPScan candidates",
+  "nuclei": {
+   "binary_sha256": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+   "candidate": {
+    "admission": null,
+    "admission_id": null,
+    "catalog_status": "out_of_scope",
+    "draft_execution": null,
+    "execution_gate": null,
+    "native_binding": null,
+    "scheduled_check": null,
+    "template_origin": null
+   },
+   "is_live": true,
+   "runner": "nuclei-subprocess",
+   "runner_binding": {
+    "admission_id": null,
+    "bound_to": "default-pinned",
+    "template_id": "CVE-2021-24917",
+    "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21"
+   },
+   "template_id": "CVE-2021-24917",
+   "template_rel": "http/cves/2021/CVE-2021-24917.yaml",
+   "template_sha256": "284256028761e20c97bad3ab670e6f1bd3d9e2a66cc4f897f2114fa467b6cd21",
+   "version": "v3.11.1"
+  },
+  "requested": "on",
+  "transport": "http",
+  "wpscan": {
+   "dispatch": {
+    "assertion_missing": true,
+    "basis": "wired wpscan_* contract + product + missing assertion (never the eligibility field)",
+    "candidate": false,
+    "checks": [
+     "wpscan_24917_version"
+    ],
+    "contract_wired": true,
+    "product_is_wordpress_plugin": false,
+    "reasons": [
+     "CVE product is not a WordPress plugin"
+    ],
+    "runner_invoked": false,
+    "target_assertion": "p_version_observed"
+   },
+   "eligibility": {
+    "check_id": "wpscan_24917_version",
+    "eligible": false,
+    "plugin_tokens": [
+     "drupal"
+    ],
+    "reason": "CVE product is not a WordPress plugin",
+    "rule": [
+     "the readme probe is blocked, 404/403, truncated or coverage-incomplete",
+     "the readme probe returns an ambiguous or unparseable Stable tag",
+     "the readme-derived version conflicts with another observation and a second channel is needed to adjudicate",
+     "the readme probe's plugin token does not match the CVE product"
+    ],
+    "target_assertion": "p_version_observed"
+   },
+   "fixture": false,
+   "is_live": true,
+   "run_eligible": false,
+   "runner": "wpscan-subprocess",
+   "version": "3.8.28"
+  }
+ },
+ "trace": {
+  "conclusion": {
+   "B": "False",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_authenticated_session",
+       "value": "Unknown"
+      }
+     ],
+     "path_id": "path_confirm_form_rce",
+     "value": "Unknown"
+    }
+   ],
+   "b_derivation": {
+    "chosen_source": null,
+    "gate_note": null,
+    "observed_version": null,
+    "observed_version_info": {},
+    "precedence": [
+     "advisory",
+     "patch",
+     "cpe"
+    ],
+    "reasons": [
+     "B=False from the annotated boolean version condition p_core_version_lt_759 (accepted claim) ∧ identity p_product_drupal7 accepted True"
+    ],
+    "source_verdicts": {}
+   },
+   "evidence_basis": "inferred",
+   "impact_confirmed": null,
+   "ok": true,
+   "prediction": "Not Applicable"
+  },
+  "plan": {
+   "n_tasks": 2,
+   "ok": true,
+   "tasks": [
+    {
+     "assertions": [
+      "p_product_drupal7"
+     ],
+     "check_id": "observe_xgenerator_drupal",
+     "discriminating_question": "Does check observe_xgenerator_drupal decide 'p_product_drupal7'? true_when: X-Generator khớp '/^Drupal 7\\b/'",
+     "role": "recon",
+     "why_useful": "target là Drupal 7 (nhánh đã dựng theo D-023) (ambiguity: header thiếu/bị strip)"
+    },
+    {
+     "assertions": [
+      "p_core_version_lt_759"
+     ],
+     "check_id": "observe_changelog_version",
+     "discriminating_question": "Does check observe_changelog_version decide 'p_core_version_lt_759'? true_when: HTTP 200 và parse được token `Drupal 7.<xx>` với `<xx> < 59`",
+     "role": "recon",
+     "why_useful": "core 7.x < 7.59 (ambiguity: 404/403 (file bị xoá/chặn), hoặc 200 nhưng KHÔNG parse được token `Drupal 7.<số>` (CHANGELOG bị thay/cắt))"
+    }
+   ]
+  },
+  "verifier": {
+   "decisions": [
+    {
+     "acceptance": "accepted",
+     "assertion_id": "p_product_drupal7",
+     "checks": {
+      "conflict": {
+       "conflict": false
+      },
+      "dependency": {
+       "group": "same-response:drupal_x_generator",
+       "independent": true
+      },
+      "evidence_refs": "ok",
+      "evidence_view": [
+       {
+        "artifact_ref": "/home/walkzz/n63-targeted-d103-2026-11-26/v2-on/runs/8wr/raw/asm-ec6e097a1cd89a0efa3b07d5/observe_xgenerator_drupal-0.txt",
+        "artifact_sha256": "6313563e9f262f33636cb01667736c14a852d4c67bcbf18eb6aa80dbd7546367",
+        "check_id": "observe_xgenerator_drupal",
+        "contract": null,
+        "excerpt": "HTTP/1.1 200 OK\nDate: Thu, 26 Nov 2026 10:11:51 GMT\nContent-Type: text/html; charset=utf-8\nContent-Length: 7652\nConnection: close\nServer: Apache/2.4.25 (Debian)\nX-Powered-By: PHP/7.2.15\nExpires: Sun, 19 Nov 1978 05:00:00 GMT\nCache-Control: no-cache, must-revalidate\nX-Content-Type-Options: nosniff\nContent-Language: en\nX-Frame-Options: SAMEORIGIN\nX-Generator: Drupal 7 (http://drupal.org)\nVary: Accept-Encoding\n\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML+RDFa 1.0//EN\"\n  \"http://www.w3.org/MarkUp/DTD/xhtml-rdfa-1.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" version=\"XHTML+RDFa 1.0\" dir=\"ltr\"\n  xmlns:content=\"http://purl.org/rss/1.0/modules/content/\"\n  xmlns:dc=\"http://purl.org/dc/terms/\"\n  xmlns:foaf=\"http://xmlns.com/foaf/0.1/\"\n  xmlns:og=\"http://ogp.me/ns#\"\n  xmlns:rdfs=\"http://www.w3.org/2000/01/rdf-schema#\"\n  xmlns:sioc=\"http://rdfs.org/sioc/ns#\"\n  xmlns:sioct=\"http://rdfs.org/sioc/types#\"\n  xmlns:skos=\"http://www.w3.org/2004/02/skos/core#\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema#\">\n\n<head profile=\"http://www.w3.org/1999/xhtml/vocab\">\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n<meta name=\"Generator\" content=\"Drupal 7 (http://drupal.org)\" />\n<link rel=\"shortcut icon\" href=\"<redacted>misc/favicon.ico\" type=\"image/vnd.microsoft.icon\" />\n  <title>Welcome to Drupal | Drupal</title>\n  <style type=\"text/css\" media=\"all\">\n@import url(\"<redacted>modules/system/system.base.css?tmpbpe\");\n@import url(\"<redacted>modules/system/system.menus.css?tmpbpe\");\n@import url(\"<redacted>modules/system/system.messages.css?tmpbpe\");\n@import url(\"<redacted>modules/system/system.theme.css?tmpbpe\");\n</style>\n<style type=\"text/css\" media=\"all\">\n@import url(\"<redacted>modules/comment/comment.css?tmpbpe\");\n@import url(\"<redacted>modules/field/theme/field.css?tmpbpe\");\n@import url(\"<redacted>modules/node/node.css?tmpbpe\");\n@import url(\"<redacted>modules/search/search.css?tmpbpe\");\n@import url(\"<redacted>modules/user/user.css?tmpbpe\");\n</style>\n<style type=\"text/css\" media=\"all\">\n@import url(\"<redacted>themes/bartik/css/layout.css?tmpbpe\");\n@import url(\"<redacted>themes/bartik/css/style.css?tmpbpe\");\n@import url(\"<redacted>themes/bartik/css/colors.css?tmpbpe\");\n</style>\n<style type=\"text/css\" media=\"print\">\n@import url(\"<redacted>themes/bartik/css/print.css?tmpbpe\");\n</style>\n\n<!--[if lte IE 7]>\n<link type=\"text/css\" rel=\"stylesheet\" href=\"<redacted>themes/bartik/css/ie.css?tmpbpe\" media=\"all\" />\n<![endif]-->\n\n<!--[if IE 6]>\n<link type=\"text/css\" rel=\"stylesheet\" href=\"<redacted>themes/bartik/css/ie6.css?tmpbpe\" media=\"all\" />\n<![endif]-->\n  <script type=\"text/javascript\" src=\"<redacted>misc/jquery.js?v=1.4.4\"></script>\n<script type=\"text/javascript\" src=\"<redacted>misc/jquery.once.js?v=1.2\"></script>\n<script type=\"text/javascript\" src=\"<redacted>misc/drupal.js?tmpbpe\"></script>\n<script type=\"text/javascript\">\n<!--//--><![CDATA[//><!--\njQuery.extend(Drupal.settings, {\"basePath\":\"\\/\",\"pathPrefix\":\"\",\"ajaxPageState\":{\"theme\":\"bartik\",\"theme_token\":<redacted>,\"js\":{\"misc\\/jquery.js\":1,\"misc\\/jquery.once.js\":1,\"misc\\/drupal.js\":1},\"css\":{\"modules\\/system\\/system.base.css\":1,\"modules\\/system\\/system.menus.css\":1,\"modules\\/system\\/system.messages.css\":1,\"modules\\/system\\/system.theme.css\":1,\"modules\\/comment\\/comment.css\":1,\"modules\\/field\\/theme\\/field.css\":1,\"modules\\/node\\/node.css\":1,\"modules\\/search\\/search.css\":1,\"modules\\/user\\/user.css\":1,\"themes\\/bartik\\/css\\/layout.css\":1,\"themes\\/bartik\\/css\\/style.css\":1,\"themes\\/bartik\\/css\\/colors.css\":1,\"themes\\/bartik\\/css\\/print.css\":1,\"themes\\/bartik\\/css\\/ie.css\":1,\"themes\\/bartik\\/css\\/ie6.css\":1}},\"urlIsAjaxTrusted\":{\"\\/node?destination=node\":true}});\n//--><!]]>\n</script>\n</head>\n<body class=\"html front not-logged-in one-sidebar sidebar-first page-node\" >\n  <div id=\"skip-link\">\n    <a href=\"#main-content\" class=\"element-invisible element-focusable\">Skip to main content</a>\n  </div>\n    <div id=\"page-wrapper\"><div id=\"page\">\n\n  <div id=\"header\" class=\"without-secondary-menu\"><div class=\"section clearfix\">\n\n          <a href=\"/\" title=\"Home\" rel=\"home\" id=\"logo\">\n        <img src=\"<redacted>themes/bartik/logo.png\" alt=\"Home\" />\n      </a>\n    \n          <div id=\"name-and-slogan\">\n\n                              <div id=\"site-name\">\n              <strong>\n                <a href=\"/\" title=\"Home\" rel=\"home\"><span>Drupal</span></a>\n              </strong>\n            </div>\n                  \n        \n      </div> <!-- /#name-and-slogan -->\n    \n    \n          <div id=\"main-menu\" class=\"navigation\">\n        <h2 class=\"element-invisible\">Main menu</h2><ul id=\"main-menu-links\" class=\"links clearfix\"><li class=\"menu-219 first last active\"><a href=\"/\" class=\"active\">Home</a></li>\n</ul>      </div> <!-- /#main-menu -->\n    \n    \n  </div></div> <!-- /.section, /#header -->\n\n  \n  \n  <div id=\"main-wrapper\" class=\"clearfix\"><div id=\"main\" class=\"clearfix\">\n\n    \n          <div id=\"sidebar-first\" class=\"column sidebar\"><div class=\"section\">\n          <div class=\"region region-sidebar-first\">\n    <div id=\"block-user-login\" class=\"block block-user\">\n\n    <h2>User login</h2>\n  \n  <div class=\"content\">\n    <form action=\"/node?destination=node\" method=\"post\" id=\"user-login-form\" accept-charset=\"UTF-8\"><div><div class=\"form-item form-type-textfield form-item-name\">\n  <label for=\"edit-name\">Username <span class=\"form-required\" title=\"This field is required.\">*</span></label>\n <input type=\"text\" id=\"edit-name\" name=\"name\" value=\"\" size=\"15\" maxlength=\"60\" class=\"form-text required\" />\n</div>\n<div class=\"form-item form-type-password form-item-pass\">\n  <label for=\"edit-pass\">Password <span class=\"form-required\" title=\"This field is required.\">*</span></label>\n <input type=\"password\" id=\"edit-pass\" name=\"pass\" size=\"15\" maxlength=\"128\" class=\"form-text required\" />\n</div>\n<div class=\"item-list\"><ul><li class=\"first\"><a href=\"/user/register\" title=\"Create a new user account.\">Create new account</a></li>\n<li class=\"last\"><a href=\"/user/password\" title=\"Request new password via e-mail.\">Request new password</a></li>\n</ul></div><input type=\"hidden\" name=\"form_build_id\" value=\"form-PqHYDaxtFiwc5Xmem0m_90Ox1gBN_np_T_ddtkcAlNE\" />\n<input type=\"hidden\" name=\"form_id\" value=\"user_login_block\" />\n<div class=\"form-actions form-wrapper\" id=\"edit-actions\"><input type=\"submit\" id=\"edit-submit\" name=\"op\" value=\"Log in\" class=\"form-submit\" /></div></div></form>  </div>\n</div>\n  </div>\n      </div></div> <!-- /.section, /#sidebar-first -->\n    \n    <div id=\"content\" class=\"column\"><div class=\"section\">\n            <a id=\"main-content\"></a>\n                    <h1 class=\"title\" id=\"page-title\">\n          Welcome to Drupal        </h1>\n                          <div class=\"tabs\">\n                  </div>\n                          <div class=\"region region-content\">\n    <div id=\"block-system-main\" class=\"block block-system\">\n\n    \n  <div class=\"content\">\n    <div id=\"first-time\"><p>No front page content has been created yet.</p></div>  </div>\n</div>\n  </div>\n      \n    </div></div> <!-- /.section, /#content -->\n\n    \n  </div></div> <!-- /#main, /#main-wrapper -->\n\n  \n  <div id=\"footer-wrapper\"><div class=\"section\">\n\n    \n          <div id=\"footer\" class=\"clearfix\">\n          <div class=\"region region-footer\">\n    <div id=\"block-system-powered-by\" class=\"block block-system\">\n\n    \n  <div class=\"content\">\n    <span>Powered by <a href=\"https://www.drupal.org\">Drupal</a></span>  </div>\n</div>\n  </div>\n      </div> <!-- /#footer -->\n    \n  </div></div> <!-- /.section, /#footer-wrapper -->\n\n...[excerpt truncated]"
+       }
+      ],
+      "g7": "verified",
+      "hash": "ok",
+      "scope": "ok"
+     },
+     "conflict": false,
+     "conflicting_claims": [],
+     "dependency_group": "same-response:drupal_x_generator",
+     "extracted_version": null,
+     "independent": true,
+     "reason": "Contract true_when: X-Generator khớp '/^Drupal 7\\b/'. Observation obs-c13871d32cd9364ad28e carries the header line 'X-Generator: Drupal 7 (http://drupal.org)' (and the matching meta generator tag), which matches the anchored pattern for 'Drupal 7' with a word boundary; validation.status is 'verified', so True is permitted. Version object omitted because the assertion is a product-identity check (p_product_drupal7), not p_version_observed. | accepted: schema + evidence refs + hash + scope + G7 + contract"
+    },
+    {
+     "acceptance": "accepted",
+     "assertion_id": "p_core_version_lt_759",
+     "checks": {
+      "conflict": {
+       "conflict": false
+      },
+      "dependency": {
+       "group": null,
+       "independent": true
+      },
+      "evidence_refs": "ok",
+      "evidence_view": [
+       {
+        "artifact_ref": "/home/walkzz/n63-targeted-d103-2026-11-26/v2-on/runs/8wr/raw/asm-ec6e097a1cd89a0efa3b07d5/observe_changelog_version-0.txt",
+        "artifact_sha256": "ab64c2edb7c15e96a3a33cd0698a4bf7916cf99698a3eec597f4c8b9279b36f8",
+        "check_id": "observe_changelog_version",
+        "contract": null,
+        "excerpt": "HTTP/1.1 200 OK\nDate: Thu, 26 Nov 2026 10:12:10 GMT\nContent-Type: text/plain\nContent-Length: 111979\nConnection: close\nServer: Apache/2.4.25 (Debian)\nLast-Modified: Wed, 25 Apr 2018 15:32:27 GMT\nETag: \"1b56b-56aadfa6eb8c0\"\nAccept-Ranges: bytes\nVary: Accept-Encoding\n\n\nDrupal 7.59, 2018-04-25\n-----------------------\n- Fixed security issues (remote code execution). See SA-CORE-2018-004.\n\nDrupal 7.58, 2018-03-28\n-----------------------\n- Fixed security issues (multiple vulnerabilities). See SA-CORE-2018-002.\n\nDrupal 7.57, 2018-02-21\n-----------------------\n- Fixed security issues (multiple vulnerabilities). See SA-CORE-2018-001.\n\nDrupal 7.56, 2017-06-21\n-----------------------\n- Fixed security issues (access bypass). See SA-CORE-2017-003.\n\nDrupal 7.55, 2017-06-07\n-----------------------\n- Fixed incompatibility with PHP versions 7.0.19 and 7.1.5 due to duplicate\n  DATE_RFC7231 definition.\n- Made Drupal core pass all automated tests on PHP 7.1.\n- Allowed services such as Let's Encrypt to work with Drupal on Apache, by\n  making Drupal's .htaccess file allow access to the .well-known directory\n  defined by RFC 5785.\n- Made new Drupal sites work correctly on Apache 2.4 when the mod_access_compat\n  Apache module is disabled.\n- Fixed Drupal's URL-generating functions to always encode '[' and ']' so that\n  the URLs will pass HTML5 validation.\n- Various additional bug fixes.\n- Various API documentation improvements.\n- Additional automated test coverage.\n\nDrupal 7.54, 2017-02-01\n-----------------------\n- Modules are now able to define theme engines (API addition:\n  https://www.drupal.org/node/2826480).\n- Logging of searches can now be disabled (new option in the administrative\n  interface).\n- Added menu tree render structure to (pre-)process hooks for theme_menu_tree()\n  (API addition: https://www.drupal.org/node/2827134).\n- Added new function for determining whether an HTTPS request is being served\n  (API addition: https://www.drupal.org/node/2824590).\n- Fixed incorrect default value for short and medium date formats on the date\n  type configuration page.\n- File validation error message is now removed after subsequent upload of valid\n  file.\n- Numerous bug fixes.\n- Numerous API documentation improvements.\n- Additional performance improvements.\n- Additional automated test coverage.\n\nDrupal 7.53, 2016-12-07\n-----------------------\n- Fixed drag and drop support on newer Chrome/IE 11+ versions after 7.51 update\n  when jQuery is updated to 1.7-1.11.0.\n\nDrupal 7.52, 2016-11-16\n-----------------------\n- Fixed security issues (multiple vulnerabilities). See SA-CORE-2016-005.\n\nDrupal 7.51, 2016-10-05\n-----------------------\n- The Update module now also checks for updates to a disabled theme that is\n  used as an admin theme.\n- Exceptions thrown in dblog_watchdog() are now caught and ignored.\n- Clarified the warning that appears when modules are missing or have moved.\n- Log messages are now XSS filtered on display.\n- Draggable tables now work on touch screen devices.\n- Added a setting for allowing double underscores in CSS identifiers\n  (https://www.drupal.org/node/2810369).\n- If a user navigates away from a page while an Ajax request is running they\n  will no longer get an error message saying \"An Ajax HTTP request terminated\n  abnormally\".\n- The system_region_list() API function now takes an optional third parameter\n  which allows region name translations to be skipped when they are not needed\n  (API addition: https://www.drupal.org/node/2810365).\n- Numerous performance improvements.\n- Numerous bug fixes.\n- Numerous API documentation improvements.\n- Additional automated test coverage.\n\nDrupal 7.50, 2016-07-07 \n-----------------------\n- Added a new \"administer fields\" permission for trusted users, which is\n  required in addition to other permissions to use the field UI\n  (https://www.drupal.org/node/2483307).\n- Added clickjacking protection to Drupal core by setting the X-Frame-Options\n  header to SAMEORIGIN by default (https://www.drupal.org/node/2735873).\n- Added support for full UTF-8 (emojis, Asian symbols, mathematical symbols) on\n  MySQL and other database drivers when the site and database are configured to\n  allow it (https://www.drupal.org/node/2761183).\n- Improved performance by avoiding a re-scan of directories when a file is\n  missing; instead, trigger a PHP warning (minor API change:\n  https://www.drupal.org/node/2581445).\n- Made it possible to use any PHP callable in Ajax form callbacks, form API\n  form-building functions, and form API wrapper callbacks (API addition:\n  https://www.drupal.org/node/2761169).\n- Fixed that following a password reset link while logged in leaves users unable\n  to change their password (minor user interface change:\n  https://www.drupal.org/node/2759023).\n- Implemented various fixes for automated test failures on PHP 5.4+ and PHP 7.\n  Drupal core automated tests now pass in these environments.\n- Improved support for PHP 7 by fixing various problems.\n- Fixed various bugs with PHP 5.5+ imagerotate(), including when incorrect\n  color indices are passed in.\n- Fixed a regression introduced in Drupal 7.43 that allowed files uploaded by\n  anonymous users to be lost after form validation errors, and that also caused\n  regressions with certain contributed modules.\n- Fixed a regression introduced in Drupal 7.36 which caused the default value\n  of hidden textarea fields to be ignored.\n- Fixed robots.txt to allow search engines to access CSS, JavaScript and image\n  files.\n- Changed wording on the Update Manager settings page to clarify that the\n  option to check for disabled module updates also applies to uninstalled\n  modules (administrative-facing translatable string change).\n- Changed the help text when editing menu links and configuring URL redirect\n  actions so that it does not reference \"Drupal\" or the drupal.org website\n  (administrative-facing translatable string change).\n- Fixed the locale safety check that is used to ensure that translations are\n  safe to allow for tokens in the href/src attributes of translated strings.\n- Fixed that URL generation only works on port 80 when using domain based\n  language negotation.\n- Made method=\"get\" forms work inside the administrative overlay. The fix adds\n  a new hidden field to these forms when they appear inside the overlay (minor\n  data structure change).\n- Increased maxlength of menu link title input fields in the node form and\n  menu link form from 128 to 255 characters.\n- Removed meaningless post-check=0 and pre-check=0 cache control headers from\n  Drupal HTTP responses.\n- Added a .editorconfig file to auto-configure editors that support it.\n- Added --directory option to run-tests.sh for easier test discovery of all\n  tests within a project.\n- Made run-tests.sh exit with a failure code when there are test fails or\n  problems running the script.\n- Fixed that cookies from previous tests are still present when a new test\n  starts in DrupalWebTestCase.\n- Improved performance of queries on the {authmap} database table.\n- Fixed handling of missing files and functions inside the registry.\n- Fixed Ajax handling for tableselect form elements that use checkboxes.\n- Fixed a bug which caused ip_address() to return nothing when the client IP\n  address and proxy IP address are the same.\n- Added a new option to format_xml_elements() to allow for already encoded\n  values.\n- Changed the {history} table's node ID field to be an unsigned integer, to\n  match the same field in the {node} table and to prevent errors with very\n  large node IDs.\n- Added an explicit page callback to the \"admin/people/create\" menu item in the\n  User module (minor data structure change). Previously this automatically\n  inherited the page callback from the parent \"admin/people\" menu item, which\n  broke contributed modules that override the \"admin/people\" page.\n- Numerous small bug fixes.\n- Numerous API documentation improvements.\n- Additional automated test coverage.\n\nDrupal 7.44, 2016-06-15\n-----------------------\n- Fixed security i\n...[excerpt truncated]"
+       }
+      ],
+      "g7": "verified",
+      "hash": "ok",
+      "scope": "ok"
+     },
+     "conflict": false,
+     "conflicting_claims": [],
+     "dependency_group": null,
+     "extracted_version": null,
+     "independent": true,
+     "reason": "HTTP 200 and the body parses the token `Drupal 7.59, 2018-04-25` at the top of the changelog, so <xx>=59. Contract false_when: 'HTTP 200 và parse được token `Drupal 7.<xx>` với `<xx> >= 59`' — 59 >= 59 holds, so the predicate core version < 7.59 is False. Contract validation_status is verified, so a True/False decision is permitted. | accepted: schema + evidence refs + hash + scope + G7 + contract"
+    }
+   ],
+   "n_verifications": 2,
+   "ok": true
+  },
+  "worker": {
+   "claims": [
+    {
+     "acceptance": "accepted",
+     "assertion_id": "p_product_drupal7",
+     "details": {
+      "check_id": "observe_xgenerator_drupal",
+      "dependency_group": "same-response:drupal_x_generator",
+      "excerpt_sha256": "dea30042deeb5b414cca76f274f2e985a4cdcac895f0254ec8394ef6c6435640",
+      "verification": {
+       "acceptance": "accepted",
+       "checks": {
+        "conflict": {
+         "conflict": false
+        },
+        "dependency": {
+         "group": "same-response:drupal_x_generator",
+         "independent": true
+        },
+        "evidence_refs": "ok",
+        "evidence_view": [
+         {
+          "artifact_ref": "/home/walkzz/n63-targeted-d103-2026-11-26/v2-on/runs/8wr/raw/asm-ec6e097a1cd89a0efa3b07d5/observe_xgenerator_drupal-0.txt",
+          "artifact_sha256": "6313563e9f262f33636cb01667736c14a852d4c67bcbf18eb6aa80dbd7546367",
+          "check_id": "observe_xgenerator_drupal",
+          "contract": null,
+          "excerpt": "HTTP/1.1 200 OK\nDate: Thu, 26 Nov 2026 10:11:51 GMT\nContent-Type: text/html; charset=utf-8\nContent-Length: 7652\nConnection: close\nServer: Apache/2.4.25 (Debian)\nX-Powered-By: PHP/7.2.15\nExpires: Sun, 19 Nov 1978 05:00:00 GMT\nCache-Control: no-cache, must-revalidate\nX-Content-Type-Options: nosniff\nContent-Language: en\nX-Frame-Options: SAMEORIGIN\nX-Generator: Drupal 7 (http://drupal.org)\nVary: Accept-Encoding\n\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML+RDFa 1.0//EN\"\n  \"http://www.w3.org/MarkUp/DTD/xhtml-rdfa-1.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" version=\"XHTML+RDFa 1.0\" dir=\"ltr\"\n  xmlns:content=\"http://purl.org/rss/1.0/modules/content/\"\n  xmlns:dc=\"http://purl.org/dc/terms/\"\n  xmlns:foaf=\"http://xmlns.com/foaf/0.1/\"\n  xmlns:og=\"http://ogp.me/ns#\"\n  xmlns:rdfs=\"http://www.w3.org/2000/01/rdf-schema#\"\n  xmlns:sioc=\"http://rdfs.org/sioc/ns#\"\n  xmlns:sioct=\"http://rdfs.org/sioc/types#\"\n  xmlns:skos=\"http://www.w3.org/2004/02/skos/core#\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema#\">\n\n<head profile=\"http://www.w3.org/1999/xhtml/vocab\">\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n<meta name=\"Generator\" content=\"Drupal 7 (http://drupal.org)\" />\n<link rel=\"shortcut icon\" href=\"<redacted>misc/favicon.ico\" type=\"image/vnd.microsoft.icon\" />\n  <title>Welcome to Drupal | Drupal</title>\n  <style type=\"text/css\" media=\"all\">\n@import url(\"<redacted>modules/system/system.base.css?tmpbpe\");\n@import url(\"<redacted>modules/system/system.menus.css?tmpbpe\");\n@import url(\"<redacted>modules/system/system.messages.css?tmpbpe\");\n@import url(\"<redacted>modules/system/system.theme.css?tmpbpe\");\n</style>\n<style type=\"text/css\" media=\"all\">\n@import url(\"<redacted>modules/comment/comment.css?tmpbpe\");\n@import url(\"<redacted>modules/field/theme/field.css?tmpbpe\");\n@import url(\"<redacted>modules/node/node.css?tmpbpe\");\n@import url(\"<redacted>modules/search/search.css?tmpbpe\");\n@import url(\"<redacted>modules/user/user.css?tmpbpe\");\n</style>\n<style type=\"text/css\" media=\"all\">\n@import url(\"<redacted>themes/bartik/css/layout.css?tmpbpe\");\n@import url(\"<redacted>themes/bartik/css/style.css?tmpbpe\");\n@import url(\"<redacted>themes/bartik/css/colors.css?tmpbpe\");\n</style>\n<style type=\"text/css\" media=\"print\">\n@import url(\"<redacted>themes/bartik/css/print.css?tmpbpe\");\n</style>\n\n<!--[if lte IE 7]>\n<link type=\"text/css\" rel=\"stylesheet\" href=\"<redacted>themes/bartik/css/ie.css?tmpbpe\" media=\"all\" />\n<![endif]-->\n\n<!--[if IE 6]>\n<link type=\"text/css\" rel=\"stylesheet\" href=\"<redacted>themes/bartik/css/ie6.css?tmpbpe\" media=\"all\" />\n<![endif]-->\n  <script type=\"text/javascript\" src=\"<redacted>misc/jquery.js?v=1.4.4\"></script>\n<script type=\"text/javascript\" src=\"<redacted>misc/jquery.once.js?v=1.2\"></script>\n<script type=\"text/javascript\" src=\"<redacted>misc/drupal.js?tmpbpe\"></script>\n<script type=\"text/javascript\">\n<!--//--><![CDATA[//><!--\njQuery.extend(Drupal.settings, {\"basePath\":\"\\/\",\"pathPrefix\":\"\",\"ajaxPageState\":{\"theme\":\"bartik\",\"theme_token\":<redacted>,\"js\":{\"misc\\/jquery.js\":1,\"misc\\/jquery.once.js\":1,\"misc\\/drupal.js\":1},\"css\":{\"modules\\/system\\/system.base.css\":1,\"modules\\/system\\/system.menus.css\":1,\"modules\\/system\\/system.messages.css\":1,\"modules\\/system\\/system.theme.css\":1,\"modules\\/comment\\/comment.css\":1,\"modules\\/field\\/theme\\/field.css\":1,\"modules\\/node\\/node.css\":1,\"modules\\/search\\/search.css\":1,\"modules\\/user\\/user.css\":1,\"themes\\/bartik\\/css\\/layout.css\":1,\"themes\\/bartik\\/css\\/style.css\":1,\"themes\\/bartik\\/css\\/colors.css\":1,\"themes\\/bartik\\/css\\/print.css\":1,\"themes\\/bartik\\/css\\/ie.css\":1,\"themes\\/bartik\\/css\\/ie6.css\":1}},\"urlIsAjaxTrusted\":{\"\\/node?destination=node\":true}});\n//--><!]]>\n</script>\n</head>\n<body class=\"html front not-logged-in one-sidebar sidebar-first page-node\" >\n  <div id=\"skip-link\">\n    <a href=\"#main-content\" class=\"element-invisible element-focusable\">Skip to main content</a>\n  </div>\n    <div id=\"page-wrapper\"><div id=\"page\">\n\n  <div id=\"header\" class=\"without-secondary-menu\"><div class=\"section clearfix\">\n\n          <a href=\"/\" title=\"Home\" rel=\"home\" id=\"logo\">\n        <img src=\"<redacted>themes/bartik/logo.png\" alt=\"Home\" />\n      </a>\n    \n          <div id=\"name-and-slogan\">\n\n                              <div id=\"site-name\">\n              <strong>\n                <a href=\"/\" title=\"Home\" rel=\"home\"><span>Drupal</span></a>\n              </strong>\n            </div>\n                  \n        \n      </div> <!-- /#name-and-slogan -->\n    \n    \n          <div id=\"main-menu\" class=\"navigation\">\n        <h2 class=\"element-invisible\">Main menu</h2><ul id=\"main-menu-links\" class=\"links clearfix\"><li class=\"menu-219 first last active\"><a href=\"/\" class=\"active\">Home</a></li>\n</ul>      </div> <!-- /#main-menu -->\n    \n    \n  </div></div> <!-- /.section, /#header -->\n\n  \n  \n  <div id=\"main-wrapper\" class=\"clearfix\"><div id=\"main\" class=\"clearfix\">\n\n    \n          <div id=\"sidebar-first\" class=\"column sidebar\"><div class=\"section\">\n          <div class=\"region region-sidebar-first\">\n    <div id=\"block-user-login\" class=\"block block-user\">\n\n    <h2>User login</h2>\n  \n  <div class=\"content\">\n    <form action=\"/node?destination=node\" method=\"post\" id=\"user-login-form\" accept-charset=\"UTF-8\"><div><div class=\"form-item form-type-textfield form-item-name\">\n  <label for=\"edit-name\">Username <span class=\"form-required\" title=\"This field is required.\">*</span></label>\n <input type=\"text\" id=\"edit-name\" name=\"name\" value=\"\" size=\"15\" maxlength=\"60\" class=\"form-text required\" />\n</div>\n<div class=\"form-item form-type-password form-item-pass\">\n  <label for=\"edit-pass\">Password <span class=\"form-required\" title=\"This field is required.\">*</span></label>\n <input type=\"password\" id=\"edit-pass\" name=\"pass\" size=\"15\" maxlength=\"128\" class=\"form-text required\" />\n</div>\n<div class=\"item-list\"><ul><li class=\"first\"><a href=\"/user/register\" title=\"Create a new user account.\">Create new account</a></li>\n<li class=\"last\"><a href=\"/user/password\" title=\"Request new password via e-mail.\">Request new password</a></li>\n</ul></div><input type=\"hidden\" name=\"form_build_id\" value=\"form-PqHYDaxtFiwc5Xmem0m_90Ox1gBN_np_T_ddtkcAlNE\" />\n<input type=\"hidden\" name=\"form_id\" value=\"user_login_block\" />\n<div class=\"form-actions form-wrapper\" id=\"edit-actions\"><input type=\"submit\" id=\"edit-submit\" name=\"op\" value=\"Log in\" class=\"form-submit\" /></div></div></form>  </div>\n</div>\n  </div>\n      </div></div> <!-- /.section, /#sidebar-first -->\n    \n    <div id=\"content\" class=\"column\"><div class=\"section\">\n            <a id=\"main-content\"></a>\n                    <h1 class=\"title\" id=\"page-title\">\n          Welcome to Drupal        </h1>\n                          <div class=\"tabs\">\n                  </div>\n                          <div class=\"region region-content\">\n    <div id=\"block-system-main\" class=\"block block-system\">\n\n    \n  <div class=\"content\">\n    <div id=\"first-time\"><p>No front page content has been created yet.</p></div>  </div>\n</div>\n  </div>\n      \n    </div></div> <!-- /.section, /#content -->\n\n    \n  </div></div> <!-- /#main, /#main-wrapper -->\n\n  \n  <div id=\"footer-wrapper\"><div class=\"section\">\n\n    \n          <div id=\"footer\" class=\"clearfix\">\n          <div class=\"region region-footer\">\n    <div id=\"block-system-powered-by\" class=\"block block-system\">\n\n    \n  <div class=\"content\">\n    <span>Powered by <a href=\"https://www.drupal.org\">Drupal</a></span>  </div>\n</div>\n  </div>\n      </div> <!-- /#footer -->\n    \n  </div></div> <!-- /.section, /#footer-wrapper -->\n\n...[excerpt truncated]"
+         }
+        ],
+        "g7": "verified",
+        "hash": "ok",
+        "scope": "ok"
+       },
+       "conflict": false,
+       "conflicting_claims": [],
+       "dependency_group": "same-response:drupal_x_generator",
+       "extracted_version": null,
+       "extracted_version_info": {},
+       "independent": true,
+       "reason": "Contract true_when: X-Generator khớp '/^Drupal 7\\b/'. Observation obs-c13871d32cd9364ad28e carries the header line 'X-Generator: Drupal 7 (http://drupal.org)' (and the matching meta generator tag), which matches the anchored pattern for 'Drupal 7' with a word boundary; validation.status is 'verified', so True is permitted. Version object omitted because the assertion is a product-identity check (p_product_drupal7), not p_version_observed. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+       "value": "True"
+      }
+     },
+     "evidence_ref": "obs-c13871d32cd9364ad28e",
+     "evidence_refs": [
+      "obs-c13871d32cd9364ad28e"
+     ],
+     "reason": "Contract true_when: X-Generator khớp '/^Drupal 7\\b/'. Observation obs-c13871d32cd9364ad28e carries the header line 'X-Generator: Drupal 7 (http://drupal.org)' (and the matching meta generator tag), which matches the anchored pattern for 'Drupal 7' with a word boundary; validation.status is 'verified', so True is permitted. Version object omitted because the assertion is a product-identity check (p_product_drupal7), not p_version_observed. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True",
+     "version": null,
+     "version_info": {}
+    },
+    {
+     "acceptance": "accepted",
+     "assertion_id": "p_core_version_lt_759",
+     "details": {
+      "check_id": "observe_changelog_version",
+      "excerpt_sha256": "57a4d2302ecb77aba01d4d4faf854bea1aff4d962c2a018045e8c030a1fe4f63",
+      "verification": {
+       "acceptance": "accepted",
+       "checks": {
+        "conflict": {
+         "conflict": false
+        },
+        "dependency": {
+         "group": null,
+         "independent": true
+        },
+        "evidence_refs": "ok",
+        "evidence_view": [
+         {
+          "artifact_ref": "/home/walkzz/n63-targeted-d103-2026-11-26/v2-on/runs/8wr/raw/asm-ec6e097a1cd89a0efa3b07d5/observe_changelog_version-0.txt",
+          "artifact_sha256": "ab64c2edb7c15e96a3a33cd0698a4bf7916cf99698a3eec597f4c8b9279b36f8",
+          "check_id": "observe_changelog_version",
+          "contract": null,
+          "excerpt": "HTTP/1.1 200 OK\nDate: Thu, 26 Nov 2026 10:12:10 GMT\nContent-Type: text/plain\nContent-Length: 111979\nConnection: close\nServer: Apache/2.4.25 (Debian)\nLast-Modified: Wed, 25 Apr 2018 15:32:27 GMT\nETag: \"1b56b-56aadfa6eb8c0\"\nAccept-Ranges: bytes\nVary: Accept-Encoding\n\n\nDrupal 7.59, 2018-04-25\n-----------------------\n- Fixed security issues (remote code execution). See SA-CORE-2018-004.\n\nDrupal 7.58, 2018-03-28\n-----------------------\n- Fixed security issues (multiple vulnerabilities). See SA-CORE-2018-002.\n\nDrupal 7.57, 2018-02-21\n-----------------------\n- Fixed security issues (multiple vulnerabilities). See SA-CORE-2018-001.\n\nDrupal 7.56, 2017-06-21\n-----------------------\n- Fixed security issues (access bypass). See SA-CORE-2017-003.\n\nDrupal 7.55, 2017-06-07\n-----------------------\n- Fixed incompatibility with PHP versions 7.0.19 and 7.1.5 due to duplicate\n  DATE_RFC7231 definition.\n- Made Drupal core pass all automated tests on PHP 7.1.\n- Allowed services such as Let's Encrypt to work with Drupal on Apache, by\n  making Drupal's .htaccess file allow access to the .well-known directory\n  defined by RFC 5785.\n- Made new Drupal sites work correctly on Apache 2.4 when the mod_access_compat\n  Apache module is disabled.\n- Fixed Drupal's URL-generating functions to always encode '[' and ']' so that\n  the URLs will pass HTML5 validation.\n- Various additional bug fixes.\n- Various API documentation improvements.\n- Additional automated test coverage.\n\nDrupal 7.54, 2017-02-01\n-----------------------\n- Modules are now able to define theme engines (API addition:\n  https://www.drupal.org/node/2826480).\n- Logging of searches can now be disabled (new option in the administrative\n  interface).\n- Added menu tree render structure to (pre-)process hooks for theme_menu_tree()\n  (API addition: https://www.drupal.org/node/2827134).\n- Added new function for determining whether an HTTPS request is being served\n  (API addition: https://www.drupal.org/node/2824590).\n- Fixed incorrect default value for short and medium date formats on the date\n  type configuration page.\n- File validation error message is now removed after subsequent upload of valid\n  file.\n- Numerous bug fixes.\n- Numerous API documentation improvements.\n- Additional performance improvements.\n- Additional automated test coverage.\n\nDrupal 7.53, 2016-12-07\n-----------------------\n- Fixed drag and drop support on newer Chrome/IE 11+ versions after 7.51 update\n  when jQuery is updated to 1.7-1.11.0.\n\nDrupal 7.52, 2016-11-16\n-----------------------\n- Fixed security issues (multiple vulnerabilities). See SA-CORE-2016-005.\n\nDrupal 7.51, 2016-10-05\n-----------------------\n- The Update module now also checks for updates to a disabled theme that is\n  used as an admin theme.\n- Exceptions thrown in dblog_watchdog() are now caught and ignored.\n- Clarified the warning that appears when modules are missing or have moved.\n- Log messages are now XSS filtered on display.\n- Draggable tables now work on touch screen devices.\n- Added a setting for allowing double underscores in CSS identifiers\n  (https://www.drupal.org/node/2810369).\n- If a user navigates away from a page while an Ajax request is running they\n  will no longer get an error message saying \"An Ajax HTTP request terminated\n  abnormally\".\n- The system_region_list() API function now takes an optional third parameter\n  which allows region name translations to be skipped when they are not needed\n  (API addition: https://www.drupal.org/node/2810365).\n- Numerous performance improvements.\n- Numerous bug fixes.\n- Numerous API documentation improvements.\n- Additional automated test coverage.\n\nDrupal 7.50, 2016-07-07 \n-----------------------\n- Added a new \"administer fields\" permission for trusted users, which is\n  required in addition to other permissions to use the field UI\n  (https://www.drupal.org/node/2483307).\n- Added clickjacking protection to Drupal core by setting the X-Frame-Options\n  header to SAMEORIGIN by default (https://www.drupal.org/node/2735873).\n- Added support for full UTF-8 (emojis, Asian symbols, mathematical symbols) on\n  MySQL and other database drivers when the site and database are configured to\n  allow it (https://www.drupal.org/node/2761183).\n- Improved performance by avoiding a re-scan of directories when a file is\n  missing; instead, trigger a PHP warning (minor API change:\n  https://www.drupal.org/node/2581445).\n- Made it possible to use any PHP callable in Ajax form callbacks, form API\n  form-building functions, and form API wrapper callbacks (API addition:\n  https://www.drupal.org/node/2761169).\n- Fixed that following a password reset link while logged in leaves users unable\n  to change their password (minor user interface change:\n  https://www.drupal.org/node/2759023).\n- Implemented various fixes for automated test failures on PHP 5.4+ and PHP 7.\n  Drupal core automated tests now pass in these environments.\n- Improved support for PHP 7 by fixing various problems.\n- Fixed various bugs with PHP 5.5+ imagerotate(), including when incorrect\n  color indices are passed in.\n- Fixed a regression introduced in Drupal 7.43 that allowed files uploaded by\n  anonymous users to be lost after form validation errors, and that also caused\n  regressions with certain contributed modules.\n- Fixed a regression introduced in Drupal 7.36 which caused the default value\n  of hidden textarea fields to be ignored.\n- Fixed robots.txt to allow search engines to access CSS, JavaScript and image\n  files.\n- Changed wording on the Update Manager settings page to clarify that the\n  option to check for disabled module updates also applies to uninstalled\n  modules (administrative-facing translatable string change).\n- Changed the help text when editing menu links and configuring URL redirect\n  actions so that it does not reference \"Drupal\" or the drupal.org website\n  (administrative-facing translatable string change).\n- Fixed the locale safety check that is used to ensure that translations are\n  safe to allow for tokens in the href/src attributes of translated strings.\n- Fixed that URL generation only works on port 80 when using domain based\n  language negotation.\n- Made method=\"get\" forms work inside the administrative overlay. The fix adds\n  a new hidden field to these forms when they appear inside the overlay (minor\n  data structure change).\n- Increased maxlength of menu link title input fields in the node form and\n  menu link form from 128 to 255 characters.\n- Removed meaningless post-check=0 and pre-check=0 cache control headers from\n  Drupal HTTP responses.\n- Added a .editorconfig file to auto-configure editors that support it.\n- Added --directory option to run-tests.sh for easier test discovery of all\n  tests within a project.\n- Made run-tests.sh exit with a failure code when there are test fails or\n  problems running the script.\n- Fixed that cookies from previous tests are still present when a new test\n  starts in DrupalWebTestCase.\n- Improved performance of queries on the {authmap} database table.\n- Fixed handling of missing files and functions inside the registry.\n- Fixed Ajax handling for tableselect form elements that use checkboxes.\n- Fixed a bug which caused ip_address() to return nothing when the client IP\n  address and proxy IP address are the same.\n- Added a new option to format_xml_elements() to allow for already encoded\n  values.\n- Changed the {history} table's node ID field to be an unsigned integer, to\n  match the same field in the {node} table and to prevent errors with very\n  large node IDs.\n- Added an explicit page callback to the \"admin/people/create\" menu item in the\n  User module (minor data structure change). Previously this automatically\n  inherited the page callback from the parent \"admin/people\" menu item, which\n  broke contributed modules that override the \"admin/people\" page.\n- Numerous small bug fixes.\n- Numerous API documentation improvements.\n- Additional automated test coverage.\n\nDrupal 7.44, 2016-06-15\n-----------------------\n- Fixed security i\n...[excerpt truncated]"
+         }
+        ],
+        "g7": "verified",
+        "hash": "ok",
+        "scope": "ok"
+       },
+       "conflict": false,
+       "conflicting_claims": [],
+       "dependency_group": null,
+       "extracted_version": null,
+       "extracted_version_info": {},
+       "independent": true,
+       "reason": "HTTP 200 and the body parses the token `Drupal 7.59, 2018-04-25` at the top of the changelog, so <xx>=59. Contract false_when: 'HTTP 200 và parse được token `Drupal 7.<xx>` với `<xx> >= 59`' — 59 >= 59 holds, so the predicate core version < 7.59 is False. Contract validation_status is verified, so a True/False decision is permitted. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+       "value": "False"
+      },
+      "version": "7.59",
+      "version_info": {
+       "product": "Drupal",
+       "raw": "Drupal 7.59",
+       "version": "7.59"
+      },
+      "version_product": "Drupal",
+      "version_raw": "Drupal 7.59"
+     },
+     "evidence_ref": "obs-3134a28ece0516059195",
+     "evidence_refs": [
+      "obs-3134a28ece0516059195"
+     ],
+     "reason": "HTTP 200 and the body parses the token `Drupal 7.59, 2018-04-25` at the top of the changelog, so <xx>=59. Contract false_when: 'HTTP 200 và parse được token `Drupal 7.<xx>` với `<xx> >= 59`' — 59 >= 59 holds, so the predicate core version < 7.59 is False. Contract validation_status is verified, so a True/False decision is permitted. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "False",
+     "version": "7.59",
+     "version_info": {
+      "product": "Drupal",
+      "raw": "Drupal 7.59",
+      "version": "7.59"
+     }
+    }
+   ],
+   "n_claims": 2,
+   "ok": true
+  }
+ },
+ "version_claims": []
+}

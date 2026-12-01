@@ -1,0 +1,184 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{DejaVu Sans Mono}}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{parskip}
+\usepackage{booktabs,array,tabularx,longtable,calc}
+\usepackage{enumitem,needspace,xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=3pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=3pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{4pt}
+\emergencystretch=2em
+\widowpenalty=10000
+\clubpenalty=10000
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{13}{17}}
+\renewcommand\small{\@setfontsize\small{13}{17}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{13}{17}}
+\normalsize
+\renewcommand\section{\@startsection{section}{1}{0pt}{12pt plus 2pt minus 1pt}{6pt}{\normalfont\fontsize{14}{18}\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{4pt}{\normalfont\fontsize{13}{17}\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\hypersetup{pdftitle={Báo cáo tiến độ đồ án - 22/11/2026},pdfsubject={Đánh giá khả năng áp dụng CVE đối với hệ thống web}}
+\begin{document}
+\begin{center}
+{\Large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TỐT NGHIỆP}\\[3mm]
+{\large\bfseries Đánh giá khả năng áp dụng CVE đối với hệ thống web\\[1mm]
+bằng cách kết hợp nhiều nguồn bằng chứng}\\[3mm]
+{\normalsize Ngày báo cáo: 22/11/2026}\\[1mm]
+{\normalsize Kỳ báo cáo: 09/11/2026 -- 22/11/2026}
+\end{center}
+\vspace{1mm}\hrule\vspace{2mm}
+
+\section{Tóm tắt tiến độ}
+
+Kỳ này là kỳ chuyển từ thiết kế sang đo. Em hiện thực hệ thống hợp nhất bằng chứng phiên bản 2 (bộ điều phối cùng các vai trò thu thập, quét, kiểm chứng, chạy bằng mô hình ngôn ngữ lớn), mở rộng bộ mẫu quét lên 19 mẫu và bổ sung khả năng xác nhận tác động bằng payload an toàn trong sandbox, cho hai nhánh thu thập và quét chạy song song, rồi đóng băng bản hệ thống, bảng ánh xạ tín hiệu và nhãn chuẩn trước khi đo.
+
+Kết quả chính: trên \textbf{63 ca} đánh giá, hệ thống hợp nhất \textbf{có dùng công cụ quét đạt 37.9\% (11/29 ca Applicable) và không có kết quả sai}, cao hơn nhánh quét riêng (34.5\%) và cao hơn chính hệ thống khi không dùng công cụ (20.7\%). Nhóm đối chiếu chỉ theo phiên bản đạt 41--45\% nhưng có 2--3 kết quả sai. Ở thời điểm này hệ thống hợp nhất \textbf{chưa vượt nhóm đối chiếu về độ phủ}; điểm khác biệt là nó không báo nhầm.
+
+\section{Công việc đã thực hiện}
+
+\subsection{Hiện thực hệ thống hợp nhất bằng chứng v2}
+
+Hệ thống được viết lại theo kiến trúc đã thiết kế ở kỳ trước:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Một bộ điều phối} nhận ca đánh giá, lập kế hoạch thu thập bằng chứng, theo dõi phần nào còn thiếu hoặc mâu thuẫn, quyết định khi nào đủ để kết luận và ghi lại lý do.
+\item
+  \textbf{Các vai trò chuyên trách:} vai trò \emph{thu thập} nhận diện sản phẩm, phiên bản và trạng thái qua HTTP; vai trò \emph{quét} gọi công cụ quét khi bộ điều phối thấy cần; vai trò \emph{kiểm chứng} đối chiếu từng khẳng định với luật kết luận và bằng chứng thô.
+\item
+  \textbf{Sổ bằng chứng dùng chung:} mọi khẳng định đều trỏ về phản hồi thô, thời điểm và mã băm; nhãn chuẩn không nằm trong sổ này (nhãn được ghép vào sau khi đã chấm điểm, để mô hình không nhìn thấy đáp án).
+\item
+  \textbf{Vòng chạy trên mục tiêu:} với mỗi ca, hệ thống kiểm điều kiện chạy, thực hiện các phép quan sát, đưa ra kết luận, rồi dọn dẹp và khôi phục trạng thái phòng thí nghiệm; mỗi lần chạy ghi một dòng nhật ký.
+\end{itemize}
+
+\subsection{Mở rộng bộ mẫu quét và bổ sung khả năng xác nhận tác động}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Bộ mẫu quét mở rộng lên 19 mẫu}, phủ toàn bộ các CVE đã có mẫu công khai, thay vì chỉ những mẫu dễ chạy. Mẫu đòi hỏi xác thực hoặc chưa đủ căn cứ về tác động vẫn bị loại trừ có ghi lý do.
+\item
+  \textbf{Xác nhận tác động:} với một số lỗ hổng, hệ thống gửi payload tối thiểu (lệnh đọc thông tin người dùng đang chạy, hoặc tạo tệp đánh dấu) và \emph{chỉ} chấp nhận kết luận khi quan sát được hiệu ứng đặc trưng của CVE đó. Một mẫu được nhận khi có \textbf{cặp đối chứng}: khớp trên bản bị ảnh hưởng và không khớp trên bản đã vá.
+\item
+  \textbf{Không khớp không bị coi là an toàn:} một mẫu không khớp chỉ đưa ra \texttt{Unknown} cho phép kiểm đó, không đưa ra \texttt{Not\ Applicable}. Ranh giới này giữ cho kết luận âm không bị suy ra từ sự im lặng của công cụ.
+\end{itemize}
+
+\subsection{Cho thu thập và quét chạy song song}
+
+Trước đây hai nhánh chạy nối tiếp, nên một ca chỉ được quét sau khi thu thập xong và ngược lại. Nay hai nhánh được khởi động song song từ đầu, cùng ghi vào một sổ bằng chứng và cùng chờ bộ điều phối tổng hợp. Cách này rút ngắn thời gian mỗi ca và quan trọng hơn là tránh việc nhánh này định hướng sẵn kết luận cho nhánh kia.
+
+\subsection{Đóng băng bản hệ thống, bảng ánh xạ và nhãn chuẩn}
+
+Trước khi đo, em đóng băng đồng thời: mã nguồn và cấu hình của hệ thống, bảng ánh xạ tín hiệu (mỗi phép quan sát ứng với điều kiện nào, ngưỡng đúng/sai nào), nhãn chuẩn của toàn bộ ca, và danh mục mẫu quét kèm mã băm. Bản đóng băng được ghi thành tệp kê khai có mã băm; mỗi lần chạy đều kiểm lại mã băm trước khi bắt đầu, để không thể lặng lẽ sửa dữ liệu giữa các cấu hình.
+
+\subsection{Đo campaign đầy đủ}
+
+Campaign gồm \textbf{63 ca} (29 ca \texttt{Applicable}, 34 ca \texttt{Not\ Applicable}) với bốn cấu hình: chỉ dùng công cụ quét; hệ thống hợp nhất không dùng công cụ; hệ thống hợp nhất có dùng công cụ; và nhóm đối chiếu chỉ so phiên bản. Mỗi ca được đo một lần cho mỗi cấu hình, không chọn lại lần chạy đẹp nhất; lỗi của mô hình được ghi nhận và xử lý trong phạm vi ca đó.
+
+\section{Kết quả đạt được}
+
+\subsection{So sánh bốn cấu hình trên 63 ca}
+
+``Phát hiện đúng'' là ca \texttt{Applicable} được kết luận đúng \texttt{Applicable}; ``báo nhầm'' là ca \texttt{Not\ Applicable} bị kết luận \texttt{Applicable}; tỷ lệ phát hiện tính trên 29 ca \texttt{Applicable}. Ca bị bỏ qua dưới dạng \texttt{Unknown} vẫn nằm trong mẫu số (không được tính là phát hiện).
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+\textbf{Cấu hình} & \shortstack[r]{\textbf{Phát hiện}\\\textbf{đúng}} & \shortstack[r]{\textbf{Báo}\\\textbf{nhầm}} & \shortstack[r]{\textbf{Tỷ lệ phát hiện}\\\textbf{(29 ca Applicable)}} \\
+\midrule
+Công cụ quét riêng & 10 & 0 & 34.5\% \\
+Hệ thống hợp nhất, không dùng công cụ & 6 & 0 & 20.7\% \\
+Hệ thống hợp nhất, có dùng công cụ & 11 & 0 & 37.9\% \\
+Đối chiếu chỉ theo phiên bản (nhóm đối chứng) & 12--13 & 2--3 & 41--45\% \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Diễn giải:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Dùng công cụ quét có ích cho hệ thống hợp nhất.} Cùng một hệ thống, khi có nhánh quét thì phát hiện đúng tăng từ 6 lên 11 ca, tức là thêm 5 ca, và không sinh ra kết quả sai nào. Nhánh quét cũng đưa hệ thống vượt chính công cụ quét đứng riêng (37.9\% so với 34.5\%), nghĩa là phần thu thập và kiểm chứng bổ sung được giá trị trên nền công cụ, không chỉ lặp lại kết quả của công cụ.
+\item
+  \textbf{Đánh đổi rõ ràng với nhóm đối chiếu phiên bản.} Nhóm này phát hiện nhiều hơn (12--13 ca) nhưng có 2--3 kết quả sai. Nguyên nhân là nó chỉ so phiên bản: khi phiên bản thuộc dải bị ảnh hưởng nhưng cấu hình đã chặn đường tác động (tính năng tắt, thiếu điều kiện bắt buộc, hoặc bản cài đã được vá ngầm), nó vẫn kết luận \texttt{Applicable}. Hệ thống hợp nhất trả \texttt{Unknown} cho những ca đó thay vì kết luận sai.
+\item
+  \textbf{Vì vậy chưa thể nói hệ thống hợp nhất ``tốt hơn'' nói chung.} Nó đang đổi độ phủ lấy độ chính xác: ít kết luận sai hơn, nhưng bỏ sót nhiều ca hơn. Khoảng cách về độ phủ so với nhóm đối chiếu đã thu hẹp so với đợt trước, nhưng chưa vượt.
+\item
+  \textbf{Độ chính xác 100\% chỉ dựa trên 11 ca.} Không có kết quả sai trong 63 ca này không bảo đảm hệ thống không bao giờ báo nhầm trên bộ dữ liệu khác; đây là quan sát trên tập đã đo, không phải bảo đảm của luật.
+\end{itemize}
+
+\subsection{Ghi nhận về quá trình đo}
+
+\begin{itemize}
+\tightlist
+\item
+  Cả bốn cấu hình đều chạy hết 63 ca, không có ca nào bị bỏ dở; các lần chạy lỗi của mô hình đều được ghi lại và không được thay bằng lần chạy khác.
+\item
+  Trạng thái phòng thí nghiệm được khôi phục sau từng ca và được kiểm lại ở cuối campaign.
+\item
+  Số liệu trong bảng lấy từ lần đo tổng hợp gần nhất của kỳ, ghi ngày 24/11 (sát sau mốc kỳ báo cáo). Lần đo ngay trong kỳ, ngày 22/11, thấp hơn đúng 1 ca phát hiện đúng ở cả hai cấu hình có dùng công cụ và không dùng công cụ; các kết luận định tính ở trên không đổi.
+\end{itemize}
+
+\section{Hạn chế và vấn đề còn mở}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nhánh tự sinh mẫu quét chưa đóng góp gì.} Cơ chế để hệ thống tự đề xuất mẫu quét mới đã có đường nối nhưng \textbf{không lần nào thực sự gọi mô hình sinh mẫu} trong campaign: mọi mẫu chưa có đều dừng ở bước ``thiếu nguồn''. Vì vậy toàn bộ phần tăng trưởng \textbf{không} đến từ năng lực tự sinh mẫu.
+\item
+  \textbf{Một phần tăng trưởng đến từ mẫu do người viết tay.} Một số mẫu quét dùng trong nhánh có công cụ là mẫu phái sinh do em tự viết, dựa trên hiểu biết về ca hỏng. Điều này có hai hệ quả phải nói rõ: (i) kết quả không thuần là năng lực của hệ thống; (ii) vì mẫu được viết sau khi biết ca nào chưa phát hiện, có nguy cơ chỉnh theo tập đánh giá. Cần một phép đo công bằng (để hệ thống tự sửa mẫu trong lúc chạy) trước khi quy kết.
+\item
+  \textbf{Nhiều ca vẫn \texttt{Unknown}.} Phần lớn ca chưa có kết luận, chủ yếu vì điều kiện tiên quyết không quan sát được qua HTTP với mô hình truy cập hiện tại (chỉ quan sát không xác thực).
+\item
+  \textbf{Nhóm đối chiếu là số liệu lịch sử.} Ba biến thể đối chiếu phiên bản không được đo lại trong đợt này mà dùng lại kết quả đã đo trước đó trên cùng tập ca; nếu dữ liệu công khai hoặc nhãn thay đổi thì cần đo lại.
+\item
+  \textbf{Chưa có lặp lại.} Mỗi ca chỉ đo một lần cho mỗi cấu hình; mô hình ngôn ngữ không tất định, nên độ ổn định của kết luận chưa được định lượng.
+\end{itemize}
+
+\section{Kế hoạch đợt tiếp theo}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Quan sát có xác thực:} bổ sung cơ chế đính kèm phiên đăng nhập do lab cấp sẵn để phủ bốn lỗ hổng cần quyền (XXE trong WordPress, RCE của Drupal qua hai đường REST và JSON:API, RCE Drupal 7 sau đăng nhập).
+\item
+  \textbf{Để hệ thống tự chẩn đoán mẫu quét hỏng:} khi một mẫu không khớp, cho hệ thống đọc phản hồi thô và tự phân loại nguyên nhân (mục tiêu an toàn, mẫu thiếu, hay môi trường), thay vì để em đoán.
+\item
+  \textbf{Đóng gói hệ thống} thành công cụ chạy độc lập (dòng lệnh và bản demo) để người khác chạy lại được.
+\item
+  \textbf{Đo lại toàn bộ 63 ca} sau các thay đổi trên, giữ nguyên nhãn và bảng ánh xạ đã đóng băng, và báo cả phần tăng do mẫu viết tay tách khỏi phần tăng do năng lực hệ thống.
+\end{enumerate}
+
+\section*{Hồ sơ đối chiếu}
+
+\begingroup\footnotesize\DeclareUrlCommand\path{\urlstyle{rm}}\setlength{\parskip}{2pt}
+
+[1] Bảng chỉ số bốn cấu hình (bản dùng trong báo cáo): \path{experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d100-2026-11-24/} --- tệp \path{metrics-9rows-d100.md}.
+
+[2] Lần đo ngay trong kỳ (22/11), để so sánh: \path{experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d099-2026-11-22/} --- tệp \path{metrics-9rows-d099.md}.
+
+[3] Báo cáo chạy campaign 63 ca: \path{experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d095b-2026-11-17/} --- tệp \path{RUN-REPORT-d095b-2026-11-18.md}.
+
+[4] Phạm vi 19 mẫu quét: \path{experiments/fusion-v2/arm-u/benchmark-n63/offline-review/} --- tệp \path{N63-NUCLEI-19TEMPLATE-FULL-SCOPE-2026-11-15.md}.
+
+[5] Bản đóng băng dùng khi đo: \path{experiments/fusion-v2/arm-u/benchmark-n63/} --- tệp \path{freeze-manifest-n63-campaign-d100-2026-11-24.json}; thiết kế tích hợp công cụ quét: \path{methodology/fusion-v2-nuclei-integration-design-2026-11-06.md}.
+
+[6] Mã hệ thống và cấu hình: \path{experiments/fusion-v2/README.md}, \path{experiments/fusion-v2/rules/}, \path{experiments/fusion-v2/config/}.
+
+[7] Nhãn chuẩn và bảng ánh xạ: \path{experiments/methods/data/cases.json}, \path{notes/collector-mapping-30cve.md}.
+
+\endgroup
+
+\end{document}

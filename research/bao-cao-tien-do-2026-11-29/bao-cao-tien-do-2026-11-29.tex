@@ -1,0 +1,163 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{DejaVu Sans Mono}}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{parskip}
+\usepackage{booktabs,array,tabularx,longtable,calc}
+\usepackage{enumitem,needspace,xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=3pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=3pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{4pt}
+\emergencystretch=2em
+\widowpenalty=10000
+\clubpenalty=10000
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{13}{17}}
+\renewcommand\small{\@setfontsize\small{13}{17}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{13}{17}}
+\normalsize
+\renewcommand\section{\@startsection{section}{1}{0pt}{12pt plus 2pt minus 1pt}{6pt}{\normalfont\fontsize{14}{18}\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{4pt}{\normalfont\fontsize{13}{17}\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\hypersetup{pdftitle={Báo cáo tiến độ đồ án - 29/11/2026},pdfsubject={Đánh giá khả năng áp dụng CVE đối với hệ thống web}}
+\begin{document}
+\begin{center}
+{\Large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TỐT NGHIỆP}\\[3mm]
+{\large\bfseries Đánh giá khả năng áp dụng CVE đối với hệ thống web\\[1mm]
+bằng cách kết hợp nhiều nguồn bằng chứng}\\[3mm]
+{\normalsize Ngày báo cáo: 29/11/2026}\\[1mm]
+{\normalsize Kỳ báo cáo: 23/11/2026 -- 29/11/2026}
+\end{center}
+\vspace{1mm}\hrule\vspace{2mm}
+
+\section{Tóm tắt tiến độ}
+
+Kỳ này em xử lý phần khó nhất còn lại của phương pháp: những điều kiện tiên quyết chỉ quan sát được khi đã có quyền truy cập. Em triển khai \textbf{quan sát có xác thực} cho bốn lỗ hổng cần quyền, cho hệ thống \textbf{tự chẩn đoán} vì sao một mẫu quét không khớp, và \textbf{đóng gói} hệ thống thành công cụ chạy độc lập, đưa mã nguồn lên kho lưu trữ công khai.
+
+Kết quả trên \textbf{63 ca}: hệ thống hợp nhất có dùng công cụ đạt \textbf{51.7\% (15/29 ca Applicable), không có kết quả sai, F1 xấp xỉ 0.68, mức bao phủ 46\%}, tăng từ 37.9\% ở đợt trước. Toàn bộ mức tăng đến từ quan sát có xác thực: thêm 4 ca phát hiện đúng và 1 ca loại đúng, không sinh ra ca sai nào. Công cụ quét đứng riêng vẫn ở 34.5\%, không đổi.
+
+\section{Công việc đã thực hiện}
+
+\subsection{Quan sát có xác thực cho bốn lỗ hổng cần quyền}
+
+Bốn nhóm ca dưới đây không thể kết luận bằng quan sát không xác thực, vì điều kiện then chốt chỉ hiện ra khi đã ở trong hệ thống:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{XXE trong WordPress:} cần một tài khoản mức tác giả có quyền tải tệp, nên phép kiểm là đọc thông tin tài khoản đang đăng nhập và xác nhận quyền tải tệp được bật.
+\item
+  \textbf{RCE của Drupal 8 (hai đường):} lỗ hổng có hai đường vào, qua REST và qua JSON:API; cả hai cần quyền tạo nội dung. Hệ thống kiểm từng đường riêng, vì một triển khai có thể tắt đường này và bật đường kia.
+\item
+  \textbf{RCE của Drupal 7 sau đăng nhập:} cần một phiên đăng nhập hợp lệ, cộng thêm tín hiệu phiên bản chính xác (bản 7.58 bị ảnh hưởng, 7.59 đã vá) đọc từ tệp thay đổi kèm theo sản phẩm.
+\end{itemize}
+
+\textbf{Cơ chế và ranh giới.} Phòng thí nghiệm cấp sẵn tài khoản hoặc phiên đăng nhập; hệ thống \textbf{chỉ đính kèm tham chiếu} tới phiên đó khi gọi phép kiểm, \textbf{không} tự đăng nhập, \textbf{không} tạo tài khoản, \textbf{không} nâng quyền. Giá trị bí mật nằm ngoài mã nguồn và ngoài mọi bản ghi mà mô hình nhìn thấy; bản ghi chỉ ghi vai trò và tên tham chiếu. Mọi mục tiêu vẫn chỉ là loopback trong lab của em.
+
+\subsection{Cho hệ thống tự chẩn đoán mẫu quét bị lỗi}
+
+Khi một mẫu quét không khớp, hai khả năng rất khác nhau: mục tiêu thật sự không bị ảnh hưởng, hoặc mẫu quét viết chưa đúng (sai đường dẫn, thiếu header, sai mã trạng thái kỳ vọng). Muốn phân biệt, em viết một tài liệu kỹ năng mô tả các kiểu hỏng thường gặp và cách sửa, rồi cho hệ thống đọc phản hồi thô, mẫu quét và thông báo của nhà cung cấp để \textbf{tự phân loại nguyên nhân}.
+
+Kết quả: hệ thống chẩn đoán đúng \textbf{2/2 ca chưa từng dùng để viết tài liệu kỹ năng} (một ca do cơ chế chặn luồng dữ liệu, một ca do môi trường), và đúng cả 3/3 ca đã dùng khi xây kỹ năng. Em chỉ ghi nhận \textbf{năng lực chẩn đoán}; phần tự sửa mẫu chưa được tính (xem mục hạn chế).
+
+\subsection{Đóng gói thành công cụ chạy độc lập}
+
+Hệ thống được đóng gói lại để người khác chạy được mà không cần đọc mã nguồn: một dòng lệnh nhận mục tiêu và mã CVE, trả về kết luận kèm cây bằng chứng; kèm một bản demo chạy hoàn toàn offline trên dữ liệu mẫu, không cần mạng, không cần phòng thí nghiệm. Tài liệu hướng dẫn cài đặt, chạy và đọc kết quả được viết riêng. Mã nguồn đã được đưa lên kho lưu trữ công khai.
+
+\section{Kết quả đạt được}
+
+\subsection{So sánh trước và sau khi có quan sát xác thực}
+
+``Phát hiện đúng'' là ca \texttt{Applicable} được kết luận đúng; ``báo nhầm'' là ca \texttt{Not\ Applicable} bị kết luận \texttt{Applicable}; tỷ lệ tính trên 29 ca \texttt{Applicable}, ca trả \texttt{Unknown} vẫn nằm trong mẫu số.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+\textbf{Cấu hình} & \shortstack[r]{\textbf{Phát hiện}\\\textbf{đúng}} & \shortstack[r]{\textbf{Báo}\\\textbf{nhầm}} & \shortstack[r]{\textbf{Tỷ lệ phát hiện}\\\textbf{(29 ca Applicable)}} \\
+\midrule
+Công cụ quét riêng & 10 & 0 & 34.5\% \\
+Hệ thống hợp nhất, có công cụ (trước đợt này) & 11 & 0 & 37.9\% \\
+Hệ thống hợp nhất, có công cụ (sau quan sát xác thực) & 15 & 0 & 51.7\% \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Với cấu hình cuối, \textbf{F1 xấp xỉ 0.68} và \textbf{mức bao phủ 46\%} (tỷ lệ ca được đưa ra kết luận, không \texttt{Unknown}).
+
+\subsection{Mức tăng đến từ đâu}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{+4 ca phát hiện đúng:} XXE trong WordPress (ca bản bị ảnh hưởng), RCE Drupal 7 sau đăng nhập (ca bản bị ảnh hưởng), và hai ca của RCE Drupal 8 (một qua REST, một qua JSON:API). Cả bốn trước đây đều trả \texttt{Unknown} vì thiếu bằng chứng về quyền.
+\item
+  \textbf{+1 ca loại đúng:} ca bản đã vá của RCE Drupal 7, trước đây \texttt{Unknown}, nay được xác định là \texttt{Not\ Applicable} nhờ đọc được phiên bản chính xác.
+\item
+  \textbf{0 ca sai mới.} Không có ca \texttt{Not\ Applicable} nào bị chuyển thành \texttt{Applicable}.
+\item
+  \textbf{Công cụ quét đứng riêng không đổi (34.5\%).} Mức tăng không đến từ việc nới điều kiện của công cụ hay thêm mẫu quét mới cho riêng nhánh đối chứng, mà từ bằng chứng mà hệ thống tự thu thêm được.
+\end{itemize}
+
+\subsection{Chẩn đoán mẫu quét}
+
+Hệ thống phân loại đúng nguyên nhân không khớp ở \textbf{2/2 ca chưa thấy trước} và 3/3 ca đã dùng để xây kỹ năng. Đây là kết quả nhỏ (một lần chạy, ba ca), nên em chỉ nêu như một năng lực bước đầu, không coi là bằng chứng về khả năng tự sửa mẫu quét.
+
+\section{Hạn chế và vấn đề còn mở}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Một phần mức tăng vẫn dựa trên mẫu do người viết tay.} Hai đường xác nhận cho RCE Drupal 8 là mẫu phái sinh do em viết trước khi đo, dựa trên hiểu biết về ca hỏng. Như vậy kết quả phản ánh \emph{hệ thống cộng với công sức viết mẫu của người}, chưa phải năng lực tự thân hoàn toàn. Đây là điểm em phải nói rõ trong phần thảo luận của đồ án.
+\item
+  \textbf{Tự sinh mẫu khai thác vẫn là hướng tương lai.} Hệ thống đã chẩn đoán đúng kiểu hỏng, nhưng khi được yêu cầu tự sửa mẫu cho hai ca đã biết, bản sửa không lấy lại được kết quả đúng. Lý do là bản sửa đúng cần một tín hiệu chỉ đo được trong lab (ví dụ thời gian trễ của truy vấn, hoặc nội dung đánh dấu của bản dịch), không suy ra được chỉ từ đọc mã. Vì vậy em chỉ ghi nhận năng lực chẩn đoán, không ghi nhận năng lực tự sửa.
+\item
+  \textbf{Số ca \texttt{Unknown} vẫn nhiều.} Mức bao phủ 46\% nghĩa là hơn một nửa số ca chưa có kết luận. Phần lớn là các điều kiện chỉ nằm bên trong máy chủ (cấu hình công cụ xử lý ảnh, khả năng tự gọi dịch vụ, sự tồn tại của một trường dữ liệu) mà quan sát qua HTTP chưa chạm tới.
+\item
+  \textbf{Quan sát có xác thực dựa vào tài khoản do lab cấp.} Hệ thống không tự tìm ra đường vào; với một mục tiêu thật, người đánh giá vẫn phải được cấp quyền trước. Vì vậy kết quả này nói về khả năng \emph{sử dụng} quyền để quan sát, không nói về khả năng \emph{giành} quyền.
+\item
+  \textbf{Mỗi ca vẫn chỉ đo một lần.} Mô hình ngôn ngữ không tất định; một lần đo chưa cho biết độ ổn định của kết luận. Ngoài ra một số CVE trong bộ dữ liệu chưa có mẫu quét tương ứng, nên trần phát hiện của nhánh công cụ vẫn bị giới hạn bởi độ phủ bộ mẫu.
+\item
+  \textbf{Thời điểm đóng gói.} Phần đóng gói công cụ và việc đưa mã nguồn lên kho lưu trữ hoàn tất vào cuối kỳ, sát mốc báo cáo; bản đẩy lên kho lưu trữ chưa bao gồm toàn bộ thư mục đóng gói mới. Em sẽ đồng bộ lại trong đợt tới.
+\end{itemize}
+
+\section{Kế hoạch đợt tiếp theo}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Viết quyển đồ án:} hoàn thiện các chương bài toán, khảo sát liên quan, phương pháp, bộ dữ liệu và kết quả; trong phần kết quả phải tách rõ phần tăng do hệ thống và phần tăng do mẫu viết tay.
+\item
+  \textbf{Mở rộng bộ dữ liệu lên hơn 60 CVE đa nền tảng}, giữ nguyên quy trình tái hiện để có nhãn chuẩn độc lập với phương pháp, và giữ một phần ca làm tập đánh giá tách khỏi quá trình phát triển.
+\item
+  \textbf{Tự động hoá sinh mẫu quét:} cho hệ thống tự đề xuất và sửa mẫu trong lúc chạy, có cặp đối chứng bắt buộc, để đo được đóng góp thật của phần này thay vì dựa vào mẫu viết tay.
+\item
+  \textbf{Đo lặp lại} trên tập mới và trên tập hiện tại, báo cáo cả độ ổn định giữa các lần chạy.
+\end{enumerate}
+
+\section*{Hồ sơ đối chiếu}
+
+\begingroup\footnotesize\DeclareUrlCommand\path{\urlstyle{rm}}\setlength{\parskip}{2pt}
+
+[1] Thư mục kết quả cuối kỳ: \path{experiments/fusion-v2/arm-u/benchmark-n63/n63-final-d103-2026-11-26/} --- gồm báo cáo chạy \path{RUN-REPORT-D103-2026-11-26.md} và bảng chỉ số \path{metrics-9rows-d103.md}.
+
+[2] Bản đóng băng dùng khi đo: cùng thư mục trên, tệp \path{freeze-manifest-n63-campaign-d103-2026-11-26.json}.
+
+[3] Quan sát có xác thực và hai đường xác nhận của RCE Drupal 8: \path{experiments/fusion-v2/arm-u/benchmark-n63/offline-review/} --- các tệp \path{GD4-PROBE-SPEC-2026-11-25.md}, \path{TARGETED-MEASURE-GD4-D103-2026-11-26.md}, \path{VERIFY-6340-derived-impact-2026-11-24.md}.
+
+[4] Chẩn đoán mẫu quét: \path{experiments/fusion-v2/skills/template-diagnosis.md}; \path{experiments/fusion-v2/arm-u/benchmark-n63/offline-review/} --- các tệp \path{NOTE-d115-skill-and-capability-check-2026-11-27.md}, \path{TARGETED-D115-B3LITE-2026-11-27.md}.
+
+[5] Đóng gói và demo: \path{experiments/fusion-v2/TOOL-README.md}, \path{experiments/fusion-v2/fusion_v2/cli_wrapper.py}, \path{demo/README.md}.
+
+[6] Nhãn chuẩn và bảng ánh xạ: \path{experiments/methods/data/cases.json}, \path{notes/collector-mapping-30cve.md}.
+
+\endgroup
+
+\end{document}

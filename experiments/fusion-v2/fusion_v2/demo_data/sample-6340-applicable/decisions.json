@@ -1,0 +1,88 @@
+{
+ "decisions": [
+  {
+   "B": "Unknown",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_rest_module_on",
+       "value": "Unknown"
+      },
+      {
+       "condition": "p_link_field_fixture",
+       "value": "Unknown"
+      },
+      {
+       "condition": "p_auth_content_creation",
+       "value": "Unknown"
+      }
+     ],
+     "path_id": "path_rest",
+     "value": "Unknown"
+    },
+    {
+     "conditions": [
+      {
+       "condition": "p_jsonapi_route_on",
+       "value": "Unknown"
+      },
+      {
+       "condition": "p_link_field_fixture",
+       "value": "Unknown"
+      },
+      {
+       "condition": "p_auth_content_creation",
+       "value": "Unknown"
+      }
+     ],
+     "path_id": "path_jsonapi",
+     "value": "Unknown"
+    }
+   ],
+   "assessment_id": "asm-f53ea08bf2801cd1d057ee90",
+   "conflicts": [],
+   "cve_id": "CVE-2019-6340",
+   "decision_id": "dec-e7af15ff43285ca95af9",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "9063a06077bc817528f36e491f1447b9f99c36852e4cfcbe8e059f482db94e51"
+     ],
+     "assertion_id": "impact_confirmed",
+     "claims": [
+      "claim-2c3217fc9a81d306f484"
+     ],
+     "observations": [
+      "obs-3810db770f04d6f73e04"
+     ],
+     "reason": "The verified CVE-2019-6340-hal contract (sha256 520cca13…) true_when pattern matches the observation: HTTP/1.1 500 followed by body content containing uid=, gid=, and groups=. The ambiguity_when pattern for 301/302/400/401/403/404/406 does not apply, and the required body is present. This is payload-confirmation evidence for impact_confirmed. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "value": "True"
+    }
+   ],
+   "evidence_basis": "confirmed",
+   "impact_confirmed": {
+    "B": "Unknown",
+    "assertion": "impact_confirmed",
+    "basis": "confirmed",
+    "claims": [
+     "claim-2c3217fc9a81d306f484"
+    ],
+    "inferred_prediction": "Unknown",
+    "observations": [
+     "obs-3810db770f04d6f73e04"
+    ],
+    "reason": "The verified CVE-2019-6340-hal contract (sha256 520cca13…) true_when pattern matches the observation: HTTP/1.1 500 followed by body content containing uid=, gid=, and groups=. The ambiguity_when pattern for 301/302/400/401/403/404/406 does not apply, and the required body is present. This is payload-confirmation evidence for impact_confirmed. | accepted: schema + evidence refs + hash + scope + G7 + contract"
+   },
+   "prediction": "Applicable",
+   "rounds": 2,
+   "run_id": "n63-v2-on-7fq",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-26T10:08:41Z",
+   "unresolved_claims": []
+  }
+ ],
+ "mode": "assess",
+ "run_id": "n63-v2-on-7fq"
+}

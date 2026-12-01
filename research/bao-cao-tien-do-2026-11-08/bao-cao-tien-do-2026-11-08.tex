@@ -1,0 +1,190 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{DejaVu Sans Mono}}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{parskip}
+\usepackage{booktabs,array,tabularx,longtable,calc}
+\usepackage{enumitem,needspace,xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=3pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=3pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{4pt}
+\emergencystretch=2em
+\widowpenalty=10000
+\clubpenalty=10000
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{13}{17}}
+\renewcommand\small{\@setfontsize\small{13}{17}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{13}{17}}
+\normalsize
+\renewcommand\section{\@startsection{section}{1}{0pt}{12pt plus 2pt minus 1pt}{6pt}{\normalfont\fontsize{14}{18}\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{4pt}{\normalfont\fontsize{13}{17}\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\hypersetup{pdftitle={Báo cáo tiến độ đồ án - 08/11/2026},pdfsubject={Đánh giá khả năng áp dụng CVE đối với hệ thống web}}
+\begin{document}
+\begin{center}
+{\Large\bfseries BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TỐT NGHIỆP}\\[3mm]
+{\large\bfseries Đánh giá khả năng áp dụng CVE đối với hệ thống web\\[1mm]
+bằng cách kết hợp nhiều nguồn bằng chứng}\\[3mm]
+{\normalsize Ngày báo cáo: 08/11/2026}\\[1mm]
+{\normalsize Kỳ báo cáo: 26/10/2026 -- 08/11/2026}
+\end{center}
+\vspace{1mm}\hrule\vspace{2mm}
+
+\section{Tóm tắt tiến độ}
+
+Kỳ này em làm ba việc song song. Thứ nhất, dựng nhánh \textbf{quét riêng} bằng một công cụ quét mã nguồn mở (Nuclei) và đo giới hạn phát hiện của nó qua ba phiên bản bộ mẫu, để có một mốc so sánh độc lập với hướng hợp nhất bằng chứng. Thứ hai, \textbf{khảo sát hướng thu thập thông tin phía máy chủ}, nhằm biết điều kiện nào của lỗ hổng thực sự đọc được và điều kiện nào chỉ tồn tại trong định nghĩa triển khai. Thứ ba, \textbf{thiết kế phiên bản thứ hai của hệ thống hợp nhất bằng chứng} với kết luận hai mức và kiến trúc một bộ điều phối cùng các vai trò chuyên trách.
+
+Kết quả đo được trong kỳ là của nhánh quét riêng: \textbf{10/29 ca Applicable (34.5\%), không có ca nào bị báo nhầm}. Hệ thống hợp nhất bằng chứng phiên bản mới mới ở dạng thiết kế và bản nháp chạy offline, \textbf{chưa có số liệu đánh giá}.
+
+\section{Công việc đã thực hiện}
+
+\subsection{Nhánh quét riêng bằng công cụ quét}
+
+Em dựng một nhánh đánh giá độc lập chỉ dùng công cụ quét, không dùng suy luận từ nhiều nguồn, để sau này so sánh công bằng với hệ thống hợp nhất.
+
+\begin{itemize}
+\tightlist
+\item
+  Ghim phiên bản công cụ và phiên bản bộ mẫu (mã băm ghi lại), mỗi ca chạy đúng một mẫu thay vì quét cả thư mục; toàn bộ mục tiêu là địa chỉ loopback trong phòng thí nghiệm của em.
+\item
+  Ba bước đo tăng dần: \textbf{V10} chỉ dùng mẫu nhận diện (không gửi dữ liệu khai thác); \textbf{V11} bổ sung các mẫu có dạng khai thác, chạy trên container tự dựng với payload vô hại; \textbf{V12} là bản tổng hợp được giữ làm mốc so sánh.
+\item
+  Kiểm soát an toàn: chỉ chạy trên máy ảo lab và container của chính em, cổng chỉ mở trên loopback, không bật CGI, payload chỉ đọc (ví dụ đọc tệp hệ thống công khai) hoặc tạo tệp đánh dấu rồi dọn; trạng thái container được ghi lại trước và sau khi quét.
+\end{itemize}
+
+\subsection{Khảo sát hướng thu thập thông tin phía máy chủ}
+
+Trước khi mở rộng hệ thống, em kiểm lại toàn bộ điều kiện mà phương pháp cần (phiên bản của từng thành phần và các điều kiện tiên quyết của từng đường gây tác động) để xem mỗi điều kiện đang có loại bằng chứng nào:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Có bản đọc trạng thái máy chủ dùng được} (đọc trực tiếp trong container: tệp cấu hình, mã phiên bản trong mã nguồn, trạng thái bật/tắt của module hoặc plugin). Đây là nhóm nhỏ nhất nhưng chắc chắn nhất.
+\item
+  \textbf{Chỉ có định nghĩa triển khai} (tệp compose, Dockerfile, script cài đặt, gói cài đã tải). Tái lập được nhưng không phải đọc trạng thái đang chạy.
+\item
+  \textbf{Chỉ suy ra vòng tròn} (nhật ký của lần tái hiện, bảng nhãn, hoặc suy từ tên ca). Nhóm này không dùng được làm bằng chứng.
+\end{itemize}
+
+Từ kết quả đó em soạn một đặc tả tối thiểu cho bộ thu thập phía máy chủ và chạy một đợt thu thập có kiểm soát: mỗi phép đọc đều ghi lại lệnh, đầu ra, mã băm và trạng thái trước/sau; container chỉ được khởi động trong phạm vi đã duyệt và được trả về trạng thái ban đầu. Em cũng khảo sát thêm một công cụ chuyên cho WordPress; giá trị bổ sung thấp vì phần lớn thông tin nó đọc trùng với những gì đã quan sát được qua HTTP, nên em không tích hợp mà chỉ giữ một vai trò ``chuyên gia'' ở dạng giao diện rỗng.
+
+Kết luận dùng cho thiết kế: \textbf{thông tin phía máy chủ thuộc phía người đánh giá} (dùng để xác lập nhãn chuẩn và làm đối chứng), \textbf{không phải bằng chứng quan sát được từ ngoài}, nên không được đưa vào đầu vào của phương pháp. Ranh giới ``chỉ quan sát qua HTTP cộng dữ liệu CVE công khai'' được giữ nguyên.
+
+\subsection{Thiết kế hệ thống hợp nhất bằng chứng phiên bản 2}
+
+\textbf{Kết luận hai mức.} Em tách câu hỏi ``kết luận cái gì'' khỏi ``chắc chắn tới đâu'':
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Mức 1 --- phiên bản thuộc dải bị ảnh hưởng:} chỉ so phiên bản với dải đã công bố; chưa nói gì về triển khai cụ thể.
+\item
+  \textbf{Mức 2 --- Applicable:} phiên bản thuộc dải bị ảnh hưởng \emph{và} các điều kiện tiên quyết của ít nhất một đường gây tác động được thỏa mãn.
+\end{itemize}
+
+Đầu ra vẫn ba giá trị \texttt{Applicable}, \texttt{Not\ Applicable}, \texttt{Unknown}; \texttt{Unknown} là bỏ phiếu trắng vì thiếu bằng chứng, \textbf{không} phải kết luận ``an toàn''. Mức 2 có hai đường chứng cứ: (a) đọc trạng thái/cấu hình (không gửi payload) và (b) xác nhận luồng dữ liệu bằng một payload tối thiểu. Hai đường này khác nhau ở ranh giới an toàn và độ tin, không tạo ra hai nhãn khác nhau.
+
+\textbf{Kiến trúc.} Một \textbf{bộ điều phối} nhận ca đánh giá, lập kế hoạch và quyết định khi nào đủ bằng chứng để kết luận; các \textbf{vai trò} chuyên trách gồm \emph{thu thập} (nhận diện sản phẩm, phiên bản, trạng thái qua HTTP), \emph{quét} (gọi công cụ quét khi cần) và \emph{kiểm chứng} (đối chiếu bằng chứng với luật kết luận, phát hiện mâu thuẫn và thiếu sót). Các vai trò dùng chung một sổ bằng chứng có truy nguyên: mỗi khẳng định đều trỏ về phản hồi thô, thời điểm và mã băm.
+
+\textbf{Hiện thực.} Khung chạy đã dựng được ở chế độ offline: chạy lại bằng chứng đã lưu, kiểm đường đi từ khẳng định tới kết luận bằng phản hồi giả lập và mô hình giả; chưa gọi mô hình thật và chưa chạy trên mục tiêu.
+
+\section{Kết quả đạt được}
+
+\subsection{Nhánh quét riêng}
+
+Bảng dưới là kết quả của \textbf{công cụ quét riêng} trên tập đánh giá 63 ca (29 ca Applicable). ``Phát hiện đúng'' là ca \texttt{Applicable} được công cụ báo khớp; ``báo nhầm'' là ca \texttt{Not\ Applicable} bị báo khớp.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+\textbf{Cấu hình} & \shortstack[r]{\textbf{Phát hiện}\\\textbf{đúng}} & \shortstack[r]{\textbf{Báo}\\\textbf{nhầm}} & \shortstack[r]{\textbf{Tỷ lệ phát hiện}\\\textbf{(29 ca Applicable)}} \\
+\midrule
+Công cụ quét riêng (bộ mẫu V12) & 10 & 0 & 34.5\% \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Diễn giải:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{34.5\% là mức phát hiện, không phải mức bao phủ toàn bộ.} Bộ mẫu thời điểm này có mẫu cho 19 trong 32 CVE; những CVE không có mẫu không thể được phát hiện, nên trần của nhánh này thấp hơn nhiều so với 100\%.
+\item
+  \textbf{``0 báo nhầm'' phải đọc kèm luật của nhánh này.} Công cụ quét riêng không bao giờ kết luận \texttt{Not\ Applicable}: ca không khớp được giữ là \texttt{Unknown}. Vì vậy con số 0 báo nhầm là hệ quả của luật đã cố định, \textbf{không} chứng minh công cụ chính xác trên mọi nhóm ca. Đây là điểm em sẽ phải nói rõ khi viết phần kết quả.
+\item
+  Trong kỳ, phép đo trên bộ 70 ca (32 ca Applicable) cho 11 ca đúng trên 32 ca --- cùng tỷ lệ khoảng 34\%. Con số 10/29 ở bảng trên là sau khi chuẩn hoá về tập 63 ca dùng chung cho cả ba báo cáo tiến độ.
+\end{itemize}
+
+\subsection{Tình trạng các hạng mục cuối kỳ}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Hạng mục} & \textbf{Trạng thái cuối kỳ} \\
+\midrule
+Nhánh quét riêng & Đã đo trên bộ đánh giá qua ba phiên bản bộ mẫu (V10--V12); là mốc so sánh. \\
+Thu thập thông tin phía máy chủ & Đã khảo sát và chạy một đợt thu thập có kiểm soát; dùng làm đối chứng phía người đánh giá, không làm đầu vào phương pháp. \\
+Hệ thống hợp nhất bằng chứng v2 & Có thiết kế đầy đủ (kết luận hai mức, kiến trúc điều phối + vai trò) và bản nháp chạy offline; \textbf{chưa đo}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Hạn chế và vấn đề còn mở}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Hệ thống hợp nhất chưa tự gửi yêu cầu HTTP.} Bản nháp hiện chạy trên bằng chứng đã lưu; chưa có bộ thu thập hoạt động trực tiếp trên mục tiêu, nên chưa thể nói gì về hiệu quả của nó.
+\item
+  \textbf{Nhiều ca sẽ trả \texttt{Unknown} khi chạy.} Với thiết kế hiện tại, các điều kiện tiên quyết chỉ tồn tại bên trong máy chủ (ví dụ cấu hình công cụ xử lý ảnh, quyền của một vai trò cụ thể, trạng thái của một gói cài) không quan sát được qua HTTP. Đây là giới hạn quan sát, không phải lỗi của phương pháp, nhưng nó sẽ kéo mức bao phủ xuống.
+\item
+  \textbf{Bốn CVE cần quyền truy cập chưa xử lý được.} Các ca cần phiên đăng nhập hoặc quyền tạo nội dung (XXE trong WordPress, RCE của Drupal qua REST và JSON:API, RCE Drupal 7 sau đăng nhập) nằm ngoài khả năng của nhánh quan sát không xác thực; muốn phủ phải thiết kế thêm cơ chế quan sát có xác thực.
+\item
+  \textbf{Kết quả quét riêng bị chặn bởi độ phủ bộ mẫu.} Có 13 CVE chưa có mẫu tương ứng trong bộ mẫu đang ghim, nên tỷ lệ phát hiện 34.5\% phản ánh cả năng lực công cụ lẫn độ phủ bộ mẫu, không chỉ năng lực công cụ.
+\item
+  \textbf{Chưa có số liệu cho hệ thống hợp nhất.} Mọi so sánh giữa hợp nhất bằng chứng và nhánh quét riêng hiện vẫn là kế hoạch.
+\end{itemize}
+
+\section{Kế hoạch đợt tiếp theo}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Hiện thực đầy đủ hệ thống v2:} bộ điều phối và các vai trò chạy bằng mô hình ngôn ngữ lớn qua API, nối bộ thu thập HTTP thật, cho nhánh thu thập và nhánh quét chạy song song thay vì tuần tự.
+\item
+  \textbf{Mở rộng bộ mẫu quét} và bổ sung khả năng \textbf{xác nhận tác động}: chạy payload an toàn trong sandbox và chỉ chấp nhận kết luận khi có cặp đối chứng (bản bị ảnh hưởng khớp, bản đã vá không khớp).
+\item
+  \textbf{Đóng băng} bản hệ thống, bảng ánh xạ tín hiệu và nhãn chuẩn trước khi đo, để kết quả không bị điều chỉnh sau khi nhìn thấy điểm.
+\item
+  \textbf{Đo đầy đủ} trên 63 ca với bốn cấu hình: quét riêng, hợp nhất không dùng công cụ, hợp nhất có dùng công cụ, và nhóm đối chiếu chỉ theo phiên bản.
+\end{enumerate}
+
+\section*{Hồ sơ đối chiếu}
+
+\begingroup\footnotesize\DeclareUrlCommand\path{\urlstyle{rm}}\setlength{\parskip}{2pt}
+
+[1] Nhánh quét riêng và kết quả đo ba phiên bản bộ mẫu: \path{experiments/methods/output/} --- các thư mục \path{benchmark-v10/}, \path{benchmark-v11/}, \path{benchmark-v12/} (mỗi thư mục có tệp \path{metrics.json}); đầu ra thô của từng lần quét: \path{experiments/methods/nuclei/scans-v11/}, \path{experiments/methods/nuclei/scans-v12/}.
+
+[2] Khảo sát và đợt thu thập thông tin phía máy chủ: \path{notes/arm-s-facts-audit-2026-10-28.md}, \path{notes/arm-s-collector-spec-draft-2026-10-29.md}, \path{experiments/arm-s/arm-s-collect-1-2026-10-29/} --- tệp \path{RECORDS.md}.
+
+[3] Khảo sát công cụ chuyên cho WordPress: \path{methodology/fusion-v2-wpscan-survey-2026-11-01.md}.
+
+[4] Thiết kế hệ thống hợp nhất v2 và khung chạy offline: \path{methodology/fusion-v2-agent-system-2026-10-31.md}, \path{methodology/fusion-v2-skeleton-spec-2026-10-31.md}, \path{experiments/fusion-v2/README.md}.
+
+[5] Định nghĩa kết luận hai mức: \path{notes/ket-luan-2-muc-2026-11-04.md}.
+
+[6] Bộ dữ liệu và nhãn chuẩn: \path{experiments/methods/data/cases.json}, \path{experiments/26cve/registry.md}.
+
+\endgroup
+
+\end{document}

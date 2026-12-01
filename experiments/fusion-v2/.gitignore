@@ -12,3 +12,9 @@ runs/*
 
 # Test cache
 .pytest_cache/
+
+# Packaging build artefacts (`pip install -e .` / `pip wheel`)
+build/
+dist/
+*.egg-info/
+__pycache__/

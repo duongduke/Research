@@ -1,0 +1,51 @@
+{
+ "decisions": [
+  {
+   "B": "False",
+   "P_i": [
+    {
+     "conditions": [
+      {
+       "condition": "p_authenticated_session",
+       "value": "Unknown"
+      }
+     ],
+     "path_id": "path_confirm_form_rce",
+     "value": "Unknown"
+    }
+   ],
+   "assessment_id": "asm-ec6e097a1cd89a0efa3b07d5",
+   "conflicts": [],
+   "cve_id": "CVE-2018-7602",
+   "decision_id": "dec-7733f71c2266fbc814f6",
+   "decisive_evidence": [
+    {
+     "artifact_sha256": [
+      "6313563e9f262f33636cb01667736c14a852d4c67bcbf18eb6aa80dbd7546367"
+     ],
+     "assertion_id": "p_product_drupal7",
+     "claims": [
+      "claim-38bf03c911008c1fd763"
+     ],
+     "observations": [
+      "obs-c13871d32cd9364ad28e"
+     ],
+     "reason": "Contract true_when: X-Generator khớp '/^Drupal 7\\b/'. Observation obs-c13871d32cd9364ad28e carries the header line 'X-Generator: Drupal 7 (http://drupal.org)' (and the matching meta generator tag), which matches the anchored pattern for 'Drupal 7' with a word boundary; validation.status is 'verified', so True is permitted. Version object omitted because the assertion is a product-identity check (p_product_drupal7), not p_version_observed. | accepted: schema + evidence refs + hash + scope + G7 + contract",
+     "supports": "B",
+     "value": "True"
+    }
+   ],
+   "evidence_basis": "inferred",
+   "impact_confirmed": null,
+   "prediction": "Not Applicable",
+   "rounds": 2,
+   "run_id": "n63-v2-on-8wr",
+   "run_status": "completed",
+   "stop_reason": "enough-evidence",
+   "timestamp": "2026-11-26T10:12:21Z",
+   "unresolved_claims": []
+  }
+ ],
+ "mode": "assess",
+ "run_id": "n63-v2-on-8wr"
+}

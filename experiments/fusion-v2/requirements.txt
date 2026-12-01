@@ -1,0 +1,7 @@
+# Fusion v2 runtime dependencies (offline + live).
+#
+# The method runtime is stdlib-only except for YAML parsing (mapping, schemas,
+# config, contracts).  Live mode additionally needs the *external binaries*
+# `nuclei` (pinned build) and, for the optional WPScan path, `wpscan`; neither is
+# a Python package, so they are not listed here (see TOOL-README.md §2).
+PyYAML>=6.0,<7.0
